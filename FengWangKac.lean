@@ -65,6 +65,7 @@ import FengWangKac.CurvatureRates
 import FengWangKac.Cutoff
 import FengWangKac.Defect
 import FengWangKac.DefectEstimate
+import FengWangKac.DefectRelative
 import FengWangKac.Deviation
 import FengWangKac.DeviationMacroscopic
 import FengWangKac.DiagonalEnergy
@@ -526,6 +527,7 @@ import FengWangKac.LogFloorRemainder
 import FengWangKac.LogGenerator
 import FengWangKac.LogarithmicPropagation
 import FengWangKac.LogarithmicTest
+import FengWangKac.LowEnergyDefect
 import FengWangKac.LowEnergyEntropy
 import FengWangKac.LowEnergyEntropyDefect
 import FengWangKac.LowEnergyEntropyEvolution
