@@ -24,7 +24,7 @@ A **proved** entry is a Lean proof with the hypotheses described here. A **reduc
 | Proposition 1.6, Hessian | [LogarithmicPropagation](../FengWangKac/LogarithmicPropagation.lean) | **Proved** under the common Gaussian profile and joint continuity of the first two logarithmic derivatives up to time zero for a smooth classical flow with the stated initial data. [HigherPropagation](../FengWangKac/HigherPropagation.lean) controls the full second derivative in the cutoff error by the first derivative dissipation. [HigherConversion](../FengWangKac/HigherConversion.lean) converts the result to the operator norm. |
 | Definition 3.1 | [Cutoff](../FengWangKac/Cutoff.lean) | **Proved.** The transition function is smooth in the particle velocities. Both branch masses are positive. [WeakLocalization](../FengWangKac/WeakLocalization.lean) proves that both normalized branches solve the weak master equation with their respective supports. The localized density vanishes above the threshold. [BranchEntropy](../FengWangKac/BranchEntropy.lean) proves finiteness of both localized entropies from finiteness of the full entropy. |
 | Lemma 3.2 | [EnergyTail](../FengWangKac/EnergyTail.lean) · `energy_tail_of_gaussian` | **Proved** from Gaussian product data for the weak master equation. [Conservation](../FengWangKac/Conservation.lean) proves zero radial flux. [ConservationLaw](../FengWangKac/ConservationLaw.lean) recovers the full energy distribution from smooth compactly supported tests. |
-| Lemma 3.3 | [LateEntropy](../FengWangKac/LateEntropy.lean) and [Localization](../FengWangKac/Localization.lean) | **Partial.** The low-energy initial entropy is at most $2e^{-2N}/N$. The weighted high-energy estimate holds for all times using the reference Gaussian floor. With $L_0$ alone it holds after a waiting time of $1/(128\pi L_0)$. See the parameter discussion below. |
+| Lemma 3.3 | [HighEnergyEntropy](../FengWangKac/HighEnergyEntropy.lean) · `energy_branch_entropy` | **Proved.** The low-energy initial entropy is at most $2e^{-2N}/N$. For every $t\ge 0$ the weighted high-energy entropy is at most $C(L_0)e^{-2N}$. The constant is fixed before the remaining initial bounds, the particle count and both solutions. |
 | Lemma 3.4 | [LowEnergyEntropy](../FengWangKac/LowEnergyEntropy.lean) | **Proved for the low-energy law of Definition 3.1.** Every weak solution starting at the product law gives the localized entropy inequality on every nonnegative time interval. The two integrands are separately integrable. [LowEnergyEntropyEvolution](../FengWangKac/LowEnergyEntropyEvolution.lean) includes the score, the normalized Fisher bound and the unordered pair formula for dissipation. |
 | Proposition 3.5 | [IMS](../FengWangKac/IMS.lean) · `ims_defect_estimate` | **Proved** for all positive radii under the spatial hypotheses on the density, reference profile and weak score. Applies to the low-energy law at almost every positive time. The constants are independent of the particle count, radius and time. |
 | End of §3 | [FiniteTime](../FengWangKac/FiniteTime.lean) · `finite_time_entropy_bound` | **Proved.** Integral Grönwall comparison and the choice of velocity cutoff yield the finite-time rate for $N\ge 2$. |
@@ -80,6 +80,16 @@ The comparison with the Maxwellian in the paper uses a uniform lower Gaussian fo
 
 [ShortTailTensor](../FengWangKac/ShortTailTensor.lean) bounds the unnormalized high branch, multiplied by an exponential energy weight, by $e^{-2N}$ times a Gaussian probability product. [ShortFisher](../FengWangKac/ShortFisher.lean) differentiates the integral of the square root and combines the resulting coercive bound with monotonicity. [LateFloor](../FengWangKac/LateFloor.lean) transfers a local positive lower bound to any velocity by moving a ball. The cost grows as the fifth power of the velocity bracket. [LateEntropy](../FengWangKac/LateEntropy.lean) absorbs this power with the spare energy weight.
 
+For $0<t=3s\le 1/(64\pi L_0)$ let $D_r=(1-\Phi_N)F_N(r)$ and let $P_b$ be heat convolution at scale $b$. [ShortLogComparison](../FengWangKac/ShortLogComparison.lean) compares the two endpoints of
+
+$$
+A(a,r,b)=\int D_r(V)\sum_i P_b(\log f_a)(v_i)\,dV.
+$$
+
+1. [ShortLogEnds](../FengWangKac/ShortLogEnds.lean) passes from $(0,0,0)$ to $(s,0,s)$ and from $(2s,3s,s)$ to $(3s,3s,0)$. On these segments the particle law is fixed. [ShortHeat](../FengWangKac/ShortHeat.lean) controls the time integral of the weighted Fisher information of the smoothed marginals. [ShortHeatEndpoint](../FengWangKac/ShortHeatEndpoint.lean) justifies the zero-scale limits.
+2. [ShortMiddle](../FengWangKac/ShortMiddle.lean) connects the two inner endpoints. The positive term from differentiating the reference in [ShortLogTest](../FengWangKac/ShortLogTest.lean) absorbs the corresponding term in the collision generator bound of [ShortPairIntegral](../FengWangKac/ShortPairIntegral.lean). The remaining cost is bounded over the middle interval, uniformly as $s$ decreases to zero.
+3. The resulting inequality $A(0,0,0)\le A(t,t,0)+C(L_0)N e^{-2N}$ combines with entropy contraction in [ShortTailTransfer](../FengWangKac/ShortTailTransfer.lean). [ShortTailInitial](../FengWangKac/ShortTailInitial.lean) treats time zero. The short interval overlaps the range $t\ge 1/(128\pi L_0)$ of the later estimate.
+
 ## Main results and remaining dependencies
 
 [WeakParticleRates](../FengWangKac/WeakParticleRates.lean) combines the results below for arbitrary weak solutions. [LandauUniqueness](../FengWangKac/LandauUniqueness.lean) applies the finite-time estimate twice to a single particle trajectory. Its first marginal converges in $L^1$ to both continuum solutions. Continuity gives pointwise equality for each time.
@@ -133,7 +143,7 @@ The alternative entry points [`finite_rates_of_bounded_landau` and `uniform_rate
 
 ## Next proofs in the original paper
 
-1. Control the high-energy entropy uniformly through the short initial interval with constants depending only on $L_0$.
+1. Check the marginal entropy inequality for every block size and the exact chain of estimates in Corollary 1.4.
 2. Complete the comparison with the solution concepts, hypotheses and constant dependencies in the original paper.
 
 The sharper Landau estimates and Boltzmann arguments are deferred until these goals are closed in order.

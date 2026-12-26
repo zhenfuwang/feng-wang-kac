@@ -42,7 +42,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 [LowEnergyEntropy](FengWangKac/LowEnergyEntropy.lean) proves the interval inequality of Lemma 3.4 for the localized law. [KacFisherPropagationInformation](FengWangKac/KacFisherPropagationInformation.lean) gives the normalized Fisher bound. The direct proof in [BoundedEntropyProof](FengWangKac/BoundedEntropyProof.lean) also works without invoking that bound.
 
-[LateEntropy](FengWangKac/LateEntropy.lean) proves the high-energy bound of Lemma 3.3 using only $L_0$ after a waiting time $1/(128\pi L_0)$. The estimate on the first time interval with this same parameter dependence is under development. The two main rates already have the stated five-parameter dependence.
+[HighEnergyEntropy](FengWangKac/HighEnergyEntropy.lean) proves Lemma 3.3 for all $t\ge 0$. The weighted high-energy entropy is at most $C(L_0)e^{-2N}$. The low-energy entropy initially satisfies the bound $2e^{-2N}/N$. The proof uses a time-dependent heat regularization of the logarithm near time zero. The [proof guide](docs/ProofGuide.md#parameter-dependence-in-lemma-33) describes the comparison.
 
 ## Build and verify
 
