@@ -318,6 +318,7 @@ import FengWangKac.LandauEntropyFlux
 import FengWangKac.LandauEntropyPair
 import FengWangKac.LandauFluxEquivalence
 import FengWangKac.LandauFluxEquivalenceFrame
+import FengWangKac.LandauLocalNorms
 import FengWangKac.LandauMass
 import FengWangKac.LandauMassFlux
 import FengWangKac.LandauMoments
@@ -328,6 +329,7 @@ import FengWangKac.LandauSecondCancellation
 import FengWangKac.LandauSecondFrame
 import FengWangKac.LandauSecondKernel
 import FengWangKac.LandauSecondTransfer
+import FengWangKac.LandauSmoothTrace
 import FengWangKac.LandauUpper
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
