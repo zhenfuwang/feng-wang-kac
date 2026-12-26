@@ -396,7 +396,9 @@ import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
+import FengWangKac.SmoothParticleComparison
 import FengWangKac.SmoothParticleCutoff
+import FengWangKac.SmoothParticleDemand
 import FengWangKac.SmoothParticleEstimate
 import FengWangKac.SmoothParticleIntegrability
 import FengWangKac.SmoothParticleScore
