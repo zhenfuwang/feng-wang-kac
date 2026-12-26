@@ -135,6 +135,7 @@ import FengWangKac.HighEnergy
 import FengWangKac.HigherBernsteinAbsorption
 import FengWangKac.HigherBernsteinBasic
 import FengWangKac.HigherBernsteinContraction
+import FengWangKac.HigherBernsteinGaussian
 import FengWangKac.HigherBernsteinIdentity
 import FengWangKac.HigherBernsteinLeibniz
 import FengWangKac.HigherBernsteinNorm
@@ -148,10 +149,12 @@ import FengWangKac.HigherCutoff
 import FengWangKac.HigherCutoffBasic
 import FengWangKac.HigherCutoffPowers
 import FengWangKac.HigherCutoffProfile
+import FengWangKac.HigherDiffusion
 import FengWangKac.HigherDiffusionData
 import FengWangKac.HigherDiffusionFar
 import FengWangKac.HigherDiffusionKernel
 import FengWangKac.HigherDiffusionNear
+import FengWangKac.HigherDiffusionTensor
 import FengWangKac.HigherEntries
 import FengWangKac.HigherGaussian
 import FengWangKac.HigherGradient
