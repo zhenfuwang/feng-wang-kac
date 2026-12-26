@@ -899,12 +899,16 @@ import FengWangKac.SharpSmoothKernel
 import FengWangKac.SharpSmoothMoment
 import FengWangKac.SharpSmoothOscillation
 import FengWangKac.SharpSmoothPowerError
+import FengWangKac.SharpSmoothProductInsert
+import FengWangKac.SharpSmoothProductStep
+import FengWangKac.SharpSmoothProductTaylor
 import FengWangKac.SharpSmoothProducts
 import FengWangKac.SharpSmoothProfile
 import FengWangKac.SharpSmoothRadius
 import FengWangKac.SharpSmoothRate
 import FengWangKac.SharpSmoothRatio
 import FengWangKac.SharpSmoothRatios
+import FengWangKac.SharpSmoothRenyi
 import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
