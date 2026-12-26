@@ -851,11 +851,13 @@ import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
+import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGoodCost
 import FengWangKac.SharpGoodFlux
 import FengWangKac.SharpIMS
 import FengWangKac.SharpIntegrated
+import FengWangKac.SharpInverseParticle
 import FengWangKac.SharpPowerBalance
 import FengWangKac.SharpPowerConvergence
 import FengWangKac.SharpPowerCurve
@@ -951,6 +953,7 @@ import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTailTransfer
 import FengWangKac.SharpTailWindow
 import FengWangKac.SharpTangent
+import FengWangKac.SharpWeakEntropy
 import FengWangKac.SharpWeightedAverage
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
