@@ -894,6 +894,7 @@ import FengWangKac.SharpTailScoreWeight
 import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTangent
+import FengWangKac.SharpWeightedAverage
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
 import FengWangKac.ShortFisherCoefficients
