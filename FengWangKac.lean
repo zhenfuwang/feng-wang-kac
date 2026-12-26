@@ -39,6 +39,7 @@ import FengWangKac.HighEnergy
 import FengWangKac.Initial
 import FengWangKac.Kernel
 import FengWangKac.LargeNumbers
+import FengWangKac.LargeNumbersSquare
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.Macroscopic
