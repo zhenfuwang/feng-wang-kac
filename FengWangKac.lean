@@ -161,6 +161,7 @@ import FengWangKac.HigherGradient
 import FengWangKac.HigherLeibniz
 import FengWangKac.HigherLocalized
 import FengWangKac.HigherLocalizedScore
+import FengWangKac.HigherLogarithmic
 import FengWangKac.HigherMaximum
 import FengWangKac.HigherNorm
 import FengWangKac.HigherPropagation
