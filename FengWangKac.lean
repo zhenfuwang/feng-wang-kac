@@ -849,6 +849,7 @@ import FengWangKac.SharpCommonBell
 import FengWangKac.SharpCommonCalculus
 import FengWangKac.SharpCommonCancellation
 import FengWangKac.SharpCommonCurve
+import FengWangKac.SharpCommonDatum
 import FengWangKac.SharpCommonDifference
 import FengWangKac.SharpCommonFiber
 import FengWangKac.SharpCommonFirst
@@ -858,6 +859,10 @@ import FengWangKac.SharpCommonJensen
 import FengWangKac.SharpCommonJets
 import FengWangKac.SharpCommonKernel
 import FengWangKac.SharpCommonLipschitz
+import FengWangKac.SharpCommonLogGrowth
+import FengWangKac.SharpCommonProduct
+import FengWangKac.SharpCommonProductGrowth
+import FengWangKac.SharpCommonRegular
 import FengWangKac.SharpCommonResponse
 import FengWangKac.SharpCommonShift
 import FengWangKac.SharpCommonSigned
