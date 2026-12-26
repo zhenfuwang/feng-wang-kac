@@ -9,6 +9,7 @@ import FengWangKac.Dissipation
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.FiniteTime
+import FengWangKac.HighEnergy
 import FengWangKac.Kernel
 import FengWangKac.Limit
 import FengWangKac.Localization
