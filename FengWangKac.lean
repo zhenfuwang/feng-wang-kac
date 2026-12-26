@@ -70,6 +70,8 @@ import FengWangKac.Initial
 import FengWangKac.Kernel
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
+import FengWangKac.LandauMass
+import FengWangKac.LandauMassFlux
 import FengWangKac.LandauUpper
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
