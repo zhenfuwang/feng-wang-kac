@@ -857,6 +857,9 @@ import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstComparison
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFluxScales
+import FengWangKac.SharpGeometryObservation
+import FengWangKac.SharpGeometryRayleigh
+import FengWangKac.SharpGeometrySlab
 import FengWangKac.SharpGoodCost
 import FengWangKac.SharpGoodFlux
 import FengWangKac.SharpIMS
