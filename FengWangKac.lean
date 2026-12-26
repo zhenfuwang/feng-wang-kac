@@ -22,6 +22,7 @@ import FengWangKac.ExchangeableMixture
 import FengWangKac.FiniteTime
 import FengWangKac.Flux
 import FengWangKac.FluxDerivative
+import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
 import FengWangKac.Initial
