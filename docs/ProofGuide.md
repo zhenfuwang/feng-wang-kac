@@ -18,7 +18,9 @@ A **proved** entry is a Lean proof with the hypotheses described here. A **reduc
 | Lemma 3.4 | [Defect](../FengWangKac/Defect.lean) and [ReferenceEvolution](../FengWangKac/ReferenceEvolution.lean) | **Partial.** The pair interaction equals the quotient of the pair generator on the tensor reference. The time derivative of the logarithmic product yields the mean defect under the divergence form of the Landau equation. The weak entropy inequality is still open. |
 | End of §3 | [FiniteTime](../FengWangKac/FiniteTime.lean) · `finite_time_entropy_bound` | **Reduction.** Integral Grönwall comparison and the choice of velocity cutoff yield the finite-time rate for $N\ge 2$. |
 | Definition 4.1 and Lemma 4.4 | [Flux](../FengWangKac/Flux.lean) and [FluxDerivative](../FengWangKac/FluxDerivative.lean) | **Proved** from bounds on the logarithmic gradient and Hessian. Includes antisymmetry, radial cancellation and a difference quotient bound away from the diagonal. |
+| Lemma 4.5 | [FluxLarge](../FengWangKac/FluxLarge.lean) | **Proved** from the Gaussian upper and logarithmic derivative bounds, including the differentiation of the mean collision integral. |
 | Definitions 5.1 and 5.3 | [Macroscopic](../FengWangKac/Macroscopic.lean) and [MacroscopicCovariance](../FengWangKac/MacroscopicCovariance.lean) | **Proved.** The thirteen coordinates are bounded and continuous. The empirical Schur complement agrees with the centered weighted covariance. |
+| Lemma 5.2 | [MacroscopicCoercivity](../FengWangKac/MacroscopicCoercivity.lean) | **Proved** from a common Gaussian profile. The componentwise maximum norm defines the neighborhoods. The lower bounds apply to the weighted mass and the sum of the two smallest covariance eigenvalues. |
 | Lemma 5.4 | [Deviation](../FengWangKac/Deviation.lean) and [DeviationMacroscopic](../FengWangKac/DeviationMacroscopic.lean) | **Proved.** Exponential moments give the exceptional-set bound with prefactor 26 and rate $\min(1,\delta/2)\delta/2$. Includes the entropy bounds for the actual exceptional set. |
 | Proposition 5.5 | [RareEvent](../FengWangKac/RareEvent.lean) · `EntropyPair.binary_entropy`, `EntropyPair.rare_event_mass_le` | **Proved** for the finite-entropy densities in `EntropyPair`. Includes the supported case and an explicit constant for exponentially rare events. |
 | Definition 5.7 | [Projection](../FengWangKac/Projection.lean) · `projected_unique` | **Proved.** The residual is linear in the test vectors and unique. See the coefficient qualification below. |
@@ -61,7 +63,7 @@ The exact interface is [`LocalizedFlow.Estimates`](../FengWangKac/Reduction.lean
 1. Connect the classical Landau equation in [BarrierLandau](../FengWangKac/BarrierLandau.lean) to the entropy calculation and justify the weak well-posedness input.
 2. Derive the Gaussian and logarithmic derivative estimates of Proposition 1.6 from Assumption 1.2.
 3. Identify the weak score and prove Lemma 3.4. Formalize the collision-flux rewrite and velocity truncation in §4.
-4. Prove the good-set spectral gap, the remaining exceptional and good configuration bounds, and the localization error estimates in §5. Assemble Proposition 3.5.
+4. Prove the remaining exceptional and good configuration bounds, and the localization error estimates in §5. Assemble Proposition 3.5.
 5. Derive the one-particle entropy dissipation estimate for relaxation. Discharge the remaining hypotheses of the reductions and check that constants depend only on the initial data specified in the paper.
 
 The sharper Landau estimates and Boltzmann arguments are deferred until these goals are closed in order.
