@@ -86,13 +86,17 @@ import FengWangKac.HessianFluxBound
 import FengWangKac.HessianFluxRegularity
 import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
+import FengWangKac.HigherCommutator
 import FengWangKac.HigherContraction
 import FengWangKac.HigherEntries
+import FengWangKac.HigherGaussian
 import FengWangKac.HigherLeibniz
 import FengWangKac.HigherNorm
 import FengWangKac.HigherQuotient
 import FengWangKac.HigherSecond
+import FengWangKac.HigherSum
 import FengWangKac.HigherTime
+import FengWangKac.HigherWeights
 import FengWangKac.IMS
 import FengWangKac.IMSAlgebra
 import FengWangKac.IMSBound
