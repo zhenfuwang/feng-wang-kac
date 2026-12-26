@@ -878,7 +878,12 @@ import FengWangKac.SharpLocalMarginal
 import FengWangKac.SharpLocalNested
 import FengWangKac.SharpLocalProfile
 import FengWangKac.SharpLocalReduction
+import FengWangKac.SharpLocalRowObservable
+import FengWangKac.SharpLocalRowPoint
 import FengWangKac.SharpLocalRowProduct
+import FengWangKac.SharpLocalRowTest
+import FengWangKac.SharpLocalRows
+import FengWangKac.SharpLocalRowsBound
 import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
 import FengWangKac.SharpLocalWeighted
