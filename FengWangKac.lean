@@ -5,6 +5,7 @@ import FengWangKac.BarrierLandau
 import FengWangKac.Basic
 import FengWangKac.BranchEntropy
 import FengWangKac.ClassicalEstimates
+import FengWangKac.ClassicalUniform
 import FengWangKac.Coercivity
 import FengWangKac.CollisionCancellation
 import FengWangKac.CollisionIntegrability
