@@ -97,6 +97,7 @@ import FengWangKac.ExceptionalPair
 import FengWangKac.ExceptionalScore
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
+import FengWangKac.ExtendedDefect
 import FengWangKac.ExtendedDissipation
 import FengWangKac.FiniteMoment
 import FengWangKac.FiniteMomentComparison
