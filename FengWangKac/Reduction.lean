@@ -45,12 +45,15 @@ def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 /-- Analytic inputs to the finite-time estimate. The initial upper bound
 uses the paper's constant L. The time-uniform Gaussian constants are l and U.
 Weak well-posedness is used to construct the common positive evolution. -/
-structure Estimates (L l U C c : ℝ) : Prop where
+structure Core (L l U : ℝ) : Prop where
   product_initial : s.F 0 = s.reference 0
   profile : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t)
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
   kac : IsWeakKacSolution s.F
   wellPosed : WeakKacWellPosed N
+
+/-- Additional analytical estimates for the entropy argument. -/
+structure Estimates (L l U C c : ℝ) : Prop extends s.Core L l U where
   continuous : ∀ t, 0 ≤ t → Continuous (s.f t)
   spatial : ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)),
     SpatialEntropyData (s.low L t) (s.f t) (s.P t)
@@ -61,15 +64,15 @@ structure Estimates (L l U C c : ℝ) : Prop where
 
 variable {L l U C c : ℝ}
 
-theorem Estimates.contract {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.contract {s : LocalizedFlow N} (h : s.Core L l U)
     (r t : ℝ) (hr : 0 ≤ r) (hrt : r ≤ t) : MaxwellianEntropyContraction (s.F r) (s.F t) :=
   h.kac.contracts h.wellPosed r t hr hrt
 
-theorem Estimates.exchangeable {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.exchangeable {s : LocalizedFlow N} (h : s.Core L l U)
     (t : ℝ) (ht : 0 ≤ t) : ExchangeableDensity (s.F t) :=
   h.kac.exchangeable_of_tensor (h.wellPosed.unique h.kac) h.product_initial ht
 
-theorem Estimates.branches {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.branches {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hL : 0 < L) :
     IsWeakKacSolution (s.low L) ∧ IsWeakKacSolution (s.high L) ∧
     (∀ t, Function.support (s.low L t) ⊆ lowEnergy (energyThreshold L) N) ∧
@@ -77,19 +80,19 @@ theorem Estimates.branches {s : LocalizedFlow N} (h : s.Estimates L l U C c)
   h.kac.smooth_branches hN hL h.product_initial
     (h.profile 0 le_rfl).pos (h.profile 0 le_rfl).mass h.gaussian
 
-theorem Estimates.high_contract {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.high_contract {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hL : 0 < L) (t : ℝ) (ht : 0 ≤ t) :
     MaxwellianEntropyContraction (s.high L 0) (s.high L t) :=
   (h.branches hN hL).2.1.contracts h.wellPosed 0 t le_rfl ht
 
-theorem Estimates.energy_law {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.energy_law {s : LocalizedFlow N} (h : s.Core L l U)
     (t : ℝ) (ht : 0 ≤ t) : PreservesEnergyLaw (s.reference 0) (s.F t) := by
   rw [← h.product_initial]
   exact h.kac.preservesEnergyLaw ht
 
 /-- Start from the Gaussian product at zero, propagate finite entropy
 against the stationary Maxwellian, then change reference at time t. -/
-theorem Estimates.entropyPair {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.entropyPair {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hl : 0 < l) (hU : 0 < U) (t : ℝ) (ht : 0 ≤ t) :
     EntropyPair (s.F t) (s.reference t) := by
   obtain ⟨l', hl', U', hU', hM, hcommon⟩ := common_maxwellian_bounds hl hU
@@ -103,7 +106,7 @@ theorem Estimates.entropyPair {s : LocalizedFlow N} (h : s.Estimates L l U C c)
   exact (entropy_change_of_reference hN (renyiIncrement_pos hl' hU') hM.toPositiveDensity
     hf.toPositiveDensity (renyiIntegrable hl' hU' hM hf) hF).1
 
-theorem Estimates.high_bound {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+theorem Core.high_bound {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U) (t : ℝ) (ht : 0 ≤ t) :
     (1 - s.retained L) * normalizedEntropy (s.high L t) (s.reference t) ≤
       highEnergyConstant L l U * exp (-2 * (N : ℝ)) := by
@@ -114,6 +117,22 @@ theorem Estimates.high_bound {s : LocalizedFlow N} (h : s.Estimates L l U C c)
   exact FengWangKac.high_bound hN hL hl hU.le h₀.pos h₀.mass h.gaussian hf.pos hf.mass
     hf.lower (h.kac.nonneg t ht) (h.energy_law t ht) (smoothCutoff_measurable L)
     (smoothCutoff_range L) (smoothCutoff_one L) rfl hc
+
+/-- Localizing a law of finite relative entropy preserves finite entropy.
+This uses no entropy production or defect inequality. -/
+theorem Core.lowPair {s : LocalizedFlow N} (h : s.Core L l U)
+    (hN : 0 < N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U) (t : ℝ) (ht : 0 ≤ t) :
+    EntropyPair (s.low L t) (s.reference t) := by
+  have hf := h.profile 0 le_rfl
+  have hp : 0 < s.retained L := cutoffMass_pos_of_gaussian hN hL
+    (fun v => (hf.pos v).le) hf.mass h.gaussian
+  have hlo := (h.branches hN hL).1
+  have pair := h.entropyPair hN hl hU t ht
+  refine ⟨hlo.nonneg t ht, pair.pos, hlo.mass t ht, pair.reference_mass,
+    integrable_entropyDensity_localized hp (energyCutoff_smooth L).continuous.measurable
+      ?_ (h.kac.integrable ht) pair.pos pair.integrable⟩
+  exact ae_of_all _ fun V => (smoothCutoff_range L) _
+    (div_nonneg ((Nat.cast_nonneg _).trans (energy_ge_count V)) (Nat.cast_nonneg _))
 
 def rateConstant (L l U C c : ℝ) := finiteTimeConstant (highEnergyConstant L l U) 2 C c
 
@@ -146,14 +165,11 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
     ae_of_all _ fun V => (smoothCutoff_range L) _
       (div_nonneg ((Nat.cast_nonneg _).trans (energy_ge_count V)) (Nat.cast_nonneg _))
   have hχm := (energyCutoff_smooth (N := N) L).continuous.measurable
-  have iF (t : ℝ) (ht : 0 ≤ t) : Integrable (s.F t) :=
-    (h.energy_law t ht).integrable
-      (Integrable.of_integral_ne_zero ((hm 0 le_rfl).trans_ne one_ne_zero))
-  have ilo (t : ℝ) (ht : 0 ≤ t) : Integrable (entropyDensity (s.low L t) (s.reference t)) :=
-    integrable_entropyDensity_localized hp hχm hχ (iF t ht) (href t ht) ((hpair t ht).integrable)
+  have hlow := h.lowPair hN' hL hl hU
+  have ilo (t : ℝ) (ht : 0 ≤ t) := (hlow t ht).integrable
   have ihi : Integrable (entropyDensity (s.high L T) (s.reference T)) := by
     refine integrable_entropyDensity_localized hq (measurable_const.sub hχm) ?_
-      (iF T hT) (href T hT) ((hpair T hT).integrable)
+      (h.kac.integrable hT) (href T hT) ((hpair T hT).integrable)
     filter_upwards [hχ] with V hV
     exact ⟨sub_nonneg.mpr hV.2, sub_le_self _ hV.1⟩
   obtain ⟨hlo, _, hs, _⟩ := h.branches hN' hL
@@ -161,14 +177,7 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
     h.continuous ilo h.absolute h.test h.spatial
   apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy L)
     (D := s.loss L) (V := s.defect L) hN hT (zero_le_two.trans hA) zero_lt_two hC hc
-  · intro t ht
-    have m : (∫ V, s.low L t V) = 1 := integral_localizedDensity hp (hmass t ht.1)
-    refine normalizedEntropy_nonneg ?_ (href t ht.1)
-      (Integrable.of_integral_ne_zero (m.trans_ne one_ne_zero))
-      (Integrable.of_integral_ne_zero ((hm t ht.1).trans_ne one_ne_zero))
-      (ilo t ht.1) m (hm t ht.1)
-    filter_upwards [hχ, h.kac.nonneg t ht.1] with V hv hf
-    exact div_nonneg (mul_nonneg hv.1 hf) hp.le
+  · exact fun t ht => (hlow t ht.1).entropy_nonneg
   · unfold lowEntropy low
     rw [h.product_initial]
     apply (normalizedEntropy_localized_of_gaussian (N := N) (by omega) hL
