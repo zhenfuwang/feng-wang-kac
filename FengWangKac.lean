@@ -225,6 +225,12 @@ import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.InitialBarrier
 import FengWangKac.InitialBarrierAffine
+import FengWangKac.InitialBernstein
+import FengWangKac.InitialBernsteinBound
+import FengWangKac.InitialBernsteinData
+import FengWangKac.InitialBernsteinEvolution
+import FengWangKac.InitialBernsteinIdentity
+import FengWangKac.InitialBernsteinLocalized
 import FengWangKac.InitialComparison
 import FengWangKac.InitialComparisonOperator
 import FengWangKac.InitialParticleFisher
