@@ -166,6 +166,7 @@ import FengWangKac.KacDiagonalFatou
 import FengWangKac.KacDiagonalTime
 import FengWangKac.KacDiagonalTimeInterval
 import FengWangKac.KacDiagonalTimeSpatial
+import FengWangKac.KacDual
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
