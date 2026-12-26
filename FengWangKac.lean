@@ -14,6 +14,7 @@ import FengWangKac.CoulombDivergence
 import FengWangKac.Covariance
 import FengWangKac.Cutoff
 import FengWangKac.Defect
+import FengWangKac.DefectEstimate
 import FengWangKac.Deviation
 import FengWangKac.DeviationMacroscopic
 import FengWangKac.Dissipation

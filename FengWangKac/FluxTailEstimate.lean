@@ -57,7 +57,7 @@ private theorem largeDefectDensity_le (h : FluxBounds f G H) (hN : 0 < N) (hε :
   unfold dissipationDensity
   ring
 
-private theorem large_integral_le (h : FluxBounds f G H) (hN : 0 < N) (hε : 0 < ε)
+theorem large_integral_le (h : FluxBounds f G H) (hN : 0 < N) (hε : 0 < ε)
     (hR : 0 < R) (hC : 0 ≤ C) (hs : Function.support F ⊆ lowEnergy K N)
     (hψ : ∀ v, |largeMeanDefect f R v| ≤ C * (if R < bracket v then bracket v else 0) +
       C * exp (-c * R ^ 2)) (hp : HasWeakRelativeScore F f P)
