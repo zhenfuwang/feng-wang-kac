@@ -866,9 +866,11 @@ import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
 import FengWangKac.SharpScalarPivot
+import FengWangKac.SharpSmoothBounds
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothCoefficient
 import FengWangKac.SharpSmoothCommutation
+import FengWangKac.SharpSmoothComparison
 import FengWangKac.SharpSmoothCovariance
 import FengWangKac.SharpSmoothDerivatives
 import FengWangKac.SharpSmoothDivergence
@@ -877,6 +879,8 @@ import FengWangKac.SharpSmoothError
 import FengWangKac.SharpSmoothFlux
 import FengWangKac.SharpSmoothKernel
 import FengWangKac.SharpSmoothMoment
+import FengWangKac.SharpSmoothOscillation
+import FengWangKac.SharpSmoothProducts
 import FengWangKac.SharpSmoothProfile
 import FengWangKac.SharpSmoothRate
 import FengWangKac.SharpSmoothRatio
