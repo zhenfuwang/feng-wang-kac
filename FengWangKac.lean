@@ -483,3 +483,5 @@ import FengWangKac.WeightedContinuumMixed
 import FengWangKac.WeightedContinuumMixedBasic
 import FengWangKac.WeightedContinuumMixedCross
 import FengWangKac.WeightedContinuumMixedIBP
+import FengWangKac.WeightedContinuumProbe
+import FengWangKac.WeightedContinuumSlice
