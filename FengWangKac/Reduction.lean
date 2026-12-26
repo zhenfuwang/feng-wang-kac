@@ -6,6 +6,7 @@ import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.Dissipation
+import FengWangKac.ReferenceEvolution
 
 /-!
 # Conditional reduction of Theorems 1.3 and 1.5
@@ -22,12 +23,11 @@ open MeasureTheory Real Set
 namespace FengWangKac
 
 /-- Data at one particle count. The test field P represents the relative score
-of the low-energy branch, and defect is the integrated mean-field error. -/
+of the low-energy branch. The defect is computed from the two laws. -/
 structure LocalizedFlow (N : ℕ) where
   f : ℝ → Velocity → ℝ
   F : ℝ → Configuration N → ℝ
   P : ℝ → Configuration N → Configuration N
-  defect : ℝ → ℝ
 
 namespace LocalizedFlow
 
@@ -39,6 +39,7 @@ def low (L : ℝ) (t : ℝ) := localizedDensity (energyCutoff (smoothCutoff L)) 
 def high (L : ℝ) (t : ℝ) := localizedDensity (1 - energyCutoff (smoothCutoff L)) (s.F t) (1 - s.retained L)
 def fullEntropy (t : ℝ) := normalizedEntropy (s.F t) (s.reference t)
 def lowEntropy (L : ℝ) (t : ℝ) := normalizedEntropy (s.low L t) (s.reference t)
+def defect (L : ℝ) (t : ℝ) := integratedDefect (s.f t) (s.low L t)
 def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 
 /-- Analytic inputs to the finite-time estimate. The initial upper bound
@@ -50,11 +51,11 @@ structure Estimates (L l U C c : ℝ) : Prop where
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
   kac : IsWeakKacSolution s.F
   wellPosed : WeakKacWellPosed N
-  time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect r) volume 0 t
+  time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect L r) volume 0 t
   evolution : ∀ t, 0 ≤ t →
-    s.lowEntropy L t ≤ s.lowEntropy L 0 + ∫ r in (0 : ℝ)..t, -s.loss L r + s.defect r
+    s.lowEntropy L t ≤ s.lowEntropy L 0 + ∫ r in (0 : ℝ)..t, -s.loss L r + s.defect L r
   defect_bound : ∀ R, 0 < R → ∀ t, 0 ≤ t →
-    s.defect t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
+    s.defect L t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
 
 variable {L l U C c : ℝ}
 
@@ -154,7 +155,7 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
     filter_upwards [hχ] with V hV
     exact ⟨sub_nonneg.mpr hV.2, sub_le_self _ hV.1⟩
   apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy L)
-    (D := s.loss L) (V := s.defect) hN hT (zero_le_two.trans hA) zero_lt_two hC hc
+    (D := s.loss L) (V := s.defect L) hN hT (zero_le_two.trans hA) zero_lt_two hC hc
   · intro t ht
     have m : (∫ V, s.low L t V) = 1 := integral_localizedDensity hp (hmass t ht.1)
     refine normalizedEntropy_nonneg ?_ (href t ht.1)

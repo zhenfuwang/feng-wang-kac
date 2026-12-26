@@ -13,6 +13,7 @@ import FengWangKac.ConservationLaw
 import FengWangKac.CoulombDivergence
 import FengWangKac.Covariance
 import FengWangKac.Cutoff
+import FengWangKac.Defect
 import FengWangKac.Deviation
 import FengWangKac.DeviationMacroscopic
 import FengWangKac.Dissipation
@@ -52,6 +53,7 @@ import FengWangKac.ProjectedTests
 import FengWangKac.Projection
 import FengWangKac.RareEvent
 import FengWangKac.Reduction
+import FengWangKac.ReferenceEvolution
 import FengWangKac.Renyi
 import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
