@@ -216,6 +216,9 @@ import FengWangKac.MarkovWeak
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
 import FengWangKac.MomentAbsorption
+import FengWangKac.MomentCoefficient
+import FengWangKac.MomentCoefficientLower
+import FengWangKac.MomentCoefficientUpper
 import FengWangKac.MomentCutoff
 import FengWangKac.MomentDifferential
 import FengWangKac.MomentInterpolation
