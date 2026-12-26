@@ -1003,6 +1003,8 @@ import FengWangKac.SharpSmoothGhostTest
 import FengWangKac.SharpSmoothGhostWeighted
 import FengWangKac.SharpSmoothGhostYoung
 import FengWangKac.SharpSmoothKernel
+import FengWangKac.SharpSmoothLocalFirst
+import FengWangKac.SharpSmoothLocalRadius
 import FengWangKac.SharpSmoothMarginalPower
 import FengWangKac.SharpSmoothMixed
 import FengWangKac.SharpSmoothMoment
