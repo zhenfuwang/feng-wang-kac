@@ -846,13 +846,17 @@ import FengWangKac.SharpAdmissible
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
+import FengWangKac.SharpCommonCalculus
+import FengWangKac.SharpCommonCancellation
 import FengWangKac.SharpCommonCurve
 import FengWangKac.SharpCommonDifference
 import FengWangKac.SharpCommonFiber
 import FengWangKac.SharpCommonFirst
 import FengWangKac.SharpCommonGaussian
+import FengWangKac.SharpCommonGrowth
 import FengWangKac.SharpCommonJensen
 import FengWangKac.SharpCommonJets
+import FengWangKac.SharpCommonKernel
 import FengWangKac.SharpCommonLipschitz
 import FengWangKac.SharpCommonResponse
 import FengWangKac.SharpCommonShift
