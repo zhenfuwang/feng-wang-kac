@@ -35,6 +35,7 @@ import FengWangKac.ConservationLaw
 import FengWangKac.CoulombDivergence
 import FengWangKac.Covariance
 import FengWangKac.CurvatureInputs
+import FengWangKac.CurvatureRates
 import FengWangKac.Cutoff
 import FengWangKac.Defect
 import FengWangKac.DefectEstimate

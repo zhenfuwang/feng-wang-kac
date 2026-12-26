@@ -22,7 +22,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[ClassicalEstimates](FengWangKac/ClassicalEstimates.lean) proves `LocalizedFlow.finite_rates` for the full entropy and all marginals, including $N=1$. [ClassicalUniform](FengWangKac/ClassicalUniform.lean) proves `LocalizedFlow.uniform_rates` with common constants for the two suprema in Theorem 1.5. Both results are conditional. The [proof guide](docs/ProofGuide.md) identifies the remaining one-particle and many-particle inputs.
+[CurvatureRates](FengWangKac/CurvatureRates.lean) proves `finite_rates_of_curvature` and `uniform_rates_of_curvature` for the original density integrals and all marginals, including $N=1$. These statements derive the uniform logarithmic gradient estimate and handle both energy branches internally. The [proof guide](docs/ProofGuide.md) records the remaining hypotheses, including the logarithmic Hessian estimate, the weighted particle H-theorem and the one-particle dissipation lower bound.
 
 ## Build and verify
 
