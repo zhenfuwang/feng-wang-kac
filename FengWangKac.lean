@@ -83,6 +83,11 @@ import FengWangKac.MaxwellianStationary
 import FengWangKac.MovingTest
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
+import FengWangKac.ParallelBound
+import FengWangKac.ParallelFlux
+import FengWangKac.ParallelIntegral
+import FengWangKac.ParallelReduction
+import FengWangKac.ParallelRegularity
 import FengWangKac.ParticleCalculus
 import FengWangKac.Pinsker
 import FengWangKac.ProjectedTests
