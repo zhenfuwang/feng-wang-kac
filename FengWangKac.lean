@@ -33,7 +33,11 @@ import FengWangKac.FluxEnvelope
 import FengWangKac.FluxLarge
 import FengWangKac.FluxMean
 import FengWangKac.FluxRadial
+import FengWangKac.FluxRegularity
 import FengWangKac.FluxRewrite
+import FengWangKac.FluxRewriteHardy
+import FengWangKac.FluxRewriteIntegrability
+import FengWangKac.FluxRewriteMean
 import FengWangKac.FluxRewritePair
 import FengWangKac.FluxRewriteScore
 import FengWangKac.FluxSmall
@@ -80,6 +84,7 @@ import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
 import FengWangKac.SpatialIntegrability
+import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
 import FengWangKac.SuperadditivityMarginals
 import FengWangKac.UniformTime
