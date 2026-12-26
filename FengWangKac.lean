@@ -860,7 +860,9 @@ import FengWangKac.SharpPowerLoss
 import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerWeighted
+import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
+import FengWangKac.SharpRadialPivot
 import FengWangKac.SharpScalarPivot
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothCoefficient
