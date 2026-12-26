@@ -4,7 +4,7 @@
 
 ## What the current theorems establish
 
-**The original paper is in progress.** Start with [`original_paper_estimates`](../FengWangKac/OriginalPaper.lean). This theorem fixes five positive constants $K,D,d,c,C$ from `InitialBounds` before choosing the Landau trajectory, particle count, weak particle trajectory, marginal order or observation time. It proves the two rates, the marginal estimates, the one-particle Gaussian and logarithmic derivative bounds, and existence and uniqueness for the particle equation at the product datum.
+Start with [`original_paper_estimates`](../FengWangKac/OriginalPaper.lean). This theorem fixes five positive constants $K,D,d,c,C$ from `InitialBounds` before choosing the Landau trajectory, particle count, weak particle trajectory, marginal order or observation time. It proves the two rates, the marginal estimates, the one-particle Gaussian and logarithmic derivative bounds, and existence and uniqueness for the particle equation at the product datum.
 
 ### Inputs and conclusions
 
@@ -207,8 +207,25 @@ Write $M$ for the unit Maxwellian and $h(t)=H(f_t\mid M)$. The constants in [`Se
 3. [SectionSixReference](../FengWangKac/SectionSixReference.lean) proves `SectionSix.reference` and `ParticleComparison.references`, including the entropy split, variational bound and exact product factorization. Pinsker and the two-sided Rényi comparison yield decay of the sum of the divergences at rate $e^{-(d/4)t^{2/5}}$. [SectionSixComparison](../FengWangKac/SectionSixComparison.lean) combines these bounds with `IsWeakKacSolution.product_maxwellian_contraction` to give $H_N(t)\le C H_N(s)+C e^{-c s^{2/5}}$ whenever $0\le s\le t$.
 4. [`SectionSix.cutoff`](../FengWangKac/SectionSixCutoff.lean) takes $s=\sqrt{\log N}/(2K)$ using the finite-time constant $K$. The short-time endpoint bound equals $K/\sqrt N$. On the remaining interval the comparison gives $D e^{-d'(\log N)^{1/5}}$ for suitable constants. Both suprema have explicit upper bounds, including $N=1$ when $s=0$.
 
-## Scope and remaining work
+## Mean-field limit in Section 1.2
 
-The estimates concern the given global smooth Landau solution of Section 1.1. Its existence is a result cited there. The particle law is constructed in this project. Section 1.2 also discusses an associated stochastic differential equation and convergence of empirical measures. The corresponding coefficient identities, conservation laws and probability limits are in progress.
+[OriginalPropagation](../FengWangKac/OriginalPropagation.lean) proves `original_propagation` for the same coordinate equation as `original_paper_estimates`. The proof constructs a family for all positive particle counts. Every such weak evolution from the product law satisfies the following conclusions.
 
-The original paper remains the active stage. The sharper Landau estimates and the Boltzmann work are deferred.
+- [MarginalLimits](../FengWangKac/MarginalLimits.lean) proves convergence of the relative entropy per particle to zero and convergence of each fixed marginal in $L^1$, uniformly for $t\ge 0$. [MarginalProbability](../FengWangKac/MarginalProbability.lean) turns the latter into weak convergence of probability measures. The sequence of order $k$ is extended by the product law at $N<k$.
+- [TensorWeak](../FengWangKac/TensorWeak.lean) proves that products of continuous functions bounded by one determine weak convergence. Finite sums of products approximate open sets from below on inner compact sets. [EmpiricalChaos](../FengWangKac/EmpiricalChaos.lean) proves the equivalence between tensor tests and convergence of empirical averages in probability under exchangeability. The reverse implication bounds the cost of a repeated label by $2k/N$ at the induction step.
+- [EmpiricalMeasure](../FengWangKac/EmpiricalMeasure.lean) passes from individual tests to neighborhoods in the weak topology. Theorem `weakChaos_iff_empiricalLaw` gives both directions for exchangeable probability densities and a positive target density. Theorem `Propagation.empiricalLaw` specializes this to the particle solutions. Neither the equivalence nor the definition of convergence in probability requires a common sample space for different particle counts.
+
+For a continuous test $|\varphi|\le 1$, $N\ge2$ and $\varepsilon>0$, [EmpiricalRate](../FengWangKac/EmpiricalRate.lean) gives the following bound at every nonnegative time. Here $D,d$ are the constants in the uniform marginal estimate.
+
+$$
+\Pr\!\left(\left|\frac1N\sum_i\varphi(V_t^i)-\int \varphi f_t\right|\ge\varepsilon\right)
+\le \frac{2/N+D(\sqrt 2+2)\exp(-d(\log N)^{1/5})}{\varepsilon^2}.
+$$
+
+## Conservation and the stochastic formulation
+
+[KacMomentumEnergy](../FengWangKac/KacMomentumEnergy.lean) proves that the joint law of total momentum and total kinetic energy is constant along every weak solution. [KacDiffusion](../FengWangKac/KacDiffusion.lean) constructs the positive square root, proves tangency and checks the pairwise momentum and energy cancellations. [KacDiffusionGenerator](../FengWangKac/KacDiffusionGenerator.lean) identifies the Itô and divergence generators off the diagonals and almost everywhere. Their forward equations agree for probability densities.
+
+[KacPathBasic](../FengWangKac/KacPathBasic.lean) states the integrated martingale identity tested against bounded continuous functions of the initial configuration. [KacPathConservation](../FengWangKac/KacPathConservation.lean) and [KacPathDiffusion](../FengWangKac/KacPathDiffusion.lean) show that for almost surely continuous paths satisfying that identity, total momentum and kinetic energy are conserved for all nonnegative times on one event of full measure. This argument needs no density assumption. For absolutely continuous one-time laws, [KacPathForward](../FengWangKac/KacPathForward.lean) proves the weak master equation for their Radon–Nikodym densities. [KacPathProduct](../FengWangKac/KacPathProduct.lean) transfers the initial law and supplies the exact input to the propagation theorem.
+
+The particle density solution is constructed in the project. The global smooth Landau trajectory is given as in the paper, which cites its existence in Section 1.1. The probabilistic statements start at the integrated martingale identity. Construction of a Brownian driving family and a proof of Itô's formula are outside these statements. The density proofs of Theorems 1.3 and 1.5 are independent of this stochastic formulation.

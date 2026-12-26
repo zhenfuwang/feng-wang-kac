@@ -4,7 +4,7 @@ A Lean 4 formalization of work by Xuanrui Feng and Zhenfu Wang. The first paper 
 [*Quantitative Kac's particle approximation for the Landau equation with Coulomb interactions*](https://arxiv.org/abs/2612.05077v1).
 All section and result numbers refer to arXiv v1.
 
-**The original paper is in progress.** [`original_paper_estimates`](FengWangKac/OriginalPaper.lean) proves Theorems 1.3 and 1.5, Corollary 1.4 and Proposition 1.6 for a given Landau solution in the class below. It also proves existence and uniqueness for the weak particle equation at the product datum. The [proof guide](docs/ProofGuide.md) records the hypotheses, an integrability issue in Proposition 3.5 and the introductory results still in progress.
+**Original Landau results.** [`original_paper_estimates`](FengWangKac/OriginalPaper.lean) proves Theorems 1.3 and 1.5, Corollary 1.4 and Proposition 1.6 for a given Landau solution in the class below. It also proves existence and uniqueness for the weak particle equation at the product datum. The [proof guide](docs/ProofGuide.md) records the hypotheses, the integrability issue in Proposition 3.5 and the precise scope of the probabilistic results.
 
 ## Main estimates
 
@@ -26,7 +26,7 @@ The constants depend only on $H_0,I_0,L_0,L_1,L_2$ in [Assumption 1.2](FengWangK
 
 ### Which solutions are covered?
 
-- **Landau equation.** Supply a nonnegative solution on $t\ge 0$, jointly continuous through zero, smooth for $t>0$, with the initial data of Assumption 1.2. At positive times it has unit mass, satisfies the [nondivergence equation](FengWangKac/LandauNondivergence.lean) $\partial_t f=(a*f):D^2 f+8\pi f^2$ and has [locally bounded Fisher information](FengWangKac/MassFisherNorms.lean) on each $0<t\le T$. The local bounds may depend on the solution. [An equivalent formulation](FengWangKac/OriginalPaperTopology.lean) uses continuity into $C_0$ and $L^1$ and derives the mass and Fisher bounds. The proof gives uniform Gaussian bounds and bounds of order $\langle v\rangle$ and $\langle v\rangle^2$ for the logarithmic gradient and Hessian, including at time zero. [Uniqueness](FengWangKac/LandauNondivergenceRates.lean) holds within the class. Existence of a global Landau solution is outside this theorem.
+- **Landau equation.** Supply a nonnegative solution on $t\ge 0$, jointly continuous through zero, smooth for $t>0$, with the initial data of Assumption 1.2. At positive times it has unit mass, satisfies the [nondivergence equation](FengWangKac/LandauNondivergence.lean) $\partial_t f=(a*f):D^2 f+8\pi f^2$ and has [locally bounded Fisher information](FengWangKac/MassFisherNorms.lean) on each $0<t\le T$. The local bounds may depend on the solution. The proof gives uniform Gaussian bounds and bounds of order $\langle v\rangle$ and $\langle v\rangle^2$ for the logarithmic gradient and Hessian, including at time zero. [Uniqueness](FengWangKac/LandauNondivergenceRates.lean) holds within the class. Existence of a global Landau solution is outside this theorem.
 - **Equivalent continuity formulation.** [OriginalPaperTopology](FengWangKac/OriginalPaperTopology.lean) uses continuity into $C_0$ and $L^1$ together with nonnegativity, the smooth positive-time equation and the initial data. It derives mass conservation and the Fisher bound, and proves pointwise uniqueness.
 - **Particle equation.** For each $N$, [KacWeakUniqueness](FengWangKac/KacWeakUniqueness.lean) constructs a solution and proves uniqueness up to equality almost everywhere at each time. The estimates apply to every [weak density solution](FengWangKac/Conservation.lean) starting almost everywhere from $f_0^{\otimes N}$. Particle Fisher bounds, symmetry and entropy contraction follow from the equation and initial datum.
 
@@ -34,6 +34,8 @@ The constants depend only on $H_0,I_0,L_0,L_1,L_2$ in [Assumption 1.2](FengWangK
 
 | Topic | Lean results |
 | --- | --- |
+| §1.2, mean-field limit | [OriginalPropagation](FengWangKac/OriginalPropagation.lean) gives uniform entropic and strong marginal convergence, weak convergence of the marginal laws and convergence in probability of the empirical measures. [EmpiricalRate](FengWangKac/EmpiricalRate.lean) gives a uniform deviation bound. |
+| §1.2, conservation and the generator | [KacMomentumEnergy](FengWangKac/KacMomentumEnergy.lean) proves joint conservation in law. [KacPathDiffusion](FengWangKac/KacPathDiffusion.lean) proves simultaneous pathwise conservation from an integrated martingale identity and continuity. [KacPathForward](FengWangKac/KacPathForward.lean) recovers the master equation for absolutely continuous one-time laws. |
 | §2, one-particle estimates | [Lemma 2.1](FengWangKac/PreliminaryEstimates.lean) uses only $H_0,I_0,L_0$ and the requested moment order. [Initial Hessian control](FengWangKac/InitialHessianBound.lean) works without continuity of the initial Hessian. With the corresponding higher initial derivatives, [Proposition 2.6](FengWangKac/OrderedInitial.lean) and [Lemma 2.7](FengWangKac/LandauHigherInitial.lean) cover every finite order through time zero. |
 | §3, energy localization | [Lemma 3.3](FengWangKac/HighEnergyEntropy.lean) bounds the weighted high-energy entropy by $C(L_0)e^{-2N}$. [Lemma 3.4](FengWangKac/LowEnergyWeak.lean) applies to every weak solution from the localized product datum. |
 | §§4–5, defect | [Pair identities](FengWangKac/PairDefectSolution.lean), [rare events](FengWangKac/RareEventExtended.lean) and [Proposition 5.8](FengWangKac/Coercivity.lean) enter the [defect estimate](FengWangKac/LowEnergyDefect.lean). Coercivity includes repeated velocities and singular covariance matrices. |
@@ -59,8 +61,8 @@ To build only the coercivity proof and its dependencies, use `lake build FengWan
 
 ## Research sequence
 
-1. **Original Landau–Coulomb paper.** Complete the introductory results on the weak limit, empirical measures and conserved quantities.
-2. **Sharper Landau bounds.** After the original paper, establish the finite-time $1/N$ bound for normalized full entropy. Then treat Lacker's optimal local scale for the first $k$ particles, with unnormalized entropy of order $(k/N)^2$ and $L^1$ distance of order $k/N$. Include the sharpness question separately.
+1. **Original Landau–Coulomb paper.** The estimates and the mean-field limit are verified with the scope and corrections described above. The [proof guide](docs/ProofGuide.md) covers Sections 1–6.
+2. **Sharper Landau bounds.** The current task is to establish the finite-time $1/N$ bound for normalized full entropy. Then treat Lacker's optimal local scale for the first $k$ particles, with unnormalized entropy of order $(k/N)^2$ and $L^1$ distance of order $k/N$. Include the sharpness question separately.
 3. **Boltzmann.** After the Landau results, turn to *From Kac's particle system to the Boltzmann equation by relative entropy*.
 
-The later manuscripts are research references for future stages. Their source files are kept outside this repository.
+The later manuscripts are research references. Their source files are kept outside this repository.
