@@ -365,6 +365,7 @@ import FengWangKac.KacPerturbationWeight
 import FengWangKac.KacProbability
 import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
+import FengWangKac.KacProductUniqueness
 import FengWangKac.KacRadialMass
 import FengWangKac.KacRadialSandwich
 import FengWangKac.KacRadialTrajectory
@@ -383,6 +384,7 @@ import FengWangKac.KacReciprocalMajor
 import FengWangKac.KacReciprocalPoint
 import FengWangKac.KacReciprocalRigidity
 import FengWangKac.KacReciprocalTime
+import FengWangKac.KacReciprocalUniqueness
 import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
@@ -410,6 +412,7 @@ import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
 import FengWangKac.KacTestTime
+import FengWangKac.KacWeakUniqueness
 import FengWangKac.KacWeightedEntropy
 import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
