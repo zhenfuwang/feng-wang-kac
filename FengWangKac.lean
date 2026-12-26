@@ -908,8 +908,13 @@ import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
 import FengWangKac.SharpRemoved
 import FengWangKac.SharpRetained
+import FengWangKac.SharpRosenthalBinomial
+import FengWangKac.SharpRosenthalCross
+import FengWangKac.SharpRosenthalHilbert
 import FengWangKac.SharpRosenthalProduct
 import FengWangKac.SharpRosenthalRecursion
+import FengWangKac.SharpRosenthalScalar
+import FengWangKac.SharpRosenthalSplit
 import FengWangKac.SharpRosenthalTaylor
 import FengWangKac.SharpRosenthalTest
 import FengWangKac.SharpScalarPivot
