@@ -30,6 +30,8 @@ import FengWangKac.FluxDerivative
 import FengWangKac.FluxEnvelope
 import FengWangKac.FluxLarge
 import FengWangKac.FluxMean
+import FengWangKac.FluxRadial
+import FengWangKac.FluxSmall
 import FengWangKac.FluxSplit
 import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
