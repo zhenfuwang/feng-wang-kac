@@ -55,6 +55,7 @@ import FengWangKac.FluxTailPair
 import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
+import FengWangKac.IMSEntropy
 import FengWangKac.Initial
 import FengWangKac.Kernel
 import FengWangKac.LargeNumbers
