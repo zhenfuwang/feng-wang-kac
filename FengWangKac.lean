@@ -864,7 +864,9 @@ import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
+import FengWangKac.SharpTailCutoff
 import FengWangKac.SharpTailEnvelope
+import FengWangKac.SharpTailIMS
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
 import FengWangKac.SharpTailPower
