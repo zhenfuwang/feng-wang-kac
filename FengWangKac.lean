@@ -7,6 +7,7 @@ import FengWangKac.BranchEntropy
 import FengWangKac.Coercivity
 import FengWangKac.CollisionCancellation
 import FengWangKac.CollisionIntegrability
+import FengWangKac.CollisionNumerator
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
 import FengWangKac.Covariance
@@ -25,6 +26,7 @@ import FengWangKac.Localization
 import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
+import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParticleCalculus
 import FengWangKac.Pinsker
