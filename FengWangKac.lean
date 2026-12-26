@@ -98,10 +98,14 @@ import FengWangKac.FisherCeiling
 import FengWangKac.FisherCeilingBall
 import FengWangKac.FisherCeilingLocal
 import FengWangKac.FisherCoefficient
+import FengWangKac.FisherCylinder
 import FengWangKac.FisherGradient
 import FengWangKac.FisherHardy
 import FengWangKac.FisherHardyField
 import FengWangKac.FisherHardyRegularized
+import FengWangKac.FisherLocalGradient
+import FengWangKac.FisherWeightedBall
+import FengWangKac.FisherWeightedCeiling
 import FengWangKac.Flux
 import FengWangKac.FluxCutoff
 import FengWangKac.FluxDerivative
