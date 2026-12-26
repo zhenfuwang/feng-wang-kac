@@ -896,6 +896,9 @@ import FengWangKac.SharpPairRetain
 import FengWangKac.SharpPairRow
 import FengWangKac.SharpPairScalar
 import FengWangKac.SharpPairSum
+import FengWangKac.SharpPairTailCost
+import FengWangKac.SharpPairTailOrdered
+import FengWangKac.SharpPairTailSquare
 import FengWangKac.SharpPowerAlgebra
 import FengWangKac.SharpPowerArea
 import FengWangKac.SharpPowerBalance
