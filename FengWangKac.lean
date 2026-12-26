@@ -172,6 +172,10 @@ import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
 import FengWangKac.KacEntropyYoungLimit
 import FengWangKac.KacEntropyYoungWeight
+import FengWangKac.KacEuler
+import FengWangKac.KacEulerCompact
+import FengWangKac.KacEulerDerivative
+import FengWangKac.KacEulerDiscrete
 import FengWangKac.KacFisherLaw
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
@@ -190,6 +194,7 @@ import FengWangKac.KacPairLimitSquare
 import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
+import FengWangKac.KacResolventDual
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
