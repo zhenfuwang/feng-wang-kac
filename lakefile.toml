@@ -1,0 +1,15 @@
+name = "FengWangKac"
+version = "0.1.0"
+defaultTargets = ["FengWangKac"]
+testDriver = "Checks"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "FengWangKac"
+
+[[lean_lib]]
+name = "Checks"
