@@ -169,8 +169,10 @@ import FengWangKac.KacEntropyYoungAlgebra
 import FengWangKac.KacEntropyYoungLimit
 import FengWangKac.KacEntropyYoungWeight
 import FengWangKac.KacLocalCost
+import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
 import FengWangKac.KacLocalPrimitive
+import FengWangKac.KacLocalProduction
 import FengWangKac.KacLocalTime
 import FengWangKac.KacMollifiedFlux
 import FengWangKac.KacMollifiedFluxDivergence
