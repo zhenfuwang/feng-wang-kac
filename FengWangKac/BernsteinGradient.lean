@@ -15,9 +15,10 @@ open scoped ContDiff
 
 namespace FengWangKac
 
-theorem bernstein_gradient_bound (a : InitialBounds) (U : ℝ) {C c : ℝ}
+theorem bernstein_gradient_bound_first (J : ℝ) (U : ℝ) {C c : ℝ}
     (hC : 0 < C) (hc : 0 < c) :
-    ∃ G > (0 : ℝ), ∀ (f : ℝ → Velocity → ℝ) (σ : ℝ → Velocity → DiffusionFrame),
+    ∃ G > (0 : ℝ), ∀ {a : InitialBounds}, a.L₁ = J →
+      ∀ (f : ℝ → Velocity → ℝ) (σ : ℝ → Velocity → DiffusionFrame),
       InitialDensity a (f 0) → IsClassicalLandauSolution f σ →
       (∀ t, 0 ≤ t → BernsteinGaussianBounds U C c (f t)) →
       ContinuousOn (Function.uncurry (fun t => bernsteinPsi U (f t))) (Ici 0 ×ˢ univ) →
@@ -29,10 +30,12 @@ theorem bernstein_gradient_bound (a : InitialBounds) (U : ℝ) {C c : ℝ}
           (C + C * √(bernsteinPsi U (f t) v) - bernsteinPsi U (f t) v)) →
       ∀ t, 0 ≤ t → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
   obtain ⟨D,hD,hcut⟩ := exists_bernsteinCutoff hC hC
-  let K := max (a.L₁ ^ 2 / c) (max (1 * (4*C^2 + 4*C)) (4*D/c))
+  let K := max (J ^ 2 / c) (max (1 * (4*C^2 + 4*C)) (4*D/c))
   have hK : 0 < K := lt_of_lt_of_le (show 0 < 4 * D / c by positivity)
     ((le_max_right _ _).trans (le_max_right _ _))
   refine ⟨√C * √K, by positivity, ?_⟩
+  intro a heq
+  subst J
   intro f σ hi hsol hY hcont hsp htime hpde T hT v
   obtain ⟨χ,hs,hk,hr,hv,he⟩ := hcut v
   obtain ⟨R,hR⟩ := hk.isCompact.isBounded.subset_closedBall (0 : Velocity)
@@ -62,5 +65,21 @@ theorem bernstein_gradient_bound (a : InitialBounds) (U : ℝ) {C c : ℝ}
       simpa [bernsteinError] using he w (σ t w) (bernsteinY U (f t) w) hw h1 h2 (hy.upper w)
   rw [hv, one_mul] at hpsi
   exact (hY T hT).gradient_le_of_psi hC v hpsi
+
+theorem bernstein_gradient_bound (a : InitialBounds) (U : ℝ) {C c : ℝ}
+    (hC : 0 < C) (hc : 0 < c) :
+    ∃ G > (0 : ℝ), ∀ (f : ℝ → Velocity → ℝ) (σ : ℝ → Velocity → DiffusionFrame),
+      InitialDensity a (f 0) → IsClassicalLandauSolution f σ →
+      (∀ t, 0 ≤ t → BernsteinGaussianBounds U C c (f t)) →
+      ContinuousOn (Function.uncurry (fun t => bernsteinPsi U (f t))) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 < t → ContDiff ℝ (1+1) (bernsteinPsi U (f t))) →
+      (∀ t, 0 < t → ∀ v, DifferentiableAt ℝ (fun s => bernsteinPsi U (f s) v) t) →
+      (∀ t, 0 < t → ∀ v, bernsteinOperator (σ t v) (logGradient (f t) v)
+        (bernsteinY U (f t) v) (fun s => bernsteinPsi U (f s)) t v ≤
+        frameQuadratic (σ t v) (logGradient (f t) v) / bernsteinY U (f t) v *
+          (C + C * √(bernsteinPsi U (f t) v) - bernsteinPsi U (f t) v)) →
+      ∀ t, 0 ≤ t → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
+  obtain ⟨G,hG,h⟩ := bernstein_gradient_bound_first a.L₁ U hC hc
+  exact ⟨G,hG,h rfl⟩
 
 end FengWangKac

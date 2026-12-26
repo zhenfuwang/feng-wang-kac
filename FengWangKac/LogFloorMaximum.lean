@@ -29,9 +29,10 @@ private theorem scaled_cutoff_error {S : DiffusionFrame} {χ : Velocity → ℝ}
     (div_le_div_of_nonneg_right ?_ hχ.le)) (by positivity)
   linarith only [mul_le_mul_of_nonneg_right hY hq]
 
-theorem double_log_maximum (a : InitialBounds) (U : ℝ) {C c R b : ℝ}
+theorem double_log_maximum_first (J : ℝ) (U : ℝ) {C c R b : ℝ}
     (hC : 0 < C) (hc : 0 < c) (hR : 0 < R) (hb : 0 < b) :
-    ∃ K > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+    ∃ K > (0 : ℝ), ∀ {a : InitialBounds}, a.L₁ = J →
+      ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
       ContinuousOn (fun z : ℝ × Velocity => logGradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
       (∀ t, 0 ≤ t → ∀ v, 0 < u t v) →
@@ -42,10 +43,12 @@ theorem double_log_maximum (a : InitialBounds) (U : ℝ) {C c R b : ℝ}
       ∀ T, 0 ≤ T → ∀ v, doubleLogScore U (u T) v ≤ K := by
   obtain ⟨D,hD,hcut⟩ := exists_bernsteinCutoff hC zero_lt_one
   let M := max (12 * C ^ 2 / c ^ 2 + 32 * π * R / c) (2 * C / c)
-  let K := max (a.L₁ ^ 2 / b) (max (1 * (4*M^2 + 4*M)) (4*D/c))
+  let K := max (J ^ 2 / b) (max (1 * (4*M^2 + 4*M)) (4*D/c))
   have hK : 0 < K := lt_of_lt_of_le (show 0 < 4 * D / c by positivity)
     ((le_max_right _ _).trans (le_max_right _ _))
   refine ⟨K,hK,?_⟩
+  intro a heq
+  subst J
   intro u σ hi h hs hscore hp hY h0 ha hw T hT v
   let Y := fun t => bernsteinY U (u t)
   let Ψ := fun t => doubleLogScore U (u t)
@@ -105,5 +108,19 @@ theorem double_log_maximum (a : InitialBounds) (U : ℝ) {C c R b : ℝ}
       exact scaled_cutoff_error (one_le_two.trans (hY t ht.1.le x)) hx
         (he x _ 1 hx (fun p => (h₁ p).2) h₂ (by rw [one_mul]; exact one_le_pow₀ (bracket_ge_one x)))
   rwa [hv,one_mul] at hz
+
+theorem double_log_maximum (a : InitialBounds) (U : ℝ) {C c R b : ℝ}
+    (hC : 0 < C) (hc : 0 < c) (hR : 0 < R) (hb : 0 < b) :
+    ∃ K > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+      ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => logGradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → ∀ v, 0 < u t v) →
+      (∀ t, 0 ≤ t → ∀ v, 2 ≤ bernsteinY U (u t) v) →
+      (∀ v, b * bracket v ^ 2 ≤ bernsteinY U (u 0) v) →
+      (∀ t, 0 < t → LandauAnisotropicBounds (u t) C c) →
+      (∀ t, 0 < t → ∀ v, u t v * bracket v ^ 3 ≤ R) →
+      ∀ T, 0 ≤ T → ∀ v, doubleLogScore U (u T) v ≤ K := by
+  obtain ⟨K,hK,h⟩ := double_log_maximum_first a.L₁ U hC hc hR hb
+  exact ⟨K,hK,h rfl⟩
 
 end FengWangKac

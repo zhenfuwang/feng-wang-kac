@@ -44,15 +44,18 @@ theorem continuousOn_bernsteinPsi (hf : ContinuousOn (Function.uncurry f) (Ici 0
     (fun z hz => (hy z.1 hz.1 z.2).ne')
 
 /-- The gradient part of Proposition 1.6 from the two Gaussian bounds. -/
-theorem log_gradient_of_gaussian (a : InitialBounds) (hl : 0 < l) (hL : 0 < L) :
-    ∃ G > (0 : ℝ), ∀ f σ, InitialDensity a (f 0) → IsClassicalLandauSolution f σ →
+theorem log_gradient_of_gaussian_first (J : ℝ) (hl : 0 < l) (hL : 0 < L) :
+    ∃ G > (0 : ℝ), ∀ {a : InitialBounds}, a.L₁ = J →
+      ∀ f σ, InitialDensity a (f 0) → IsClassicalLandauSolution f σ →
       ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ) →
       ContinuousOn (fun z : ℝ × Velocity => logGradient (f z.1) z.2) (Ici 0 ×ˢ univ) →
       (∀ t, 0 ≤ t → GaussianProfile l L (f t)) →
       ∀ t, 0 ≤ t → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
   obtain ⟨U,C,hC,c,hc,hg⟩ := bernstein_gaussian_estimates hl hL
-  obtain ⟨G,hG,hb⟩ := bernstein_gradient_bound a U hC hc
+  obtain ⟨G,hG,hb⟩ := bernstein_gradient_bound_first J U hC hc
   refine ⟨G,hG,?_⟩
+  intro a heq
+  subst J
   intro f σ hi hf hs hgrad hprof
   have hp (t) (ht : 0 ≤ t) := (hprof t ht).pos
   have hp' := fun t (ht : 0 < t) => hp t ht.le
@@ -63,7 +66,7 @@ theorem log_gradient_of_gaussian (a : InitialBounds) (hl : 0 < l) (hL : 0 < L) :
     · exact (hf.space t ht).continuous
   have hy (t) (ht : 0 ≤ t) (v) := zero_lt_one.trans_le ((hY t ht).one_le v)
   have hψ := smooth_bernsteinPsi hs hp' (fun t ht => hy t ht.le)
-  refine hb f σ hi hf hY (continuousOn_bernsteinPsi hf.continuous hp hgrad hy) ?_ ?_
+  refine hb rfl f σ hi hf hY (continuousOn_bernsteinPsi hf.continuous hp hgrad hy) ?_ ?_
     (fun t ht => hf.bernstein_inequality hs hp' ht (hY t ht.le))
   · intro t ht
     exact (Bernstein.smooth_space hψ ht).of_le
@@ -71,6 +74,15 @@ theorem log_gradient_of_gaussian (a : InitialBounds) (hl : 0 < l) (hL : 0 < L) :
   · intro t ht v
     have hi : DifferentiableAt ℝ (fun s : ℝ => (s,v)) t := by fun_prop
     exact ((Bernstein.smooth_at hψ ht v).differentiableAt (by simp)).comp t hi
+
+theorem log_gradient_of_gaussian (a : InitialBounds) (hl : 0 < l) (hL : 0 < L) :
+    ∃ G > (0 : ℝ), ∀ f σ, InitialDensity a (f 0) → IsClassicalLandauSolution f σ →
+      ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => logGradient (f z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → GaussianProfile l L (f t)) →
+      ∀ t, 0 ≤ t → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
+  obtain ⟨G,hG,h⟩ := log_gradient_of_gaussian_first a.L₁ hl hL
+  exact ⟨G,hG,h rfl⟩
 
 /-- The uniform lower profile is obtained by comparison, independently
 of any derivative bound at positive times. -/

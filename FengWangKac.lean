@@ -94,6 +94,8 @@ import FengWangKac.FiniteMoment
 import FengWangKac.FiniteMomentComparison
 import FengWangKac.FiniteMomentRadial
 import FengWangKac.FiniteTime
+import FengWangKac.FirstBernstein
+import FengWangKac.FirstProfile
 import FengWangKac.FisherAntitone
 import FengWangKac.FisherCeiling
 import FengWangKac.FisherCeilingBall

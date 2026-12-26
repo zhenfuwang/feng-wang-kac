@@ -47,8 +47,9 @@ private theorem denominator_weight {A α : ℝ} {f : Velocity → ℝ} (hA : 0 <
     rw [show -α * ‖v‖ ^ 2 + ↑(2 : ℕ) * (α / 2 * (1 + ‖v‖ ^ 2)) = ↑(2 : ℕ) * (α / 2) by
       norm_num; ring]
 
-theorem unitBall_floor_of_upper (a : InitialBounds) {A α : ℝ} (hA : 0 < A) (hα : 0 < α) :
-    ∃ d > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+theorem unitBall_floor_of_upper_first (J : ℝ) {A α : ℝ} (hA : 0 < A) (hα : 0 < α) :
+    ∃ d > (0 : ℝ), ∀ {a : InitialBounds}, a.L₁ = J →
+      ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
       ContinuousOn (fun z : ℝ × Velocity => logGradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
       (∀ t, 0 ≤ t → (∫ v, u t v) = 1) →
@@ -57,9 +58,11 @@ theorem unitBall_floor_of_upper (a : InitialBounds) {A α : ℝ} (hA : 0 < A) (h
   obtain ⟨C,hC,c,hc,he⟩ := landau_anisotropic_of_gaussian hA hα
   let R := A * (exp (α / 2) / (α / 2)) ^ 2
   have hR : 0 < R := by unfold R; positivity
-  obtain ⟨K,hK,hk⟩ := double_log_maximum a (2 + log A) hC hc hR (lt_min zero_lt_one hα)
+  obtain ⟨K,hK,hk⟩ := double_log_maximum_first J (2 + log A) hC hc hR (lt_min zero_lt_one hα)
   obtain ⟨d,hd,hb⟩ := unitBall_floor_of_double_log hα hK A (2 + log A)
   refine ⟨d,hd,?_⟩
+  intro a heq
+  subst J
   intro u σ hi h hs hscore hm hu
   have hp := h.positive hi hA hα hu
   have hcont (t) (ht : 0 ≤ t) : Continuous (u t) := by
@@ -67,7 +70,7 @@ theorem unitBall_floor_of_upper (a : InitialBounds) {A α : ℝ} (hA : 0 < A) (h
     · exact hi.continuous
     · exact (h.space t ht).continuous
   have hw (t) (ht : 0 ≤ t) := denominator_weight hA hα (hp t ht) (hcont t ht) (hu t ht)
-  have hz := hk u σ hi h hs hscore hp (fun t ht v => (hw t ht v).1)
+  have hz := hk rfl u σ hi h hs hscore hp (fun t ht v => (hw t ht v).1)
     (fun v => (hw 0 le_rfl v).2.1)
     (fun t ht => he _ (h.nonneg t ht.le) (hm t ht.le) (hu t ht.le))
     (fun t ht v => (hw t ht.le v).2.2)
@@ -76,5 +79,15 @@ theorem unitBall_floor_of_upper (a : InitialBounds) {A α : ℝ} (hA : 0 < A) (h
   rcases ht.eq_or_lt with rfl | ht
   · exact hi.log_diff
   · exact ((h.space t ht).differentiable (by simp)).log fun v => (hp t ht.le v).ne'
+
+theorem unitBall_floor_of_upper (a : InitialBounds) {A α : ℝ} (hA : 0 < A) (hα : 0 < α) :
+    ∃ d > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+      ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => logGradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → (∫ v, u t v) = 1) →
+      (∀ t, 0 ≤ t → ∀ᵐ v ∂volume, u t v ≤ A * exp (-α * ‖v‖ ^ 2)) →
+      ∀ t, 0 ≤ t → ∀ v, ‖v‖ ≤ 1 → d ≤ u t v := by
+  obtain ⟨d,hd,h⟩ := unitBall_floor_of_upper_first a.L₁ hA hα
+  exact ⟨d,hd,h rfl⟩
 
 end FengWangKac
