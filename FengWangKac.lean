@@ -526,6 +526,8 @@ import FengWangKac.LogFloorMaximum
 import FengWangKac.LogFloorQuotient
 import FengWangKac.LogFloorRemainder
 import FengWangKac.LogGenerator
+import FengWangKac.LogHessianFrobenius
+import FengWangKac.LogHessianFrobeniusRates
 import FengWangKac.LogarithmicPropagation
 import FengWangKac.LogarithmicTest
 import FengWangKac.LowEnergyDefect
