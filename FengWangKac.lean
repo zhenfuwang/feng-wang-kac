@@ -104,6 +104,11 @@ import FengWangKac.MarkovWeak
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
 import FengWangKac.MovingTest
+import FengWangKac.MovingTestTime
+import FengWangKac.MovingTestTimeCore
+import FengWangKac.MovingTestTimeData
+import FengWangKac.MovingTestTimeDerivative
+import FengWangKac.MovingTestTimeFrozen
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParallelBound
