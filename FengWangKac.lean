@@ -66,6 +66,8 @@ import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.Kernel
+import FengWangKac.LandauCoercivity
+import FengWangKac.LandauUpper
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
 import FengWangKac.LargeNumbersFlux
