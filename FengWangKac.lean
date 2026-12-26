@@ -327,6 +327,9 @@ import FengWangKac.MomentCutoff
 import FengWangKac.MomentDifferential
 import FengWangKac.MomentEvolution
 import FengWangKac.MomentGradient
+import FengWangKac.MomentGrowthBound
+import FengWangKac.MomentGrowthKernel
+import FengWangKac.MomentGrowthProduct
 import FengWangKac.MomentInputs
 import FengWangKac.MomentInterpolation
 import FengWangKac.MomentProfile
