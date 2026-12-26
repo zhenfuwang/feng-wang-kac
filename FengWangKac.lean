@@ -802,6 +802,14 @@ import FengWangKac.ShortLogMarginal
 import FengWangKac.ShortLogSegments
 import FengWangKac.ShortLogSpatial
 import FengWangKac.ShortLogTime
+import FengWangKac.ShortMiddle
+import FengWangKac.ShortMiddleBasic
+import FengWangKac.ShortMiddleBudget
+import FengWangKac.ShortMiddleContinuity
+import FengWangKac.ShortMiddleJoint
+import FengWangKac.ShortMiddlePath
+import FengWangKac.ShortMiddleTime
+import FengWangKac.ShortMiddleWeak
 import FengWangKac.ShortPairAggregate
 import FengWangKac.ShortPairBasic
 import FengWangKac.ShortPairBudget
