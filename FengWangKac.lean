@@ -369,6 +369,10 @@ import FengWangKac.KacRadialMass
 import FengWangKac.KacRadialSandwich
 import FengWangKac.KacRadialTrajectory
 import FengWangKac.KacRadialWeight
+import FengWangKac.KacReciprocal
+import FengWangKac.KacReciprocalBounds
+import FengWangKac.KacReciprocalError
+import FengWangKac.KacReciprocalMajor
 import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
@@ -386,7 +390,9 @@ import FengWangKac.KacRoundErrorSum
 import FengWangKac.KacRoundErrorSumBasic
 import FengWangKac.KacRoundErrorSumPointwise
 import FengWangKac.KacRoundErrorWeight
+import FengWangKac.KacRoundErrorWeighted
 import FengWangKac.KacRoundGradient
+import FengWangKac.KacRoundGradientWeighted
 import FengWangKac.KacRoundScale
 import FengWangKac.KacRoundTime
 import FengWangKac.KacRoundTimeRate
