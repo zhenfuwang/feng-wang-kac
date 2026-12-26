@@ -865,10 +865,14 @@ import FengWangKac.SharpLocalCount
 import FengWangKac.SharpLocalCurvature
 import FengWangKac.SharpLocalFiber
 import FengWangKac.SharpLocalHolder
+import FengWangKac.SharpLocalInfo
 import FengWangKac.SharpLocalInterpolation
+import FengWangKac.SharpLocalKernel
 import FengWangKac.SharpLocalLikelihood
 import FengWangKac.SharpLocalLog
+import FengWangKac.SharpLocalMarginal
 import FengWangKac.SharpLocalNested
+import FengWangKac.SharpLocalProfile
 import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalRowProduct
 import FengWangKac.SharpLocalSecond
