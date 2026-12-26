@@ -133,6 +133,9 @@ import FengWangKac.HessianFluxRegularity
 import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
 import FengWangKac.HigherBernsteinBasic
+import FengWangKac.HigherBernsteinIdentity
+import FengWangKac.HigherBernsteinLeibniz
+import FengWangKac.HigherBernsteinTerms
 import FengWangKac.HigherCommutator
 import FengWangKac.HigherContraction
 import FengWangKac.HigherConversion
