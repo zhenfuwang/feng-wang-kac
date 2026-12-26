@@ -270,6 +270,8 @@ import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
 import FengWangKac.SuperadditivityMarginals
 import FengWangKac.UniformTime
+import FengWangKac.UpperBarrier
+import FengWangKac.UpperBarrierComparison
 import FengWangKac.UpperInputs
 import FengWangKac.UpperProfile
 import FengWangKac.UpperRates
