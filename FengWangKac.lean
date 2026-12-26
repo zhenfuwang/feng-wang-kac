@@ -479,9 +479,14 @@ import FengWangKac.WeakMassTrace
 import FengWangKac.WeakTimeMass
 import FengWangKac.WeakTimeMassCutoff
 import FengWangKac.WeakTimeMassLimit
+import FengWangKac.WeightedContinuum
+import FengWangKac.WeightedContinuumFisher
+import FengWangKac.WeightedContinuumMap
 import FengWangKac.WeightedContinuumMixed
 import FengWangKac.WeightedContinuumMixedBasic
 import FengWangKac.WeightedContinuumMixedCross
 import FengWangKac.WeightedContinuumMixedIBP
 import FengWangKac.WeightedContinuumProbe
 import FengWangKac.WeightedContinuumSlice
+import FengWangKac.WeightedCovariance
+import FengWangKac.WeightedCovarianceTube
