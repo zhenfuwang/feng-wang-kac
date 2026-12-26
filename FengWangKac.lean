@@ -1096,6 +1096,9 @@ import FengWangKac.SharpScalarPivot
 import FengWangKac.SharpSelected
 import FengWangKac.SharpSelectedDual
 import FengWangKac.SharpSelectedPairing
+import FengWangKac.SharpSkew
+import FengWangKac.SharpSkewApproximation
+import FengWangKac.SharpSkewDual
 import FengWangKac.SharpSmooth
 import FengWangKac.SharpSmoothAverage
 import FengWangKac.SharpSmoothBounds
