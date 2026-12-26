@@ -975,6 +975,7 @@ import FengWangKac.SharpSmoothPowerZ
 import FengWangKac.SharpSmoothProduct
 import FengWangKac.SharpSmoothProductInput
 import FengWangKac.SharpSmoothProductInsert
+import FengWangKac.SharpSmoothProductLaw
 import FengWangKac.SharpSmoothProductMoment
 import FengWangKac.SharpSmoothProductStep
 import FengWangKac.SharpSmoothProductTaylor
@@ -987,6 +988,8 @@ import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothRenyi
 import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpSmoothStability
+import FengWangKac.SharpSmoothStabilityMixed
+import FengWangKac.SharpSmoothTransfer
 import FengWangKac.SharpSmoothTransport
 import FengWangKac.SharpSmoothTransportGaussian
 import FengWangKac.SharpSmoothTransportInput
