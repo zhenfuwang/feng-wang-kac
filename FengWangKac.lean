@@ -55,6 +55,8 @@ import FengWangKac.Kernel
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
 import FengWangKac.LargeNumbersFlux
+import FengWangKac.LargeNumbersGaussian
+import FengWangKac.LargeNumbersLaw
 import FengWangKac.LargeNumbersMoment
 import FengWangKac.LargeNumbersPartition
 import FengWangKac.LargeNumbersPivot
