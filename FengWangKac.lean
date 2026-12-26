@@ -77,6 +77,8 @@ import FengWangKac.FrozenSpatial
 import FengWangKac.FrozenTime
 import FengWangKac.GaussianFloor
 import FengWangKac.GeneratorIntegral
+import FengWangKac.HessianFloor
+import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
 import FengWangKac.IMS
 import FengWangKac.IMSAlgebra
