@@ -73,10 +73,10 @@ def bernsteinError (σ : DiffusionFrame) (Y : ℝ) (χ : ℝ → Velocity → �
   max (deriv (fun s => χ s v) t) 0 + |frameLaplacian σ (χ t) v| +
     (2 + 4*Y) * frameQuadratic σ (gradient (χ t) v) / χ t v
 
-/-- Proposition 2.5. The constants I, M and D bound the initial product,
-the cutoff itself and the weighted error on its positivity set. -/
-theorem bernstein_localized_maximum {T I M D C c : ℝ}
-    {Ψ χ Y : ℝ → Velocity → ℝ} {p : ℝ → Velocity → Velocity}
+/-- A second scale B can compensate for growth in the cutoff error.
+The drift W and the denominator Y can differ. -/
+theorem bernstein_scaled_maximum {T I M D C c : ℝ}
+    {Ψ χ Y W B : ℝ → Velocity → ℝ} {p : ℝ → Velocity → Velocity}
     {σ : ℝ → Velocity → DiffusionFrame}
     (hc : 0 < c) (hI : 0 ≤ I) (hT : 0 ≤ T)
     (hcont : ContinuousOn (Function.uncurry (fun t v => χ t v * Ψ t v)) (Ici 0 ×ˢ univ))
@@ -87,12 +87,14 @@ theorem bernstein_localized_maximum {T I M D C c : ℝ}
     (hinit : ∀ v, χ 0 v * Ψ 0 v ≤ I)
     (hχ : ∀ t ∈ Ioc 0 T, ∀ v, χ t v ∈ Icc 0 M)
     (hY : ∀ t ∈ Ioc 0 T, ∀ v, 1 ≤ Y t v)
-    (hell : ∀ t ∈ Ioc 0 T, ∀ v, c / bracket v ^ 3 * (Y t v * Ψ t v) ≤
+    (hW : ∀ t ∈ Ioc 0 T, ∀ v, 1 ≤ W t v)
+    (hB : ∀ t ∈ Ioc 0 T, ∀ v, 0 < B t v)
+    (hell : ∀ t ∈ Ioc 0 T, ∀ v, c / bracket v ^ 3 * (Y t v * B t v * Ψ t v) ≤
       frameQuadratic (σ t v) (p t v))
-    (hpde : ∀ t ∈ Ioc 0 T, ∀ v, bernsteinOperator (σ t v) (p t v) (Y t v) Ψ t v ≤
+    (hpde : ∀ t ∈ Ioc 0 T, ∀ v, bernsteinOperator (σ t v) (p t v) (W t v) Ψ t v ≤
       frameQuadratic (σ t v) (p t v) / Y t v * (C + C * √(Ψ t v) - Ψ t v))
     (herr : ∀ t ∈ Ioc 0 T, ∀ v, 0 < χ t v →
-      bracket v ^ 3 * bernsteinError (σ t v) (Y t v) χ t v ≤ D)
+      bracket v ^ 3 * bernsteinError (σ t v) (Y t v) χ t v ≤ D * B t v)
     (v : Velocity) :
     χ T v * Ψ T v ≤ max I (max (M * (4*C^2 + 4*C)) (4*D/c)) := by
   let K := max I (max (M * (4*C^2 + 4*C)) (4*D/c))
@@ -116,14 +118,51 @@ theorem bernstein_localized_maximum {T I M D C c : ℝ}
   obtain ⟨hχs, hΨs⟩ := hspace t ht.1
   obtain ⟨hχt, hΨt⟩ := htime t ht.1 x
   obtain ⟨hg, hm⟩ := bernstein_at_max (u := fun t x => χ t x * Ψ t x) ht.1
-    (hχs.mul hΨs) (hχt.mul hΨt) hxm htm (σ t x) (p t x) (Y t x)
+    (hχs.mul hΨs) (hχt.mul hΨt) hxm htm (σ t x) (p t x) (W t x)
   rw [bernsteinOperator_mul hχs hΨs hχt hΨt,
     bernstein_mixed _ (hχs.differentiable (by simp) x) (hΨs.differentiable (by simp) x) ha' hg] at hm
-  have hQ := bernstein_absorption (dt := deriv (fun s => χ s x) t)
+  have hQ := bernstein_absorption_scaled (dt := deriv (fun s => χ s x) t)
     (lap := frameLaplacian (σ t x) (χ t) x) (σ t x) (p t x) (gradient (χ t) x)
-    ha' (hY t ht x) hz hlarge (hpde t ht x) hm
-  have hb := bernstein_elliptic_bound ha' hc (zero_lt_one.trans_le (hY t ht x))
-    (pow_pos (bracket_pos x) 3) (hell t ht x) hQ (herr t ht x ha')
-  exact hx.not_ge (hb.trans ((le_max_right _ _).trans (le_max_right _ _)))
+    ha' (hY t ht x) (hW t ht x) hz hlarge (hpde t ht x) hm
+  have hb := hB t ht x
+  have he := herr t ht x ha'
+  have hy := zero_lt_one.trans_le (hY t ht x)
+  have hQ' : χ t x * frameQuadratic (σ t x) (p t x) / (4 * (Y t x * B t x)) ≤
+      bernsteinError (σ t x) (Y t x) χ t x / B t x := by
+    rw [← mul_assoc (4 : ℝ), ← div_div]
+    exact div_le_div_of_nonneg_right hQ hb.le
+  have hD := bernstein_elliptic_bound ha' hc (mul_pos hy hb)
+    (pow_pos (bracket_pos x) 3) (hell t ht x) hQ' (by
+      rw [← mul_div_assoc, div_le_iff₀ hb]
+      exact he)
+  exact hx.not_ge (hD.trans ((le_max_right _ _).trans (le_max_right _ _)))
+
+/-- Proposition 2.5. The constants I, M and D bound the initial product,
+the cutoff itself and the weighted error on its positivity set. -/
+theorem bernstein_localized_maximum {T I M D C c : ℝ}
+    {Ψ χ Y : ℝ → Velocity → ℝ} {p : ℝ → Velocity → Velocity}
+    {σ : ℝ → Velocity → DiffusionFrame}
+    (hc : 0 < c) (hI : 0 ≤ I) (hT : 0 ≤ T)
+    (hcont : ContinuousOn (Function.uncurry (fun t v => χ t v * Ψ t v)) (Ici 0 ×ˢ univ))
+    (hspace : ∀ t, 0 < t → ContDiff ℝ (1+1) (χ t) ∧ ContDiff ℝ (1+1) (Ψ t))
+    (htime : ∀ t, 0 < t → ∀ v, DifferentiableAt ℝ (fun s => χ s v) t ∧
+      DifferentiableAt ℝ (fun s => Ψ s v) t)
+    (hsupp : ∃ R, ∀ t ∈ Icc 0 T, ∀ v, R < ‖v‖ → χ t v = 0)
+    (hinit : ∀ v, χ 0 v * Ψ 0 v ≤ I)
+    (hχ : ∀ t ∈ Ioc 0 T, ∀ v, χ t v ∈ Icc 0 M)
+    (hY : ∀ t ∈ Ioc 0 T, ∀ v, 1 ≤ Y t v)
+    (hell : ∀ t ∈ Ioc 0 T, ∀ v, c / bracket v ^ 3 * (Y t v * Ψ t v) ≤
+      frameQuadratic (σ t v) (p t v))
+    (hpde : ∀ t ∈ Ioc 0 T, ∀ v, bernsteinOperator (σ t v) (p t v) (Y t v) Ψ t v ≤
+      frameQuadratic (σ t v) (p t v) / Y t v * (C + C * √(Ψ t v) - Ψ t v))
+    (herr : ∀ t ∈ Ioc 0 T, ∀ v, 0 < χ t v →
+      bracket v ^ 3 * bernsteinError (σ t v) (Y t v) χ t v ≤ D)
+    (v : Velocity) :
+    χ T v * Ψ T v ≤ max I (max (M * (4*C^2 + 4*C)) (4*D/c)) := by
+  refine bernstein_scaled_maximum (B := fun _ _ => 1) (Y := Y) (W := Y)
+    (p := p) (σ := σ) hc hI hT hcont hspace htime hsupp hinit hχ hY hY
+    (fun _ _ _ => zero_lt_one) ?_ hpde ?_ v
+  · simpa only [mul_one] using hell
+  · simpa only [mul_one] using herr
 
 end FengWangKac

@@ -17,11 +17,12 @@ theorem frameQuadratic_nonneg (σ : DiffusionFrame) (p : Velocity) :
     0 ≤ frameQuadratic σ p :=
   sum_nonneg fun _ _ => sq_nonneg _
 
-private theorem drift_young {a Y : ℝ} (ha : 0 < a) (hY : 1 ≤ Y)
+private theorem drift_young {a Y W : ℝ} (ha : 0 < a) (hY : 1 ≤ Y) (hW : 1 ≤ W)
     (σ : DiffusionFrame) (p q : Velocity) :
-    -(2 - 2 / Y) * frameBilinear σ p q ≤
+    -(2 - 2 / W) * frameBilinear σ p q ≤
       a * frameQuadratic σ p / (4 * Y) + 4 * Y * frameQuadratic σ q / a := by
   have hy : 0 < Y := zero_lt_one.trans_le hY
+  have hw : 0 < W := zero_lt_one.trans_le hW
   have he : -(2 : ℝ) * frameBilinear σ p q ≤
       a * frameQuadratic σ p / (4 * Y) + 4 * Y * frameQuadratic σ q / a := by
     simp only [frameBilinear, frameQuadratic, mul_sum, sum_div, ← sum_add_distrib]
@@ -30,9 +31,9 @@ private theorem drift_young {a Y : ℝ} (ha : 0 < a) (hY : 1 ≤ Y)
     nlinarith only [sq_nonneg (a * ⟪p, σ k⟫_ℝ + 4 * Y * ⟪q, σ k⟫_ℝ)]
   rcases le_total (frameBilinear σ p q) 0 with hb | hb
   · exact le_trans (mul_le_mul_of_nonpos_right
-      (by linarith [div_nonneg (by norm_num : (0 : ℝ) ≤ 2) hy.le] :
-        -(2 : ℝ) ≤ -(2 - 2 / Y)) hb) he
-  · have hn : 2 / Y ≤ 2 := (div_le_iff₀ hy).mpr (by linarith)
+      (by linarith [div_nonneg (by norm_num : (0 : ℝ) ≤ 2) hw.le] :
+        -(2 : ℝ) ≤ -(2 - 2 / W)) hb) he
+  · have hn : 2 / W ≤ 2 := (div_le_iff₀ hw).mpr (by linarith)
     have hp := frameQuadratic_nonneg σ p
     have hq := frameQuadratic_nonneg σ q
     exact le_trans (mul_nonpos_of_nonpos_of_nonneg
@@ -55,11 +56,11 @@ theorem bernstein_mixed {f g : Velocity → ℝ} {v : Velocity} (σ : DiffusionF
   rw [← neg_div, eq_div_iff ha.ne']
   linarith only [he]
 
-theorem bernstein_absorption {C Y z a dt lap L : ℝ} (σ : DiffusionFrame)
-    (p q : Velocity) (ha : 0 < a) (hY : 1 ≤ Y) (hz : 0 < z)
+theorem bernstein_absorption_scaled {C W Y z a dt lap L : ℝ} (σ : DiffusionFrame)
+    (p q : Velocity) (ha : 0 < a) (hY : 1 ≤ Y) (hW : 1 ≤ W) (hz : 0 < z)
     (hlarge : 4*C^2 + 4*C ≤ z)
     (hineq : L ≤ frameQuadratic σ p / Y * (C + C * √z - z))
-    (hmax : 0 ≤ a * L + z * (dt - lap - (2 - 2 / Y) * frameBilinear σ p q) -
+    (hmax : 0 ≤ a * L + z * (dt - lap - (2 - 2 / W) * frameBilinear σ p q) -
       2 * (-(z * frameQuadratic σ q / a))) :
     a * frameQuadratic σ p / (4 * Y) ≤
       max dt 0 + |lap| + (2 + 4*Y) * frameQuadratic σ q / a := by
@@ -67,11 +68,21 @@ theorem bernstein_absorption {C Y z a dt lap L : ℝ} (σ : DiffusionFrame)
   have hl := mul_le_mul_of_nonneg_left (hineq.trans
     (mul_le_mul_of_nonneg_left (large_psi hz hlarge)
       (div_nonneg (frameQuadratic_nonneg σ p) hy.le))) ha.le
-  have hd := mul_le_mul_of_nonneg_left (drift_young ha hY σ p q) hz.le
+  have hd := mul_le_mul_of_nonneg_left (drift_young ha hY hW σ p q) hz.le
   apply le_of_mul_le_mul_left _ hz
   simp only [div_eq_mul_inv, mul_inv_rev] at hd hmax hl ⊢
   linarith only [hl, hd, hmax, mul_le_mul_of_nonneg_left (le_max_left dt 0) hz.le,
     mul_le_mul_of_nonneg_left (neg_le_abs lap) hz.le]
+
+theorem bernstein_absorption {C Y z a dt lap L : ℝ} (σ : DiffusionFrame)
+    (p q : Velocity) (ha : 0 < a) (hY : 1 ≤ Y) (hz : 0 < z)
+    (hlarge : 4*C^2 + 4*C ≤ z)
+    (hineq : L ≤ frameQuadratic σ p / Y * (C + C * √z - z))
+    (hmax : 0 ≤ a * L + z * (dt - lap - (2 - 2 / Y) * frameBilinear σ p q) -
+      2 * (-(z * frameQuadratic σ q / a))) :
+    a * frameQuadratic σ p / (4 * Y) ≤
+      max dt 0 + |lap| + (2 + 4*Y) * frameQuadratic σ q / a :=
+  bernstein_absorption_scaled σ p q ha hY hY hz hlarge hineq hmax
 
 theorem bernstein_elliptic_bound {a z c Y D Q r E : ℝ} (ha : 0 < a) (hc : 0 < c)
     (hy : 0 < Y) (hr : 0 < r) (hell : c / r * (Y * z) ≤ Q)
