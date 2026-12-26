@@ -6,8 +6,12 @@ import FengWangKac.Basic
 import FengWangKac.BernsteinAbsorption
 import FengWangKac.BernsteinBasic
 import FengWangKac.BernsteinBochner
+import FengWangKac.BernsteinCutoff
+import FengWangKac.BernsteinCutoffEstimate
+import FengWangKac.BernsteinCutoffRadial
 import FengWangKac.BernsteinDerivative
 import FengWangKac.BernsteinFrame
+import FengWangKac.BernsteinGradient
 import FengWangKac.BernsteinIdentity
 import FengWangKac.BernsteinLog
 import FengWangKac.BernsteinMaximum
