@@ -70,6 +70,9 @@ import FengWangKac.ExceptionalPair
 import FengWangKac.ExceptionalScore
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
+import FengWangKac.FiniteMoment
+import FengWangKac.FiniteMomentComparison
+import FengWangKac.FiniteMomentRadial
 import FengWangKac.FiniteTime
 import FengWangKac.Flux
 import FengWangKac.FluxCutoff
