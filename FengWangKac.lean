@@ -390,6 +390,13 @@ import FengWangKac.MomentGrowthTime
 import FengWangKac.MomentGrowthUpper
 import FengWangKac.MomentInputs
 import FengWangKac.MomentInterpolation
+import FengWangKac.MomentNear
+import FengWangKac.MomentNearBasic
+import FengWangKac.MomentNearBounds
+import FengWangKac.MomentNearCutoff
+import FengWangKac.MomentNearIntegrability
+import FengWangKac.MomentNearSections
+import FengWangKac.MomentNearTrace
 import FengWangKac.MomentProfile
 import FengWangKac.MomentQuadratic
 import FengWangKac.MomentQuadraticExterior
