@@ -901,6 +901,10 @@ import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
 import FengWangKac.SharpRemoved
 import FengWangKac.SharpRetained
+import FengWangKac.SharpRosenthalProduct
+import FengWangKac.SharpRosenthalRecursion
+import FengWangKac.SharpRosenthalTaylor
+import FengWangKac.SharpRosenthalTest
 import FengWangKac.SharpScalarPivot
 import FengWangKac.SharpSelected
 import FengWangKac.SharpSelectedDual
