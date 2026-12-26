@@ -94,6 +94,10 @@ import FengWangKac.FiniteMoment
 import FengWangKac.FiniteMomentComparison
 import FengWangKac.FiniteMomentRadial
 import FengWangKac.FiniteTime
+import FengWangKac.FisherCoefficient
+import FengWangKac.FisherHardy
+import FengWangKac.FisherHardyField
+import FengWangKac.FisherHardyRegularized
 import FengWangKac.Flux
 import FengWangKac.FluxCutoff
 import FengWangKac.FluxDerivative
