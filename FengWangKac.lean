@@ -94,7 +94,11 @@ import FengWangKac.FiniteMoment
 import FengWangKac.FiniteMomentComparison
 import FengWangKac.FiniteMomentRadial
 import FengWangKac.FiniteTime
+import FengWangKac.FisherCeiling
+import FengWangKac.FisherCeilingBall
+import FengWangKac.FisherCeilingLocal
 import FengWangKac.FisherCoefficient
+import FengWangKac.FisherGradient
 import FengWangKac.FisherHardy
 import FengWangKac.FisherHardyField
 import FengWangKac.FisherHardyRegularized
