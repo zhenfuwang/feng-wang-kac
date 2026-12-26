@@ -851,6 +851,7 @@ import FengWangKac.SharpCommonCancellation
 import FengWangKac.SharpCommonCurve
 import FengWangKac.SharpCommonDatum
 import FengWangKac.SharpCommonDifference
+import FengWangKac.SharpCommonEstimates
 import FengWangKac.SharpCommonFiber
 import FengWangKac.SharpCommonFirst
 import FengWangKac.SharpCommonGaussian
@@ -863,10 +864,12 @@ import FengWangKac.SharpCommonLipschitz
 import FengWangKac.SharpCommonLogGrowth
 import FengWangKac.SharpCommonMean
 import FengWangKac.SharpCommonMoment
+import FengWangKac.SharpCommonOrder
 import FengWangKac.SharpCommonPath
 import FengWangKac.SharpCommonProduct
 import FengWangKac.SharpCommonProductGrowth
 import FengWangKac.SharpCommonRegular
+import FengWangKac.SharpCommonRegularity
 import FengWangKac.SharpCommonResponse
 import FengWangKac.SharpCommonSample
 import FengWangKac.SharpCommonScore
