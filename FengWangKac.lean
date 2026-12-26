@@ -884,6 +884,7 @@ import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstAbsorb
 import FengWangKac.SharpFirstAdditive
 import FengWangKac.SharpFirstBudget
+import FengWangKac.SharpFirstCalculus
 import FengWangKac.SharpFirstCompact
 import FengWangKac.SharpFirstComparison
 import FengWangKac.SharpFirstCut
@@ -894,13 +895,16 @@ import FengWangKac.SharpFirstFamily
 import FengWangKac.SharpFirstFlow
 import FengWangKac.SharpFirstFrozen
 import FengWangKac.SharpFirstInitial
+import FengWangKac.SharpFirstJoint
 import FengWangKac.SharpFirstLocalized
 import FengWangKac.SharpFirstParticle
 import FengWangKac.SharpFirstReference
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFirstScoreLaw
 import FengWangKac.SharpFirstSmoothed
+import FengWangKac.SharpFirstSpatial
 import FengWangKac.SharpFirstTest
+import FengWangKac.SharpFirstUniform
 import FengWangKac.SharpFirstWeak
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGeometryAffine
