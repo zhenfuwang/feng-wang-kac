@@ -238,6 +238,7 @@ import FengWangKac.ParticleFisher
 import FengWangKac.ParticleFisherDual
 import FengWangKac.ParticleFisherSpace
 import FengWangKac.ParticleFisherTest
+import FengWangKac.ParticleScoreUnique
 import FengWangKac.Pinsker
 import FengWangKac.PolynomialInputs
 import FengWangKac.PolynomialMass
