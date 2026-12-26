@@ -393,6 +393,7 @@ import FengWangKac.KacLocalTime
 import FengWangKac.KacMollifiedFlux
 import FengWangKac.KacMollifiedFluxDivergence
 import FengWangKac.KacMollifiedFluxLocal
+import FengWangKac.KacMomentumEnergy
 import FengWangKac.KacPairLimit
 import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
