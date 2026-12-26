@@ -32,6 +32,9 @@ import FengWangKac.CompactMass
 import FengWangKac.CompactMassTest
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
+import FengWangKac.ContinuumBasic
+import FengWangKac.ContinuumCentering
+import FengWangKac.ContinuumCovariance
 import FengWangKac.CoulombDivergence
 import FengWangKac.CoulombTrace
 import FengWangKac.CoulombTraceBilinear
