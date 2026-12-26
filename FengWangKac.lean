@@ -92,6 +92,7 @@ import FengWangKac.ParallelReduction
 import FengWangKac.ParallelRegularity
 import FengWangKac.ParticleCalculus
 import FengWangKac.Pinsker
+import FengWangKac.ProjectedDefectCenter
 import FengWangKac.ProjectedDefectLaw
 import FengWangKac.ProjectedDefectScores
 import FengWangKac.ProjectedDefectWeight
