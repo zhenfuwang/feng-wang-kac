@@ -863,7 +863,10 @@ import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerMultiplier
 import FengWangKac.SharpPowerPair
 import FengWangKac.SharpPowerPairLimit
+import FengWangKac.SharpPowerPrimitive
+import FengWangKac.SharpPowerProduction
 import FengWangKac.SharpPowerRate
+import FengWangKac.SharpPowerScalar
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerWeighted
 import FengWangKac.SharpProjectedCost
