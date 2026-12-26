@@ -112,6 +112,11 @@ import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
+import FengWangKac.SmoothPartition
+import FengWangKac.SmoothPartitionAngle
+import FengWangKac.SmoothPartitionExistence
+import FengWangKac.SmoothPartitionGradient
+import FengWangKac.SmoothPartitionMoments
 import FengWangKac.SpatialIntegrability
 import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
