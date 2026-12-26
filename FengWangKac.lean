@@ -875,6 +875,8 @@ import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
+import FengWangKac.SharpPairBand
+import FengWangKac.SharpPairBound
 import FengWangKac.SharpPairCentered
 import FengWangKac.SharpPairClip
 import FengWangKac.SharpPairCover
@@ -886,6 +888,7 @@ import FengWangKac.SharpPairProbe
 import FengWangKac.SharpPairRetain
 import FengWangKac.SharpPairRow
 import FengWangKac.SharpPairScalar
+import FengWangKac.SharpPairSum
 import FengWangKac.SharpPowerAlgebra
 import FengWangKac.SharpPowerArea
 import FengWangKac.SharpPowerBalance
