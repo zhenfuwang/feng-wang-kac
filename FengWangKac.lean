@@ -274,3 +274,6 @@ import FengWangKac.WeakLocalizationGenerator
 import FengWangKac.WeakMass
 import FengWangKac.WeakMassProduct
 import FengWangKac.WeakMassTrace
+import FengWangKac.WeakTimeMass
+import FengWangKac.WeakTimeMassCutoff
+import FengWangKac.WeakTimeMassLimit
