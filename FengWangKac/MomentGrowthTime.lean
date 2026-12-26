@@ -50,7 +50,7 @@ theorem truncated_continuous (n : ℕ) (h : IsClassicalLandauSolution g σ)
     exact hx.continuousOn.mul (h.continuous.comp (continuous_fst.prodMk continuous_const).continuousOn
       (fun _ hz => ⟨hz.1.1,mem_univ _⟩))
 
-private theorem scalar_bound {M : ℝ → ℝ → ℝ} {C B : ℝ}
+theorem truncated_linear_bound {M : ℝ → ℝ → ℝ} {C B : ℝ}
     (hc : ContinuousOn (Function.uncurry M) (Icc 0 T ×ˢ univ))
     (hT : 0 < T) (hd : ∀ r, 0 < r → r ≤ 1 → ∀ t ∈ Ioo 0 T,
       ∃ d, HasDerivAt (fun s => M s r) d t ∧ d ≤ C + B * r) :
@@ -94,7 +94,7 @@ theorem interval (n : ℕ) (h : IsClassicalLandauSolution g σ)
     (by positivity : 0 ≤ A * exp (α/3) / (α/3)) (by positivity : 0 < 2 * (α/3))
   let G := ∫ v : Velocity, bracket v ^ (n+4) * (A * exp (-α * ‖v‖ ^ 2))
   rw [← truncated_zero,← truncated_zero]
-  refine scalar_bound (B := M * G) (truncated_continuous n h hα hu) hT ?_
+  refine truncated_linear_bound (B := M * G) (truncated_continuous n h hα hu) hT ?_
   intro r hr hr' t ht
   have hu' := hu t ⟨ht.1.le,ht.2.le⟩
   have hc := (h.space t ht.1).continuous

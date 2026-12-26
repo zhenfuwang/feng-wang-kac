@@ -368,6 +368,7 @@ import FengWangKac.MomentDifferential
 import FengWangKac.MomentEntropyDecay
 import FengWangKac.MomentEntropyDecayAlgebra
 import FengWangKac.MomentEntropyDecayInterpolation
+import FengWangKac.MomentEntropyFactor
 import FengWangKac.MomentEvolution
 import FengWangKac.MomentFar
 import FengWangKac.MomentFarIntegral
@@ -401,6 +402,7 @@ import FengWangKac.MomentNearSections
 import FengWangKac.MomentNearTrace
 import FengWangKac.MomentNearWeight
 import FengWangKac.MomentNearYoung
+import FengWangKac.MomentProduction
 import FengWangKac.MomentProfile
 import FengWangKac.MomentQuadratic
 import FengWangKac.MomentQuadraticExterior
@@ -411,6 +413,7 @@ import FengWangKac.MomentRadialUpper
 import FengWangKac.MomentRates
 import FengWangKac.MomentSplit
 import FengWangKac.MomentTrace
+import FengWangKac.MomentTruncationError
 import FengWangKac.MovingLog
 import FengWangKac.MovingLogSmooth
 import FengWangKac.MovingTest
