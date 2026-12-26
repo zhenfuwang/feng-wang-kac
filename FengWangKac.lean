@@ -858,10 +858,13 @@ import FengWangKac.SharpGoodFlux
 import FengWangKac.SharpIMS
 import FengWangKac.SharpIntegrated
 import FengWangKac.SharpInverseParticle
+import FengWangKac.SharpLocalAverage
 import FengWangKac.SharpLocalBlock
 import FengWangKac.SharpLocalChain
 import FengWangKac.SharpLocalCurvature
+import FengWangKac.SharpLocalFiber
 import FengWangKac.SharpLocalNested
+import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpPowerAlgebra
 import FengWangKac.SharpPowerBalance
