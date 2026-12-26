@@ -284,6 +284,7 @@ import FengWangKac.KacAngularFluxLocal
 import FengWangKac.KacAngularGenerator
 import FengWangKac.KacAngularTranslate
 import FengWangKac.KacAngularYoung
+import FengWangKac.KacBoundedUniqueness
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
@@ -299,6 +300,8 @@ import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
 import FengWangKac.KacEntropyYoungLimit
 import FengWangKac.KacEntropyYoungWeight
+import FengWangKac.KacEnvelope
+import FengWangKac.KacEnvelopeDrop
 import FengWangKac.KacEuler
 import FengWangKac.KacEulerCompact
 import FengWangKac.KacEulerDerivative
@@ -343,6 +346,8 @@ import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
 import FengWangKac.KacPairLimitMultiplier
 import FengWangKac.KacPairLimitSquare
+import FengWangKac.KacPerturbation
+import FengWangKac.KacPerturbationWeight
 import FengWangKac.KacProbability
 import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
@@ -354,6 +359,7 @@ import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
 import FengWangKac.KacResolventDual
+import FengWangKac.KacRigidity
 import FengWangKac.KacRound
 import FengWangKac.KacRoundBasic
 import FengWangKac.KacRoundBounds
