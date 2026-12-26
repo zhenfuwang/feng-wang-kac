@@ -343,6 +343,7 @@ import FengWangKac.MovingTestTimeCore
 import FengWangKac.MovingTestTimeData
 import FengWangKac.MovingTestTimeDerivative
 import FengWangKac.MovingTestTimeFrozen
+import FengWangKac.OrderedEnergy
 import FengWangKac.OrderedRatio
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
