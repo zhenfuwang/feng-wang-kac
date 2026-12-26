@@ -349,6 +349,7 @@ import FengWangKac.LandauUniformProfile
 import FengWangKac.LandauUpper
 import FengWangKac.LandauUpperTrace
 import FengWangKac.LandauUpperTraceLocal
+import FengWangKac.LandauUpperTraceRates
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
 import FengWangKac.LargeNumbersFlux

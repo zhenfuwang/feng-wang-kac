@@ -22,7 +22,11 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[FisherLandauRates](FengWangKac/FisherLandauRates.lean) gives the two rates with constants depending only on the initial parameters. The proof still assumes a Gaussian upper envelope on each bounded time interval, the initial logarithmic Hessian trace, and an upper bound on one-particle Fisher information by its initial value. [MomentEntropyGrowth](FengWangKac/MomentEntropyGrowth.lean) controls every natural moment of order at least four by a linear function of time without a global density bound. [FisherWeightedCeiling](FengWangKac/FisherWeightedCeiling.lean) and [PolynomialEntropy](FengWangKac/PolynomialEntropy.lean) then give uniform moments. [FisherCeilingLocal](FengWangKac/FisherCeilingLocal.lean) gives a uniform bound on the density.
+[LandauUpperTraceRates](FengWangKac/LandauUpperTraceRates.lean) proves both entropy estimates and their marginal consequences with constants fixed by $H_0,I_0,L_0,L_1,L_2$. [FisherMonotonicity](FengWangKac/FisherMonotonicity.lean) proves that the one-particle Fisher information is nonincreasing, including at time zero. [LandauUniformProfile](FengWangKac/LandauUniformProfile.lean) derives the uniform Gaussian bounds.
+
+The one-particle inputs are [listed explicitly](FengWangKac/LandauUpperTrace.lean). Beyond the initial density, classical equation and positive-time smoothness, this proof uses bounded $L^1$ and $L^\infty$ norms on finite intervals and a short-time upper bound on the normalized Hessian on each velocity ball. Joint $C^2$ regularity through time zero implies the latter condition. The pointwise initial bounds in Assumption 1.2 alone do not assert this regularity.
+
+[LocalClassicalRates](FengWangKac/LocalClassicalRates.lean) gives another route with a continuous logarithmic Hessian through time zero. A Gaussian upper bound on each finite interval suffices. Unit mass and a local density bound or a local Fisher bound also give this envelope.
 
 [BoundedLandauRates](FengWangKac/BoundedLandauRates.lean) provides an alternative proof of both entropy rates and all marginal bounds, including $N=1$. Given the initial bounds, the one-particle hypotheses are a classical probability solution, smoothness at positive times, continuity of the logarithmic Hessian up to time zero and a uniform density bound. The constants can still depend on this density bound.
 

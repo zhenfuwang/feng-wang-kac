@@ -69,7 +69,21 @@ If all velocities equal $v$, replacing $(\lambda,\mu)$ by $(\lambda-dv,\mu+d)$ l
 
 ## Main results and remaining dependencies
 
-The entry points [`finite_rates_of_landau_fisher` and `uniform_rates_of_landau_fisher`](../FengWangKac/FisherLandauRates.lean) choose all constants from the five initial parameters. In addition to the classical solution and smoothness at positive times, they assume Gaussian upper bounds on compact time intervals, continuity of the logarithmic Hessian through zero, and control of the one-particle Fisher information by its initial value. The local Gaussian envelopes may depend on the solution. [LocalLandauFinite](../FengWangKac/LocalLandauFinite.lean) also derives them from mass normalization and local boundedness.
+The entry points [`finite_rates_of_upper_trace` and `uniform_rates_of_upper_trace`](../FengWangKac/LandauUpperTraceRates.lean) choose all constants from the five initial parameters. Their particle hypotheses are the weak master equation, the product initial law and uniqueness at that law. For the continuum equation, [LandauUpperTrace](../FengWangKac/LandauUpperTrace.lean) takes the initial density, the classical equation and smoothness at positive times, with two further conditions.
+
+1. On every finite interval the positive-time $L^1$ and $L^\infty$ norms are bounded. The bound can depend on the solution. [LandauLocalNorms](../FengWangKac/LandauLocalNorms.lean) proves this condition from local decay of order four and derives a local Gaussian upper bound before using mass conservation.
+2. For each $R$ there is a $\delta_R>0$ such that for $0<t\le\delta_R$ and $|v|\le R$,
+
+   $$
+   \frac{\sum_{i,j}|\partial_{ij}f(t,v)|^2}{f(t,v)^2\langle v\rangle^4}
+   \le 3(L_2+L_1^2)^2+1.
+   $$
+
+   [HigherTrace](../FengWangKac/HigherTrace.lean) starts the localized maximum argument at positive times within these windows. [HigherTraceScore](../FengWangKac/HigherTraceScore.lean) recovers the initial score by spatial differences. [LandauSmoothTrace](../FengWangKac/LandauSmoothTrace.lean) and `LandauUpperTrace.of_smooth` cover joint $C^2$ regularity through zero. For the full initial class the displayed short-time estimate remains to be derived.
+
+[FisherMonotonicity](../FengWangKac/FisherMonotonicity.lean) proves the one-particle Fisher bound. [FisherVariation](../FengWangKac/FisherVariation.lean) differentiates the information, and [FisherPair](../FengWangKac/FisherPair.lean) expresses its derivative as a symmetric integral. The centered product is even in the relative velocity. [RotationGap](../FengWangKac/RotationGap.lean) uses the even polynomial spectrum to obtain the nonlinear angular inequality with constant $12/5$. [RotationJointCutoff](../FengWangKac/RotationJointCutoff.lean) bounds the combined cutoff errors by a multiple of the entropy dissipation times the square of the cutoff scale. [FisherSign](../FengWangKac/FisherSign.lean) removes the cutoff. Continuity extends the sign argument to the initial time.
+
+[FisherScoreBounds](../FengWangKac/FisherScoreBounds.lean) obtains density, absolute gradient and moment bounds using the resulting monotonicity. [LandauUniformProfile](../FengWangKac/LandauUniformProfile.lean) gives the two-sided Gaussian profile independently of the finite-interval constants.
 
 [MomentNear](../FengWangKac/MomentNear.lean), [MomentSplit](../FengWangKac/MomentSplit.lean), and [MomentEntropyGrowth](../FengWangKac/MomentEntropyGrowth.lean) give linear moment growth without a global density ceiling. [EntropyCoercivity](../FengWangKac/EntropyCoercivity.lean) gives the lower coefficient estimate. [FisherHardy](../FengWangKac/FisherHardy.lean) and [FisherCoefficient](../FengWangKac/FisherCoefficient.lean) give the upper estimates. [FisherWeightedCeiling](../FengWangKac/FisherWeightedCeiling.lean) bounds the density by a sixth-degree weight. [PolynomialEntropy](../FengWangKac/PolynomialEntropy.lean) gives uniform moments, and [FisherCeilingLocal](../FengWangKac/FisherCeilingLocal.lean) yields a uniform density ceiling.
 
@@ -94,7 +108,7 @@ The alternative entry points [`finite_rates_of_bounded_landau` and `uniform_rate
 
 ## Next proofs in the original paper
 
-1. Prove propagation of the initial Fisher bound, recover local Gaussian control, and address initial Hessian trace regularity for the classical probability solution.
+1. Derive the short-time Hessian bound for general initial data and match the finite-interval norm condition to the full solution class.
 2. Complete the separate score-based statement of Lemma 3.4. A sufficient condition is propagation of the initial particle Fisher bound. The two rate proofs already work without this step.
 3. Address the time-zero continuity of normalized tensor squares in Proposition 2.6.
 4. Discharge the remaining hypotheses of the reductions and check that constants depend only on the initial data specified in the paper.
