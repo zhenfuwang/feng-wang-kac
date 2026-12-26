@@ -790,6 +790,7 @@ import FengWangKac.ShortHeatMoment
 import FengWangKac.ShortHeatTime
 import FengWangKac.ShortHeatTransfer
 import FengWangKac.ShortHeatZero
+import FengWangKac.ShortLogComparison
 import FengWangKac.ShortLogControl
 import FengWangKac.ShortLogDual
 import FengWangKac.ShortLogEnds
@@ -801,6 +802,7 @@ import FengWangKac.ShortLogInterval
 import FengWangKac.ShortLogMarginal
 import FengWangKac.ShortLogSegments
 import FengWangKac.ShortLogSpatial
+import FengWangKac.ShortLogTest
 import FengWangKac.ShortLogTime
 import FengWangKac.ShortMiddle
 import FengWangKac.ShortMiddleBasic
