@@ -96,6 +96,7 @@ import FengWangKac.DissipationCutoff
 import FengWangKac.DissipationCutoffPair
 import FengWangKac.DissipationReferenceLimit
 import FengWangKac.EmpiricalBasic
+import FengWangKac.EmpiricalChaos
 import FengWangKac.EmpiricalExchange
 import FengWangKac.EmpiricalVariance
 import FengWangKac.EnergyTail
@@ -935,6 +936,7 @@ import FengWangKac.UpperInputs
 import FengWangKac.UpperProfile
 import FengWangKac.UpperRates
 import FengWangKac.WeakBalance
+import FengWangKac.WeakEmpirical
 import FengWangKac.WeakEntropyBounds
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
