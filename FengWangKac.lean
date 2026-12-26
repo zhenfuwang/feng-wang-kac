@@ -21,6 +21,9 @@ import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
+import FengWangKac.BoundedEntropyCore
+import FengWangKac.BoundedEntropyCoreBasic
+import FengWangKac.BoundedEntropyCoreBranch
 import FengWangKac.BoundedEntropyRates
 import FengWangKac.BoundedEntropyRatesFinite
 import FengWangKac.BoundedLogGenerator
