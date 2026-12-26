@@ -55,7 +55,10 @@ import FengWangKac.Defect
 import FengWangKac.DefectEstimate
 import FengWangKac.Deviation
 import FengWangKac.DeviationMacroscopic
+import FengWangKac.DiagonalEnergy
 import FengWangKac.DiagonalEnergyCutoff
+import FengWangKac.DiagonalEnergyGradient
+import FengWangKac.DiagonalEnergyMajorant
 import FengWangKac.DiagonalEnergyMixed
 import FengWangKac.DirectDissipation
 import FengWangKac.Dissipation
