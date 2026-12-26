@@ -80,6 +80,13 @@ import FengWangKac.GeneratorIntegral
 import FengWangKac.HessianFloor
 import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
+import FengWangKac.HigherContraction
+import FengWangKac.HigherEntries
+import FengWangKac.HigherLeibniz
+import FengWangKac.HigherNorm
+import FengWangKac.HigherQuotient
+import FengWangKac.HigherSecond
+import FengWangKac.HigherTime
 import FengWangKac.IMS
 import FengWangKac.IMSAlgebra
 import FengWangKac.IMSBound
