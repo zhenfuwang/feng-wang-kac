@@ -858,8 +858,10 @@ import FengWangKac.SharpGoodFlux
 import FengWangKac.SharpIMS
 import FengWangKac.SharpIntegrated
 import FengWangKac.SharpInverseParticle
+import FengWangKac.SharpLabels
 import FengWangKac.SharpLabelsCoordinates
 import FengWangKac.SharpLabelsRatio
+import FengWangKac.SharpLabelsSymmetry
 import FengWangKac.SharpLocalAverage
 import FengWangKac.SharpLocalBlock
 import FengWangKac.SharpLocalChain
