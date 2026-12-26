@@ -32,6 +32,7 @@ import FengWangKac.FluxEnvelope
 import FengWangKac.FluxLarge
 import FengWangKac.FluxMean
 import FengWangKac.FluxRadial
+import FengWangKac.FluxRewrite
 import FengWangKac.FluxRewritePair
 import FengWangKac.FluxRewriteScore
 import FengWangKac.FluxSmall
