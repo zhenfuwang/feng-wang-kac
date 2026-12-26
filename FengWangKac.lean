@@ -170,6 +170,7 @@ import FengWangKac.KacAngularFluxDifferentiation
 import FengWangKac.KacAngularFluxLocal
 import FengWangKac.KacAngularGenerator
 import FengWangKac.KacAngularTranslate
+import FengWangKac.KacAngularYoung
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
