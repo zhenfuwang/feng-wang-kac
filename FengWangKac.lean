@@ -313,6 +313,10 @@ import FengWangKac.LocalLandauBasic
 import FengWangKac.LocalLandauCentering
 import FengWangKac.LocalLandauDissipation
 import FengWangKac.LocalLandauEntropy
+import FengWangKac.LocalLandauGradient
+import FengWangKac.LocalLandauHessian
+import FengWangKac.LocalLandauInputs
+import FengWangKac.LocalLandauProfile
 import FengWangKac.Localization
 import FengWangKac.LogFloorBall
 import FengWangKac.LogFloorEnvelope
