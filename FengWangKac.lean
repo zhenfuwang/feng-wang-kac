@@ -525,6 +525,7 @@ import FengWangKac.RenyiGaussian
 import FengWangKac.RotationAngularTest
 import FengWangKac.RotationBasic
 import FengWangKac.RotationCalculus
+import FengWangKac.RotationCenter
 import FengWangKac.RotationCoercivity
 import FengWangKac.RotationCoercivityProduct
 import FengWangKac.RotationCommutation
@@ -538,6 +539,9 @@ import FengWangKac.RotationEnergy
 import FengWangKac.RotationExpansion
 import FengWangKac.RotationGap
 import FengWangKac.RotationHomogeneous
+import FengWangKac.RotationJoint
+import FengWangKac.RotationJointCutoff
+import FengWangKac.RotationKernelBound
 import FengWangKac.RotationLog
 import FengWangKac.RotationLogAlgebra
 import FengWangKac.RotationLogDifferentiation
@@ -547,6 +551,8 @@ import FengWangKac.RotationPairAngular
 import FengWangKac.RotationPairFlux
 import FengWangKac.RotationPairGradient
 import FengWangKac.RotationPairVariation
+import FengWangKac.RotationProductTest
+import FengWangKac.RotationRelative
 import FengWangKac.RotationResolution
 import FengWangKac.RotationShell
 import FengWangKac.RotationSpectral
