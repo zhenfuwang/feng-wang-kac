@@ -71,6 +71,7 @@ import FengWangKac.Cutoff
 import FengWangKac.Defect
 import FengWangKac.DefectEstimate
 import FengWangKac.DefectObstruction
+import FengWangKac.DefectObstructionDissipation
 import FengWangKac.DefectObstructionEntropy
 import FengWangKac.DefectObstructionGaussian
 import FengWangKac.DefectObstructionKernel
