@@ -984,13 +984,16 @@ import FengWangKac.SharpTailGlobal
 import FengWangKac.SharpTailIMS
 import FengWangKac.SharpTailInputs
 import FengWangKac.SharpTailIntegrability
+import FengWangKac.SharpTailLaw
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
+import FengWangKac.SharpTailOriginal
 import FengWangKac.SharpTailPath
 import FengWangKac.SharpTailPointwise
 import FengWangKac.SharpTailPower
 import FengWangKac.SharpTailProfiles
 import FengWangKac.SharpTailReference
+import FengWangKac.SharpTailRefined
 import FengWangKac.SharpTailRelative
 import FengWangKac.SharpTailResidual
 import FengWangKac.SharpTailScore
@@ -998,6 +1001,7 @@ import FengWangKac.SharpTailScoreLimit
 import FengWangKac.SharpTailScoreWeight
 import FengWangKac.SharpTailSmoothing
 import FengWangKac.SharpTailStatic
+import FengWangKac.SharpTailSupremum
 import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTailTransfer
