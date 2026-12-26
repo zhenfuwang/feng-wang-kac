@@ -851,8 +851,11 @@ import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDual
 import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpPowerDynamics
+import FengWangKac.SharpPowerEntropy
 import FengWangKac.SharpPowerFixed
+import FengWangKac.SharpPowerGlobal
 import FengWangKac.SharpPowerLimit
+import FengWangKac.SharpPowerLog
 import FengWangKac.SharpPowerLoss
 import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerTilt
