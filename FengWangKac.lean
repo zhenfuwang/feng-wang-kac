@@ -873,10 +873,17 @@ import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalRowProduct
 import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
+import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
+import FengWangKac.SharpPairCentered
 import FengWangKac.SharpPairClip
+import FengWangKac.SharpPairCover
 import FengWangKac.SharpPairData
+import FengWangKac.SharpPairEffective
 import FengWangKac.SharpPairExceptional
+import FengWangKac.SharpPairOrdinary
+import FengWangKac.SharpPairProbe
+import FengWangKac.SharpPairRetain
 import FengWangKac.SharpPairRow
 import FengWangKac.SharpPairScalar
 import FengWangKac.SharpPowerAlgebra
