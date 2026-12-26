@@ -525,6 +525,10 @@ import FengWangKac.RotationBasic
 import FengWangKac.RotationCalculus
 import FengWangKac.RotationCoercivity
 import FengWangKac.RotationCoercivityProduct
+import FengWangKac.RotationCommutation
+import FengWangKac.RotationCommutationBasic
+import FengWangKac.RotationCommutationRelative
+import FengWangKac.RotationCommutationSkew
 import FengWangKac.RotationCoordinates
 import FengWangKac.RotationDecomposition
 import FengWangKac.RotationExpansion
@@ -540,6 +544,8 @@ import FengWangKac.RotationSpectralApproximation
 import FengWangKac.RotationSpectralBundle
 import FengWangKac.RotationSpectralPair
 import FengWangKac.RotationTriangular
+import FengWangKac.RotationVariation
+import FengWangKac.RotationVariationIntegral
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
 import FengWangKac.SmoothParticleComparison
