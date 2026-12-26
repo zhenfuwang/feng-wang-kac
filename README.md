@@ -22,7 +22,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[CurvatureRates](FengWangKac/CurvatureRates.lean) proves `finite_rates_of_curvature` and `uniform_rates_of_curvature` for the original density integrals and all marginals, including $N=1$. These statements derive the uniform logarithmic gradient estimate and handle both energy branches internally. The [proof guide](docs/ProofGuide.md) records the remaining hypotheses, including the logarithmic Hessian estimate, the weighted particle H-theorem and the one-particle dissipation lower bound.
+[GaussianRates](FengWangKac/GaussianRates.lean) derives both entropy rates and all marginal bounds, including $N=1$. The logarithmic gradient and Hessian estimates follow from the Gaussian profile and the initial traces. [CurvatureRates](FengWangKac/CurvatureRates.lean) gives a second route using an upper Gaussian bound and a logarithmic Hessian estimate. The [proof guide](docs/ProofGuide.md) records the remaining analytic inputs, including the weighted particle H-theorem and the one-particle dissipation lower bound.
 
 ## Build and verify
 

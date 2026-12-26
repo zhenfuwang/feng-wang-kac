@@ -87,6 +87,8 @@ import FengWangKac.FrozenBound
 import FengWangKac.FrozenSpatial
 import FengWangKac.FrozenTime
 import FengWangKac.GaussianFloor
+import FengWangKac.GaussianInputs
+import FengWangKac.GaussianRates
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HessianFloor
 import FengWangKac.HessianFluxBound
