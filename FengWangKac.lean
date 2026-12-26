@@ -265,6 +265,10 @@ import FengWangKac.MomentGradient
 import FengWangKac.MomentInputs
 import FengWangKac.MomentInterpolation
 import FengWangKac.MomentProfile
+import FengWangKac.MomentQuadratic
+import FengWangKac.MomentQuadraticExterior
+import FengWangKac.MomentQuadraticGaussian
+import FengWangKac.MomentQuadraticInterpolation
 import FengWangKac.MomentRadialDecay
 import FengWangKac.MomentRadialUpper
 import FengWangKac.MomentRates
