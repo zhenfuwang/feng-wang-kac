@@ -187,6 +187,9 @@ import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
 import FengWangKac.KacPairLimitMultiplier
 import FengWangKac.KacPairLimitSquare
+import FengWangKac.KacResolventConvex
+import FengWangKac.KacResolventConvexAbs
+import FengWangKac.KacResolventConvexRule
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestRegularity
 import FengWangKac.KacTestTime
