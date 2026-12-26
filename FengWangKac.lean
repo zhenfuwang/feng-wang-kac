@@ -942,12 +942,14 @@ import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
 import FengWangKac.SharpTailPointwise
 import FengWangKac.SharpTailPower
+import FengWangKac.SharpTailProfiles
 import FengWangKac.SharpTailRelative
 import FengWangKac.SharpTailResidual
 import FengWangKac.SharpTailScore
 import FengWangKac.SharpTailScoreLimit
 import FengWangKac.SharpTailScoreWeight
 import FengWangKac.SharpTailSmoothing
+import FengWangKac.SharpTailStatic
 import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTailTransfer
