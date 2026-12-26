@@ -239,6 +239,8 @@ import FengWangKac.ParticleFisherDual
 import FengWangKac.ParticleFisherSpace
 import FengWangKac.ParticleFisherTest
 import FengWangKac.Pinsker
+import FengWangKac.PolynomialRadial
+import FengWangKac.PolynomialTrace
 import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
 import FengWangKac.ProjectedDefectCoefficients
