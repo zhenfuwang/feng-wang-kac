@@ -646,6 +646,7 @@ import FengWangKac.ParticleMollifierBasic
 import FengWangKac.ParticleMollifierBound
 import FengWangKac.ParticleMollifierProduct
 import FengWangKac.ParticleMollifierSquare
+import FengWangKac.ParticleRatesCongr
 import FengWangKac.ParticleScoreUnique
 import FengWangKac.Pinsker
 import FengWangKac.PolynomialEntropy
@@ -770,6 +771,7 @@ import FengWangKac.WeakLocalizationGenerator
 import FengWangKac.WeakMass
 import FengWangKac.WeakMassProduct
 import FengWangKac.WeakMassTrace
+import FengWangKac.WeakParticleRates
 import FengWangKac.WeakTimeMass
 import FengWangKac.WeakTimeMassCutoff
 import FengWangKac.WeakTimeMassLimit
