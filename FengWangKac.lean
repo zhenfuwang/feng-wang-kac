@@ -17,6 +17,7 @@ import FengWangKac.BernsteinLog
 import FengWangKac.BernsteinMaximum
 import FengWangKac.BernsteinMixed
 import FengWangKac.BernsteinProduct
+import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
