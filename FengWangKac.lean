@@ -455,6 +455,7 @@ import FengWangKac.LandauEntropyPair
 import FengWangKac.LandauFluxEquivalence
 import FengWangKac.LandauFluxEquivalenceFrame
 import FengWangKac.LandauFrame
+import FengWangKac.LandauHigherEstimates
 import FengWangKac.LandauLocalNorms
 import FengWangKac.LandauLocalRates
 import FengWangKac.LandauMarginalUniqueness
