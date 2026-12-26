@@ -775,7 +775,10 @@ import FengWangKac.ShortFisherRoot
 import FengWangKac.ShortGaussian
 import FengWangKac.ShortHeat
 import FengWangKac.ShortHeatBasic
+import FengWangKac.ShortHeatEndpoint
 import FengWangKac.ShortHeatEndpointBasic
+import FengWangKac.ShortHeatEndpointFubini
+import FengWangKac.ShortHeatEndpointScale
 import FengWangKac.ShortHeatEnvelope
 import FengWangKac.ShortHeatEquation
 import FengWangKac.ShortHeatFisher
