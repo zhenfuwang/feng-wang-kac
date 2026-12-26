@@ -103,6 +103,7 @@ import FengWangKac.FisherGradient
 import FengWangKac.FisherHardy
 import FengWangKac.FisherHardyField
 import FengWangKac.FisherHardyRegularized
+import FengWangKac.FisherLandauRates
 import FengWangKac.FisherLocalGradient
 import FengWangKac.FisherWeightedBall
 import FengWangKac.FisherWeightedCeiling
