@@ -983,6 +983,7 @@ import FengWangKac.SharpSmoothEntropyShift
 import FengWangKac.SharpSmoothEntropyTail
 import FengWangKac.SharpSmoothError
 import FengWangKac.SharpSmoothErrorMoment
+import FengWangKac.SharpSmoothFirstTest
 import FengWangKac.SharpSmoothFlux
 import FengWangKac.SharpSmoothGhostLabels
 import FengWangKac.SharpSmoothGhostMoment
@@ -1019,6 +1020,8 @@ import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpSmoothStability
 import FengWangKac.SharpSmoothStabilityMixed
 import FengWangKac.SharpSmoothTransfer
+import FengWangKac.SharpSmoothTransferData
+import FengWangKac.SharpSmoothTransferEstimate
 import FengWangKac.SharpSmoothTransport
 import FengWangKac.SharpSmoothTransportGaussian
 import FengWangKac.SharpSmoothTransportInput
