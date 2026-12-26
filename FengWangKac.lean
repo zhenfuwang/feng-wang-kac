@@ -162,6 +162,10 @@ import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
 import FengWangKac.KacEntropyDecay
+import FengWangKac.KacEntropyYoung
+import FengWangKac.KacEntropyYoungAlgebra
+import FengWangKac.KacEntropyYoungLimit
+import FengWangKac.KacEntropyYoungWeight
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLimit
 import FengWangKac.KacLocalPrimitive
