@@ -81,7 +81,8 @@ theorem Data.of_relative {P : ℝ} (hA : 0 < A) (hα : 0 < α) (hP : 0 < P)
     (hb : ∀ j, j < m → ∀ (J : Fin j → Fin 3) v,
       |orderedD J f v| ≤ P * bracket v ^ j * f v) :
     Data m (P * A) α f := by
-  refine ⟨hs, mul_pos hP hA, hα, fun j hj J v => ?_⟩
+  refine ⟨fun _ _ J => (orderedD_smooth hs J).differentiable (by simp),
+    mul_pos hP hA, hα, fun j hj J v => ?_⟩
   have hp := bracket_pos v
   refine (hb j hj J v).trans ((mul_le_mul_of_nonneg_left (hu v) (by positivity)).trans_eq ?_)
   ring

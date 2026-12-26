@@ -63,7 +63,7 @@ theorem Tail.move (h : Tail r g) (J : Fin j → Fin 3) :
     intro m A α f hf hj v
     have hi := hf.integrable hj J
     rw [← Fin.cons_self_tail J, orderedD_cons] at hi ⊢
-    exact (h.transfer ((orderedD_smooth hf.smooth _).differentiable (by simp))
+    exact (h.transfer (hf.lower_diff j (by omega) (Fin.tail J))
       (hf.integrable (by omega) (Fin.tail J)) v _ hi).trans (he hf (by omega) v)
 
 theorem weighted_integral {u : Velocity → ℝ} {v : Velocity} {a : ℝ}

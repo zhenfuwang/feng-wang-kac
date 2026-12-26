@@ -23,7 +23,7 @@ variable {m j : ℕ} {A α : ℝ} {f : Velocity → ℝ}
 
 /-- Pointwise Gaussian envelopes on the lower derivatives of a density. -/
 structure Data (m : ℕ) (A α : ℝ) (f : Velocity → ℝ) : Prop where
-  smooth : ContDiff ℝ ∞ f
+  lower_diff : ∀ j, j < m → ∀ J : Fin j → Fin 3, Differentiable ℝ (orderedD J f)
   scale : 0 < A
   decay : 0 < α
   bound : ∀ j, j < m → ∀ (J : Fin j → Fin 3) w,
@@ -68,7 +68,7 @@ theorem moment (hA : 0 < A) (hα : 0 < α) (j r : ℕ) :
 theorem Data.weight (h : Data m A α f) (hj : j < m) (J : Fin j → Fin 3) :
     ∃ B : ℝ, FluxWeight (orderedD J f) B (α / 2) := by
   obtain ⟨B,hB,hb⟩ := moment h.scale h.decay j 2
-  exact ⟨B,(orderedD_smooth h.smooth J).continuous.aestronglyMeasurable,
+  exact ⟨B,(h.lower_diff j hj J).continuous.aestronglyMeasurable,
     hB.le, half_pos h.decay, ae_of_all _ (hb h hj J)⟩
 
 theorem Data.integrable (h : Data m A α f) (hj : j < m) (J : Fin j → Fin 3) :
@@ -112,7 +112,7 @@ theorem Data.transfer (h : Data m A α f) (hj : j < m) (J : Fin j → Fin 3) (p 
     rw [← Fin.cons_self_tail J, orderedD_cons, ih hj', orderedD_cons]
     funext v
     exact hw.landau_derivative_transfer
-      ((orderedD_smooth h.smooth _).differentiable (by simp)) hB.le hb v p _
+      (h.lower_diff j hj' (Fin.tail J)) hB.le hb v p _
 
 theorem Data.regular (h : Data m A α f) (hj : j < m) (J : Fin j → Fin 3) (p : Velocity) :
     Differentiable ℝ (orderedD J (fun x => landauQuadratic f x p)) := by
