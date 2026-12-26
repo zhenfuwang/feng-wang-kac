@@ -849,6 +849,7 @@ import FengWangKac.SharpCrowdedEntropy
 import FengWangKac.SharpCrowdedMoment
 import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
+import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGoodCost
@@ -915,6 +916,7 @@ import FengWangKac.SharpSmoothRatio
 import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothRenyi
 import FengWangKac.SharpSmoothShift
+import FengWangKac.SharpStatic
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
 import FengWangKac.SharpTailComparison
