@@ -148,6 +148,10 @@ import FengWangKac.HigherCutoff
 import FengWangKac.HigherCutoffBasic
 import FengWangKac.HigherCutoffPowers
 import FengWangKac.HigherCutoffProfile
+import FengWangKac.HigherDiffusionData
+import FengWangKac.HigherDiffusionFar
+import FengWangKac.HigherDiffusionKernel
+import FengWangKac.HigherDiffusionNear
 import FengWangKac.HigherEntries
 import FengWangKac.HigherGaussian
 import FengWangKac.HigherGradient
