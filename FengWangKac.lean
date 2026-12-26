@@ -526,6 +526,13 @@ import FengWangKac.OrderedLogProduct
 import FengWangKac.OrderedPropagation
 import FengWangKac.OrderedRatio
 import FengWangKac.OrderedScale
+import FengWangKac.OrderedTrace
+import FengWangKac.OrderedTraceBasic
+import FengWangKac.OrderedTraceContinuity
+import FengWangKac.OrderedTraceInduction
+import FengWangKac.OrderedTraceInterpolation
+import FengWangKac.OrderedTracePropagation
+import FengWangKac.OrderedTraceSmooth
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParallelBound
