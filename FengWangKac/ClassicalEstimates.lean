@@ -1,4 +1,4 @@
-import FengWangKac.MovingTest
+import FengWangKac.LogarithmicTest
 import FengWangKac.GaussianFloor
 import FengWangKac.LandauMass
 import FengWangKac.IMS
@@ -16,6 +16,7 @@ the particle count, the flow, and the observation time.
 
 noncomputable section
 open MeasureTheory Real Set
+open scoped ContDiff
 
 namespace FengWangKac
 
@@ -33,6 +34,7 @@ structure ClassicalInputs (a : InitialBounds) (b : LandauBounds)
     (u : ℝ → Velocity → ℝ) : Prop where
   initial : InitialDensity a (u 0)
   classical : ∃ σ, IsClassicalLandauSolution u σ
+  smooth : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ)
   upper : ∀ t, 0 ≤ t → ∀ᵐ v ∂volume, u t v ≤ b.A * exp (-b.α * ‖v‖ ^ 2)
   flux : ∀ t, 0 < t → FluxBounds (u t) b.G b.H
   divergence : ∀ t, 0 < t → LandauFluxEquationAt u t
@@ -97,7 +99,6 @@ structure FlowInputs (a : InitialBounds) (b : LandauBounds) : Prop where
     HasWeakRelativeScore (s.low a.L₀ t) (s.f t) (s.P t) ∧
     Integrable (dissipationDensity (s.low a.L₀ t) (absoluteScore (s.f t) (s.P t)))
   absolute : AbsoluteEntropyLaw (s.low a.L₀) (fun t => absoluteScore (s.f t) (s.P t))
-  moving : AdmitsMovingTest (s.low a.L₀) (fun t => logTensor (s.f t))
 
 theorem estimates_of_inputs (a : InitialBounds) (b : LandauBounds) :
     ∃ l > (0 : ℝ), ∃ U > (0 : ℝ), ∃ C > (0 : ℝ), ∃ c > (0 : ℝ),
@@ -120,10 +121,9 @@ theorem estimates_of_inputs (a : InitialBounds) (b : LandauBounds) :
     exact SpatialEntropyData.of_profile (hf t (le_of_lt ht)) hl hU (hspace t ht)
       (hflux t ht) (hlo.integrable (le_of_lt ht)) (hlo.nonneg t (le_of_lt ht))
       (hs t) hsc.1 hsc.2
-  · exact h.moving.log_law (fun r hr => (hf r hr).pos)
-      (fun r hr => (hspace r hr).differentiable (by norm_num))
-      (fun r hr => ((hf r hr.le).meanFlux_regular hl hU (hspace r hr)
-        (hflux r hr)).differentiable le_rfl) h.landau.divergence
+  · exact weak_logarithmic_test hn hlo (fun t _ => hs t) h.landau.smooth
+      h.landau.initial.continuous h.landau.time_continuous hl hU hf hflux
+      h.landau.divergence h.scores h.absolute
   · intro R hR
     filter_upwards [ae_restrict_mem measurableSet_Ioi, h.scores] with t ht hsc
     have ht' : 0 < t := ht

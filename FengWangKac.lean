@@ -94,6 +94,7 @@ import FengWangKac.LargeNumbersSquare
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.LogGenerator
+import FengWangKac.LogarithmicTest
 import FengWangKac.Macroscopic
 import FengWangKac.MacroscopicCoercivity
 import FengWangKac.MacroscopicCovariance
@@ -105,6 +106,8 @@ import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
+import FengWangKac.MovingLog
+import FengWangKac.MovingLogSmooth
 import FengWangKac.MovingTest
 import FengWangKac.MovingTestTime
 import FengWangKac.MovingTestTimeCore
