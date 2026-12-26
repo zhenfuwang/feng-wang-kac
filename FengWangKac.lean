@@ -232,6 +232,8 @@ import FengWangKac.ParallelIntegral
 import FengWangKac.ParallelReduction
 import FengWangKac.ParallelRegularity
 import FengWangKac.ParticleCalculus
+import FengWangKac.ParticleEntropyLimit
+import FengWangKac.ParticleEntropyLimitCutoff
 import FengWangKac.ParticleEnvelope
 import FengWangKac.ParticleEnvelopeBounds
 import FengWangKac.ParticleEnvelopeRadial
