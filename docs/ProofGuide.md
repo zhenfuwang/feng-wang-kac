@@ -10,7 +10,7 @@ A **proved** entry is a Lean proof with the hypotheses described here. A **reduc
 | --- | --- | --- |
 | §§1.1–1.3 | [Basic](../FengWangKac/Basic.lean) and [Kernel](../FengWangKac/Kernel.lean) | **Proved.** Product law normalization and permutation symmetry, Coulomb symmetry, radial degeneracy, the cross-product formula and positivity. |
 | Definition 1.1 | [Entropy](../FengWangKac/Entropy.lean) | **Proved.** The finite real-valued entropy is nonnegative for unit masses with positive reference density and integrable entropy density. Convexity gives the two-branch transfer. |
-| Definition 3.1 | [Cutoff](../FengWangKac/Cutoff.lean) | **Proved.** The transition function is smooth in the particle velocities. Both branch masses are positive. The localized density vanishes above the threshold. [BranchEntropy](../FengWangKac/BranchEntropy.lean) proves finiteness of both localized entropies from finiteness of the full entropy. |
+| Definition 3.1 | [Cutoff](../FengWangKac/Cutoff.lean) | **Proved.** The transition function is smooth in the particle velocities. Both branch masses are positive. [WeakLocalization](../FengWangKac/WeakLocalization.lean) proves that both normalized branches solve the weak master equation with their respective supports. The localized density vanishes above the threshold. [BranchEntropy](../FengWangKac/BranchEntropy.lean) proves finiteness of both localized entropies from finiteness of the full entropy. |
 | Lemma 3.2 | [EnergyTail](../FengWangKac/EnergyTail.lean) · `energy_tail_of_gaussian` | **Proved** from Gaussian product data for the weak master equation. [Conservation](../FengWangKac/Conservation.lean) proves zero radial flux. [ConservationLaw](../FengWangKac/ConservationLaw.lean) recovers the full energy distribution from smooth compactly supported tests. |
 | Lemma 3.3 | [Localization](../FengWangKac/Localization.lean) · `normalizedEntropy_localized_of_gaussian` | **Reduction.** The low-energy initial entropy is at most $2e^{-2N}/N$. [HighEnergy](../FengWangKac/HighEnergy.lean) proves a weighted high-energy bound of $C e^{-2N}$ from the energy law, Gaussian bounds and contraction against the tensor Maxwellian. |
 | End of §3 | [FiniteTime](../FengWangKac/FiniteTime.lean) · `finite_time_entropy_bound` | **Reduction.** Integral Grönwall comparison and the choice of velocity cutoff yield the finite-time rate for $N\ge 2$. |
@@ -46,7 +46,7 @@ The exact interface is [`LocalizedFlow.Estimates`](../FengWangKac/Reduction.lean
 
 ## Next proofs in the original paper
 
-1. Define the classical Landau solution concept and connect it to the weak Kac solution. Prove that both localized laws satisfy the weak master equation.
+1. Define the classical Landau solution concept and connect it to the weak Kac solution.
 2. Derive the Gaussian and logarithmic derivative estimates of Proposition 1.6 from Assumption 1.2. Derive contraction against the tensor Maxwellian for the weak solutions.
 3. Identify the weak score and prove Lemma 3.4. Formalize the collision-flux rewrite and velocity truncation in §4.
 4. Prove the good-set spectral gap, large deviations, the remaining exceptional and good configuration bounds, and the localization error estimates in §5. Assemble Proposition 3.5.

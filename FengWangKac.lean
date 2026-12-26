@@ -25,3 +25,5 @@ import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
 import FengWangKac.UniformTime
+import FengWangKac.WeakLocalization
+import FengWangKac.WeakLocalizationGenerator
