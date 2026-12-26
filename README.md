@@ -22,6 +22,8 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
+[WeakParticleRates](FengWangKac/WeakParticleRates.lean) proves both entropy rates and both marginal rates for **every weak particle solution** whose initial law agrees with the product almost everywhere. The theorem `weak_particle_rates` chooses the three constants before the particle count and the solutions. [KacWeakUniqueness](FengWangKac/KacWeakUniqueness.lean) proves existence and uniqueness at that datum. [LandauUniqueness](FengWangKac/LandauUniqueness.lean) uses the first marginal to identify any two continuum solutions in the class below.
+
 [ConstructedRates](FengWangKac/ConstructedRates.lean) proves both rates and all the marginal bounds for a particle solution constructed from the initial density. The theorem `constructed_particle_rates` has no particle hypotheses. The theorem `rates_of_bounded_particles` applies to any weak solution that is bounded uniformly in time on each fixed energy sublevel. [KacBoundedUniqueness](FengWangKac/KacBoundedUniqueness.lean) proves uniqueness in this class.
 
 [LandauLocalRates](FengWangKac/LandauLocalRates.lean) proves Theorem 1.3, Corollary 1.4, Theorem 1.5 and Proposition 1.6 with constants depending only on $H_0,I_0,L_0,L_1,L_2$. The continuum assumptions are Assumption 1.2, the classical equation, smoothness at positive times and bounded $L^1$ and $L^\infty$ norms on every finite time interval. These bounds may depend on the solution. [LandauLocalNorms](FengWangKac/LandauLocalNorms.lean) also derives them from a fourth-order decay estimate on each interval.
@@ -38,7 +40,9 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 [LocalLandauRelaxation](FengWangKac/LocalLandauRelaxation.lean) derives uniform bounds for every natural moment. The proof uses [weighted Fisher coercivity](FengWangKac/WeightedContinuum.lean), a [cutoff entropy estimate](FengWangKac/TruncatedGroundState.lean) and linear moment growth. The fourteenth moment then gives the [Gaussian upper estimate](FengWangKac/MomentQuadraticGaussian.lean). [UpperInputs](FengWangKac/UpperInputs.lean) gives the Gaussian lower bound and both logarithmic derivative estimates. [DirectDissipation](FengWangKac/DirectDissipation.lean) gives stretched exponential relaxation.
 
-For the versions in LandauLocalRates, the particle hypotheses are the weak master equation, the product initial law and uniqueness at this datum. [KacProductExistence](FengWangKac/KacProductExistence.lean) constructs a solution between two Gaussian envelopes. [BoundedEntropyDrop](FengWangKac/BoundedEntropyDrop.lean) proves weighted entropy contraction. [BoundedEntropyProof](FengWangKac/BoundedEntropyProof.lean) proves the low-energy inequality by canceling the dissipation before removing the regularization. Neither rate requires a particle Fisher bound. See the [proof guide](docs/ProofGuide.md) for the remaining one-particle estimates and the alternative route via the weighted H-theorem.
+[LowEnergyEntropy](FengWangKac/LowEnergyEntropy.lean) proves the interval inequality of Lemma 3.4 for the localized law. [KacFisherPropagationInformation](FengWangKac/KacFisherPropagationInformation.lean) gives the normalized Fisher bound. The direct proof in [BoundedEntropyProof](FengWangKac/BoundedEntropyProof.lean) also works without invoking that bound.
+
+[LateEntropy](FengWangKac/LateEntropy.lean) proves the high-energy bound of Lemma 3.3 using only $L_0$ after a waiting time $1/(128\pi L_0)$. The estimate on the first time interval with this same parameter dependence is under development. The two main rates already have the stated five-parameter dependence.
 
 ## Build and verify
 
