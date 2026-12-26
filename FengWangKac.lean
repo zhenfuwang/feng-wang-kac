@@ -204,7 +204,9 @@ import FengWangKac.HigherSum
 import FengWangKac.HigherTime
 import FengWangKac.HigherTrace
 import FengWangKac.HigherTraceCoupling
+import FengWangKac.HigherTraceDifference
 import FengWangKac.HigherTraceMaximum
+import FengWangKac.HigherTraceScore
 import FengWangKac.HigherWeighted
 import FengWangKac.HigherWeights
 import FengWangKac.IMS
@@ -334,6 +336,8 @@ import FengWangKac.LandauSecondKernel
 import FengWangKac.LandauSecondTransfer
 import FengWangKac.LandauSmoothTrace
 import FengWangKac.LandauUpper
+import FengWangKac.LandauUpperTrace
+import FengWangKac.LandauUpperTraceLocal
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
 import FengWangKac.LargeNumbersFlux
