@@ -852,6 +852,8 @@ import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDual
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGoodCost
+import FengWangKac.SharpGoodFlux
+import FengWangKac.SharpIMS
 import FengWangKac.SharpIntegrated
 import FengWangKac.SharpPowerBalance
 import FengWangKac.SharpPowerConvergence
