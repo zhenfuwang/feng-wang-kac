@@ -866,12 +866,16 @@ import FengWangKac.SharpPowerPairLimit
 import FengWangKac.SharpPowerRate
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerWeighted
+import FengWangKac.SharpProjectedCost
 import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
+import FengWangKac.SharpRemoved
 import FengWangKac.SharpRetained
 import FengWangKac.SharpScalarPivot
 import FengWangKac.SharpSelected
+import FengWangKac.SharpSelectedDual
+import FengWangKac.SharpSelectedPairing
 import FengWangKac.SharpSmooth
 import FengWangKac.SharpSmoothBounds
 import FengWangKac.SharpSmoothCalculus
