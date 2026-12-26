@@ -239,6 +239,8 @@ import FengWangKac.ParticleEnvelopeBounds
 import FengWangKac.ParticleEnvelopeRadial
 import FengWangKac.ParticleFisher
 import FengWangKac.ParticleFisherDual
+import FengWangKac.ParticleFisherInputs
+import FengWangKac.ParticleFisherRates
 import FengWangKac.ParticleFisherSpace
 import FengWangKac.ParticleFisherTest
 import FengWangKac.ParticleScoreUnique
