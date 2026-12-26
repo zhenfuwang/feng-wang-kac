@@ -215,7 +215,11 @@ import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
+import FengWangKac.MomentAbsorption
+import FengWangKac.MomentCutoff
+import FengWangKac.MomentDifferential
 import FengWangKac.MomentInterpolation
+import FengWangKac.MomentTrace
 import FengWangKac.MovingLog
 import FengWangKac.MovingLogSmooth
 import FengWangKac.MovingTest
