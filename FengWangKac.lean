@@ -37,6 +37,8 @@ import FengWangKac.FluxRewritePair
 import FengWangKac.FluxRewriteScore
 import FengWangKac.FluxSmall
 import FengWangKac.FluxSplit
+import FengWangKac.FluxTailMoment
+import FengWangKac.FluxTailPair
 import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
