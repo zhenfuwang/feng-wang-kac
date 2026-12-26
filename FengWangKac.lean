@@ -786,6 +786,16 @@ import FengWangKac.ShortHeatMoment
 import FengWangKac.ShortHeatTime
 import FengWangKac.ShortHeatTransfer
 import FengWangKac.ShortHeatZero
+import FengWangKac.ShortPairAggregate
+import FengWangKac.ShortPairBasic
+import FengWangKac.ShortPairBudget
+import FengWangKac.ShortPairDivergence
+import FengWangKac.ShortPairGenerator
+import FengWangKac.ShortPairGradient
+import FengWangKac.ShortPairIntegral
+import FengWangKac.ShortPairLaplace
+import FengWangKac.ShortPairSmooth
+import FengWangKac.ShortPairWeight
 import FengWangKac.ShortTailBranch
 import FengWangKac.ShortTailComparison
 import FengWangKac.ShortTailEntropy
