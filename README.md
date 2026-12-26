@@ -2,11 +2,13 @@
 
 A Lean 4 formalization of work by Xuanrui Feng and Zhenfu Wang. The first paper is
 [*Quantitative Kac's particle approximation for the Landau equation with Coulomb interactions*](https://arxiv.org/abs/2612.05077v1).
-All section and result numbers refer to arXiv v1.
+Section and result numbers for the original paper refer to arXiv v1.
 
 **Original Landau results.** [`original_paper_estimates`](FengWangKac/OriginalPaper.lean) proves Theorems 1.3 and 1.5, Corollary 1.4 and Proposition 1.6 for a given Landau solution in the class below. It also proves existence and uniqueness for the weak particle equation at the product datum. The [proof guide](docs/ProofGuide.md) records the hypotheses, the integrability issue in Proposition 3.5 and the precise scope of the probabilistic results.
 
-## Main estimates
+**Improved finite-time result.** [`inverse_particle_rate`](FengWangKac/SharpInverseParticle.lean) proves $\sup_{0\le t\le T} H_N(t)\le A e^{CT}/N$ for the same solution class, with $A,C$ independent of $N$ and $T$. The [proof](docs/InverseParticle.md) controls the radial component of the flux separately and avoids a logarithmic loss.
+
+## Original estimates
 
 Let $H_N(t)=N^{-1}H(F_N(t)\mid f_t^{\otimes N})$ be the relative entropy per particle. Write $d_{N,k}(t)=\lVert F_{N,k}(t)-f_t^{\otimes k}\rVert_1$ for the distance of the first $k$ particles from the product. For every $N\ge 1$, $1\le k\le N$ and $t\ge 0$, [`OriginalRates`](FengWangKac/OriginalRates.lean) gives
 
@@ -62,7 +64,7 @@ To build only the coercivity proof and its dependencies, use `lake build FengWan
 ## Research sequence
 
 1. **Original Landau–Coulomb paper.** The estimates and the mean-field limit are verified with the scope and corrections described above. The [proof guide](docs/ProofGuide.md) covers Sections 1–6.
-2. **Sharper Landau bounds.** The current task is to establish the finite-time $1/N$ bound for normalized full entropy. Then treat Lacker's optimal local scale for the first $k$ particles, with unnormalized entropy of order $(k/N)^2$ and $L^1$ distance of order $k/N$. Include the sharpness question separately.
+2. **Sharper Landau bounds.** The finite-time $1/N$ bound for normalized full entropy is verified under the original hypotheses. Work continues on Lacker's optimal local scale for the first $k$ particles, with unnormalized entropy of order $(k/N)^2$ and $L^1$ distance of order $k/N$. Include the sharpness question separately.
 3. **Boltzmann.** After the Landau results, turn to *From Kac's particle system to the Boltzmann equation by relative entropy*.
 
 The later manuscripts are research references. Their source files are kept outside this repository.
