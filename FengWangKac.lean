@@ -192,7 +192,9 @@ import FengWangKac.LargeNumbersPivot
 import FengWangKac.LargeNumbersSquare
 import FengWangKac.Limit
 import FengWangKac.Localization
+import FengWangKac.LogFloorBall
 import FengWangKac.LogFloorEquation
+import FengWangKac.LogFloorMaximum
 import FengWangKac.LogFloorQuotient
 import FengWangKac.LogFloorRemainder
 import FengWangKac.LogGenerator
