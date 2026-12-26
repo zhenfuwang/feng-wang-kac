@@ -845,6 +845,7 @@ import FengWangKac.SectionSixTail
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpDual
 import FengWangKac.SharpPowerCurve
+import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothDerivatives
 import FengWangKac.SharpSmoothKernel
