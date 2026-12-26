@@ -74,6 +74,9 @@ import FengWangKac.Kernel
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
 import FengWangKac.LandauDerivative
+import FengWangKac.LandauDerivativeAnisotropic
+import FengWangKac.LandauDerivativeAnisotropicIntegral
+import FengWangKac.LandauDerivativeAnisotropicKernel
 import FengWangKac.LandauDerivativeKernel
 import FengWangKac.LandauDerivativeLimit
 import FengWangKac.LandauEntropy
