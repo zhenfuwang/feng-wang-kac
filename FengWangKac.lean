@@ -408,6 +408,9 @@ import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
 import FengWangKac.KacPairLimitMultiplier
 import FengWangKac.KacPairLimitSquare
+import FengWangKac.KacPathBasic
+import FengWangKac.KacPathConservation
+import FengWangKac.KacPathDiffusion
 import FengWangKac.KacPerturbation
 import FengWangKac.KacPerturbationWeight
 import FengWangKac.KacProbability
