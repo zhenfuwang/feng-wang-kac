@@ -854,6 +854,7 @@ import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGoodCost
 import FengWangKac.SharpIntegrated
 import FengWangKac.SharpPowerBalance
+import FengWangKac.SharpPowerConvergence
 import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpPowerDynamics
 import FengWangKac.SharpPowerEntropy
@@ -866,11 +867,13 @@ import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerMultiplier
 import FengWangKac.SharpPowerPair
 import FengWangKac.SharpPowerPairLimit
+import FengWangKac.SharpPowerPath
 import FengWangKac.SharpPowerPrimitive
 import FengWangKac.SharpPowerProduction
 import FengWangKac.SharpPowerRate
 import FengWangKac.SharpPowerScalar
 import FengWangKac.SharpPowerTilt
+import FengWangKac.SharpPowerTime
 import FengWangKac.SharpPowerWeighted
 import FengWangKac.SharpProjectedCost
 import FengWangKac.SharpRadialFixed
