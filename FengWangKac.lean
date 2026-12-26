@@ -927,6 +927,11 @@ import FengWangKac.SharpSmoothRatio
 import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothRenyi
 import FengWangKac.SharpSmoothShift
+import FengWangKac.SharpSmoothTransport
+import FengWangKac.SharpSmoothTransportInput
+import FengWangKac.SharpSmoothTransportLine
+import FengWangKac.SharpSmoothTransportOrder
+import FengWangKac.SharpSmoothTransportPower
 import FengWangKac.SharpStatic
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
