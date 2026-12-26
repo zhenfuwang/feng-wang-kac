@@ -19,6 +19,7 @@ import FengWangKac.DeviationMacroscopic
 import FengWangKac.Dissipation
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
+import FengWangKac.EntropyBalance
 import FengWangKac.EntropyCeiling
 import FengWangKac.Equilibrium
 import FengWangKac.Exchangeable
@@ -31,6 +32,8 @@ import FengWangKac.FluxEnvelope
 import FengWangKac.FluxLarge
 import FengWangKac.FluxMean
 import FengWangKac.FluxRadial
+import FengWangKac.FluxRewritePair
+import FengWangKac.FluxRewriteScore
 import FengWangKac.FluxSmall
 import FengWangKac.FluxSplit
 import FengWangKac.FluxTruncation
@@ -42,6 +45,7 @@ import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersSquare
 import FengWangKac.Limit
 import FengWangKac.Localization
+import FengWangKac.LogGenerator
 import FengWangKac.Macroscopic
 import FengWangKac.MacroscopicCoercivity
 import FengWangKac.MacroscopicCovariance
