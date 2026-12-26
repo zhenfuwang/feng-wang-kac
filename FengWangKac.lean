@@ -94,11 +94,13 @@ import FengWangKac.FiniteMoment
 import FengWangKac.FiniteMomentComparison
 import FengWangKac.FiniteMomentRadial
 import FengWangKac.FiniteTime
+import FengWangKac.FisherAntitone
 import FengWangKac.FisherCeiling
 import FengWangKac.FisherCeilingBall
 import FengWangKac.FisherCeilingLocal
 import FengWangKac.FisherCoefficient
 import FengWangKac.FisherCoordinates
+import FengWangKac.FisherCoordinatesLimit
 import FengWangKac.FisherCylinder
 import FengWangKac.FisherGradient
 import FengWangKac.FisherHardy
@@ -106,10 +108,12 @@ import FengWangKac.FisherHardyField
 import FengWangKac.FisherHardyRegularized
 import FengWangKac.FisherLandauRates
 import FengWangKac.FisherLocalGradient
+import FengWangKac.FisherMonotonicity
 import FengWangKac.FisherPair
 import FengWangKac.FisherPairBasic
 import FengWangKac.FisherPairCutoff
 import FengWangKac.FisherPairIntegrability
+import FengWangKac.FisherSign
 import FengWangKac.FisherVariation
 import FengWangKac.FisherVariationContinuity
 import FengWangKac.FisherVariationSlope
