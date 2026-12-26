@@ -95,6 +95,7 @@ import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
 import FengWangKac.HigherCommutator
 import FengWangKac.HigherContraction
+import FengWangKac.HigherConversion
 import FengWangKac.HigherCoupling
 import FengWangKac.HigherCutoff
 import FengWangKac.HigherCutoffBasic
@@ -102,12 +103,15 @@ import FengWangKac.HigherCutoffPowers
 import FengWangKac.HigherCutoffProfile
 import FengWangKac.HigherEntries
 import FengWangKac.HigherGaussian
+import FengWangKac.HigherGradient
 import FengWangKac.HigherLeibniz
 import FengWangKac.HigherLocalized
+import FengWangKac.HigherLocalizedScore
 import FengWangKac.HigherMaximum
 import FengWangKac.HigherNorm
 import FengWangKac.HigherQuotient
 import FengWangKac.HigherScore
+import FengWangKac.HigherScoreBasis
 import FengWangKac.HigherSecond
 import FengWangKac.HigherSum
 import FengWangKac.HigherTime
