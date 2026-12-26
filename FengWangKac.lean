@@ -161,6 +161,9 @@ import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.InitialParticleFisher
 import FengWangKac.KacAngularBasic
+import FengWangKac.KacAngularDivergence
+import FengWangKac.KacAngularFluxBasic
+import FengWangKac.KacAngularGenerator
 import FengWangKac.KacAngularTranslate
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
