@@ -1,4 +1,4 @@
-import FengWangKac.Reduction
+import FengWangKac.RenyiFlow
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -23,36 +23,28 @@ theorem uniformRate_tendsto_zero (K : ℝ) {d : ℝ} (hd : 0 < d) :
 
 namespace LocalizedFlow
 
-variable {N : ℕ} {L A a C c : ℝ}
+variable {N : ℕ} {L l U C c : ℝ}
 
-theorem fullEntropy_nonneg (s : LocalizedFlow N) (h : s.Estimates L A a C c)
-    {t : ℝ} (ht : 0 ≤ t) : 0 ≤ s.fullEntropy t := by
-  have hm (r : ℝ) (hr : 0 ≤ r) : (∫ V, s.reference r V) = 1 :=
-    tensorDensity_mass_one (h.mass r hr)
-  exact normalizedEntropy_nonneg (h.kac.nonneg t ht)
-    (ae_of_all _ (tensorDensity_pos (h.positive t ht)))
-    (h.kac.integrable ht)
-    (Integrable.of_integral_ne_zero ((hm t ht).trans_ne one_ne_zero))
-    (h.full_int t ht) (h.kac.mass t ht) (hm t ht)
+theorem fullEntropy_nonneg (s : LocalizedFlow N) (h : s.Estimates L l U C c)
+    (hN : 0 < N) (hl : 0 < l) (hU : 0 < U) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ s.fullEntropy t :=
+  (h.entropyPair hN hl hU t ht).entropy_nonneg
 
 /-- Conditional entropic chaos, quantified uniformly over all nonnegative times. -/
 theorem uniformEntropyLimit (u : ∀ n, LocalizedFlow n)
-    {B b : ℝ} (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0 : ℝ) 2)
-    (hC : 0 ≤ C) (hc : 0 < c) (hB : 0 < B) (hb : 0 < b)
-    (h : ∀ᶠ n in atTop, (u n).Estimates L A a C c)
-    (hcomp : ∀ᶠ n in atTop, ∀ r t, 0 ≤ r → r ≤ t → (u n).fullEntropy t ≤
-      B * (u n).fullEntropy r + B * exp (-b * r ^ (2 / 5 : ℝ))) :
+    {D d : ℝ} (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
+    (hC : 0 ≤ C) (hc : 0 < c) (hD : 0 ≤ D) (hd : 0 < d)
+    (h : ∀ᶠ n in atTop, (u n).Estimates L l U C c)
+    (hrelax : ∀ᶠ n in atTop,
+      EquilibriumRelaxation D d (fun t => velocityEntropy ((u n).f t) maxwellian)) :
     TendstoUniformlyOn (fun n => (u n).fullEntropy) (fun _ => 0) atTop (Ici 0) := by
-  have hK := finiteTimeConstant_pos (by linarith : 0 ≤ A) ha.1 C c
-  obtain ⟨K, _, d, hd, hbound⟩ := uniformTimeEntropyBound hK hB hb
+  obtain ⟨K, _, b, hb, hbound⟩ := uniformTimePointwise hL hl hU hC hc hD hd
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
-  filter_upwards [eventually_ge_atTop 2, h, hcomp,
-    (uniformRate_tendsto_zero K hd).eventually_lt_const hε] with n hn hs hcompare hsmall
+  filter_upwards [eventually_gt_atTop 0, h, hrelax,
+    (uniformRate_tendsto_zero K hb).eventually_lt_const hε] with n hn hs hr hsmall
   intro t ht
-  rw [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg ((u n).fullEntropy_nonneg hs ht)]
-  exact lt_of_le_of_lt (hbound (N := n) (by omega) (u n).fullEntropy
-    ((u n).finiteTime hn hL hA ha hC hc hs) hcompare t ht) hsmall
+  rw [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg ((u n).fullEntropy_nonneg hs hn hl hU ht)]
+  exact lt_of_le_of_lt (hbound hn (u n) hs hr t ht) hsmall
 
 end LocalizedFlow
 end FengWangKac

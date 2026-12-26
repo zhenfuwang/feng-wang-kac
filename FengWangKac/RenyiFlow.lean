@@ -1,12 +1,12 @@
 import FengWangKac.Reduction
-import FengWangKac.RenyiEquilibrium
 
 /-!
 # Uniform entropy for a localized flow under relaxation hypotheses
 
 This applies Lemmas 6.1 and 6.2 to the conditional reduction of Theorem 1.5.
-The additional hypotheses are Gaussian bounds, Maxwellian contraction and
-the one-particle entropy dissipation estimate.
+The only extra hypothesis beyond the finite-time reduction is the one-particle
+entropy dissipation estimate. At particle count one the initial-time comparison
+suffices without a positive logarithmic cutoff.
 -/
 
 noncomputable section
@@ -14,28 +14,44 @@ open Real MeasureTheory Set
 
 namespace FengWangKac.LocalizedFlow
 
-/-- Uniform-in-time bound with the comparison hypothesis discharged. The
-constants in the Gaussian bounds and the relaxation estimate are uniform in
-the particle count. -/
-theorem uniformTime_of_relaxation {L A a C c l U D d : ℝ}
-    (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0 : ℝ) 2)
-    (hC : 0 ≤ C) (hc : 0 < c) (hl : 0 < l) (hU : 0 < U) (hD : 0 ≤ D) (hd : 0 < d) :
-    ∃ K > (0 : ℝ), ∃ b > (0 : ℝ), ∀ {n : ℕ}, 2 ≤ n → ∀ u : LocalizedFlow n,
-      u.Estimates L A a C c →
-      (∀ t, 0 ≤ t → ∀ᵐ v ∂volume, l * exp (-U * ‖v‖ ^ 2) ≤ u.f t v) →
-      (∀ t, 0 ≤ t → ∀ᵐ v ∂volume, u.f t v ≤ U * exp (-l * ‖v‖ ^ 2)) →
-      (∀ s t, 0 ≤ s → s ≤ t → MaxwellianEntropyContraction (u.F s) (u.F t)) →
+variable {L l U C c D d : ℝ}
+
+/-- Constants are independent of the particle count and the observation time. -/
+theorem uniformTimePointwise (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
+    (hC : 0 ≤ C) (hc : 0 < c) (hD : 0 ≤ D) (hd : 0 < d) :
+    ∃ K > (0 : ℝ), ∃ b > (0 : ℝ), ∀ {n : ℕ}, 0 < n → ∀ u : LocalizedFlow n,
+      u.Estimates L l U C c →
+      EquilibriumRelaxation D d (fun t => velocityEntropy (u.f t) maxwellian) →
+      ∀ t, 0 ≤ t → u.fullEntropy t ≤ K * exp (-b * (log n) ^ (1 / 5 : ℝ)) := by
+  obtain ⟨B, hB, β, hβ, hcomp⟩ := maxwellian_entropy_comparison hl hU hD hd
+  obtain ⟨K, hK, b, hb, hbound⟩ := uniformTimeEntropyBound (rateConstant_pos hL l hU C c) hB hβ
+  refine ⟨max K B, hK.trans_le (le_max_left _ _), b, hb, ?_⟩
+  intro n hn u h hrelax t ht
+  have hcompare := hcomp hn u.F u.f h.profile (h.entropyPair hn hl hU) h.contract hrelax
+  by_cases hn' : 2 ≤ n
+  · exact (hbound (N := n) hn u.fullEntropy (u.finiteTime hn' hL hl hU hC hc h)
+      hcompare t ht).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (exp_pos _).le)
+  have hinit : normalizedEntropy (u.F 0) (tensorDensity (u.f 0)) = 0 := by
+    rw [h.product_initial, reference, normalizedEntropy_self]
+  have hzero := hcompare 0 t le_rfl ht
+  rw [hinit, mul_zero, zero_add, Real.zero_rpow (by norm_num : (2 / 5 : ℝ) ≠ 0),
+    mul_zero, exp_zero, mul_one] at hzero
+  rw [show (n : ℝ) = 1 by exact_mod_cast (show n = 1 by omega), log_one,
+    Real.zero_rpow (by norm_num : (1 / 5 : ℝ) ≠ 0), mul_zero, exp_zero, mul_one]
+  exact hzero.trans (le_max_right _ _)
+
+/-- The supremum in Theorem 1.5. -/
+theorem uniformTime (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
+    (hC : 0 ≤ C) (hc : 0 < c) (hD : 0 ≤ D) (hd : 0 < d) :
+    ∃ K > (0 : ℝ), ∃ b > (0 : ℝ), ∀ {n : ℕ}, 0 < n → ∀ u : LocalizedFlow n,
+      u.Estimates L l U C c →
       EquilibriumRelaxation D d (fun t => velocityEntropy (u.f t) maxwellian) →
       sSup (u.fullEntropy '' Ici 0) ≤ K * exp (-b * (log n) ^ (1 / 5 : ℝ)) := by
-  obtain ⟨B, hB, β, hβ, hcomp⟩ := maxwellian_entropy_comparison hl hU hD hd
-  obtain ⟨K, hK, b, hb, hbound⟩ := uniformTime hL hA ha hC hc hB hβ
+  obtain ⟨K, hK, b, hb, hbound⟩ := uniformTimePointwise hL hl hU hC hc hD hd
   refine ⟨K, hK, b, hb, ?_⟩
-  intro n hn u h hlow hup hcontract hrelax
-  have hf (t : ℝ) (ht : 0 ≤ t) : GaussianProfile l U (u.f t) :=
-    ⟨⟨h.positive t ht, h.mass t ht⟩, hlow t ht, hup t ht⟩
-  have hF (t : ℝ) (ht : 0 ≤ t) : EntropyPair (u.F t) (tensorDensity (u.f t)) :=
-    ⟨h.kac.nonneg t ht, ae_of_all _ (tensorDensity_pos (h.positive t ht)),
-      h.kac.mass t ht, tensorDensity_mass_one (h.mass t ht), h.full_int t ht⟩
-  exact hbound hn u h (hcomp (by omega : 0 < n) u.F u.f hf hF hcontract hrelax)
+  intro n hn u h hrelax
+  apply csSup_le ((nonempty_Ici (a := (0 : ℝ))).image _)
+  rintro x ⟨t, ht, rfl⟩
+  exact hbound hn u h hrelax t ht
 
 end FengWangKac.LocalizedFlow

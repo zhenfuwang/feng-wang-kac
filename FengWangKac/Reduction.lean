@@ -2,7 +2,7 @@ import FengWangKac.Conservation
 import FengWangKac.BranchEntropy
 import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
-import FengWangKac.UniformTime
+import FengWangKac.RenyiEquilibrium
 import FengWangKac.Dissipation
 
 /-!
@@ -39,42 +39,78 @@ def fullEntropy (t : ℝ) := normalizedEntropy (s.F t) (s.reference t)
 def lowEntropy (L : ℝ) (t : ℝ) := normalizedEntropy (s.low L t) (s.reference t)
 def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 
-/-- The hypotheses used by the reduction. The two exponential constants of
-the high-energy bound can be weakened so that A ≥ 2 and a ≤ 2. -/
-structure Estimates (L A a C c : ℝ) : Prop where
+/-- Analytic inputs to the finite-time estimate. The initial upper bound
+uses the paper's constant L. The time-uniform Gaussian constants are l and U.
+Both contraction hypotheses concern the fixed tensor Maxwellian. -/
+structure Estimates (L l U C c : ℝ) : Prop where
   product_initial : s.F 0 = s.reference 0
-  positive : ∀ t, 0 ≤ t → ∀ v, 0 < s.f t v
-  mass : ∀ t, 0 ≤ t → (∫ v, s.f t v) = 1
+  profile : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t)
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
   kac : IsWeakKacSolution s.F
-  full_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.F t) (s.reference t))
-  high_bound : ∀ t, 0 ≤ t →
-    (1 - s.retained L) * normalizedEntropy (s.high L t) (s.reference t) ≤ A * exp (-a * N)
+  contract : ∀ r t, 0 ≤ r → r ≤ t → MaxwellianEntropyContraction (s.F r) (s.F t)
+  high_contract : ∀ t, 0 ≤ t → MaxwellianEntropyContraction (s.high L 0) (s.high L t)
   time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect r) volume 0 t
   evolution : ∀ t, 0 ≤ t →
     s.lowEntropy L t ≤ s.lowEntropy L 0 + ∫ r in (0 : ℝ)..t, -s.loss L r + s.defect r
   defect_bound : ∀ R, 0 < R → ∀ t, 0 ≤ t →
     s.defect t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
 
-variable {L A a C c : ℝ}
+variable {L l U C c : ℝ}
 
-theorem Estimates.energy_law {s : LocalizedFlow N} (h : s.Estimates L A a C c)
+theorem Estimates.energy_law {s : LocalizedFlow N} (h : s.Estimates L l U C c)
     (t : ℝ) (ht : 0 ≤ t) : PreservesEnergyLaw (s.reference 0) (s.F t) := by
   rw [← h.product_initial]
   exact h.kac.preservesEnergyLaw ht
 
-theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0 : ℝ) 2)
-    (hC : 0 ≤ C) (hc : 0 < c) (h : s.Estimates L A a C c) (T : ℝ) (hT : 0 ≤ T) :
-    s.fullEntropy T ≤ finiteTimeConstant A a C c / N *
-      exp (finiteTimeConstant A a C c * T * √(log N)) := by
+/-- Start from the Gaussian product at zero, propagate finite entropy
+against the stationary Maxwellian, then change reference at time t. -/
+theorem Estimates.entropyPair {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+    (hN : 0 < N) (hl : 0 < l) (hU : 0 < U) (t : ℝ) (ht : 0 ≤ t) :
+    EntropyPair (s.F t) (s.reference t) := by
+  obtain ⟨l', hl', U', hU', hM, hcommon⟩ := common_maxwellian_bounds hl hU
+  have h₀ : EntropyPair (s.F 0) (tensorDensity maxwellian) := by
+    rw [h.product_initial]
+    exact gaussian_entropy_pair N hN hl' hU' (hcommon _ (h.profile 0 le_rfl)) hM
+  have hF : EntropyPair (s.F t) (tensorDensity maxwellian) :=
+    ⟨h.kac.nonneg t ht, h₀.pos, h.kac.mass t ht, h₀.reference_mass,
+      (h.contract 0 t le_rfl ht h₀.integrable).1⟩
+  have hf := hcommon _ (h.profile t ht)
+  exact (entropy_change_of_reference hN (renyiIncrement_pos hl' hU') hM.toPositiveDensity
+    hf.toPositiveDensity (renyiIntegrable hl' hU' hM hf) hF).1
+
+theorem Estimates.high_bound {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+    (hN : 0 < N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U) (t : ℝ) (ht : 0 ≤ t) :
+    (1 - s.retained L) * normalizedEntropy (s.high L t) (s.reference t) ≤
+      highEnergyConstant L l U * exp (-2 * (N : ℝ)) := by
+  have h₀ := h.profile 0 le_rfl
+  have hf := h.profile t ht
+  have hc := h.high_contract t ht
+  rw [high, h.product_initial] at hc
+  exact FengWangKac.high_bound hN hL hl hU.le h₀.pos h₀.mass h.gaussian hf.pos hf.mass
+    hf.lower (h.kac.nonneg t ht) (h.energy_law t ht) (smoothCutoff_measurable L)
+    (smoothCutoff_range L) (smoothCutoff_one L) rfl hc
+
+def rateConstant (L l U C c : ℝ) := finiteTimeConstant (highEnergyConstant L l U) 2 C c
+
+theorem rateConstant_pos (hL : 0 < L) (l : ℝ) (hU : 0 < U) (C c : ℝ) :
+    0 < rateConstant L l U C c :=
+  finiteTimeConstant_pos (zero_le_two.trans (two_le_highEnergyConstant hL l hU.le)) zero_lt_two C c
+
+theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
+    (hC : 0 ≤ C) (hc : 0 < c) (h : s.Estimates L l U C c) (T : ℝ) (hT : 0 ≤ T) :
+    s.fullEntropy T ≤ rateConstant L l U C c / N *
+      exp (rateConstant L l U C c * T * √(log N)) := by
+  have hN' : 0 < N := by omega
+  have hA := two_le_highEnergyConstant hL l hU.le
+  have hpair := h.entropyPair hN' hl hU
   have hm (t : ℝ) (ht : 0 ≤ t) : (∫ V, s.reference t V) = 1 :=
-    tensorDensity_mass_one (h.mass t ht)
+    tensorDensity_mass_one ((h.profile t ht).mass)
   have href (t : ℝ) (ht : 0 ≤ t) : ∀ᵐ V ∂volume, 0 < s.reference t V :=
-    ae_of_all _ (tensorDensity_pos (h.positive t ht))
+    ae_of_all _ (tensorDensity_pos ((h.profile t ht).pos))
   have hp : 0 < s.retained L := cutoffMass_pos_of_gaussian (by omega : 0 < N) hL
-    (fun v => (h.positive 0 le_rfl v).le) (h.mass 0 le_rfl) h.gaussian
+    (fun v => ((h.profile 0 le_rfl).pos v).le) ((h.profile 0 le_rfl).mass) h.gaussian
   have hq : 0 < 1 - s.retained L :=
-    discardedMass_pos (by omega : 0 < N) (tensorDensity_pos (h.positive 0 le_rfl))
+    discardedMass_pos (by omega : 0 < N) (tensorDensity_pos ((h.profile 0 le_rfl).pos))
       (hm 0 le_rfl) L
   have hmass (t : ℝ) (ht : 0 ≤ t) :
       (∫ V, energyCutoff (smoothCutoff L) V * s.F t V) = s.retained L :=
@@ -89,14 +125,14 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
     (h.energy_law t ht).integrable
       (Integrable.of_integral_ne_zero ((hm 0 le_rfl).trans_ne one_ne_zero))
   have ilo (t : ℝ) (ht : 0 ≤ t) : Integrable (entropyDensity (s.low L t) (s.reference t)) :=
-    integrable_entropyDensity_localized hp hχm hχ (iF t ht) (href t ht) (h.full_int t ht)
+    integrable_entropyDensity_localized hp hχm hχ (iF t ht) (href t ht) ((hpair t ht).integrable)
   have ihi : Integrable (entropyDensity (s.high L T) (s.reference T)) := by
     refine integrable_entropyDensity_localized hq (measurable_const.sub hχm) ?_
-      (iF T hT) (href T hT) (h.full_int T hT)
+      (iF T hT) (href T hT) ((hpair T hT).integrable)
     filter_upwards [hχ] with V hV
     exact ⟨sub_nonneg.mpr hV.2, sub_le_self _ hV.1⟩
   apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy L)
-    (D := s.loss L) (V := s.defect) hN hT (by linarith : 0 ≤ A) ha.1 hC hc
+    (D := s.loss L) (V := s.defect) hN hT (zero_le_two.trans hA) zero_lt_two hC hc
   · intro t ht
     have m : (∫ V, s.low L t V) = 1 := integral_localizedDensity hp (hmass t ht.1)
     refine normalizedEntropy_nonneg ?_ (href t ht.1)
@@ -108,33 +144,15 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
   · unfold lowEntropy low
     rw [h.product_initial]
     apply (normalizedEntropy_localized_of_gaussian (N := N) (by omega) hL
-      (h.positive 0 le_rfl) (h.mass 0 le_rfl) h.gaussian
+      ((h.profile 0 le_rfl).pos) ((h.profile 0 le_rfl).mass) h.gaussian
       (smoothCutoff_measurable L) (smoothCutoff_range L) (smoothCutoff_one L)).trans
-    exact mul_le_mul (div_le_div_of_nonneg_right hA (by positivity))
-      (exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg ha.2) (by positivity)))
-      (exp_pos _).le (div_nonneg (by linarith) (by positivity))
+    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hA (by positivity)) (exp_pos _).le
   · exact normalizedEntropy_branch_transfer hp hq (by ring)
       hχ (h.kac.nonneg T hT) (href T hT) (hmass T hT) (hm T hT)
-      (h.full_int T hT) (ilo T hT) ihi (h.high_bound T hT)
+      ((hpair T hT).integrable) (ilo T hT) ihi (h.high_bound hN' hL hl hU T hT)
   · exact h.time_int T hT
   · exact fun t ht => h.evolution t ht.1
   · exact fun R hR t ht => h.defect_bound R hR t ht.1
-
-/-- Constants for the uniform bound are chosen before the particle count,
-the density curves and the observation time. Comparison is Lemma 6.2. -/
-theorem uniformTime {B b : ℝ} (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0 : ℝ) 2)
-    (hC : 0 ≤ C) (hc : 0 < c) (hB : 0 < B) (hb : 0 < b) :
-    ∃ K > (0 : ℝ), ∃ d > (0 : ℝ), ∀ {n : ℕ}, 2 ≤ n → ∀ u : LocalizedFlow n,
-      u.Estimates L A a C c →
-      (∀ r t, 0 ≤ r → r ≤ t → u.fullEntropy t ≤
-        B * u.fullEntropy r + B * exp (-b * r ^ (2 / 5 : ℝ))) →
-      sSup (u.fullEntropy '' Ici 0) ≤ K * exp (-d * (log n) ^ (1 / 5 : ℝ)) := by
-  have hK := finiteTimeConstant_pos (by linarith : 0 ≤ A) ha.1 C c
-  obtain ⟨K, hK', d, hd, h⟩ := uniformTimeEntropySup hK hB hb
-  refine ⟨K, hK', d, hd, ?_⟩
-  intro n hn u hu hcomp
-  exact (h (N := n) (by omega) u.fullEntropy
-    (u.finiteTime hn hL hA ha hC hc hu) hcomp).1
 
 end LocalizedFlow
 end FengWangKac
