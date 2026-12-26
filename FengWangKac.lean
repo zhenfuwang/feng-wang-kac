@@ -215,6 +215,7 @@ import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
+import FengWangKac.MomentInterpolation
 import FengWangKac.MovingLog
 import FengWangKac.MovingLogSmooth
 import FengWangKac.MovingTest
