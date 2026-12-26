@@ -863,8 +863,12 @@ import FengWangKac.SharpFirstComparison
 import FengWangKac.SharpFirstEntropy
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFluxScales
+import FengWangKac.SharpGeometryAnnulus
+import FengWangKac.SharpGeometryFixed
+import FengWangKac.SharpGeometryInverse
 import FengWangKac.SharpGeometryObservation
 import FengWangKac.SharpGeometryRayleigh
+import FengWangKac.SharpGeometrySingle
 import FengWangKac.SharpGeometrySlab
 import FengWangKac.SharpGhostDominated
 import FengWangKac.SharpGhostMoment
