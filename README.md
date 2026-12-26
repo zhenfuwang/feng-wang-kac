@@ -22,7 +22,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[MarginalRates](FengWangKac/MarginalRates.lean) gives the finite-time and uniform marginal rates for every $1\le k\le N$. The finite-time entropy estimate includes $N=1$. These are conditional results. [Reduction](FengWangKac/Reduction.lean) lists the hypotheses for Theorem 1.3. [RenyiFlow](FengWangKac/RenyiFlow.lean) adds the one-particle relaxation input for Theorem 1.5. The [proof guide](docs/ProofGuide.md) explains which assumptions remain open.
+[ClassicalEstimates](FengWangKac/ClassicalEstimates.lean) proves `LocalizedFlow.finite_rates` for the full entropy and all marginals, including $N=1$. [ClassicalUniform](FengWangKac/ClassicalUniform.lean) proves `LocalizedFlow.uniform_rates` with common constants for the two suprema in Theorem 1.5. Both results are conditional. The [proof guide](docs/ProofGuide.md) identifies the remaining one-particle and many-particle inputs.
 
 ## Build and verify
 
