@@ -849,7 +849,10 @@ import FengWangKac.SharpCrowdedMoment
 import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpDual
 import FengWangKac.SharpPowerCurve
+import FengWangKac.SharpPowerDynamics
 import FengWangKac.SharpPowerFixed
+import FengWangKac.SharpPowerLimit
+import FengWangKac.SharpPowerLoss
 import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerWeighted
