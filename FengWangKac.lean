@@ -136,6 +136,8 @@ import FengWangKac.LandauDerivativeSpectral
 import FengWangKac.LandauEntropy
 import FengWangKac.LandauEntropyFlux
 import FengWangKac.LandauEntropyPair
+import FengWangKac.LandauFluxEquivalence
+import FengWangKac.LandauFluxEquivalenceFrame
 import FengWangKac.LandauMass
 import FengWangKac.LandauMassFlux
 import FengWangKac.LandauSecond

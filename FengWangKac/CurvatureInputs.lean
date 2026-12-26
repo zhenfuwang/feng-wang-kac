@@ -1,5 +1,6 @@
 import FengWangKac.CompactMass
-import FengWangKac.HessianFluxRegularity
+import FengWangKac.LandauFluxEquivalence
+import FengWangKac.CurvatureDerivative
 import FengWangKac.HessianFloor
 import FengWangKac.BernsteinPropagation
 import FengWangKac.ClassicalEstimates
@@ -35,7 +36,6 @@ structure CurvatureInputs (a : InitialBounds) (b : CurvatureBounds)
   smooth : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ)
   upper : ∀ t, 0 ≤ t → ∀ᵐ v ∂volume, u t v ≤ b.A * exp (-b.α * ‖v‖ ^ 2)
   hessian : ∀ t, 0 < t → ∀ v, ‖logHessian (u t) v‖ ≤ b.H * bracket v ^ 2
-  divergence : ∀ t, 0 < t → LandauFluxEquationAt u t
 
 namespace CurvatureInputs
 
@@ -76,6 +76,23 @@ theorem gradient_continuous (h : CurvatureInputs a b u) :
   continuousOn_logGradient_of_hessian h.pos h.classical.choose_spec.continuous h.log_diff
     (fun t ht => (h.all_times t ht).diff) (fun t ht => (h.all_times t ht).bound)
 
+theorem flux_weight (h : CurvatureInputs a b u) (t : ℝ) (ht : 0 < t) :
+    FluxWeight (u t) (b.A * exp (b.α / 3) / (b.α / 3)) (2 * (b.α / 3)) := by
+  refine FluxWeight.of_gaussian (h.continuous t ht.le).aestronglyMeasurable b.A_pos.le
+    (div_pos b.α_pos (by norm_num)) ?_
+  filter_upwards [h.upper t ht.le] with v hv
+  rwa [Real.norm_of_nonneg (h.pos t ht.le v).le, show 3 * (b.α / 3) = b.α by ring]
+
+/-- The divergence form follows from the classical equation. The
+Coulomb trace calculation includes the singular term at coincidence. -/
+theorem divergence (h : CurvatureInputs a b u) (t : ℝ) (ht : 0 < t) :
+    LandauFluxEquationAt u t := by
+  have hs := h.classical.choose_spec
+  have hd := (hs.space t ht).differentiable (by simp)
+  have hp := h.pos t ht.le
+  obtain ⟨_,_,hw,_,hB,hb⟩ := (h.curvature t ht).gaussian_derivative (h.flux_weight t ht) hd hp
+  exact hs.flux_equation_at ht hp (h.curvature t ht) hw hB hb
+
 /-- This proof uses the difference of scores in the flux, before
 applying any bound on the score itself. -/
 theorem mass (h : CurvatureInputs a b u) : ∀ t, 0 ≤ t → (∫ v, u t v) = 1 := by
@@ -83,10 +100,7 @@ theorem mass (h : CurvatureInputs a b u) : ∀ t, 0 ≤ t → (∫ v, u t v) = 1
   let r := 2 * (b.α / 3)
   have ha : 0 < b.α / 3 := div_pos b.α_pos (by norm_num)
   have hr : 0 < r := mul_pos zero_lt_two ha
-  have hw (t : ℝ) (ht : 0 < t) : FluxWeight (u t) K r := by
-    refine FluxWeight.of_gaussian (h.continuous t ht.le).aestronglyMeasurable b.A_pos.le ha ?_
-    filter_upwards [h.upper t ht.le] with v hv
-    rwa [Real.norm_of_nonneg (h.pos t ht.le v).le, show 3 * (b.α / 3) = b.α by ring]
+  have hw (t : ℝ) (ht : 0 < t) : FluxWeight (u t) K r := h.flux_weight t ht
   have hx (t : ℝ) (ht : 0 < t) := (h.curvature t ht).mass_contDiff (hw t ht) (h.pos t ht.le)
     (h.classical.choose_spec.space t ht)
   apply mass_of_integrable_flux h.classical.choose_spec h.smooth b.A_pos b.α_pos h.upper
