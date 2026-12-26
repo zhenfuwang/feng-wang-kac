@@ -860,6 +860,9 @@ import FengWangKac.SharpPowerLimit
 import FengWangKac.SharpPowerLog
 import FengWangKac.SharpPowerLoss
 import FengWangKac.SharpPowerMoving
+import FengWangKac.SharpPowerMultiplier
+import FengWangKac.SharpPowerPair
+import FengWangKac.SharpPowerPairLimit
 import FengWangKac.SharpPowerRate
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerWeighted
