@@ -163,6 +163,9 @@ import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
 import FengWangKac.KacDiagonalFatou
+import FengWangKac.KacDiagonalTime
+import FengWangKac.KacDiagonalTimeInterval
+import FengWangKac.KacDiagonalTimeSpatial
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
