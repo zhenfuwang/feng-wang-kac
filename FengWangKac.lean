@@ -25,6 +25,9 @@ import FengWangKac.EntropyBalance
 import FengWangKac.EntropyCeiling
 import FengWangKac.EntropyEvolution
 import FengWangKac.Equilibrium
+import FengWangKac.Exceptional
+import FengWangKac.ExceptionalPair
+import FengWangKac.ExceptionalScore
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
 import FengWangKac.FiniteTime
