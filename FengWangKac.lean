@@ -226,8 +226,10 @@ import FengWangKac.MomentCutoff
 import FengWangKac.MomentDifferential
 import FengWangKac.MomentEvolution
 import FengWangKac.MomentGradient
+import FengWangKac.MomentInputs
 import FengWangKac.MomentInterpolation
 import FengWangKac.MomentProfile
+import FengWangKac.MomentRates
 import FengWangKac.MomentTrace
 import FengWangKac.MovingLog
 import FengWangKac.MovingLogSmooth

@@ -22,7 +22,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[UpperRates](FengWangKac/UpperRates.lean) derives both entropy rates and all marginal bounds, including $N=1$. [UpperInputs](FengWangKac/UpperInputs.lean) proves the Gaussian lower bound and both logarithmic estimates from an upper envelope, the initial data, the classical equation, positive-time smoothness and continuity of the logarithmic Hessian at the initial boundary. [DirectDissipation](FengWangKac/DirectDissipation.lean) derives one-particle relaxation under the finite-time hypotheses. The [proof guide](docs/ProofGuide.md) records the remaining inputs on the one-particle and particle evolutions.
+[MomentRates](FengWangKac/MomentRates.lean) derives both entropy rates and all marginal bounds, including $N=1$, under explicit analytic assumptions. [MomentInputs](FengWangKac/MomentInputs.lean) starts from a uniform density bound and a uniform moment of order 44. It derives mass conservation, polynomial decay and a Gaussian upper envelope for smooth classical solutions with continuous initial logarithmic Hessian. [UpperInputs](FengWangKac/UpperInputs.lean) proves the Gaussian lower bound and both logarithmic estimates from an upper envelope, the initial data, the classical equation, positive-time smoothness and continuity of the logarithmic Hessian at the initial boundary. [DirectDissipation](FengWangKac/DirectDissipation.lean) derives one-particle relaxation under the finite-time hypotheses. The [proof guide](docs/ProofGuide.md) records the remaining inputs on the one-particle and particle evolutions.
 
 ## Build and verify
 

@@ -1,5 +1,5 @@
 import FengWangKac.ParticleFisher
-import FengWangKac.ParticleEntropyLimit
+import FengWangKac.ParticleDissipationLimit
 import FengWangKac.KacBranchInputs
 
 /-!
@@ -7,7 +7,7 @@ import FengWangKac.KacBranchInputs
 
 A Riesz representative at each regular time supplies the score used in
 the entropy argument. The production assumption only tests smooth compact
-energy weights. It includes integrability of the collision dissipation
+energy weights. It includes local integrability of the dissipation
 since the Coulomb kernel is singular even on bounded energy sets.
 
 Weak well-posedness for all probability densities is stronger than
@@ -47,8 +47,7 @@ structure ParticleFisherInputs (f : ℝ → Velocity → ℝ)
   production : ∀ A : ℝ → Configuration N → Configuration N,
     (∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)), HasWeakScore (F t) (A t) ∧
       ∀ i, Integrable (fun V => ‖A t V i‖ ^ 2 * F t V)) →
-    (∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)), Integrable (dissipationDensity (F t) (A t))) ∧
-      CompactKacEntropyProduction F A
+    CompactKacDissipationFinite F A ∧ CompactKacEntropyProduction F A
 
 /-- Select a square-integrable weak score and pass from compact to arbitrary
 smooth energy multipliers taking values in the unit interval. -/
@@ -56,7 +55,9 @@ theorem ParticleFisherInputs.exists_entropy_inputs {a : InitialBounds}
     (h : ParticleFisherInputs f F) (hi : InitialDensity a (f 0)) (hn : 0 < N) :
     ∃ A, ParticleEntropyInputs f F A := by
   obtain ⟨A,hA⟩ := h.weak.exists_square_score h.fisher
-  obtain ⟨hd,hp⟩ := h.production A hA
+  obtain ⟨hl,hp⟩ := h.production A hA
+  have hd := integrable_dissipation_of_compact_weights (fun s hs => h.weak.nonneg s hs.le)
+    hn (h.weak.integrable_mul_log h.well_posed hi h.initial) hl hp
   refine ⟨A,h.initial,h.weak,h.well_posed.unique h.weak,?_,
     WeightedKacEntropyLaw.of_compact_product h.weak hn h.well_posed hi h.initial hd hp⟩
   filter_upwards [hA,hd] with t ht ht'
