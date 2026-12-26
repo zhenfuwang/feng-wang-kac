@@ -95,6 +95,8 @@ import FengWangKac.Projection
 import FengWangKac.RareEvent
 import FengWangKac.Reduction
 import FengWangKac.ReferenceEvolution
+import FengWangKac.Relaxation
+import FengWangKac.RelaxationTail
 import FengWangKac.Renyi
 import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
