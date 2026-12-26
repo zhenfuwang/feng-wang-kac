@@ -13,6 +13,8 @@ import FengWangKac.ConservationLaw
 import FengWangKac.CoulombDivergence
 import FengWangKac.Covariance
 import FengWangKac.Cutoff
+import FengWangKac.Deviation
+import FengWangKac.DeviationMacroscopic
 import FengWangKac.Dissipation
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
