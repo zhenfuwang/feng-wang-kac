@@ -1,4 +1,4 @@
-import FengWangKac.Localization
+import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
 import FengWangKac.UniformTime
 import FengWangKac.Dissipation
@@ -22,7 +22,6 @@ of the low-energy branch, and defect is the integrated mean-field error. -/
 structure LocalizedFlow (N : ℕ) where
   f : ℝ → Velocity → ℝ
   F : ℝ → Configuration N → ℝ
-  ξ : ℝ → ℝ
   P : ℝ → Configuration N → Configuration N
   defect : ℝ → ℝ
 
@@ -31,12 +30,12 @@ namespace LocalizedFlow
 variable {N : ℕ} (s : LocalizedFlow N)
 
 def reference (t : ℝ) : Configuration N → ℝ := tensorDensity (s.f t)
-def retained : ℝ := cutoffMass s.ξ (s.reference 0)
-def low (t : ℝ) := localizedDensity (energyCutoff s.ξ) (s.F t) s.retained
-def high (t : ℝ) := localizedDensity (1 - energyCutoff s.ξ) (s.F t) (1 - s.retained)
+def retained (L : ℝ) : ℝ := cutoffMass (smoothCutoff L) (s.reference 0)
+def low (L : ℝ) (t : ℝ) := localizedDensity (energyCutoff (smoothCutoff L)) (s.F t) (s.retained L)
+def high (L : ℝ) (t : ℝ) := localizedDensity (1 - energyCutoff (smoothCutoff L)) (s.F t) (1 - s.retained L)
 def fullEntropy (t : ℝ) := normalizedEntropy (s.F t) (s.reference t)
-def lowEntropy (t : ℝ) := normalizedEntropy (s.low t) (s.reference t)
-def loss (t : ℝ) := dissipation (s.low t) (s.P t)
+def lowEntropy (L : ℝ) (t : ℝ) := normalizedEntropy (s.low L t) (s.reference t)
+def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 
 /-- The hypotheses used by the reduction. The two exponential constants of
 the high-energy bound can be weakened so that A ≥ 2 and a ≤ 2. -/
@@ -45,23 +44,18 @@ structure Estimates (L A a C c : ℝ) : Prop where
   positive : ∀ t, 0 ≤ t → ∀ v, 0 < s.f t v
   mass : ∀ t, 0 ≤ t → (∫ v, s.f t v) = 1
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
-  cutoff_measurable : Measurable s.ξ
-  cutoff_range : ∀ r, 0 ≤ r → s.ξ r ∈ Icc (0 : ℝ) 1
-  cutoff_one : ∀ r, 0 ≤ r → r ≤ energyThreshold L - 1 → s.ξ r = 1
-  retained_pos : 0 < s.retained
-  discarded_pos : 0 < 1 - s.retained
   nonneg : ∀ t, 0 ≤ t → ∀ᵐ V ∂volume, 0 ≤ s.F t V
   energy_law : ∀ t, 0 ≤ t → PreservesEnergyLaw (s.reference 0) (s.F t)
   full_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.F t) (s.reference t))
-  low_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.low t) (s.reference t))
-  high_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.high t) (s.reference t))
+  low_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.low L t) (s.reference t))
+  high_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.high L t) (s.reference t))
   high_bound : ∀ t, 0 ≤ t →
-    (1 - s.retained) * normalizedEntropy (s.high t) (s.reference t) ≤ A * exp (-a * N)
-  time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss r + s.defect r) volume 0 t
+    (1 - s.retained L) * normalizedEntropy (s.high L t) (s.reference t) ≤ A * exp (-a * N)
+  time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect r) volume 0 t
   evolution : ∀ t, 0 ≤ t →
-    s.lowEntropy t ≤ s.lowEntropy 0 + ∫ r in (0 : ℝ)..t, -s.loss r + s.defect r
+    s.lowEntropy L t ≤ s.lowEntropy L 0 + ∫ r in (0 : ℝ)..t, -s.loss L r + s.defect r
   defect_bound : ∀ R, 0 < R → ∀ t, 0 ≤ t →
-    s.defect t ≤ s.loss t + C * R * (s.lowEntropy t + 1 / N) + C * exp (-c * R ^ 2)
+    s.defect t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
 
 variable {L A a C c : ℝ}
 
@@ -73,33 +67,38 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
     tensorDensity_mass_one (h.mass t ht)
   have href (t : ℝ) (ht : 0 ≤ t) : ∀ᵐ V ∂volume, 0 < s.reference t V :=
     ae_of_all _ (tensorDensity_pos (h.positive t ht))
+  have hp : 0 < s.retained L := cutoffMass_pos_of_gaussian (by omega : 0 < N) hL
+    (fun v => (h.positive 0 le_rfl v).le) (h.mass 0 le_rfl) h.gaussian
+  have hq : 0 < 1 - s.retained L :=
+    discardedMass_pos (by omega : 0 < N) (tensorDensity_pos (h.positive 0 le_rfl))
+      (hm 0 le_rfl) L
   have hmass (t : ℝ) (ht : 0 ≤ t) :
-      (∫ V, energyCutoff s.ξ V * s.F t V) = s.retained :=
+      (∫ V, energyCutoff (smoothCutoff L) V * s.F t V) = s.retained L :=
     (h.energy_law t ht).cutoffMass_eq
       (Integrable.of_integral_ne_zero ((hm 0 le_rfl).trans_ne one_ne_zero))
-      h.cutoff_measurable h.cutoff_range
-  have hχ : ∀ᵐ V : Configuration N ∂volume, energyCutoff s.ξ V ∈ Icc (0 : ℝ) 1 :=
-    ae_of_all _ fun V => h.cutoff_range _
+      (smoothCutoff_measurable L) (smoothCutoff_range L)
+  have hχ : ∀ᵐ V : Configuration N ∂volume, energyCutoff (smoothCutoff L) V ∈ Icc (0 : ℝ) 1 :=
+    ae_of_all _ fun V => (smoothCutoff_range L) _
       (div_nonneg ((Nat.cast_nonneg _).trans (energy_ge_count V)) (Nat.cast_nonneg _))
-  apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy)
-    (D := s.loss) (V := s.defect) hN hT (by linarith : 0 ≤ A) ha.1 hC hc
+  apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy L)
+    (D := s.loss L) (V := s.defect) hN hT (by linarith : 0 ≤ A) ha.1 hC hc
   · intro t ht
-    have m : (∫ V, s.low t V) = 1 := integral_localizedDensity h.retained_pos (hmass t ht.1)
+    have m : (∫ V, s.low L t V) = 1 := integral_localizedDensity hp (hmass t ht.1)
     refine normalizedEntropy_nonneg ?_ (href t ht.1)
       (Integrable.of_integral_ne_zero (m.trans_ne one_ne_zero))
       (Integrable.of_integral_ne_zero ((hm t ht.1).trans_ne one_ne_zero))
       (h.low_int t ht.1) m (hm t ht.1)
     filter_upwards [hχ, h.nonneg t ht.1] with V hv hf
-    exact div_nonneg (mul_nonneg hv.1 hf) h.retained_pos.le
+    exact div_nonneg (mul_nonneg hv.1 hf) hp.le
   · unfold lowEntropy low
     rw [h.product_initial]
     apply (normalizedEntropy_localized_of_gaussian (N := N) (by omega) hL
       (h.positive 0 le_rfl) (h.mass 0 le_rfl) h.gaussian
-      h.cutoff_measurable h.cutoff_range h.cutoff_one).trans
+      (smoothCutoff_measurable L) (smoothCutoff_range L) (smoothCutoff_one L)).trans
     exact mul_le_mul (div_le_div_of_nonneg_right hA (by positivity))
       (exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg ha.2) (by positivity)))
       (exp_pos _).le (div_nonneg (by linarith) (by positivity))
-  · exact normalizedEntropy_branch_transfer h.retained_pos h.discarded_pos (by ring)
+  · exact normalizedEntropy_branch_transfer hp hq (by ring)
       hχ (h.nonneg T hT) (href T hT) (hmass T hT) (hm T hT)
       (h.full_int T hT) (h.low_int T hT) (h.high_int T hT) (h.high_bound T hT)
   · exact h.time_int T hT

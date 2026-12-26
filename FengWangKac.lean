@@ -1,6 +1,7 @@
 import FengWangKac.Basic
 import FengWangKac.Coercivity
 import FengWangKac.Covariance
+import FengWangKac.Cutoff
 import FengWangKac.Dissipation
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
