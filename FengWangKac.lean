@@ -572,6 +572,11 @@ import FengWangKac.OrderedTraceInduction
 import FengWangKac.OrderedTraceInterpolation
 import FengWangKac.OrderedTracePropagation
 import FengWangKac.OrderedTraceSmooth
+import FengWangKac.PairDefectAverage
+import FengWangKac.PairDefectSolution
+import FengWangKac.PairDefectSplit
+import FengWangKac.PairDefectTangent
+import FengWangKac.PairDefectTruncatedMean
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParallelBound
