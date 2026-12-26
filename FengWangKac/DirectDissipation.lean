@@ -16,7 +16,7 @@ open MeasureTheory Real Set
 
 namespace FengWangKac
 
-private theorem dissipation_algebra {H I P D c C A r R d : ℝ}
+theorem dissipation_algebra {H I P D c C A r R d : ℝ}
     (hC : 0 < C) (hc : 0 < c) (hA : 0 < A) (hR : 0 < R) (hD : 0 ≤ D)
     (hd : 0 < d) (h₁ : d ≤ c / (16 * C)) (h₂ : d ≤ r)
     (hi : H ≤ C * I) (hp : c * I ≤ P) (ht : P ≤ 16 * R ^ 3 * D + A * exp (-r * R ^ 2)) :
