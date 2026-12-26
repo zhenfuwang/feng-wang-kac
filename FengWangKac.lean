@@ -57,10 +57,13 @@ import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
 import FengWangKac.IMSAlgebra
+import FengWangKac.IMSBound
 import FengWangKac.IMSDefect
 import FengWangKac.IMSDissipation
 import FengWangKac.IMSEntropy
+import FengWangKac.IMSIdentity
 import FengWangKac.IMSScore
+import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.Kernel
 import FengWangKac.LargeNumbers
