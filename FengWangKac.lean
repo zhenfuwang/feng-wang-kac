@@ -70,6 +70,9 @@ import FengWangKac.Initial
 import FengWangKac.Kernel
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
+import FengWangKac.LandauDerivative
+import FengWangKac.LandauDerivativeKernel
+import FengWangKac.LandauDerivativeLimit
 import FengWangKac.LandauEntropy
 import FengWangKac.LandauEntropyFlux
 import FengWangKac.LandauEntropyPair
