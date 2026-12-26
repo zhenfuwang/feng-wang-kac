@@ -234,6 +234,10 @@ import FengWangKac.ParticleCalculus
 import FengWangKac.ParticleEnvelope
 import FengWangKac.ParticleEnvelopeBounds
 import FengWangKac.ParticleEnvelopeRadial
+import FengWangKac.ParticleFisher
+import FengWangKac.ParticleFisherDual
+import FengWangKac.ParticleFisherSpace
+import FengWangKac.ParticleFisherTest
 import FengWangKac.Pinsker
 import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
