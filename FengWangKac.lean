@@ -372,6 +372,8 @@ import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
+import FengWangKac.SmoothParticleCutoff
+import FengWangKac.SmoothParticleScore
 import FengWangKac.SmoothParticleTest
 import FengWangKac.SmoothPartition
 import FengWangKac.SmoothPartitionAngle
