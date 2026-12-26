@@ -935,6 +935,7 @@ import FengWangKac.SharpSmoothTransportPower
 import FengWangKac.SharpStatic
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
+import FengWangKac.SharpTailCommon
 import FengWangKac.SharpTailComparison
 import FengWangKac.SharpTailCutoff
 import FengWangKac.SharpTailDefect
@@ -943,14 +944,17 @@ import FengWangKac.SharpTailEnvelope
 import FengWangKac.SharpTailEstimate
 import FengWangKac.SharpTailFisherCost
 import FengWangKac.SharpTailFisherLimit
+import FengWangKac.SharpTailGlobal
 import FengWangKac.SharpTailIMS
 import FengWangKac.SharpTailInputs
 import FengWangKac.SharpTailIntegrability
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
+import FengWangKac.SharpTailPath
 import FengWangKac.SharpTailPointwise
 import FengWangKac.SharpTailPower
 import FengWangKac.SharpTailProfiles
+import FengWangKac.SharpTailReference
 import FengWangKac.SharpTailRelative
 import FengWangKac.SharpTailResidual
 import FengWangKac.SharpTailScore
