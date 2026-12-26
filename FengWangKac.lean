@@ -223,6 +223,10 @@ import FengWangKac.IMSIdentity
 import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
+import FengWangKac.InitialBarrier
+import FengWangKac.InitialBarrierAffine
+import FengWangKac.InitialComparison
+import FengWangKac.InitialComparisonOperator
 import FengWangKac.InitialParticleFisher
 import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
