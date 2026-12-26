@@ -79,6 +79,10 @@ import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.EntropyBalance
 import FengWangKac.EntropyCeiling
+import FengWangKac.EntropyCoercivity
+import FengWangKac.EntropyCoercivityCovariance
+import FengWangKac.EntropyCoercivityPart
+import FengWangKac.EntropyCoercivityTruncation
 import FengWangKac.EntropyEvolution
 import FengWangKac.Equilibrium
 import FengWangKac.Exceptional
