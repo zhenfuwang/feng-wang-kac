@@ -547,6 +547,14 @@ import FengWangKac.MarginalRates
 import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
+import FengWangKac.MassFisherCeiling
+import FengWangKac.MassFisherCylinder
+import FengWangKac.MassFisherInitial
+import FengWangKac.MassFisherNorms
+import FengWangKac.MassFisherQuartic
+import FengWangKac.MassFisherRates
+import FengWangKac.MassFisherShell
+import FengWangKac.MassFisherTrace
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
 import FengWangKac.MollifiedScore
