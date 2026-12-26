@@ -156,6 +156,8 @@ import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
+import FengWangKac.KacBumpBounds
+import FengWangKac.KacBumpJoint
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestRegularity
