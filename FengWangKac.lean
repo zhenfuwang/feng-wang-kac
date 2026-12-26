@@ -898,6 +898,11 @@ import FengWangKac.SmoothPartitionAngle
 import FengWangKac.SmoothPartitionExistence
 import FengWangKac.SmoothPartitionGradient
 import FengWangKac.SmoothPartitionMoments
+import FengWangKac.SmoothProfile
+import FengWangKac.SmoothProfileCalculus
+import FengWangKac.SmoothProfileEnvelope
+import FengWangKac.SmoothProfileKernel
+import FengWangKac.SmoothProfileLimit
 import FengWangKac.SpatialIntegrability
 import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
