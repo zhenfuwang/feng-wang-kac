@@ -162,6 +162,7 @@ import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.InitialParticleFisher
+import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.KacAngularBasic
 import FengWangKac.KacAngularDivergence
