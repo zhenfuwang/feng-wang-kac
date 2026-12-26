@@ -889,6 +889,9 @@ import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
+import FengWangKac.SharpDualCoulomb
+import FengWangKac.SharpDualGaussian
+import FengWangKac.SharpDualSingular
 import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstAbsorb
 import FengWangKac.SharpFirstAdditive
