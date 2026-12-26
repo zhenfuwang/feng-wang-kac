@@ -761,6 +761,12 @@ import FengWangKac.RotationWeight
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
 import FengWangKac.ShortCeiling
+import FengWangKac.ShortFisher
+import FengWangKac.ShortFisherCoefficients
+import FengWangKac.ShortFisherFlux
+import FengWangKac.ShortFisherPointwise
+import FengWangKac.ShortFisherRoot
+import FengWangKac.ShortGaussian
 import FengWangKac.SmoothParticleComparison
 import FengWangKac.SmoothParticleCutoff
 import FengWangKac.SmoothParticleDemand
