@@ -519,6 +519,14 @@ import FengWangKac.LogFloorRemainder
 import FengWangKac.LogGenerator
 import FengWangKac.LogarithmicPropagation
 import FengWangKac.LogarithmicTest
+import FengWangKac.LowEnergyEntropy
+import FengWangKac.LowEnergyEntropyDefect
+import FengWangKac.LowEnergyEntropyEvolution
+import FengWangKac.LowEnergyEntropyFlow
+import FengWangKac.LowEnergyEntropyInterval
+import FengWangKac.LowEnergyEntropyPairs
+import FengWangKac.LowEnergyEntropyScore
+import FengWangKac.LowEnergyEntropyTime
 import FengWangKac.Macroscopic
 import FengWangKac.MacroscopicCoercivity
 import FengWangKac.MacroscopicCovariance
