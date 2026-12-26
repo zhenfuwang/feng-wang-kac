@@ -69,17 +69,19 @@ If all velocities equal $v$, replacing $(\lambda,\mu)$ by $(\lambda-dv,\mu+d)$ l
 
 ## Main results and remaining dependencies
 
-The entry points [`finite_rates_of_upper_trace` and `uniform_rates_of_upper_trace`](../FengWangKac/LandauUpperTraceRates.lean) choose all constants from the five initial parameters. Their particle hypotheses are the weak master equation, the product initial law and uniqueness at that law. For the continuum equation, [LandauUpperTrace](../FengWangKac/LandauUpperTrace.lean) takes the initial density, the classical equation and smoothness at positive times, with two further conditions.
+The entry points [`finite_rates_of_local_norms` and `uniform_rates_of_local_norms`](../FengWangKac/LandauLocalRates.lean) choose all constants from the five initial parameters. Their particle hypotheses are the weak master equation, the product initial law and uniqueness at that law. The continuum hypotheses are the initial density, classical equation, smoothness at positive times and `LocallyBoundedLandau`. The last condition requires the $L^1$ and $L^\infty$ norms to be bounded on each finite interval. These bounds may depend on the trajectory. [LandauLocalNorms](../FengWangKac/LandauLocalNorms.lean) derives them from local decay of order four and propagates the Gaussian upper bound before using mass conservation. The theorems concern given solutions and do not construct the global classical Landau solution.
 
-1. On every finite interval the positive-time $L^1$ and $L^\infty$ norms are bounded. The bound can depend on the solution. [LandauLocalNorms](../FengWangKac/LandauLocalNorms.lean) proves this condition from local decay of order four and derives a local Gaussian upper bound before using mass conservation.
-2. For each $R$ there is a $\delta_R>0$ such that for $0<t\le\delta_R$ and $|v|\le R$,
+[InitialHessianBound](../FengWangKac/InitialHessianBound.lean) supplies the initial estimate used by [LandauUpperTraceRates](../FengWangKac/LandauUpperTraceRates.lean). For each $R$ there is a $\delta_R>0$ such that on $0<t\le\delta_R$ and $|v|\le R$,
 
-   $$
-   \frac{\sum_{i,j}|\partial_{ij}f(t,v)|^2}{f(t,v)^2\langle v\rangle^4}
-   \le 3(L_2+L_1^2)^2+1.
-   $$
+$$
+\frac{\sum_{i,j}|\partial_{ij}f(t,v)|^2}{f(t,v)^2\langle v\rangle^4}
+\le 3(L_2+L_1^2)^2+1.
+$$
 
-   [HigherTrace](../FengWangKac/HigherTrace.lean) starts the localized maximum argument at positive times within these windows. [HigherTraceScore](../FengWangKac/HigherTraceScore.lean) recovers the initial score by spatial differences. [LandauSmoothTrace](../FengWangKac/LandauSmoothTrace.lean) and `LandauUpperTrace.of_smooth` cover joint $C^2$ regularity through zero. For the full initial class the displayed short-time estimate remains to be derived.
+1. [InitialBernstein](../FengWangKac/InitialBernstein.lean) subtracts the affine approximation of the initial density. Comparison on $[T/2,T]$ gives a gradient error of order $\sqrt{T}$ on compact sets.
+2. [InitialSecondLocal](../FengWangKac/InitialSecondLocal.lean) uses the gradient dissipation to bound the Hessian on every bounded velocity set.
+3. [InitialCoupling](../FengWangKac/InitialCoupling.lean) matches diffusions at $x$ and $x\pm h$ up to quadratic error in the increment. The spatial penalty in [InitialDifferencePropagation](../FengWangKac/InitialDifferencePropagation.lean) absorbs the coarse bound on the boundary. At the center it disappears in the limit of small increments.
+4. [InitialSharp](../FengWangKac/InitialSharp.lean) passes from directional bounds to the normalized square. [HigherTrace](../FengWangKac/HigherTrace.lean) starts the maximum principle at positive times within the resulting windows. No derivative continuity at time zero is imposed.
 
 [FisherMonotonicity](../FengWangKac/FisherMonotonicity.lean) proves the one-particle Fisher bound. [FisherVariation](../FengWangKac/FisherVariation.lean) differentiates the information, and [FisherPair](../FengWangKac/FisherPair.lean) expresses its derivative as a symmetric integral. The centered product is even in the relative velocity. [RotationGap](../FengWangKac/RotationGap.lean) uses the even polynomial spectrum to obtain the nonlinear angular inequality with constant $12/5$. [RotationJointCutoff](../FengWangKac/RotationJointCutoff.lean) bounds the combined cutoff errors by a multiple of the entropy dissipation times the square of the cutoff scale. [FisherSign](../FengWangKac/FisherSign.lean) removes the cutoff. Continuity extends the sign argument to the initial time.
 
@@ -108,7 +110,7 @@ The alternative entry points [`finite_rates_of_bounded_landau` and `uniform_rate
 
 ## Next proofs in the original paper
 
-1. Derive the short-time Hessian bound for general initial data and match the finite-interval norm condition to the full solution class.
+1. Match the finite-interval norm condition to the solution class used in the paper and track the reduced parameter dependence required by Lemma 2.1.
 2. Complete the separate score-based statement of Lemma 3.4. A sufficient condition is propagation of the initial particle Fisher bound. The two rate proofs already work without this step.
 3. Address the time-zero continuity of normalized tensor squares in Proposition 2.6.
 4. Discharge the remaining hypotheses of the reductions and check that constants depend only on the initial data specified in the paper.

@@ -4,7 +4,7 @@ A Lean 4 formalization of work by Xuanrui Feng and Zhenfu Wang. The first paper 
 [*Quantitative Kac's particle approximation for the Landau equation with Coulomb interactions*](https://arxiv.org/abs/2612.05077v1).
 All section and result numbers refer to arXiv v1.
 
-**Status** · The original paper is in progress. The finite-configuration coercivity theorem is proved. The two main entropy estimates still require analytic hypotheses. The [proof guide](docs/ProofGuide.md) lists those hypotheses and the remaining work.
+**Status** · The original paper is in progress. The finite-configuration coercivity theorem is proved. Both entropy rates and the marginal estimates are proved for the solution class below. The full paper and its parameter dependencies are still under review. The [proof guide](docs/ProofGuide.md) lists those hypotheses and the remaining work.
 
 ## Start with the main estimate
 
@@ -22,9 +22,9 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[LandauUpperTraceRates](FengWangKac/LandauUpperTraceRates.lean) proves both entropy estimates and their marginal consequences with constants fixed by $H_0,I_0,L_0,L_1,L_2$. [FisherMonotonicity](FengWangKac/FisherMonotonicity.lean) proves that the one-particle Fisher information is nonincreasing, including at time zero. [LandauUniformProfile](FengWangKac/LandauUniformProfile.lean) derives the uniform Gaussian bounds.
+[LandauLocalRates](FengWangKac/LandauLocalRates.lean) proves Theorem 1.3, Corollary 1.4, Theorem 1.5 and Proposition 1.6 with constants depending only on $H_0,I_0,L_0,L_1,L_2$. The continuum assumptions are Assumption 1.2, the classical equation, smoothness at positive times and bounded $L^1$ and $L^\infty$ norms on every finite time interval. These bounds may depend on the solution. [LandauLocalNorms](FengWangKac/LandauLocalNorms.lean) also derives them from a fourth-order decay estimate on each interval.
 
-The one-particle inputs are [listed explicitly](FengWangKac/LandauUpperTrace.lean). Beyond the initial density, classical equation and positive-time smoothness, this proof uses bounded $L^1$ and $L^\infty$ norms on finite intervals and a short-time upper bound on the normalized Hessian on each velocity ball. Joint $C^2$ regularity through time zero implies the latter condition. The pointwise initial bounds in Assumption 1.2 alone do not assert this regularity.
+[InitialHessianBound](FengWangKac/InitialHessianBound.lean) proves the short-time Hessian estimate by comparison of second differences. This argument allows discontinuity of the initial Hessian. [FisherMonotonicity](FengWangKac/FisherMonotonicity.lean) proves that the one-particle Fisher information is nonincreasing, including at time zero. [LandauUniformProfile](FengWangKac/LandauUniformProfile.lean) derives the uniform Gaussian bounds.
 
 [LocalClassicalRates](FengWangKac/LocalClassicalRates.lean) gives another route with a continuous logarithmic Hessian through time zero. A Gaussian upper bound on each finite interval suffices. Unit mass and a local density bound or a local Fisher bound also give this envelope.
 

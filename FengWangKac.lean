@@ -234,6 +234,8 @@ import FengWangKac.InitialBernsteinLocalized
 import FengWangKac.InitialComparison
 import FengWangKac.InitialComparisonOperator
 import FengWangKac.InitialCoupling
+import FengWangKac.InitialCouplingComparison
+import FengWangKac.InitialCouplingComparisonReaction
 import FengWangKac.InitialCouplingFrame
 import FengWangKac.InitialCouplingLinear
 import FengWangKac.InitialCouplingTaylor
@@ -241,14 +243,20 @@ import FengWangKac.InitialDifferenceLap
 import FengWangKac.InitialDifferenceLine
 import FengWangKac.InitialDifferenceMaximum
 import FengWangKac.InitialDifferencePenalty
+import FengWangKac.InitialDifferencePropagation
 import FengWangKac.InitialDifferenceRecover
 import FengWangKac.InitialDifferenceTest
+import FengWangKac.InitialHessianBound
 import FengWangKac.InitialParticleFisher
 import FengWangKac.InitialSecond
 import FengWangKac.InitialSecondComparison
 import FengWangKac.InitialSecondDissipation
+import FengWangKac.InitialSecondLocal
 import FengWangKac.InitialSecondOperator
 import FengWangKac.InitialSecondProfile
+import FengWangKac.InitialSharp
+import FengWangKac.InitialSharpDifference
+import FengWangKac.InitialSharpHessian
 import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.KacAngularBasic
@@ -365,6 +373,7 @@ import FengWangKac.LandauEntropyPair
 import FengWangKac.LandauFluxEquivalence
 import FengWangKac.LandauFluxEquivalenceFrame
 import FengWangKac.LandauLocalNorms
+import FengWangKac.LandauLocalRates
 import FengWangKac.LandauMass
 import FengWangKac.LandauMassFlux
 import FengWangKac.LandauMoments
