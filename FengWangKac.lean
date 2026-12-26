@@ -38,6 +38,8 @@ import FengWangKac.FluxRewritePair
 import FengWangKac.FluxRewriteScore
 import FengWangKac.FluxSmall
 import FengWangKac.FluxSplit
+import FengWangKac.FluxTailDefect
+import FengWangKac.FluxTailEstimate
 import FengWangKac.FluxTailMoment
 import FengWangKac.FluxTailPair
 import FengWangKac.FluxTruncation
