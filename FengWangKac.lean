@@ -854,6 +854,8 @@ import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
 import FengWangKac.SharpEntropyComparison
+import FengWangKac.SharpFirstComparison
+import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGoodCost
 import FengWangKac.SharpGoodFlux
