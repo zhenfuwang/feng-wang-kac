@@ -894,6 +894,7 @@ import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
 import FengWangKac.SharpTailCutoff
+import FengWangKac.SharpTailDefect
 import FengWangKac.SharpTailDomination
 import FengWangKac.SharpTailEnvelope
 import FengWangKac.SharpTailIMS
@@ -906,6 +907,7 @@ import FengWangKac.SharpTailScoreLimit
 import FengWangKac.SharpTailScoreWeight
 import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTailTilt
+import FengWangKac.SharpTailTransfer
 import FengWangKac.SharpTangent
 import FengWangKac.SharpWeightedAverage
 import FengWangKac.ShortCeiling
