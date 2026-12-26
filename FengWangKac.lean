@@ -162,6 +162,7 @@ import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
+import FengWangKac.KacDiagonalFatou
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
