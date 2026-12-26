@@ -109,6 +109,7 @@ import FengWangKac.HigherLocalized
 import FengWangKac.HigherLocalizedScore
 import FengWangKac.HigherMaximum
 import FengWangKac.HigherNorm
+import FengWangKac.HigherPropagation
 import FengWangKac.HigherQuotient
 import FengWangKac.HigherScore
 import FengWangKac.HigherScoreBasis
@@ -174,6 +175,7 @@ import FengWangKac.LargeNumbersSquare
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.LogGenerator
+import FengWangKac.LogarithmicPropagation
 import FengWangKac.LogarithmicTest
 import FengWangKac.Macroscopic
 import FengWangKac.MacroscopicCoercivity
