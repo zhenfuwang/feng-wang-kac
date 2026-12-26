@@ -41,6 +41,11 @@ import FengWangKac.CollisionIntegrability
 import FengWangKac.CollisionNumerator
 import FengWangKac.CompactMass
 import FengWangKac.CompactMassTest
+import FengWangKac.ConditionalBlocks
+import FengWangKac.ConditionalCost
+import FengWangKac.ConditionalEntropy
+import FengWangKac.ConditionalMarginal
+import FengWangKac.ConditionalSymmetry
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
 import FengWangKac.ConstructedRates
@@ -626,6 +631,7 @@ import FengWangKac.MovingTestTimeCore
 import FengWangKac.MovingTestTimeData
 import FengWangKac.MovingTestTimeDerivative
 import FengWangKac.MovingTestTimeFrozen
+import FengWangKac.NormalizedMarginal
 import FengWangKac.OrderedCoupling
 import FengWangKac.OrderedEnergy
 import FengWangKac.OrderedInduction
