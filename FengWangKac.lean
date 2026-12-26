@@ -502,9 +502,13 @@ import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
 import FengWangKac.RotationBasic
 import FengWangKac.RotationCalculus
+import FengWangKac.RotationExpansion
 import FengWangKac.RotationLog
 import FengWangKac.RotationLogAlgebra
 import FengWangKac.RotationLogDifferentiation
+import FengWangKac.RotationSpectral
+import FengWangKac.RotationSpectralBundle
+import FengWangKac.RotationSpectralPair
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
 import FengWangKac.SmoothParticleComparison
