@@ -237,6 +237,12 @@ import FengWangKac.InitialCoupling
 import FengWangKac.InitialCouplingFrame
 import FengWangKac.InitialCouplingLinear
 import FengWangKac.InitialCouplingTaylor
+import FengWangKac.InitialDifferenceLap
+import FengWangKac.InitialDifferenceLine
+import FengWangKac.InitialDifferenceMaximum
+import FengWangKac.InitialDifferencePenalty
+import FengWangKac.InitialDifferenceRecover
+import FengWangKac.InitialDifferenceTest
 import FengWangKac.InitialParticleFisher
 import FengWangKac.InitialSecond
 import FengWangKac.InitialSecondComparison
