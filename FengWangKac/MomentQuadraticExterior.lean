@@ -96,22 +96,22 @@ private theorem exterior {S : DiffusionFrame} {x : ℝ} {v : Velocity}
 end MomentQuadratic
 
 /-- A polynomial tail of any order strictly above one suffices. -/
-theorem gaussian_upper_of_superlinear (a : InitialBounds) (hp : 1 < p) (hP : 0 < P)
+theorem gaussian_upper_of_superlinear_basic {L : ℝ} (h₀ : 0 < L) (hp : 1 < p) (hP : 0 < P)
     (hC : 0 < C) (hc : 0 < c) :
-    ∃ A > (0 : ℝ), ∃ α > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) →
+    ∃ A > (0 : ℝ), ∃ α > (0 : ℝ), ∀ u σ,
+      (∀ v, u 0 v ≤ L * exp (-‖v‖ ^ 2 / L)) →
       IsClassicalLandauSolution u σ →
       (∀ t, 0 ≤ t → ∀ v, u t v ≤ P / bracket v ^ p) →
       (∀ t, 0 < t → ∀ v, c / bracket v ≤ frameTrace (σ t v)) →
       (∀ t, 0 < t → ∀ v, frameQuadratic (σ t v) v ≤ C / bracket v) →
       ∀ t, 0 ≤ t → ∀ v, u t v ≤ A * exp (-α * ‖v‖ ^ 2) := by
-  let α := min (1 / a.L₀) (c / (4 * C))
-  have h₀ := a.gaussian_pos
+  let α := min (1 / L) (c / (4 * C))
   have hα : 0 < α := by unfold α; positivity
   have hsmall : 4 * α * C ≤ c := by
     rw [mul_comm 4, mul_assoc]
     exact (le_div_iff₀ (by positivity : 0 < 4 * C)).mp (min_le_right _ _)
   let R := (8 * π * P / (α * c)) ^ (p - 1)⁻¹
-  let A := max a.L₀ (P * exp (α * R ^ 2))
+  let A := max L (P * exp (α * R ^ 2))
   have hA : 0 < A := h₀.trans_le (le_max_left _ _)
   refine ⟨A,hA,α,hα,?_⟩
   intro u σ hi h hu htr hq
@@ -120,9 +120,9 @@ theorem gaussian_upper_of_superlinear (a : InitialBounds) (hp : 1 < p) (hP : 0 <
     exact (Real.rpow_one _).symm.le.trans (Real.rpow_le_rpow_of_exponent_le (bracket_ge_one v) hp.le)
   refine MomentQuadratic.compare h hP hA hu' ?_ ?_
   · intro v
-    refine (hi.gaussian v).trans (mul_le_mul (le_max_left _ _) (exp_le_exp.mpr ?_)
+    refine (hi v).trans (mul_le_mul (le_max_left _ _) (exp_le_exp.mpr ?_)
       (exp_pos _).le hA.le)
-    rw [show -‖v‖ ^ 2 / a.L₀ = -(1 / a.L₀) * ‖v‖ ^ 2 by ring]
+    rw [show -‖v‖ ^ 2 / L = -(1 / L) * ‖v‖ ^ 2 by ring]
     exact mul_le_mul_of_nonneg_right (neg_le_neg (min_le_left _ _)) (sq_nonneg _)
   intro t ht v hv
   refine MomentQuadratic.exterior hp hP hα hc hsmall (hu t ht.le v) (htr t ht v) (hq t ht v) ?_
@@ -134,5 +134,16 @@ theorem gaussian_upper_of_superlinear (a : InitialBounds) (hp : 1 < p) (hP : 0 <
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hvr 2) hα.le)) hP.le).trans
         (le_max_right _ _)
   exact (not_lt.mpr (((hu' t ht.le v).trans (div_le_self hP.le (bracket_ge_one v))).trans hb)) hv
+
+theorem gaussian_upper_of_superlinear (a : InitialBounds) (hp : 1 < p) (hP : 0 < P)
+    (hC : 0 < C) (hc : 0 < c) :
+    ∃ A > (0 : ℝ), ∃ α > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) →
+      IsClassicalLandauSolution u σ →
+      (∀ t, 0 ≤ t → ∀ v, u t v ≤ P / bracket v ^ p) →
+      (∀ t, 0 < t → ∀ v, c / bracket v ≤ frameTrace (σ t v)) →
+      (∀ t, 0 < t → ∀ v, frameQuadratic (σ t v) v ≤ C / bracket v) →
+      ∀ t, 0 ≤ t → ∀ v, u t v ≤ A * exp (-α * ‖v‖ ^ 2) := by
+  obtain ⟨A,hA,α,hα,h⟩ := gaussian_upper_of_superlinear_basic a.gaussian_pos hp hP hC hc
+  exact ⟨A,hA,α,hα,fun u σ hi => h u σ hi.gaussian⟩
 
 end FengWangKac

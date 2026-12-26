@@ -578,8 +578,10 @@ import FengWangKac.PolynomialMass
 import FengWangKac.PolynomialRadial
 import FengWangKac.PolynomialRates
 import FengWangKac.PolynomialTrace
+import FengWangKac.PreliminaryAnisotropic
 import FengWangKac.PreliminaryCylinder
 import FengWangKac.PreliminaryEstimates
+import FengWangKac.PreliminaryGaussian
 import FengWangKac.PreliminaryKernel
 import FengWangKac.PreliminaryMoment
 import FengWangKac.PreliminaryMomentReal
