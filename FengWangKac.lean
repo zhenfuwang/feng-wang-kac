@@ -842,6 +842,7 @@ import FengWangKac.SectionSixCutoff
 import FengWangKac.SectionSixEquilibrium
 import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
+import FengWangKac.SharpAdmissible
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
@@ -865,7 +866,9 @@ import FengWangKac.SharpPowerWeighted
 import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
+import FengWangKac.SharpRetained
 import FengWangKac.SharpScalarPivot
+import FengWangKac.SharpSelected
 import FengWangKac.SharpSmoothBounds
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothCoefficient
