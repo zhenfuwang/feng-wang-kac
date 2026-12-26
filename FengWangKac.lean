@@ -366,10 +366,13 @@ import FengWangKac.MovingTestTimeDerivative
 import FengWangKac.MovingTestTimeFrozen
 import FengWangKac.OrderedCoupling
 import FengWangKac.OrderedEnergy
+import FengWangKac.OrderedInduction
 import FengWangKac.OrderedLocalized
+import FengWangKac.OrderedLogBounds
 import FengWangKac.OrderedLogProduct
 import FengWangKac.OrderedPropagation
 import FengWangKac.OrderedRatio
+import FengWangKac.OrderedScale
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParallelBound
