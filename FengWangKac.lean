@@ -230,6 +230,8 @@ import FengWangKac.KacRoundErrorSumPointwise
 import FengWangKac.KacRoundErrorWeight
 import FengWangKac.KacRoundGradient
 import FengWangKac.KacRoundScale
+import FengWangKac.KacRoundTime
+import FengWangKac.KacRoundTimeRate
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
