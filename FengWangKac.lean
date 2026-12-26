@@ -844,6 +844,8 @@ import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
 import FengWangKac.SharpAdmissible
 import FengWangKac.SharpCoercivity
+import FengWangKac.SharpCommon
+import FengWangKac.SharpCommonGaussian
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
 import FengWangKac.SharpCrowdedMoment
