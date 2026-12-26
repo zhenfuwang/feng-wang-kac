@@ -30,6 +30,7 @@ import FengWangKac.BoundedEntropyRates
 import FengWangKac.BoundedEntropyRatesFinite
 import FengWangKac.BoundedLogGenerator
 import FengWangKac.BoundedLogTest
+import FengWangKac.BoundedParticleRates
 import FengWangKac.BranchEntropy
 import FengWangKac.ClassicalEstimates
 import FengWangKac.ClassicalUniform
