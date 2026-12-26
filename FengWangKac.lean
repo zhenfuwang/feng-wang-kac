@@ -25,6 +25,7 @@ import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
 import FengWangKac.BoundedEntropyDrop
+import FengWangKac.BoundedEntropyProof
 import FengWangKac.BoundedEntropyRates
 import FengWangKac.BoundedEntropyRatesFinite
 import FengWangKac.BoundedLogGenerator
