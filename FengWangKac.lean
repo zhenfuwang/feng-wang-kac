@@ -11,8 +11,9 @@ import FengWangKac.Kernel
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.PairSum
-import FengWangKac.Projection
+import FengWangKac.Pinsker
 import FengWangKac.ProjectedTests
+import FengWangKac.Projection
 import FengWangKac.RareEvent
 import FengWangKac.Reduction
 import FengWangKac.UniformTime
