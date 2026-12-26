@@ -17,6 +17,7 @@ import FengWangKac.Kernel
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.Markov
+import FengWangKac.MarkovEnergy
 import FengWangKac.PairSum
 import FengWangKac.Pinsker
 import FengWangKac.ProjectedTests
