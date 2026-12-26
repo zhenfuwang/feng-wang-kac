@@ -157,6 +157,8 @@ import FengWangKac.Initial
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacScoreLocalization
+import FengWangKac.KacTestRegularity
+import FengWangKac.KacTestTime
 import FengWangKac.KacWeightedEntropy
 import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
