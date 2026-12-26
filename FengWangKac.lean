@@ -208,6 +208,7 @@ import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
 import FengWangKac.KacResolventDual
+import FengWangKac.KacRound
 import FengWangKac.KacRoundBasic
 import FengWangKac.KacRoundConvolution
 import FengWangKac.KacRoundGradient
