@@ -702,6 +702,7 @@ import FengWangKac.OrderedTracePropagation
 import FengWangKac.OrderedTraceSmooth
 import FengWangKac.OriginalPaper
 import FengWangKac.OriginalPaperTopology
+import FengWangKac.OriginalPropagation
 import FengWangKac.OriginalRates
 import FengWangKac.PairDefectAverage
 import FengWangKac.PairDefectSolution
