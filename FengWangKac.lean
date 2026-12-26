@@ -21,6 +21,7 @@ import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.EntropyBalance
 import FengWangKac.EntropyCeiling
+import FengWangKac.EntropyEvolution
 import FengWangKac.Equilibrium
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
@@ -76,8 +77,10 @@ import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
+import FengWangKac.SpatialIntegrability
 import FengWangKac.Superadditivity
 import FengWangKac.SuperadditivityMarginals
 import FengWangKac.UniformTime
+import FengWangKac.WeakBalance
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
