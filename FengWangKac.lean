@@ -56,6 +56,7 @@ import FengWangKac.FluxTailPair
 import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
+import FengWangKac.IMS
 import FengWangKac.IMSAlgebra
 import FengWangKac.IMSBound
 import FengWangKac.IMSDefect
@@ -101,6 +102,7 @@ import FengWangKac.ParallelReduction
 import FengWangKac.ParallelRegularity
 import FengWangKac.ParticleCalculus
 import FengWangKac.Pinsker
+import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
 import FengWangKac.ProjectedDefectCoefficients
 import FengWangKac.ProjectedDefectDivergence
