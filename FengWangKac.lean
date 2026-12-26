@@ -11,6 +11,8 @@ import FengWangKac.Cutoff
 import FengWangKac.Dissipation
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
+import FengWangKac.Exchangeable
+import FengWangKac.ExchangeableMixture
 import FengWangKac.FiniteTime
 import FengWangKac.HighEnergy
 import FengWangKac.Initial

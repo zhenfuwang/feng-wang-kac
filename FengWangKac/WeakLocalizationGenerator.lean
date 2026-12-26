@@ -23,12 +23,12 @@ namespace FengWangKac
 variable {N : ℕ} {V : Configuration N} {φ χ : Configuration N → ℝ}
 variable {ψ : ℝ → ℝ} {X : Configuration N → Velocity}
 
-private def injectionAt (i : Fin N) : Velocity →L[ℝ] Configuration N :=
+def injectionAt (i : Fin N) : Velocity →L[ℝ] Configuration N :=
   ContinuousLinearMap.pi (Pi.single i (ContinuousLinearMap.id ℝ Velocity))
 
 /-- A particle gradient is the Riesz representative of the full derivative
 restricted to increments in the selected particle variable. -/
-private theorem particleGradient_eq (hφ : DifferentiableAt ℝ φ V) (i : Fin N) :
+theorem particleGradient_eq (hφ : DifferentiableAt ℝ φ V) (i : Fin N) :
     particleGradient φ i V =
       (toDual ℝ Velocity).symm ((fderiv ℝ φ V).comp (injectionAt i)) := by
   have hu : HasFDerivAt (Function.update V i) (injectionAt i) (V i) :=
