@@ -15,16 +15,16 @@ open MeasureTheory Real Set
 
 namespace FengWangKac.LocalizedFlow
 
-theorem uniform_rates (a : InitialBounds) (b : LandauBounds) {A k B : ℝ}
-    (hA : 0 ≤ A) (hk : 0 < k) (hB : 0 ≤ B) :
+theorem uniform_rates (a : InitialBounds) (b : LandauBounds) {k B : ℝ}
+    (hk : 0 < k) (hB : 0 ≤ B) :
     ∃ K > (0 : ℝ), ∃ d > (0 : ℝ), ∀ {n : ℕ}, 0 < n →
-      ∀ u : LocalizedFlow n, u.FlowInputs a b A →
+      ∀ u : LocalizedFlow n, u.FlowInputs a b →
       LandauEntropyIdentity u.f → (∀ t, 0 < t → CarrapatosoBound k B (u.f t)) →
       sSup (u.fullEntropy '' Ici 0) ≤ K * exp (-d * (log n) ^ (1 / 5 : ℝ)) ∧
       ∀ {m : ℕ}, 0 < m → ∀ hmn : m ≤ n,
         sSup (u.marginalDistance hmn '' Ici 0) ≤
           K * √(m : ℝ) * exp (-d * (log n) ^ (1 / 5 : ℝ)) := by
-  obtain ⟨l, hl, U, hU, C, hC, c, hc, h⟩ := estimates_of_inputs a b hA
+  obtain ⟨l, hl, U, hU, C, hC, c, hc, h⟩ := estimates_of_inputs a b
   obtain ⟨D, hD, d, hd, hrelax⟩ := equilibriumRelaxation_of_carrapatoso hl hU hk hB
   obtain ⟨M, hM, r, hr, hf⟩ := uniformTime a.gaussian_pos hl hU hC.le hc hD.le hd
   obtain ⟨P, hP, s, hs, hm⟩ := uniformTimeMarginal a.gaussian_pos hl hU hC.le hc hD.le hd
