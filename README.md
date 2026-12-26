@@ -18,7 +18,11 @@ $$
 
 Here $p^\perp$ removes translations and the velocity mode. The constant $\kappa$ is the sum of the two smallest eigenvalues of the weighted velocity covariance. The proof includes repeated velocities and singular covariance matrices.
 
-Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy control of rare events](FengWangKac/RareEvent.lean) and the [conditional reductions of Theorems 1.3 and 1.5](FengWangKac/Reduction.lean).
+Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy control of rare events](FengWangKac/RareEvent.lean) and [stationarity of the tensor Maxwellian](FengWangKac/Equilibrium.lean).
+
+## Entropy and marginal estimates
+
+[MarginalRates](FengWangKac/MarginalRates.lean) gives the finite-time and uniform marginal rates for every $1\le k\le N$. The finite-time entropy estimate includes $N=1$. These are conditional results. [Reduction](FengWangKac/Reduction.lean) lists the hypotheses for Theorem 1.3. [RenyiFlow](FengWangKac/RenyiFlow.lean) adds the one-particle relaxation input for Theorem 1.5. The [proof guide](docs/ProofGuide.md) explains which assumptions remain open.
 
 ## Build and verify
 

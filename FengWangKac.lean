@@ -16,6 +16,7 @@ import FengWangKac.Cutoff
 import FengWangKac.Dissipation
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
+import FengWangKac.EntropyCeiling
 import FengWangKac.Equilibrium
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
@@ -29,6 +30,7 @@ import FengWangKac.Initial
 import FengWangKac.Kernel
 import FengWangKac.Limit
 import FengWangKac.Localization
+import FengWangKac.MarginalRates
 import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
