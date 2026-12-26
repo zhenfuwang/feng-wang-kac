@@ -933,6 +933,8 @@ import FengWangKac.SharpSmoothDerivatives
 import FengWangKac.SharpSmoothDivergence
 import FengWangKac.SharpSmoothDuality
 import FengWangKac.SharpSmoothEntries
+import FengWangKac.SharpSmoothEntropyScalar
+import FengWangKac.SharpSmoothEntropyShift
 import FengWangKac.SharpSmoothError
 import FengWangKac.SharpSmoothErrorMoment
 import FengWangKac.SharpSmoothFlux
@@ -956,6 +958,7 @@ import FengWangKac.SharpSmoothRatio
 import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothRenyi
 import FengWangKac.SharpSmoothShift
+import FengWangKac.SharpSmoothStability
 import FengWangKac.SharpSmoothTransport
 import FengWangKac.SharpSmoothTransportGaussian
 import FengWangKac.SharpSmoothTransportInput
