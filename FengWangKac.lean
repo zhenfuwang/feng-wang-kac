@@ -851,12 +851,15 @@ import FengWangKac.SharpCommonDifference
 import FengWangKac.SharpCommonFiber
 import FengWangKac.SharpCommonFirst
 import FengWangKac.SharpCommonGaussian
+import FengWangKac.SharpCommonJensen
 import FengWangKac.SharpCommonJets
 import FengWangKac.SharpCommonLipschitz
 import FengWangKac.SharpCommonResponse
 import FengWangKac.SharpCommonShift
 import FengWangKac.SharpCommonSigned
+import FengWangKac.SharpCommonSpace
 import FengWangKac.SharpCommonTaylor
+import FengWangKac.SharpCommonTime
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
 import FengWangKac.SharpCrowdedMoment
