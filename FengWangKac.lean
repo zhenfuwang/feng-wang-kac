@@ -322,6 +322,8 @@ import FengWangKac.KacDiagonalTime
 import FengWangKac.KacDiagonalTimeInterval
 import FengWangKac.KacDiagonalTimeSpatial
 import FengWangKac.KacDiffusion
+import FengWangKac.KacDiffusionGenerator
+import FengWangKac.KacDiffusionTrace
 import FengWangKac.KacDual
 import FengWangKac.KacDualDense
 import FengWangKac.KacEntropyDecay
