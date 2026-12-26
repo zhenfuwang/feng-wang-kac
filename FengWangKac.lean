@@ -157,6 +157,7 @@ import FengWangKac.IMSIdentity
 import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
+import FengWangKac.InitialParticleFisher
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
