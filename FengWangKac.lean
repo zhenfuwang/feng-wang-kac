@@ -849,8 +849,12 @@ import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothDerivatives
+import FengWangKac.SharpSmoothFlux
 import FengWangKac.SharpSmoothKernel
+import FengWangKac.SharpSmoothMoment
 import FengWangKac.SharpSmoothProfile
+import FengWangKac.SharpSmoothRatio
+import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailEnvelope
