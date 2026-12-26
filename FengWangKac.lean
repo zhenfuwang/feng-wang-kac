@@ -264,6 +264,8 @@ import FengWangKac.MomentGradient
 import FengWangKac.MomentInputs
 import FengWangKac.MomentInterpolation
 import FengWangKac.MomentProfile
+import FengWangKac.MomentRadialDecay
+import FengWangKac.MomentRadialUpper
 import FengWangKac.MomentRates
 import FengWangKac.MomentTrace
 import FengWangKac.MovingLog
