@@ -14,18 +14,22 @@ namespace FengWangKac
 
 open MomentGrowth
 
-theorem linear_moment_of_entropy (a : InitialBounds) {k : ℕ} (hk : 4 ≤ k) :
-    ∃ B > (0 : ℝ), ∀ u, LocalLandauInputs a u →
+/-- Only the entropy and the upper Gaussian parameter enter the growth constant. -/
+theorem linear_moment_of_entropy_basic (H : ℝ) {L : ℝ} (hL : 0 < L)
+    {k : ℕ} (hk : 4 ≤ k) :
+    ∃ B > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.L₀ = L →
+      ∀ u, LocalLandauInputs a u →
       ∀ T, 0 ≤ T → Integrable (fun v => bracket v ^ k * u T v) ∧
         (∫ v, bracket v ^ k * u T v) ≤ B * (1+T) := by
-  let α := 1 / a.L₀
-  have hα : 0 < α := div_pos zero_lt_one a.gaussian_pos
-  let G := fun v : Velocity => bracket v ^ k * (a.L₀ * exp (-α * ‖v‖ ^ 2))
+  let α := 1 / L
+  have hα : 0 < α := div_pos zero_lt_one hL
+  let G := fun v : Velocity => bracket v ^ k * (L * exp (-α * ‖v‖ ^ 2))
   let B := |∫ v, G v| + constantTerm (k-4)
-  let D := exp (entropyTerm (k-4) * (a.H₀ + log maxwellianScale + 3/2))
+  let D := exp (entropyTerm (k-4) * (H + log maxwellianScale + 3/2))
   have hc := constantTerm_pos (k-4)
   refine ⟨D * B,by unfold D B; positivity,?_⟩
-  intro u h T hT
+  intro a hH hL' u h T hT
+  subst H L
   have hi := entropy_interval (k-4) h hT
   have hj := (entropy_interval (k-4) h (le_refl 0)).1
   rw [Nat.sub_add_cancel hk] at hi hj
@@ -40,5 +44,12 @@ theorem linear_moment_of_entropy (a : InitialBounds) {k : ℕ} (hk : 4 ≤ k) :
   refine mul_le_mul_of_nonneg_left ?_ (exp_pos _).le
   unfold B
   linarith only [h₀,le_abs_self (∫ v, G v),hc,mul_nonneg (abs_nonneg (∫ v, G v)) hT]
+
+theorem linear_moment_of_entropy (a : InitialBounds) {k : ℕ} (hk : 4 ≤ k) :
+    ∃ B > (0 : ℝ), ∀ u, LocalLandauInputs a u →
+      ∀ T, 0 ≤ T → Integrable (fun v => bracket v ^ k * u T v) ∧
+        (∫ v, bracket v ^ k * u T v) ≤ B * (1+T) := by
+  obtain ⟨B,hB,h⟩ := linear_moment_of_entropy_basic a.H₀ a.gaussian_pos hk
+  exact ⟨B,hB,h (a := a) rfl rfl⟩
 
 end FengWangKac

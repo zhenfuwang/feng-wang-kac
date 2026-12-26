@@ -580,6 +580,7 @@ import FengWangKac.PolynomialRates
 import FengWangKac.PolynomialTrace
 import FengWangKac.PreliminaryKernel
 import FengWangKac.PreliminaryMoment
+import FengWangKac.PreliminaryMomentReal
 import FengWangKac.PreliminaryRamp
 import FengWangKac.PreliminaryRates
 import FengWangKac.ProjectedDefect
