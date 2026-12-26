@@ -28,7 +28,9 @@ import FengWangKac.Flux
 import FengWangKac.FluxCutoff
 import FengWangKac.FluxDerivative
 import FengWangKac.FluxEnvelope
+import FengWangKac.FluxLarge
 import FengWangKac.FluxMean
+import FengWangKac.FluxSplit
 import FengWangKac.FluxTruncation
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
