@@ -88,6 +88,7 @@ import FengWangKac.DirectDissipation
 import FengWangKac.Dissipation
 import FengWangKac.DissipationCutoff
 import FengWangKac.DissipationCutoffPair
+import FengWangKac.DissipationReferenceLimit
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.EntropyBalance
@@ -97,6 +98,7 @@ import FengWangKac.EntropyCoercivityCovariance
 import FengWangKac.EntropyCoercivityPart
 import FengWangKac.EntropyCoercivityTruncation
 import FengWangKac.EntropyEvolution
+import FengWangKac.EntropyReferenceLimit
 import FengWangKac.Equilibrium
 import FengWangKac.Exceptional
 import FengWangKac.ExceptionalPair
