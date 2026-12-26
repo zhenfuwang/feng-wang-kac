@@ -564,6 +564,7 @@ import FengWangKac.PolynomialRadial
 import FengWangKac.PolynomialRates
 import FengWangKac.PolynomialTrace
 import FengWangKac.PreliminaryMoment
+import FengWangKac.PreliminaryRamp
 import FengWangKac.PreliminaryRates
 import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
@@ -631,6 +632,7 @@ import FengWangKac.RotationVariationIntegral
 import FengWangKac.RotationWeight
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
+import FengWangKac.ShortCeiling
 import FengWangKac.SmoothParticleComparison
 import FengWangKac.SmoothParticleCutoff
 import FengWangKac.SmoothParticleDemand
