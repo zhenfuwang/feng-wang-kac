@@ -805,6 +805,9 @@ import FengWangKac.RotationVariationIntegral
 import FengWangKac.RotationWeight
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
+import FengWangKac.SectionSixComparison
+import FengWangKac.SectionSixCutoff
+import FengWangKac.SectionSixEquilibrium
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
 import FengWangKac.ShortFisherCoefficients
