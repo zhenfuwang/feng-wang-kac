@@ -664,6 +664,7 @@ import FengWangKac.OrderedTraceInduction
 import FengWangKac.OrderedTraceInterpolation
 import FengWangKac.OrderedTracePropagation
 import FengWangKac.OrderedTraceSmooth
+import FengWangKac.OriginalRates
 import FengWangKac.PairDefectAverage
 import FengWangKac.PairDefectSolution
 import FengWangKac.PairDefectSplit
@@ -889,6 +890,7 @@ import FengWangKac.UpperInputs
 import FengWangKac.UpperProfile
 import FengWangKac.UpperRates
 import FengWangKac.WeakBalance
+import FengWangKac.WeakEntropyBounds
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
 import FengWangKac.WeakMass
