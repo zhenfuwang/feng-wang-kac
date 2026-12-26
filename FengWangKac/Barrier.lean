@@ -90,7 +90,7 @@ theorem uniform_gaussian_lower (a : InitialBounds) (hC : 0 < C) (hc : 0 < c)
     rcases le_total T t with hTt | htT
     · exact (min_le_left _ _).trans (hlate f hdec t hTt v hv)
     · have hstart : ∀ w : Velocity, A * exp (-B * ‖w‖ ^ 2) ≤ f 0 w := hinit.gaussian_lower
-      have hfinite := h.finite_gaussian_lower ha hA hB hstart t ht v
+      have hfinite := h.finite_gaussian_lower hC ha.upper hA hB hstart t ht v
       refine (min_le_right _ _).trans (le_trans ?_ hfinite)
       apply mul_le_mul_of_nonneg_left _ hA.le
       apply exp_le_exp.mpr

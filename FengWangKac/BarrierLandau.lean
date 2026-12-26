@@ -56,7 +56,8 @@ namespace IsClassicalLandauSolution
 variable {f : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
 variable {C c d B b : ℝ}
 
-theorem trace_le (h : IsClassicalLandauSolution f σ) (ha : LandauCoefficientBounds f C c)
+theorem trace_le (h : IsClassicalLandauSolution f σ)
+    (ha : ∀ t : ℝ, 0 < t → ∀ v p, landauQuadratic (f t) v p ≤ C / bracket v * ‖p‖ ^ 2)
     {t : ℝ} (ht : 0 < t) (v : Velocity) :
     frameTrace (σ t v) ≤ 3 * C / bracket v := by
   rw [frameTrace_eq_sum_basis]
@@ -66,7 +67,7 @@ theorem trace_le (h : IsClassicalLandauSolution f σ) (ha : LandauCoefficientBou
       intro i _
       rw [h.factor t ht]
       simpa only [EuclideanSpace.norm_single, norm_one, one_pow, mul_one] using
-        ha.upper t ht v (EuclideanSpace.single i 1)
+        ha t ht v (EuclideanSpace.single i 1)
     _ = _ := by simp [mul_div_assoc]
 
 theorem supersolution (h : IsClassicalLandauSolution f σ) (t : ℝ) (ht : 0 < t) (v : Velocity) :
@@ -77,10 +78,11 @@ theorem supersolution (h : IsClassicalLandauSolution f σ) (t : ℝ) (ht : 0 < t
 /-- First comparison. The extra unit in the decay coefficient makes
 the barrier strict even when the trace bound is attained. -/
 theorem finite_gaussian_lower (h : IsClassicalLandauSolution f σ)
-    (ha : LandauCoefficientBounds f C c) (hd : 0 < d) (hB : 0 < B)
+    (hC : 0 < C)
+    (ha : ∀ t : ℝ, 0 < t → ∀ v p, landauQuadratic (f t) v p ≤ C / bracket v * ‖p‖ ^ 2)
+    (hd : 0 < d) (hB : 0 < B)
     (hinit : ∀ v, d * exp (-B * ‖v‖ ^ 2) ≤ f 0 v) :
     ∀ t : ℝ, 0 ≤ t → ∀ v, gaussianBarrier d B (2 * B * (3 * C) + 1) t v ≤ f t v := by
-  have hC := ha.upper_pos
   refine gaussianBarrier_comparison σ hd hB (by positivity) h.continuous h.space h.time
     h.nonneg hinit h.supersolution ?_
   intro t ht v _
@@ -106,7 +108,7 @@ theorem exterior_strict (h : IsClassicalLandauSolution f σ)
       rw [bracket_sq]
       nlinarith
     linarith only [hrad, mul_le_mul_of_nonneg_left hsq ha.lower_pos.le]
-  have htr := (le_div_iff₀ hbr).mp (h.trace_le ha ht v)
+  have htr := (le_div_iff₀ hbr).mp (h.trace_le ha.upper ht v)
   have hlt : frameTrace (σ t v) < 2 * b * frameQuadratic (σ t v) v := by
     apply lt_of_mul_lt_mul_right _ hbr.le
     linarith only [htr, hb', mul_le_mul_of_nonneg_left hx hb.le]
