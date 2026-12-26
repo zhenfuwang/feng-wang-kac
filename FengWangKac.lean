@@ -33,7 +33,14 @@ import FengWangKac.CompactMassTest
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
 import FengWangKac.CoulombDivergence
+import FengWangKac.CoulombTrace
+import FengWangKac.CoulombTraceBilinear
+import FengWangKac.CoulombTraceKernel
+import FengWangKac.CoulombTracePolar
+import FengWangKac.CoulombTraceScore
+import FengWangKac.CoulombTraceTransfer
 import FengWangKac.Covariance
+import FengWangKac.CurvatureDerivative
 import FengWangKac.CurvatureInputs
 import FengWangKac.CurvatureRates
 import FengWangKac.Cutoff
