@@ -178,6 +178,7 @@ import FengWangKac.KacEulerCompact
 import FengWangKac.KacEulerDerivative
 import FengWangKac.KacEulerDiscrete
 import FengWangKac.KacFisherLaw
+import FengWangKac.KacFisherPropagation
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
