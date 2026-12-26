@@ -846,7 +846,10 @@ import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpDual
 import FengWangKac.SharpPowerCurve
+import FengWangKac.SharpPowerFixed
 import FengWangKac.SharpPowerMoving
+import FengWangKac.SharpPowerTilt
+import FengWangKac.SharpPowerWeighted
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothDerivatives
 import FengWangKac.SharpSmoothFlux
