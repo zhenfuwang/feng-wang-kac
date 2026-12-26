@@ -31,11 +31,9 @@ theorem finite_rates_of_curvature (a : InitialBounds) (b : CurvatureBounds) :
     (hF.flow hn (hg f hf))⟩
 
 /-- The uniform entropy and marginal rates of Theorem 1.5. -/
-theorem uniform_rates_of_curvature (a : InitialBounds) (b : CurvatureBounds) {k B : ℝ}
-    (hk : 0 < k) (hB : 0 ≤ B) :
+theorem uniform_rates_of_curvature (a : InitialBounds) (b : CurvatureBounds) :
     ∃ K > (0 : ℝ), ∃ d > (0 : ℝ), ∀ {n : ℕ}, 0 < n → ∀ f F A,
       CurvatureInputs a b f → ParticleEntropyInputs (N := n) f F A →
-      (∀ t, 0 < t → CarrapatosoBound k B (f t)) →
       sSup ((fun t => normalizedEntropy (F t) (tensorDensity (f t))) '' Ici 0) ≤
         K * exp (-d * (log n) ^ (1 / 5 : ℝ)) ∧
       ∀ {m : ℕ}, 0 < m → ∀ hmn : m ≤ n,
@@ -43,7 +41,7 @@ theorem uniform_rates_of_curvature (a : InitialBounds) (b : CurvatureBounds) {k 
           K * √(m : ℝ) * exp (-d * (log n) ^ (1 / 5 : ℝ)) := by
   obtain ⟨G,_,hg⟩ := CurvatureInputs.classical_inputs a b
   obtain ⟨K,hK,d,hd,hr⟩ := LocalizedFlow.uniform_rates a
-    ⟨b.A,b.α,G,b.H,b.A_pos,b.α_pos⟩ hk hB
+    ⟨b.A,b.α,G,b.H,b.A_pos,b.α_pos⟩
   exact ⟨K,hK,d,hd,fun {_} hn f F A hf hF => hr hn (particleFlow a.L₀ f F A)
     (hF.flow hn (hg f hf))⟩
 
