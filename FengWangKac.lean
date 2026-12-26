@@ -405,8 +405,12 @@ import FengWangKac.SmoothParticleCutoff
 import FengWangKac.SmoothParticleDemand
 import FengWangKac.SmoothParticleEstimate
 import FengWangKac.SmoothParticleIntegrability
+import FengWangKac.SmoothParticleLimit
+import FengWangKac.SmoothParticleLimitBasic
+import FengWangKac.SmoothParticleLimitDemand
 import FengWangKac.SmoothParticleScore
 import FengWangKac.SmoothParticleTest
+import FengWangKac.SmoothParticleTested
 import FengWangKac.SmoothPartition
 import FengWangKac.SmoothPartitionAngle
 import FengWangKac.SmoothPartitionExistence
