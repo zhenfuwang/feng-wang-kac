@@ -881,6 +881,9 @@ import FengWangKac.SharpTailIMS
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
 import FengWangKac.SharpTailPower
+import FengWangKac.SharpTailScore
+import FengWangKac.SharpTailScoreLimit
+import FengWangKac.SharpTailScoreWeight
 import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTangent
