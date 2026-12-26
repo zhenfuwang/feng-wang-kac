@@ -849,6 +849,10 @@ import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothKernel
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailEnvelope
+import FengWangKac.SharpTailLower
+import FengWangKac.SharpTailMoment
+import FengWangKac.SharpTailPower
+import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTangent
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
