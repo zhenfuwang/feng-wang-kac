@@ -873,6 +873,7 @@ import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalRowProduct
 import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
+import FengWangKac.SharpLocalWeighted
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
 import FengWangKac.SharpPairBand
