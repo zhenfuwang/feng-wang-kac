@@ -882,12 +882,15 @@ import FengWangKac.SharpFirstDiagonal
 import FengWangKac.SharpFirstEntropy
 import FengWangKac.SharpFirstEvolution
 import FengWangKac.SharpFirstFamily
+import FengWangKac.SharpFirstFlow
 import FengWangKac.SharpFirstFrozen
 import FengWangKac.SharpFirstInitial
 import FengWangKac.SharpFirstLocalized
 import FengWangKac.SharpFirstParticle
+import FengWangKac.SharpFirstReference
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFirstScoreLaw
+import FengWangKac.SharpFirstSmoothed
 import FengWangKac.SharpFirstTest
 import FengWangKac.SharpFirstWeak
 import FengWangKac.SharpFluxScales
