@@ -792,10 +792,13 @@ import FengWangKac.ShortHeatTransfer
 import FengWangKac.ShortHeatZero
 import FengWangKac.ShortLogControl
 import FengWangKac.ShortLogDual
+import FengWangKac.ShortLogEnds
+import FengWangKac.ShortLogEndsBasic
 import FengWangKac.ShortLogFixed
 import FengWangKac.ShortLogIBP
 import FengWangKac.ShortLogIntegrated
 import FengWangKac.ShortLogInterval
+import FengWangKac.ShortLogMarginal
 import FengWangKac.ShortLogSegments
 import FengWangKac.ShortLogSpatial
 import FengWangKac.ShortLogTime
