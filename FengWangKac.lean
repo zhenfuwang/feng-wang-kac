@@ -193,6 +193,7 @@ import FengWangKac.LargeNumbersSquare
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.LogFloorBall
+import FengWangKac.LogFloorEnvelope
 import FengWangKac.LogFloorEquation
 import FengWangKac.LogFloorMaximum
 import FengWangKac.LogFloorQuotient
@@ -262,6 +263,7 @@ import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
 import FengWangKac.SuperadditivityMarginals
 import FengWangKac.UniformTime
+import FengWangKac.UpperProfile
 import FengWangKac.WeakBalance
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
