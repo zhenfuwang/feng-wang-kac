@@ -25,6 +25,8 @@ import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
+import FengWangKac.Superadditivity
+import FengWangKac.SuperadditivityMarginals
 import FengWangKac.UniformTime
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
