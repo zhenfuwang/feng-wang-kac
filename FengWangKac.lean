@@ -790,6 +790,11 @@ import FengWangKac.ShortTailBranch
 import FengWangKac.ShortTailComparison
 import FengWangKac.ShortTailEntropy
 import FengWangKac.ShortTailInitial
+import FengWangKac.ShortTailMarginal
+import FengWangKac.ShortTailMarginalBasic
+import FengWangKac.ShortTailMarginalKernel
+import FengWangKac.ShortTailMarginalMoment
+import FengWangKac.ShortTailMarginalPair
 import FengWangKac.ShortTailMoment
 import FengWangKac.ShortTailTensor
 import FengWangKac.SmoothParticleComparison
