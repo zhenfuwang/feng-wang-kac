@@ -521,6 +521,7 @@ import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
+import FengWangKac.RotationAngularTest
 import FengWangKac.RotationBasic
 import FengWangKac.RotationCalculus
 import FengWangKac.RotationCoercivity
@@ -530,7 +531,9 @@ import FengWangKac.RotationCommutationBasic
 import FengWangKac.RotationCommutationRelative
 import FengWangKac.RotationCommutationSkew
 import FengWangKac.RotationCoordinates
+import FengWangKac.RotationCutoffCost
 import FengWangKac.RotationDecomposition
+import FengWangKac.RotationEnergy
 import FengWangKac.RotationExpansion
 import FengWangKac.RotationGap
 import FengWangKac.RotationHomogeneous
@@ -539,6 +542,7 @@ import FengWangKac.RotationLogAlgebra
 import FengWangKac.RotationLogDifferentiation
 import FengWangKac.RotationModes
 import FengWangKac.RotationResolution
+import FengWangKac.RotationShell
 import FengWangKac.RotationSpectral
 import FengWangKac.RotationSpectralApproximation
 import FengWangKac.RotationSpectralBundle
@@ -546,6 +550,7 @@ import FengWangKac.RotationSpectralPair
 import FengWangKac.RotationTriangular
 import FengWangKac.RotationVariation
 import FengWangKac.RotationVariationIntegral
+import FengWangKac.RotationWeight
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
 import FengWangKac.SmoothParticleComparison
