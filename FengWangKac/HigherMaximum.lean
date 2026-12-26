@@ -60,7 +60,7 @@ private theorem absorb_at_maximum {Z W A C D c r : ℝ} (hr : 0 < r)
 /-- The upper estimate for the localized highest derivative Z and the
 dissipative estimate for V close with multiplier (C+1)/c. The error in
 the first inequality may involve the uncut quantity W. -/
-theorem localized_estimate {Z V W : ℝ → Velocity → ℝ} {T C c D B I : ℝ}
+theorem localized_estimate_scaled {r : Velocity → ℝ} (hr : ∀ v, 0 < r v) {Z V W : ℝ → Velocity → ℝ} {T C c D B I : ℝ}
     (σ : ℝ → Velocity → DiffusionFrame) (p : ℝ → Velocity → Velocity)
     (hT : 0 ≤ T) (hC : 0 ≤ C) (hc : 0 < c) (hI : 0 ≤ I)
     (hz : ContinuousOn (Function.uncurry Z) (Ici 0 ×ˢ univ))
@@ -73,9 +73,9 @@ theorem localized_estimate {Z V W : ℝ → Velocity → ℝ} {T C c D B I : ℝ
     (hb : ∀ t ∈ Icc 0 T, ∀ v, V t v ∈ Icc 0 B)
     (hle : ∀ t ∈ Ioc 0 T, ∀ v, Z t v ≤ W t v)
     (htop : ∀ t ∈ Ioc 0 T, ∀ v, 0 < Z t v →
-      scoreOperator (σ t v) (p t v) Z t v ≤ C * (W t v + 1) / bracket v)
+      scoreOperator (σ t v) (p t v) Z t v ≤ C * (W t v + 1) / r v)
     (hlow : ∀ t ∈ Ioc 0 T, ∀ v,
-      scoreOperator (σ t v) (p t v) V t v ≤ (-c * W t v + D) / bracket v)
+      scoreOperator (σ t v) (p t v) V t v ≤ (-c * W t v + D) / r v)
     (v : Velocity) :
     Z T v ≤ max I (C + (C+1)/c * D) + (C+1)/c * B := by
   let A := (C+1)/c
@@ -123,7 +123,29 @@ theorem localized_estimate {Z V W : ℝ → Velocity → ℝ} {T C c D B I : ℝ
       exact hm (show (s,x) ∈ Icc 0 T ×ˢ K from ⟨⟨hs.1,hs.2.trans ht.2⟩,hx⟩)
   have hsum := hm'.trans (add_le_add (htop t ht' x ((hI.trans hi).trans_lt hbig))
     (mul_le_mul_of_nonneg_left (hlow t ht' x) ha.le))
-  exact hbig.not_ge ((absorb_at_maximum (bracket_pos x) (div_mul_cancel₀ _ hc.ne')
+  exact hbig.not_ge ((absorb_at_maximum (hr x) (div_mul_cancel₀ _ hc.ne')
     (hle t ht' x) hsum).trans hd)
+
+/-- The bracket scale used for the first and second logarithmic derivatives. -/
+theorem localized_estimate {Z V W : ℝ → Velocity → ℝ} {T C c D B I : ℝ}
+    (σ : ℝ → Velocity → DiffusionFrame) (p : ℝ → Velocity → Velocity)
+    (hT : 0 ≤ T) (hC : 0 ≤ C) (hc : 0 < c) (hI : 0 ≤ I)
+    (hz : ContinuousOn (Function.uncurry Z) (Ici 0 ×ˢ univ))
+    (hv : ContinuousOn (Function.uncurry V) (Ici 0 ×ˢ univ))
+    (hspace : ∀ t, 0 < t → ContDiff ℝ (1+1) (Z t) ∧ ContDiff ℝ (1+1) (V t))
+    (htime : ∀ t, 0 < t → ∀ v, DifferentiableAt ℝ (fun s => Z s v) t ∧
+      DifferentiableAt ℝ (fun s => V s v) t)
+    (hsupp : ∃ R, ∀ t ∈ Icc 0 T, ∀ v, R < ‖v‖ → Z t v = 0)
+    (hinit : ∀ v, Z 0 v ≤ I)
+    (hb : ∀ t ∈ Icc 0 T, ∀ v, V t v ∈ Icc 0 B)
+    (hle : ∀ t ∈ Ioc 0 T, ∀ v, Z t v ≤ W t v)
+    (htop : ∀ t ∈ Ioc 0 T, ∀ v, 0 < Z t v →
+      scoreOperator (σ t v) (p t v) Z t v ≤ C * (W t v + 1) / bracket v)
+    (hlow : ∀ t ∈ Ioc 0 T, ∀ v,
+      scoreOperator (σ t v) (p t v) V t v ≤ (-c * W t v + D) / bracket v)
+    (v : Velocity) :
+    Z T v ≤ max I (C + (C+1)/c * D) + (C+1)/c * B :=
+  localized_estimate_scaled bracket_pos σ p hT hC hc hI hz hv hspace htime hsupp hinit hb hle
+    htop hlow v
 
 end FengWangKac.Higher

@@ -243,6 +243,7 @@ import FengWangKac.Pinsker
 import FengWangKac.PolynomialInputs
 import FengWangKac.PolynomialMass
 import FengWangKac.PolynomialRadial
+import FengWangKac.PolynomialRates
 import FengWangKac.PolynomialTrace
 import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
