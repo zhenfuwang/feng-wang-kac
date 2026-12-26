@@ -867,6 +867,8 @@ import FengWangKac.SharpLocalBlock
 import FengWangKac.SharpLocalChain
 import FengWangKac.SharpLocalCount
 import FengWangKac.SharpLocalCurvature
+import FengWangKac.SharpLocalData
+import FengWangKac.SharpLocalExponent
 import FengWangKac.SharpLocalFiber
 import FengWangKac.SharpLocalHolder
 import FengWangKac.SharpLocalInfo
