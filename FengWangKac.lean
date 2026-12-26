@@ -571,6 +571,7 @@ import FengWangKac.MacroscopicCoercivity
 import FengWangKac.MacroscopicCovariance
 import FengWangKac.MacroscopicForm
 import FengWangKac.MacroscopicGaussian
+import FengWangKac.MarginalProbability
 import FengWangKac.MarginalRates
 import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
