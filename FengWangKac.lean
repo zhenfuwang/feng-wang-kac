@@ -55,6 +55,8 @@ import FengWangKac.FluxTailMoment
 import FengWangKac.FluxTailPair
 import FengWangKac.FluxTruncation
 import FengWangKac.FrozenBound
+import FengWangKac.FrozenSpatial
+import FengWangKac.FrozenTime
 import FengWangKac.GaussianFloor
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
