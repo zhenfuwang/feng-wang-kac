@@ -234,6 +234,11 @@ import FengWangKac.InitialBernsteinLocalized
 import FengWangKac.InitialComparison
 import FengWangKac.InitialComparisonOperator
 import FengWangKac.InitialParticleFisher
+import FengWangKac.InitialSecond
+import FengWangKac.InitialSecondComparison
+import FengWangKac.InitialSecondDissipation
+import FengWangKac.InitialSecondOperator
+import FengWangKac.InitialSecondProfile
 import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.KacAngularBasic
