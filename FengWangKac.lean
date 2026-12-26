@@ -105,6 +105,10 @@ import FengWangKac.FisherHardyField
 import FengWangKac.FisherHardyRegularized
 import FengWangKac.FisherLandauRates
 import FengWangKac.FisherLocalGradient
+import FengWangKac.FisherVariation
+import FengWangKac.FisherVariationContinuity
+import FengWangKac.FisherVariationSlope
+import FengWangKac.FisherVariationSpace
 import FengWangKac.FisherWeightedBall
 import FengWangKac.FisherWeightedCeiling
 import FengWangKac.Flux
