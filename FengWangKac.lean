@@ -479,3 +479,7 @@ import FengWangKac.WeakMassTrace
 import FengWangKac.WeakTimeMass
 import FengWangKac.WeakTimeMassCutoff
 import FengWangKac.WeakTimeMassLimit
+import FengWangKac.WeightedContinuumMixed
+import FengWangKac.WeightedContinuumMixedBasic
+import FengWangKac.WeightedContinuumMixedCross
+import FengWangKac.WeightedContinuumMixedIBP
