@@ -6,15 +6,15 @@ import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.Dissipation
-import FengWangKac.ReferenceEvolution
+import FengWangKac.EntropyEvolution
 
 /-!
 # Conditional reduction of Theorems 1.3 and 1.5
 
 These statements are about the actual density integrals. They isolate the
 analytical inputs that have yet to be derived from the two Landau equations.
-The scores may be weak gradients. Only their contribution to dissipation
-appears in this reduction.
+The score is tested in the sense of distributions. The absolute entropy
+inequality and the logarithmic test law enter separately.
 -/
 
 noncomputable section
@@ -22,7 +22,7 @@ open MeasureTheory Real Set
 
 namespace FengWangKac
 
-/-- Data at one particle count. The test field P represents the relative score
+/-- Data at one particle count. The field P represents the weak relative score
 of the low-energy branch. The defect is computed from the two laws. -/
 structure LocalizedFlow (N : ℕ) where
   f : ℝ → Velocity → ℝ
@@ -51,10 +51,12 @@ structure Estimates (L l U C c : ℝ) : Prop where
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
   kac : IsWeakKacSolution s.F
   wellPosed : WeakKacWellPosed N
-  time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect L r) volume 0 t
-  evolution : ∀ t, 0 ≤ t →
-    s.lowEntropy L t ≤ s.lowEntropy L 0 + ∫ r in (0 : ℝ)..t, -s.loss L r + s.defect L r
-  defect_bound : ∀ R, 0 < R → ∀ t, 0 ≤ t →
+  continuous : ∀ t, 0 ≤ t → Continuous (s.f t)
+  spatial : ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)),
+    SpatialEntropyData (s.low L t) (s.f t) (s.P t)
+  absolute : AbsoluteEntropyLaw (s.low L) (fun t => absoluteScore (s.f t) (s.P t))
+  test : LogTensorTestLaw (s.low L) s.f
+  defect_bound : ∀ R, 0 < R → ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)),
     s.defect L t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
 
 variable {L l U C c : ℝ}
@@ -154,6 +156,9 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
       (iF T hT) (href T hT) ((hpair T hT).integrable)
     filter_upwards [hχ] with V hV
     exact ⟨sub_nonneg.mpr hV.2, sub_le_self _ hV.1⟩
+  obtain ⟨hlo, _, hs, _⟩ := h.branches hN' hL
+  have hbalance := weak_entropy_evolution hlo hs (fun t ht => (h.profile t ht).pos)
+    h.continuous ilo h.absolute h.test h.spatial
   apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy L)
     (D := s.loss L) (V := s.defect L) hN hT (zero_le_two.trans hA) zero_lt_two hC hc
   · intro t ht
@@ -173,9 +178,9 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hl : 0 < l) (hU : 0 < U)
   · exact normalizedEntropy_branch_transfer hp hq (by ring)
       hχ (h.kac.nonneg T hT) (href T hT) (hmass T hT) (hm T hT)
       ((hpair T hT).integrable) (ilo T hT) ihi (h.high_bound hN' hL hl hU T hT)
-  · exact h.time_int T hT
-  · exact fun t ht => h.evolution t ht.1
-  · exact fun R hR t ht => h.defect_bound R hR t ht.1
+  · exact (hbalance T hT).1
+  · exact fun t ht => (hbalance t ht.1).2
+  · exact fun R hR => ae_restrict_of_ae_restrict_of_subset Ioc_subset_Ioi_self (h.defect_bound R hR)
 
 end LocalizedFlow
 end FengWangKac

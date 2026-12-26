@@ -27,7 +27,7 @@ theorem integral_gronwall {T δ K : ℝ} {y g : ℝ → ℝ} (hT : 0 ≤ T) (hK 
     (hg : IntervalIntegrable g volume 0 T)
     (hy : ∀ t ∈ Icc 0 T, 0 ≤ y t)
     (hevol : ∀ t ∈ Icc 0 T, y t ≤ δ + ∫ s in (0 : ℝ)..t, g s)
-    (hgrowth : ∀ t ∈ Icc 0 T, g t ≤ K * y t) :
+    (hgrowth : ∀ᵐ t ∂volume.restrict (Ioc 0 T), g t ≤ K * y t) :
     y T ≤ δ * exp (K * T) := by
   -- Extend the continuous upper bound by its endpoint values.
   let p (t : ℝ) := min T (max 0 t)
@@ -53,11 +53,15 @@ theorem integral_gronwall {T δ K : ℝ} {y g : ℝ → ℝ} (hT : 0 ≤ T) (hK 
       rw [uIcc_of_le ht.1, uIcc_of_le hT]
       exact Icc_subset_Icc le_rfl ht.2
     rw [hueq t ht]
-    refine add_le_add_left (intervalIntegral.integral_mono_on ht.1 hg'
-      (hKu.intervalIntegrable 0 t) ?_) _
-    intro s hs
-    have hs' : s ∈ Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩
-    exact (hgrowth s hs').trans (mul_le_mul_of_nonneg_left (hyu s hs') hK)
+    unfold v
+    rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
+    refine add_le_add_left (setIntegral_mono_ae_restrict hg'.1
+      (hKu.intervalIntegrable 0 t).1 ?_) _
+    have hsub : Ioc (0 : ℝ) t ⊆ Ioc 0 T := Ioc_subset_Ioc le_rfl ht.2
+    filter_upwards [ae_restrict_mem measurableSet_Ioc,
+      ae_restrict_of_ae_restrict_of_subset hsub hgrowth] with s hs hsg
+    have hs' : s ∈ Icc 0 T := ⟨hs.1.le, hs.2.trans ht.2⟩
+    exact hsg.trans (mul_le_mul_of_nonneg_left (hyu s hs') hK)
   have hv' (t : ℝ) : HasDerivAt v (K * u t) t :=
     (hKu.integral_hasStrictDerivAt 0 t).hasDerivAt.const_add δ
   have hδ : 0 ≤ δ := by
@@ -113,7 +117,7 @@ theorem localized_entropy_bound {N : ℕ} {T c C A : ℝ} {H D V : ℝ → ℝ}
     (hH : ∀ t ∈ Icc 0 T, 0 ≤ H t) (hinit : H 0 ≤ A / N)
     (hint : IntervalIntegrable (fun t => -D t + V t) volume 0 T)
     (hevol : ∀ t ∈ Icc 0 T, H t ≤ H 0 + ∫ s in (0 : ℝ)..t, -D s + V s)
-    (hdefect : ∀ R : ℝ, 0 < R → ∀ t ∈ Icc 0 T,
+    (hdefect : ∀ R : ℝ, 0 < R → ∀ᵐ t ∂volume.restrict (Ioc 0 T),
       V t ≤ D t + C * R * (H t + 1 / N) + C * exp (-c * R ^ 2)) :
     H T ≤ (A + 1) / N * exp ((C / √c + C / √(log 2)) * T * √(log N)) := by
   let K := C * velocityCutoff c N + C
@@ -128,8 +132,8 @@ theorem localized_entropy_bound {N : ℕ} {T c C A : ℝ} {H D V : ℝ → ℝ}
         (fun t ht => add_nonneg (hH t ht) h₁) ?_ ?_
       · intro t ht
         linarith only [hevol t ht]
-      · intro t ht
-        have h := hdefect _ hR t ht
+      · filter_upwards [ae_restrict_mem measurableSet_Ioc, hdefect _ hR] with t hmem h
+        have ht : t ∈ Icc 0 T := Ioc_subset_Icc_self hmem
         rw [velocityCutoff_tail hc hN] at h
         dsimp [K]
         linarith only [h, mul_nonneg hC (hH t ht)]
@@ -162,7 +166,7 @@ theorem finite_time_entropy_bound {N : ℕ} {T A a C c : ℝ} {H L D V : ℝ →
     (htransfer : H T ≤ L T + A * exp (-a * N))
     (hint : IntervalIntegrable (fun t => -D t + V t) volume 0 T)
     (hevol : ∀ t ∈ Icc 0 T, L t ≤ L 0 + ∫ s in (0 : ℝ)..t, -D s + V s)
-    (hdefect : ∀ R : ℝ, 0 < R → ∀ t ∈ Icc 0 T,
+    (hdefect : ∀ R : ℝ, 0 < R → ∀ᵐ t ∂volume.restrict (Ioc 0 T),
       V t ≤ D t + C * R * (L t + 1 / N) + C * exp (-c * R ^ 2)) :
     H T ≤ finiteTimeConstant A a C c / N *
       exp (finiteTimeConstant A a C c * T * √(log N)) := by
