@@ -479,6 +479,7 @@ import FengWangKac.LargeNumbersMoment
 import FengWangKac.LargeNumbersPartition
 import FengWangKac.LargeNumbersPivot
 import FengWangKac.LargeNumbersSquare
+import FengWangKac.LateEntropy
 import FengWangKac.LateFloor
 import FengWangKac.LateFloorBall
 import FengWangKac.LateFloorCubic
@@ -772,7 +773,9 @@ import FengWangKac.ShortFisherFlux
 import FengWangKac.ShortFisherPointwise
 import FengWangKac.ShortFisherRoot
 import FengWangKac.ShortGaussian
+import FengWangKac.ShortTailBranch
 import FengWangKac.ShortTailComparison
+import FengWangKac.ShortTailEntropy
 import FengWangKac.ShortTailMoment
 import FengWangKac.ShortTailTensor
 import FengWangKac.SmoothParticleComparison
