@@ -979,8 +979,10 @@ import FengWangKac.SharpSmoothEntropyTail
 import FengWangKac.SharpSmoothError
 import FengWangKac.SharpSmoothErrorMoment
 import FengWangKac.SharpSmoothFlux
+import FengWangKac.SharpSmoothGhostLabels
 import FengWangKac.SharpSmoothGhostMoment
 import FengWangKac.SharpSmoothGhostPair
+import FengWangKac.SharpSmoothGhostScalar
 import FengWangKac.SharpSmoothGhostSigns
 import FengWangKac.SharpSmoothGhostSwap
 import FengWangKac.SharpSmoothGhostTest
