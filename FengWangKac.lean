@@ -311,6 +311,7 @@ import FengWangKac.Limit
 import FengWangKac.LocalLandau
 import FengWangKac.LocalLandauBasic
 import FengWangKac.LocalLandauCentering
+import FengWangKac.LocalLandauDissipation
 import FengWangKac.LocalLandauEntropy
 import FengWangKac.Localization
 import FengWangKac.LogFloorBall
@@ -341,6 +342,9 @@ import FengWangKac.MomentCoefficientLower
 import FengWangKac.MomentCoefficientUpper
 import FengWangKac.MomentCutoff
 import FengWangKac.MomentDifferential
+import FengWangKac.MomentEntropyDecay
+import FengWangKac.MomentEntropyDecayAlgebra
+import FengWangKac.MomentEntropyDecayInterpolation
 import FengWangKac.MomentEvolution
 import FengWangKac.MomentGradient
 import FengWangKac.MomentGrowth
