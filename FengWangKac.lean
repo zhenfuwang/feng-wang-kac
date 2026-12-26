@@ -775,6 +775,7 @@ import FengWangKac.ShortFisherRoot
 import FengWangKac.ShortGaussian
 import FengWangKac.ShortHeat
 import FengWangKac.ShortHeatBasic
+import FengWangKac.ShortHeatEndpointBasic
 import FengWangKac.ShortHeatEnvelope
 import FengWangKac.ShortHeatEquation
 import FengWangKac.ShortHeatFisher
@@ -786,6 +787,15 @@ import FengWangKac.ShortHeatMoment
 import FengWangKac.ShortHeatTime
 import FengWangKac.ShortHeatTransfer
 import FengWangKac.ShortHeatZero
+import FengWangKac.ShortLogControl
+import FengWangKac.ShortLogDual
+import FengWangKac.ShortLogFixed
+import FengWangKac.ShortLogIBP
+import FengWangKac.ShortLogIntegrated
+import FengWangKac.ShortLogInterval
+import FengWangKac.ShortLogSegments
+import FengWangKac.ShortLogSpatial
+import FengWangKac.ShortLogTime
 import FengWangKac.ShortPairAggregate
 import FengWangKac.ShortPairBasic
 import FengWangKac.ShortPairBudget
