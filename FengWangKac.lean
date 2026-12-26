@@ -932,7 +932,9 @@ import FengWangKac.SharpTailDomination
 import FengWangKac.SharpTailEnvelope
 import FengWangKac.SharpTailEstimate
 import FengWangKac.SharpTailFisherCost
+import FengWangKac.SharpTailFisherLimit
 import FengWangKac.SharpTailIMS
+import FengWangKac.SharpTailInputs
 import FengWangKac.SharpTailIntegrability
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
@@ -947,6 +949,7 @@ import FengWangKac.SharpTailSmoothing
 import FengWangKac.SharpTailThreshold
 import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTailTransfer
+import FengWangKac.SharpTailWindow
 import FengWangKac.SharpTangent
 import FengWangKac.SharpWeightedAverage
 import FengWangKac.ShortCeiling
