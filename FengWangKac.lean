@@ -155,6 +155,7 @@ import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
 import FengWangKac.KacBranchInputs
+import FengWangKac.KacBump
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestRegularity
@@ -222,6 +223,8 @@ import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
 import FengWangKac.MaxwellianEntropy
 import FengWangKac.MaxwellianStationary
+import FengWangKac.MollifiedScore
+import FengWangKac.MollifiedScoreCalculus
 import FengWangKac.MomentAbsorption
 import FengWangKac.MomentCoefficient
 import FengWangKac.MomentCoefficientLower
@@ -264,6 +267,7 @@ import FengWangKac.ParticleFisherInputs
 import FengWangKac.ParticleFisherRates
 import FengWangKac.ParticleFisherSpace
 import FengWangKac.ParticleFisherTest
+import FengWangKac.ParticleMollifierBasic
 import FengWangKac.ParticleScoreUnique
 import FengWangKac.Pinsker
 import FengWangKac.PolynomialInputs
