@@ -132,6 +132,7 @@ import FengWangKac.HessianFluxBound
 import FengWangKac.HessianFluxRegularity
 import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
+import FengWangKac.HigherBernsteinBasic
 import FengWangKac.HigherCommutator
 import FengWangKac.HigherContraction
 import FengWangKac.HigherConversion
@@ -342,6 +343,7 @@ import FengWangKac.MovingTestTimeCore
 import FengWangKac.MovingTestTimeData
 import FengWangKac.MovingTestTimeDerivative
 import FengWangKac.MovingTestTimeFrozen
+import FengWangKac.OrderedRatio
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParallelBound
