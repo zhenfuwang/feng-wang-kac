@@ -887,11 +887,16 @@ import FengWangKac.SharpGeometrySingle
 import FengWangKac.SharpGeometrySlab
 import FengWangKac.SharpGhostAnchor
 import FengWangKac.SharpGhostAnchorIntegral
+import FengWangKac.SharpGhostCenter
+import FengWangKac.SharpGhostCost
 import FengWangKac.SharpGhostDominated
 import FengWangKac.SharpGhostDouble
+import FengWangKac.SharpGhostDual
 import FengWangKac.SharpGhostFiber
 import FengWangKac.SharpGhostJensen
 import FengWangKac.SharpGhostMoment
+import FengWangKac.SharpGhostPerspective
+import FengWangKac.SharpGhostQuotient
 import FengWangKac.SharpGhostSample
 import FengWangKac.SharpGhostScale
 import FengWangKac.SharpGhostSignInt
