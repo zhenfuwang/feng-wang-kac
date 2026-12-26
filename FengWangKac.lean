@@ -69,6 +69,8 @@ import FengWangKac.CurvatureInputs
 import FengWangKac.CurvatureRates
 import FengWangKac.Cutoff
 import FengWangKac.Defect
+import FengWangKac.DefectAllTimes
+import FengWangKac.DefectApproximation
 import FengWangKac.DefectEstimate
 import FengWangKac.DefectLimitIntegrated
 import FengWangKac.DefectLimitMean

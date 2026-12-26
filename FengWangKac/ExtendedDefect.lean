@@ -1,5 +1,5 @@
 import FengWangKac.ExtendedDissipation
-import FengWangKac.LowEnergyDefect
+import FengWangKac.DefectAllTimes
 import FengWangKac.LandauNondivergence
 
 /-!
@@ -22,14 +22,14 @@ theorem extended_defect_estimate (a : InitialBounds) :
     ∃ C > (0 : ℝ), ∃ c > (0 : ℝ), ∀ u, InitialDensity a (u 0) →
       IsLandauSolution u →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) → LocallyBoundedLandau u →
-      ∀ t, 0 < t → ∀ {N : ℕ}, 0 < N → ∀ F : Configuration N → ℝ,
+      ∀ t, 0 ≤ t → ∀ {N : ℕ}, 0 < N → ∀ F : Configuration N → ℝ,
       (∀ᵐ V ∂volume, 0 ≤ F V) → (∫ V, F V) = 1 →
       (∀ᵐ V ∂volume, F V ≠ 0 → V ∈ lowEnergy (energyThreshold a.L₀) N) →
       ∀ R : ℝ, 0 < R →
       extendedDefect (u t) F ≤ extendedDissipation F (u t) +
         ↑(C*R) * (perParticle N volume F (tensorDensity (u t)) + ↑(1/(N:ℝ))) +
         ↑(C * exp (-c * R ^ 2)) := by
-  obtain ⟨C,hC,c,hc,h⟩ := defect_estimate_of_local_norms a
+  obtain ⟨C,hC,c,hc,h⟩ := defect_estimate_all_times a
   refine ⟨C,hC,c,hc,?_⟩
   intro u hi hu hs hb t ht N hn F hp hm hk R hR
   by_cases he : FiniteEntropy volume F (tensorDensity (u t))
