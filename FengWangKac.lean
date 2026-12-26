@@ -907,8 +907,10 @@ import FengWangKac.SharpTailDefect
 import FengWangKac.SharpTailDomination
 import FengWangKac.SharpTailEnvelope
 import FengWangKac.SharpTailIMS
+import FengWangKac.SharpTailIntegrability
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
+import FengWangKac.SharpTailPointwise
 import FengWangKac.SharpTailPower
 import FengWangKac.SharpTailRelative
 import FengWangKac.SharpTailScore
