@@ -19,4 +19,9 @@ import FengWangKac.ProjectedTests
 import FengWangKac.Projection
 import FengWangKac.RareEvent
 import FengWangKac.Reduction
+import FengWangKac.Renyi
+import FengWangKac.RenyiComparison
+import FengWangKac.RenyiEquilibrium
+import FengWangKac.RenyiFlow
+import FengWangKac.RenyiGaussian
 import FengWangKac.UniformTime
