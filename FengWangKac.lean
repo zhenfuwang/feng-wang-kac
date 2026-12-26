@@ -1,4 +1,5 @@
 import FengWangKac.Basic
+import FengWangKac.BranchEntropy
 import FengWangKac.Coercivity
 import FengWangKac.Covariance
 import FengWangKac.Cutoff

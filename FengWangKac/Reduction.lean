@@ -1,3 +1,4 @@
+import FengWangKac.BranchEntropy
 import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
 import FengWangKac.UniformTime
@@ -47,8 +48,6 @@ structure Estimates (L A a C c : ℝ) : Prop where
   nonneg : ∀ t, 0 ≤ t → ∀ᵐ V ∂volume, 0 ≤ s.F t V
   energy_law : ∀ t, 0 ≤ t → PreservesEnergyLaw (s.reference 0) (s.F t)
   full_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.F t) (s.reference t))
-  low_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.low L t) (s.reference t))
-  high_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.high L t) (s.reference t))
   high_bound : ∀ t, 0 ≤ t →
     (1 - s.retained L) * normalizedEntropy (s.high L t) (s.reference t) ≤ A * exp (-a * N)
   time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect r) volume 0 t
@@ -80,6 +79,17 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
   have hχ : ∀ᵐ V : Configuration N ∂volume, energyCutoff (smoothCutoff L) V ∈ Icc (0 : ℝ) 1 :=
     ae_of_all _ fun V => (smoothCutoff_range L) _
       (div_nonneg ((Nat.cast_nonneg _).trans (energy_ge_count V)) (Nat.cast_nonneg _))
+  have hχm := (energyCutoff_smooth (N := N) L).continuous.measurable
+  have iF (t : ℝ) (ht : 0 ≤ t) : Integrable (s.F t) :=
+    (h.energy_law t ht).integrable
+      (Integrable.of_integral_ne_zero ((hm 0 le_rfl).trans_ne one_ne_zero))
+  have ilo (t : ℝ) (ht : 0 ≤ t) : Integrable (entropyDensity (s.low L t) (s.reference t)) :=
+    integrable_entropyDensity_localized hp hχm hχ (iF t ht) (href t ht) (h.full_int t ht)
+  have ihi : Integrable (entropyDensity (s.high L T) (s.reference T)) := by
+    refine integrable_entropyDensity_localized hq (measurable_const.sub hχm) ?_
+      (iF T hT) (href T hT) (h.full_int T hT)
+    filter_upwards [hχ] with V hV
+    exact ⟨sub_nonneg.mpr hV.2, sub_le_self _ hV.1⟩
   apply finite_time_entropy_bound (H := s.fullEntropy) (L := s.lowEntropy L)
     (D := s.loss L) (V := s.defect) hN hT (by linarith : 0 ≤ A) ha.1 hC hc
   · intro t ht
@@ -87,7 +97,7 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
     refine normalizedEntropy_nonneg ?_ (href t ht.1)
       (Integrable.of_integral_ne_zero (m.trans_ne one_ne_zero))
       (Integrable.of_integral_ne_zero ((hm t ht.1).trans_ne one_ne_zero))
-      (h.low_int t ht.1) m (hm t ht.1)
+      (ilo t ht.1) m (hm t ht.1)
     filter_upwards [hχ, h.nonneg t ht.1] with V hv hf
     exact div_nonneg (mul_nonneg hv.1 hf) hp.le
   · unfold lowEntropy low
@@ -100,7 +110,7 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
       (exp_pos _).le (div_nonneg (by linarith) (by positivity))
   · exact normalizedEntropy_branch_transfer hp hq (by ring)
       hχ (h.nonneg T hT) (href T hT) (hmass T hT) (hm T hT)
-      (h.full_int T hT) (h.low_int T hT) (h.high_int T hT) (h.high_bound T hT)
+      (h.full_int T hT) (ilo T hT) ihi (h.high_bound T hT)
   · exact h.time_int T hT
   · exact fun t ht => h.evolution t ht.1
   · exact fun R hR t ht => h.defect_bound R hR t ht.1
