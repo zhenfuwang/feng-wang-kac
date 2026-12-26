@@ -882,6 +882,7 @@ import FengWangKac.SharpPowerMultiplier
 import FengWangKac.SharpPowerPair
 import FengWangKac.SharpPowerPairLimit
 import FengWangKac.SharpPowerPath
+import FengWangKac.SharpPowerPoint
 import FengWangKac.SharpPowerPrimitive
 import FengWangKac.SharpPowerProduction
 import FengWangKac.SharpPowerRate
@@ -889,6 +890,7 @@ import FengWangKac.SharpPowerScalar
 import FengWangKac.SharpPowerTest
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerTime
+import FengWangKac.SharpPowerVarying
 import FengWangKac.SharpPowerWeighted
 import FengWangKac.SharpProjectedCost
 import FengWangKac.SharpRadialFixed
