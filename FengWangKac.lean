@@ -97,7 +97,10 @@ import FengWangKac.IMSIdentity
 import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
+import FengWangKac.KacBranchInputs
 import FengWangKac.KacEntropyDecay
+import FengWangKac.KacScoreLocalization
+import FengWangKac.KacWeightedEntropy
 import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
 import FengWangKac.LandauCoefficients
