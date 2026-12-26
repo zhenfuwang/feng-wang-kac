@@ -971,7 +971,10 @@ import FengWangKac.SharpSmoothError
 import FengWangKac.SharpSmoothErrorMoment
 import FengWangKac.SharpSmoothFlux
 import FengWangKac.SharpSmoothGhostMoment
+import FengWangKac.SharpSmoothGhostPair
 import FengWangKac.SharpSmoothGhostSigns
+import FengWangKac.SharpSmoothGhostSwap
+import FengWangKac.SharpSmoothGhostTest
 import FengWangKac.SharpSmoothGhostWeighted
 import FengWangKac.SharpSmoothGhostYoung
 import FengWangKac.SharpSmoothKernel
