@@ -24,6 +24,8 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 [LandauLocalRates](FengWangKac/LandauLocalRates.lean) proves Theorem 1.3, Corollary 1.4, Theorem 1.5 and Proposition 1.6 with constants depending only on $H_0,I_0,L_0,L_1,L_2$. The continuum assumptions are Assumption 1.2, the classical equation, smoothness at positive times and bounded $L^1$ and $L^\infty$ norms on every finite time interval. These bounds may depend on the solution. [LandauLocalNorms](FengWangKac/LandauLocalNorms.lean) also derives them from a fourth-order decay estimate on each interval.
 
+[PreliminaryEstimates](FengWangKac/PreliminaryEstimates.lean) proves all four estimates of Lemma 2.1 with constants independent of the initial logarithmic derivative bounds. The moment order may be any nonnegative real number.
+
 [InitialHessianBound](FengWangKac/InitialHessianBound.lean) proves the short-time Hessian estimate by comparison of second differences. This argument allows discontinuity of the initial Hessian. [FisherMonotonicity](FengWangKac/FisherMonotonicity.lean) proves that the one-particle Fisher information is nonincreasing, including at time zero. [LandauUniformProfile](FengWangKac/LandauUniformProfile.lean) derives the uniform Gaussian bounds.
 
 [LocalClassicalRates](FengWangKac/LocalClassicalRates.lean) gives another route with a continuous logarithmic Hessian through time zero. A Gaussian upper bound on each finite interval suffices. Unit mass and a local density bound or a local Fisher bound also give this envelope.

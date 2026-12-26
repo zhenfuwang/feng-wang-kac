@@ -578,9 +578,12 @@ import FengWangKac.PolynomialMass
 import FengWangKac.PolynomialRadial
 import FengWangKac.PolynomialRates
 import FengWangKac.PolynomialTrace
+import FengWangKac.PreliminaryCylinder
+import FengWangKac.PreliminaryEstimates
 import FengWangKac.PreliminaryKernel
 import FengWangKac.PreliminaryMoment
 import FengWangKac.PreliminaryMomentReal
+import FengWangKac.PreliminaryProjection
 import FengWangKac.PreliminaryRamp
 import FengWangKac.PreliminaryRates
 import FengWangKac.ProjectedDefect

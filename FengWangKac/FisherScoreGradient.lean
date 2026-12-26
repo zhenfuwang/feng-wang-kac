@@ -1,5 +1,5 @@
 import FengWangKac.MomentGradient
-import FengWangKac.FisherCylinder
+import FengWangKac.PreliminaryCylinder
 
 /-!
 # Bernstein estimates assuming continuity of the ordinary gradient
@@ -59,21 +59,20 @@ private theorem fisher_weight_le {χ : Velocity → ℝ} {x : Velocity} (hx : χ
     div_le_div_of_nonneg_left hX (by positivity)
     (pow_le_pow_right₀ (bracket_ge_one x) hj)
 
-theorem local_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
+theorem local_gradient_from (τ I : ℝ) (hτ : 0 ≤ τ) (hC : 0 < C) (hc : 0 < c) :
     ∃ G > (0 : ℝ), ∀ K : ℝ, 1 ≤ K → ∀ T R : ℝ, 1 ≤ R →
-      ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+      ∀ u σ, (τ ≤ 0 → ∀ x, ‖gradient (u 0) x‖ ≤ I * bracket x) → IsClassicalLandauSolution u σ →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
       ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
       (∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖v‖ ≤ 3 * R → u t v ≤ K) →
       (∀ t, 0 < t → Coefficients (u t) C c) →
-      ∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖v‖ ≤ R →
+      ∀ t, τ ≤ t → t ≤ T → ∀ v, ‖v‖ ≤ R →
         ‖gradient (u t) v‖ ≤ G * K * √K * bracket v ^ 3 := by
   obtain ⟨D,hD,hcut⟩ := cutoff_bound hC
   let B := mainError C c 1 + D
-  let M := max ((a.L₀ * a.L₁)^2) ((B+1)/(2*c) * (16 * π)) + (B+1)/(2*c)
+  let M := cylinderConstant B c (I^2) τ
   have hB : 0 < B := by unfold B mainError; positivity
-  have hM : 0 < M := add_pos_of_nonneg_of_pos
-    ((sq_nonneg _).trans (le_max_left _ _)) (by positivity)
+  have hM : 0 < M := cylinderConstant_pos hB hc (sq_nonneg I) τ
   refine ⟨√M,by positivity,?_⟩
   intro K hK T R hR u σ hi h hs hh hu ha S hS hST v hvR
   have hR' := zero_lt_one.trans_le hR
@@ -98,8 +97,8 @@ theorem local_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
     (hφ.continuous.comp continuous_snd).continuousOn.mul (hh.norm.pow 2)
   have hd : ContinuousOn (Function.uncurry V) (Ici 0 ×ˢ univ) := h.continuous.mul h.continuous
   have hzm : Z S v ≤ M * K ^ 3 := by
-    refine cylinder_bound (R := 3 * R) (Z := Z) (W := W) (V := V)
-      σ hS hk hB hc (sq_nonneg (a.L₀ * a.L₁)) hz hd ?_ ?_
+    refine cylinder_from (R := 3 * R) (Z := Z) (W := W) (V := V)
+      σ (hτ.trans hS) hK hB hc (sq_nonneg I) hS hz hd ?_ ?_ ?_
       ?_ ?_ ?_ ?_ ?_ ?_ v (by linarith)
     · intro t ht
       have hf : ContDiff ℝ ∞ (u t) := smooth_space hs ht
@@ -117,15 +116,15 @@ theorem local_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
         rw [mem_closedBall,dist_zero_right] at hm
         linarith only [hm,hx,hR']
       simp only [Z,φ,weightedCutoff,heq,zero_div,zero_mul]
-    · intro x _
+    · intro ht₀ x _
       have hx := bracket_pos x
       refine (fisher_weight_le (hr x).2 (sq_nonneg _) (j := 2) (by decide)).trans ?_
-      refine le_trans ?_ (le_mul_of_one_le_right (sq_nonneg (a.L₀ * a.L₁))
+      refine le_trans ?_ (le_mul_of_one_le_right (sq_nonneg I)
         (one_le_pow₀ hK))
       rw [div_le_iff₀ (by positivity)]
-      have hint (w) : u 0 w ≤ a.L₀ := (le_abs_self _).trans (hi.bounded w)
       simpa only [mul_pow] using
-        pow_le_pow_left₀ (norm_nonneg _) (hi.absolute_gradient_bound hint x) 2
+        pow_le_pow_left₀ (norm_nonneg _) (hi ht₀ x) 2
+    · exact fun _ _ _ => div_nonneg (sq_nonneg _) (pow_nonneg (bracket_pos _).le _)
     · intro t ht x hx
       exact ⟨mul_nonneg (h.nonneg t ht.1 x) (h.nonneg t ht.1 x), by
         rw [show V t x = u t x * u t x from rfl,← sq]
@@ -154,16 +153,16 @@ theorem local_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
 
 /-- A sixth-degree ceiling on the density gives a twelfth-degree ceiling
 on the gradient. The larger ball costs only a numerical factor. -/
-theorem weighted_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
+theorem weighted_gradient_from (τ I : ℝ) (hτ : 0 ≤ τ) (hC : 0 < C) (hc : 0 < c) :
     ∃ G > (0 : ℝ), ∀ U : ℝ, 1 ≤ U → ∀ T : ℝ,
-      ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+      ∀ u σ, (τ ≤ 0 → ∀ x, ‖gradient (u 0) x‖ ≤ I * bracket x) → IsClassicalLandauSolution u σ →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
       ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
       (∀ t, 0 ≤ t → t ≤ T → ∀ v, u t v ≤ U * bracket v ^ 6) →
       (∀ t, 0 < t → Coefficients (u t) C c) →
-      ∀ t, 0 ≤ t → t ≤ T → ∀ v,
+      ∀ t, τ ≤ t → t ≤ T → ∀ v,
         ‖gradient (u t) v‖ ≤ G * U * √U * bracket v ^ 12 := by
-  obtain ⟨G,hG,hg⟩ := local_gradient_score a hC hc
+  obtain ⟨G,hG,hg⟩ := local_gradient_from τ I hτ hC hc
   refine ⟨G * 4 ^ 9, by positivity, ?_⟩
   intro U hU T u σ hi h hs hh hu ha t ht htT v
   have hv := bracket_pos v
@@ -189,6 +188,36 @@ theorem weighted_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
   unfold K
   ring
 
+theorem local_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
+    ∃ G > (0 : ℝ), ∀ K : ℝ, 1 ≤ K → ∀ T R : ℝ, 1 ≤ R →
+      ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+      ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖v‖ ≤ 3 * R → u t v ≤ K) →
+      (∀ t, 0 < t → Coefficients (u t) C c) →
+      ∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖v‖ ≤ R →
+        ‖gradient (u t) v‖ ≤ G * K * √K * bracket v ^ 3 := by
+  obtain ⟨G,hG,hg⟩ := local_gradient_from 0 (a.L₀ * a.L₁) le_rfl hC hc
+  refine ⟨G,hG,?_⟩
+  intro K hK T R hR u σ hi
+  exact hg K hK T R hR u σ (fun _ => hi.absolute_gradient_bound
+    (fun w => (le_abs_self _).trans (hi.bounded w)))
+
+theorem weighted_gradient_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
+    ∃ G > (0 : ℝ), ∀ U : ℝ, 1 ≤ U → ∀ T : ℝ,
+      ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+      ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → t ≤ T → ∀ v, u t v ≤ U * bracket v ^ 6) →
+      (∀ t, 0 < t → Coefficients (u t) C c) →
+      ∀ t, 0 ≤ t → t ≤ T → ∀ v,
+        ‖gradient (u t) v‖ ≤ G * U * √U * bracket v ^ 12 := by
+  obtain ⟨G,hG,hg⟩ := weighted_gradient_from 0 (a.L₀ * a.L₁) le_rfl hC hc
+  refine ⟨G,hG,?_⟩
+  intro K hK T u σ hi
+  exact hg K hK T u σ (fun _ => hi.absolute_gradient_bound
+    (fun w => (le_abs_self _).trans (hi.bounded w)))
+
 end FengWangKac.FisherCeiling
 
 namespace FengWangKac
@@ -198,6 +227,19 @@ variable {C c : ℝ}
 
 /-- A single constant works for every time horizon and every ceiling
 K at least one. The coefficient bounds are fixed before choosing K. -/
+theorem fisher_gradient_estimate_from (τ I : ℝ) (hτ : 0 ≤ τ) (hC : 0 < C) (hc : 0 < c) :
+    ∃ G > (0 : ℝ), ∀ K : ℝ, 1 ≤ K → ∀ T : ℝ, ∀ u σ, (τ ≤ 0 → ∀ x, ‖gradient (u 0) x‖ ≤ I * bracket x) →
+      IsClassicalLandauSolution u σ →
+      ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → t ≤ T → ∀ v, u t v ≤ K) → (∀ t, 0 < t → Coefficients (u t) C c) →
+      ∀ t, τ ≤ t → t ≤ T → ∀ v, ‖gradient (u t) v‖ ≤ G * K * √K * bracket v ^ 3 := by
+  obtain ⟨G,hG,hg⟩ := FisherCeiling.local_gradient_from τ I hτ hC hc
+  refine ⟨G,hG,?_⟩
+  intro K hK T u σ hi h hs hh hu ha t ht htT v
+  exact hg K hK T (bracket v) (bracket_ge_one v) u σ hi h hs hh
+    (fun t ht htT w _ => hu t ht htT w) ha t ht htT v (norm_le_bracket v)
+
 theorem fisher_gradient_estimate_score (a : InitialBounds) (hC : 0 < C) (hc : 0 < c) :
     ∃ G > (0 : ℝ), ∀ K : ℝ, 1 ≤ K → ∀ T : ℝ, ∀ u σ, InitialDensity a (u 0) →
       IsClassicalLandauSolution u σ →
@@ -205,10 +247,10 @@ theorem fisher_gradient_estimate_score (a : InitialBounds) (hC : 0 < C) (hc : 0 
       ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) →
       (∀ t, 0 ≤ t → t ≤ T → ∀ v, u t v ≤ K) → (∀ t, 0 < t → Coefficients (u t) C c) →
       ∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖gradient (u t) v‖ ≤ G * K * √K * bracket v ^ 3 := by
-  obtain ⟨G,hG,hg⟩ := FisherCeiling.local_gradient_score a hC hc
+  obtain ⟨G,hG,hg⟩ := fisher_gradient_estimate_from 0 (a.L₀ * a.L₁) le_rfl hC hc
   refine ⟨G,hG,?_⟩
-  intro K hK T u σ hi h hs hh hu ha t ht htT v
-  exact hg K hK T (bracket v) (bracket_ge_one v) u σ hi h hs hh
-    (fun t ht htT w _ => hu t ht htT w) ha t ht htT v (norm_le_bracket v)
+  intro K hK T u σ hi
+  exact hg K hK T u σ (fun _ => hi.absolute_gradient_bound
+    (fun w => (le_abs_self _).trans (hi.bounded w)))
 
 end FengWangKac
