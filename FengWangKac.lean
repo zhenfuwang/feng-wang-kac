@@ -56,6 +56,8 @@ import FengWangKac.DefectEstimate
 import FengWangKac.Deviation
 import FengWangKac.DeviationMacroscopic
 import FengWangKac.Dissipation
+import FengWangKac.DissipationCutoff
+import FengWangKac.DissipationCutoffPair
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.EntropyBalance
