@@ -261,6 +261,12 @@ import FengWangKac.KacEulerDerivative
 import FengWangKac.KacEulerDiscrete
 import FengWangKac.KacFisherLaw
 import FengWangKac.KacFisherPropagation
+import FengWangKac.KacFisherPropagationDissipation
+import FengWangKac.KacFisherPropagationKernel
+import FengWangKac.KacFisherPropagationResolvent
+import FengWangKac.KacFisherPropagationSphere
+import FengWangKac.KacFisherPropagationStep
+import FengWangKac.KacFisherPropagationTangent
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
