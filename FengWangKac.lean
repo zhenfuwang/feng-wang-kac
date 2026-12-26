@@ -34,6 +34,8 @@ import FengWangKac.Kernel
 import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.Macroscopic
+import FengWangKac.MacroscopicCovariance
+import FengWangKac.MacroscopicForm
 import FengWangKac.MarginalRates
 import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
