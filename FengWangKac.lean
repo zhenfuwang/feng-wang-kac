@@ -923,6 +923,7 @@ import FengWangKac.SpatialIntegrability
 import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
 import FengWangKac.SuperadditivityMarginals
+import FengWangKac.TensorWeak
 import FengWangKac.TruncatedGroundState
 import FengWangKac.TruncatedGroundStateCutoff
 import FengWangKac.TruncatedGroundStateEntropy
