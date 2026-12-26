@@ -369,6 +369,8 @@ import FengWangKac.MomentEntropyDecay
 import FengWangKac.MomentEntropyDecayAlgebra
 import FengWangKac.MomentEntropyDecayInterpolation
 import FengWangKac.MomentEntropyFactor
+import FengWangKac.MomentEntropyGrowth
+import FengWangKac.MomentEntropyInterval
 import FengWangKac.MomentEvolution
 import FengWangKac.MomentFar
 import FengWangKac.MomentFarIntegral
