@@ -28,6 +28,8 @@ import FengWangKac.Coercivity
 import FengWangKac.CollisionCancellation
 import FengWangKac.CollisionIntegrability
 import FengWangKac.CollisionNumerator
+import FengWangKac.CompactMass
+import FengWangKac.CompactMassTest
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
 import FengWangKac.CoulombDivergence
@@ -78,6 +80,8 @@ import FengWangKac.FrozenTime
 import FengWangKac.GaussianFloor
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HessianFloor
+import FengWangKac.HessianFluxBound
+import FengWangKac.HessianFluxRegularity
 import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
 import FengWangKac.HigherContraction
