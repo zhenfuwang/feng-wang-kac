@@ -932,6 +932,8 @@ import FengWangKac.SharpRetained
 import FengWangKac.SharpRosenthal
 import FengWangKac.SharpRosenthalBinomial
 import FengWangKac.SharpRosenthalCenter
+import FengWangKac.SharpRosenthalChange
+import FengWangKac.SharpRosenthalCorrelation
 import FengWangKac.SharpRosenthalCross
 import FengWangKac.SharpRosenthalCuts
 import FengWangKac.SharpRosenthalDecouple
