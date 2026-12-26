@@ -28,6 +28,7 @@ import FengWangKac.BoundedEntropyDrop
 import FengWangKac.BoundedEntropyProof
 import FengWangKac.BoundedEntropyRates
 import FengWangKac.BoundedEntropyRatesFinite
+import FengWangKac.BoundedLandauRates
 import FengWangKac.BoundedLogGenerator
 import FengWangKac.BoundedLogTest
 import FengWangKac.BoundedParticleRates
