@@ -165,6 +165,11 @@ import FengWangKac.InitialParticleFisher
 import FengWangKac.IteratedIntegral
 import FengWangKac.KacAngularBasic
 import FengWangKac.KacAngularDivergence
+import FengWangKac.KacAngularEstimate
+import FengWangKac.KacAngularEstimateBasic
+import FengWangKac.KacAngularEstimateBounds
+import FengWangKac.KacAngularEstimateIntegral
+import FengWangKac.KacAngularEstimatePoint
 import FengWangKac.KacAngularFlux
 import FengWangKac.KacAngularFluxBasic
 import FengWangKac.KacAngularFluxDifferentiation
