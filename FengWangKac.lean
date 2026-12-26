@@ -1,5 +1,7 @@
+import FengWangKac.Barrier
 import FengWangKac.BarrierComparison
 import FengWangKac.BarrierGaussian
+import FengWangKac.BarrierLandau
 import FengWangKac.Basic
 import FengWangKac.BranchEntropy
 import FengWangKac.Coercivity
