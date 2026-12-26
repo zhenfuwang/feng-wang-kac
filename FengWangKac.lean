@@ -330,6 +330,10 @@ import FengWangKac.LocalLandauBasic
 import FengWangKac.LocalLandauCentering
 import FengWangKac.LocalLandauDissipation
 import FengWangKac.LocalLandauEntropy
+import FengWangKac.LocalLandauFinite
+import FengWangKac.LocalLandauFiniteBarrier
+import FengWangKac.LocalLandauFiniteGradient
+import FengWangKac.LocalLandauFiniteProfile
 import FengWangKac.LocalLandauGradient
 import FengWangKac.LocalLandauHessian
 import FengWangKac.LocalLandauInputs
