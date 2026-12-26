@@ -1,4 +1,6 @@
-import FengWangKac.Conservation
+import FengWangKac.WeakLocalization
+import FengWangKac.Equilibrium
+import FengWangKac.Exchangeable
 import FengWangKac.BranchEntropy
 import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
@@ -41,14 +43,13 @@ def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 
 /-- Analytic inputs to the finite-time estimate. The initial upper bound
 uses the paper's constant L. The time-uniform Gaussian constants are l and U.
-Both contraction hypotheses concern the fixed tensor Maxwellian. -/
+Weak well-posedness is used to construct the common positive evolution. -/
 structure Estimates (L l U C c : ℝ) : Prop where
   product_initial : s.F 0 = s.reference 0
   profile : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t)
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
   kac : IsWeakKacSolution s.F
-  contract : ∀ r t, 0 ≤ r → r ≤ t → MaxwellianEntropyContraction (s.F r) (s.F t)
-  high_contract : ∀ t, 0 ≤ t → MaxwellianEntropyContraction (s.high L 0) (s.high L t)
+  wellPosed : WeakKacWellPosed N
   time_int : ∀ t, 0 ≤ t → IntervalIntegrable (fun r => -s.loss L r + s.defect r) volume 0 t
   evolution : ∀ t, 0 ≤ t →
     s.lowEntropy L t ≤ s.lowEntropy L 0 + ∫ r in (0 : ℝ)..t, -s.loss L r + s.defect r
@@ -56,6 +57,27 @@ structure Estimates (L l U C c : ℝ) : Prop where
     s.defect t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
 
 variable {L l U C c : ℝ}
+
+theorem Estimates.contract {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+    (r t : ℝ) (hr : 0 ≤ r) (hrt : r ≤ t) : MaxwellianEntropyContraction (s.F r) (s.F t) :=
+  h.kac.contracts h.wellPosed r t hr hrt
+
+theorem Estimates.exchangeable {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+    (t : ℝ) (ht : 0 ≤ t) : ExchangeableDensity (s.F t) :=
+  h.kac.exchangeable_of_tensor (h.wellPosed.unique h.kac) h.product_initial ht
+
+theorem Estimates.branches {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+    (hN : 0 < N) (hL : 0 < L) :
+    IsWeakKacSolution (s.low L) ∧ IsWeakKacSolution (s.high L) ∧
+    (∀ t, Function.support (s.low L t) ⊆ lowEnergy (energyThreshold L) N) ∧
+    (∀ t, Function.support (s.high L t) ⊆ energyTail (energyThreshold L) N) :=
+  h.kac.smooth_branches hN hL h.product_initial
+    (h.profile 0 le_rfl).pos (h.profile 0 le_rfl).mass h.gaussian
+
+theorem Estimates.high_contract {s : LocalizedFlow N} (h : s.Estimates L l U C c)
+    (hN : 0 < N) (hL : 0 < L) (t : ℝ) (ht : 0 ≤ t) :
+    MaxwellianEntropyContraction (s.high L 0) (s.high L t) :=
+  (h.branches hN hL).2.1.contracts h.wellPosed 0 t le_rfl ht
 
 theorem Estimates.energy_law {s : LocalizedFlow N} (h : s.Estimates L l U C c)
     (t : ℝ) (ht : 0 ≤ t) : PreservesEnergyLaw (s.reference 0) (s.F t) := by
@@ -84,7 +106,7 @@ theorem Estimates.high_bound {s : LocalizedFlow N} (h : s.Estimates L l U C c)
       highEnergyConstant L l U * exp (-2 * (N : ℝ)) := by
   have h₀ := h.profile 0 le_rfl
   have hf := h.profile t ht
-  have hc := h.high_contract t ht
+  have hc := h.high_contract hN hL t ht
   rw [high, h.product_initial] at hc
   exact FengWangKac.high_bound hN hL hl hU.le h₀.pos h₀.mass h.gaussian hf.pos hf.mass
     hf.lower (h.kac.nonneg t ht) (h.energy_law t ht) (smoothCutoff_measurable L)
