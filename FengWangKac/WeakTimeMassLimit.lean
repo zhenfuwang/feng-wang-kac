@@ -48,7 +48,7 @@ theorem weight (h : IsClassicalLandauSolution f σ)
   filter_upwards [hu t ht.le] with v hv
   rwa [Real.norm_of_nonneg (h.nonneg t ht.le v),show 3 * (α / 3) = α by ring]
 
-private theorem tested_derivative (h : IsClassicalLandauSolution f σ)
+theorem tested_derivative (h : IsClassicalLandauSolution f σ)
     (hs : ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ))
     (he : Identity f σ) {r t : ℝ} (hr : 0 < r) (ht : 0 < t) :
     HasDerivAt (fun s => truncatedMass f s r)
@@ -76,7 +76,7 @@ private theorem tested_derivative (h : IsClassicalLandauSolution f σ)
   exact (compact_derivative (fun s h' => (h.space s h').continuous) hcD htD
     (cutoff_smooth r).continuous (massCutoff_compact hr) ht).2
 
-private theorem limit {M : ℝ → ℝ → ℝ} (hc : ContinuousOn (Function.uncurry M) (Ici 0 ×ˢ univ))
+theorem limit {M : ℝ → ℝ → ℝ} (hc : ContinuousOn (Function.uncurry M) (Ici 0 ×ˢ univ))
     {T : ℝ} (hT : 0 ≤ T) {C K : ℝ}
     (hb : ∀ r : ℝ, 0 < r → r ≤ 1 → |M T r - M 0 r| ≤ C * r * K * T) :
     M T 0 = M 0 0 := by
