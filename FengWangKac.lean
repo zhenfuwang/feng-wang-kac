@@ -98,6 +98,7 @@ import FengWangKac.ParticleCalculus
 import FengWangKac.Pinsker
 import FengWangKac.ProjectedDefectCenter
 import FengWangKac.ProjectedDefectCoefficients
+import FengWangKac.ProjectedDefectDivergence
 import FengWangKac.ProjectedDefectLaw
 import FengWangKac.ProjectedDefectMoments
 import FengWangKac.ProjectedDefectObservables
