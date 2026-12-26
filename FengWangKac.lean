@@ -889,12 +889,16 @@ import FengWangKac.SharpFirstWeak
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGeometryAffine
 import FengWangKac.SharpGeometryAnnulus
+import FengWangKac.SharpGeometryDerivative
 import FengWangKac.SharpGeometryDivergence
+import FengWangKac.SharpGeometryExpansion
 import FengWangKac.SharpGeometryFixed
 import FengWangKac.SharpGeometryGram
 import FengWangKac.SharpGeometryInverse
 import FengWangKac.SharpGeometryObservation
+import FengWangKac.SharpGeometryProjection
 import FengWangKac.SharpGeometryRayleigh
+import FengWangKac.SharpGeometryRegularized
 import FengWangKac.SharpGeometrySingle
 import FengWangKac.SharpGeometrySlab
 import FengWangKac.SharpGhostAnchor
