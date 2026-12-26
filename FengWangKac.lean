@@ -847,6 +847,7 @@ import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothKernel
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailEnvelope
+import FengWangKac.SharpTangent
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
 import FengWangKac.ShortFisherCoefficients
