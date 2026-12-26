@@ -868,6 +868,7 @@ import FengWangKac.SharpLocalLog
 import FengWangKac.SharpLocalNested
 import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalSecond
+import FengWangKac.SharpPairScalar
 import FengWangKac.SharpPowerAlgebra
 import FengWangKac.SharpPowerArea
 import FengWangKac.SharpPowerBalance
