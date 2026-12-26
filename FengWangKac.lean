@@ -98,6 +98,7 @@ import FengWangKac.FisherCeiling
 import FengWangKac.FisherCeilingBall
 import FengWangKac.FisherCeilingLocal
 import FengWangKac.FisherCoefficient
+import FengWangKac.FisherCoordinates
 import FengWangKac.FisherCylinder
 import FengWangKac.FisherGradient
 import FengWangKac.FisherHardy
@@ -541,6 +542,11 @@ import FengWangKac.RotationLog
 import FengWangKac.RotationLogAlgebra
 import FengWangKac.RotationLogDifferentiation
 import FengWangKac.RotationModes
+import FengWangKac.RotationPair
+import FengWangKac.RotationPairAngular
+import FengWangKac.RotationPairFlux
+import FengWangKac.RotationPairGradient
+import FengWangKac.RotationPairVariation
 import FengWangKac.RotationResolution
 import FengWangKac.RotationShell
 import FengWangKac.RotationSpectral
