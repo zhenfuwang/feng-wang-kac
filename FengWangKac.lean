@@ -864,6 +864,7 @@ import FengWangKac.SharpPowerEntropy
 import FengWangKac.SharpPowerFixed
 import FengWangKac.SharpPowerGlobal
 import FengWangKac.SharpPowerLimit
+import FengWangKac.SharpPowerLocal
 import FengWangKac.SharpPowerLog
 import FengWangKac.SharpPowerLoss
 import FengWangKac.SharpPowerMoving
@@ -875,6 +876,7 @@ import FengWangKac.SharpPowerPrimitive
 import FengWangKac.SharpPowerProduction
 import FengWangKac.SharpPowerRate
 import FengWangKac.SharpPowerScalar
+import FengWangKac.SharpPowerTest
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerTime
 import FengWangKac.SharpPowerWeighted
