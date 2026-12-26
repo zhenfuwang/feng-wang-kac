@@ -191,6 +191,7 @@ import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
 import FengWangKac.KacScoreLocalization
+import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
 import FengWangKac.KacTestTime
 import FengWangKac.KacWeightedEntropy
