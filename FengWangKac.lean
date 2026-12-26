@@ -320,6 +320,7 @@ import FengWangKac.KacDiagonalFatou
 import FengWangKac.KacDiagonalTime
 import FengWangKac.KacDiagonalTimeInterval
 import FengWangKac.KacDiagonalTimeSpatial
+import FengWangKac.KacDiffusion
 import FengWangKac.KacDual
 import FengWangKac.KacDualDense
 import FengWangKac.KacEntropyDecay
