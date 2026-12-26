@@ -163,11 +163,17 @@ import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacLocalCost
+import FengWangKac.KacLocalLimit
 import FengWangKac.KacLocalPrimitive
 import FengWangKac.KacLocalTime
 import FengWangKac.KacMollifiedFlux
 import FengWangKac.KacMollifiedFluxDivergence
 import FengWangKac.KacMollifiedFluxLocal
+import FengWangKac.KacPairLimit
+import FengWangKac.KacPairLimitAdd
+import FengWangKac.KacPairLimitIdentity
+import FengWangKac.KacPairLimitMultiplier
+import FengWangKac.KacPairLimitSquare
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestRegularity
 import FengWangKac.KacTestTime
