@@ -360,6 +360,7 @@ import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
 import FengWangKac.ScoreReference
 import FengWangKac.ScoreTrace
+import FengWangKac.SmoothParticleTest
 import FengWangKac.SmoothPartition
 import FengWangKac.SmoothPartitionAngle
 import FengWangKac.SmoothPartitionExistence
