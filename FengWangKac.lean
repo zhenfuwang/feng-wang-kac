@@ -863,6 +863,8 @@ import FengWangKac.SharpLocalBlock
 import FengWangKac.SharpLocalChain
 import FengWangKac.SharpLocalCurvature
 import FengWangKac.SharpLocalFiber
+import FengWangKac.SharpLocalInterpolation
+import FengWangKac.SharpLocalLog
 import FengWangKac.SharpLocalNested
 import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalSecond
