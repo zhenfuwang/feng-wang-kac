@@ -6,7 +6,11 @@ import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.FiniteTime
 import FengWangKac.Kernel
+import FengWangKac.Limit
 import FengWangKac.Localization
 import FengWangKac.PairSum
 import FengWangKac.Projection
+import FengWangKac.ProjectedTests
+import FengWangKac.RareEvent
+import FengWangKac.Reduction
 import FengWangKac.UniformTime
