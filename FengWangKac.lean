@@ -272,7 +272,11 @@ import FengWangKac.ParticleFisherInputs
 import FengWangKac.ParticleFisherRates
 import FengWangKac.ParticleFisherSpace
 import FengWangKac.ParticleFisherTest
+import FengWangKac.ParticleMollifier
 import FengWangKac.ParticleMollifierBasic
+import FengWangKac.ParticleMollifierBound
+import FengWangKac.ParticleMollifierProduct
+import FengWangKac.ParticleMollifierSquare
 import FengWangKac.ParticleScoreUnique
 import FengWangKac.Pinsker
 import FengWangKac.PolynomialInputs
