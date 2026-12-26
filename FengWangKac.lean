@@ -26,6 +26,8 @@ import FengWangKac.Localization
 import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
+import FengWangKac.MaxwellianEntropy
+import FengWangKac.MaxwellianStationary
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
 import FengWangKac.ParticleCalculus
