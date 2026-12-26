@@ -1,6 +1,8 @@
 import FengWangKac.Basic
 import FengWangKac.BranchEntropy
 import FengWangKac.Coercivity
+import FengWangKac.Conservation
+import FengWangKac.ConservationLaw
 import FengWangKac.Covariance
 import FengWangKac.Cutoff
 import FengWangKac.Dissipation

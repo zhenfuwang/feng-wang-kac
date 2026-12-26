@@ -1,3 +1,4 @@
+import FengWangKac.Conservation
 import FengWangKac.BranchEntropy
 import FengWangKac.Cutoff
 import FengWangKac.FiniteTime
@@ -45,8 +46,7 @@ structure Estimates (L A a C c : ℝ) : Prop where
   positive : ∀ t, 0 ≤ t → ∀ v, 0 < s.f t v
   mass : ∀ t, 0 ≤ t → (∫ v, s.f t v) = 1
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
-  nonneg : ∀ t, 0 ≤ t → ∀ᵐ V ∂volume, 0 ≤ s.F t V
-  energy_law : ∀ t, 0 ≤ t → PreservesEnergyLaw (s.reference 0) (s.F t)
+  kac : IsWeakKacSolution s.F
   full_int : ∀ t, 0 ≤ t → Integrable (entropyDensity (s.F t) (s.reference t))
   high_bound : ∀ t, 0 ≤ t →
     (1 - s.retained L) * normalizedEntropy (s.high L t) (s.reference t) ≤ A * exp (-a * N)
@@ -57,6 +57,11 @@ structure Estimates (L A a C c : ℝ) : Prop where
     s.defect t ≤ s.loss L t + C * R * (s.lowEntropy L t + 1 / N) + C * exp (-c * R ^ 2)
 
 variable {L A a C c : ℝ}
+
+theorem Estimates.energy_law {s : LocalizedFlow N} (h : s.Estimates L A a C c)
+    (t : ℝ) (ht : 0 ≤ t) : PreservesEnergyLaw (s.reference 0) (s.F t) := by
+  rw [← h.product_initial]
+  exact h.kac.preservesEnergyLaw ht
 
 theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0 : ℝ) 2)
     (hC : 0 ≤ C) (hc : 0 < c) (h : s.Estimates L A a C c) (T : ℝ) (hT : 0 ≤ T) :
@@ -98,7 +103,7 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
       (Integrable.of_integral_ne_zero (m.trans_ne one_ne_zero))
       (Integrable.of_integral_ne_zero ((hm t ht.1).trans_ne one_ne_zero))
       (ilo t ht.1) m (hm t ht.1)
-    filter_upwards [hχ, h.nonneg t ht.1] with V hv hf
+    filter_upwards [hχ, h.kac.nonneg t ht.1] with V hv hf
     exact div_nonneg (mul_nonneg hv.1 hf) hp.le
   · unfold lowEntropy low
     rw [h.product_initial]
@@ -109,7 +114,7 @@ theorem finiteTime (hN : 2 ≤ N) (hL : 0 < L) (hA : 2 ≤ A) (ha : a ∈ Ioc (0
       (exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg ha.2) (by positivity)))
       (exp_pos _).le (div_nonneg (by linarith) (by positivity))
   · exact normalizedEntropy_branch_transfer hp hq (by ring)
-      hχ (h.nonneg T hT) (href T hT) (hmass T hT) (hm T hT)
+      hχ (h.kac.nonneg T hT) (href T hT) (hmass T hT) (hm T hT)
       (h.full_int T hT) (ilo T hT) ihi (h.high_bound T hT)
   · exact h.time_int T hT
   · exact fun t ht => h.evolution t ht.1

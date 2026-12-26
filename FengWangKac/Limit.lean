@@ -29,15 +29,11 @@ theorem fullEntropy_nonneg (s : LocalizedFlow N) (h : s.Estimates L A a C c)
     {t : ℝ} (ht : 0 ≤ t) : 0 ≤ s.fullEntropy t := by
   have hm (r : ℝ) (hr : 0 ≤ r) : (∫ V, s.reference r V) = 1 :=
     tensorDensity_mass_one (h.mass r hr)
-  have hi := Integrable.of_integral_ne_zero ((hm 0 le_rfl).trans_ne one_ne_zero)
-  have hmass : (∫ V, s.F t V) = 1 := by
-    have h₁ := ((h.energy_law t ht) (fun _ => 1) measurable_const (hi.const_mul 1)).2
-    simpa only [one_mul, hm 0 le_rfl] using h₁
-  exact normalizedEntropy_nonneg (h.nonneg t ht)
+  exact normalizedEntropy_nonneg (h.kac.nonneg t ht)
     (ae_of_all _ (tensorDensity_pos (h.positive t ht)))
-    (Integrable.of_integral_ne_zero (hmass.trans_ne one_ne_zero))
+    (h.kac.integrable ht)
     (Integrable.of_integral_ne_zero ((hm t ht).trans_ne one_ne_zero))
-    (h.full_int t ht) hmass (hm t ht)
+    (h.full_int t ht) (h.kac.mass t ht) (hm t ht)
 
 /-- Conditional entropic chaos, quantified uniformly over all nonnegative times. -/
 theorem uniformEntropyLimit (u : ∀ n, LocalizedFlow n)
