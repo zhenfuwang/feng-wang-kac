@@ -91,6 +91,10 @@ import FengWangKac.FrozenSpatial
 import FengWangKac.FrozenTime
 import FengWangKac.GaussianFloor
 import FengWangKac.GaussianInputs
+import FengWangKac.GaussianPoincare
+import FengWangKac.GaussianPoincareMoment
+import FengWangKac.GaussianPoincarePath
+import FengWangKac.GaussianPoincareRotation
 import FengWangKac.GaussianRates
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HessianFloor
