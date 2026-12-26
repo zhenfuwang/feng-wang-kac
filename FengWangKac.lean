@@ -842,6 +842,8 @@ import FengWangKac.SectionSixCutoff
 import FengWangKac.SectionSixEquilibrium
 import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
+import FengWangKac.SharpCoercivity
+import FengWangKac.SharpDual
 import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothKernel
