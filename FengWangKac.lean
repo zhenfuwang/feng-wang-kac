@@ -809,6 +809,8 @@ import FengWangKac.ScoreTrace
 import FengWangKac.SectionSixComparison
 import FengWangKac.SectionSixCutoff
 import FengWangKac.SectionSixEquilibrium
+import FengWangKac.SectionSixReference
+import FengWangKac.SectionSixTail
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
 import FengWangKac.ShortFisherCoefficients
