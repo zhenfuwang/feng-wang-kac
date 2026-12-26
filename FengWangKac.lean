@@ -3,7 +3,9 @@ import FengWangKac.BarrierComparison
 import FengWangKac.BarrierGaussian
 import FengWangKac.BarrierLandau
 import FengWangKac.Basic
+import FengWangKac.BernsteinAbsorption
 import FengWangKac.BernsteinBasic
+import FengWangKac.BernsteinMaximum
 import FengWangKac.BernsteinProduct
 import FengWangKac.BranchEntropy
 import FengWangKac.ClassicalEstimates

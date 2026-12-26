@@ -53,7 +53,7 @@ private theorem second_nonpos_at_max {g : ℝ → ℝ}
   exact (not_le.mpr hc') (he.trans_le (div_nonpos_of_nonpos_of_nonneg
     (sub_nonpos.mpr (hmax b)) (sub_nonneg.mpr (le_of_lt hb))))
 
-private theorem time_nonneg_at_max {g : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
+theorem time_nonneg_at_max {g : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
     (hg : DifferentiableAt ℝ g t) (hmax : ∀ s ∈ Icc 0 t, g s ≤ g t) :
     0 ≤ deriv g t := by
   apply ge_of_tendsto (hasDerivAt_iff_tendsto_slope_left_right.mp hg.hasDerivAt).1
@@ -63,7 +63,7 @@ private theorem time_nonneg_at_max {g : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
   exact div_nonneg_of_nonpos (sub_nonpos.mpr (hmax s ⟨le_of_lt hs', le_of_lt hs⟩))
     (sub_nonpos.mpr (le_of_lt hs))
 
-private theorem frameLaplacian_le_at_max {u f : Velocity → ℝ} {v : Velocity}
+theorem frameLaplacian_le_at_max {u f : Velocity → ℝ} {v : Velocity}
     (hu : ContDiff ℝ (1 + 1) u) (hf : ContDiff ℝ (1 + 1) f)
     (hm : ∀ w, u w - f w ≤ u v - f v) (σ : DiffusionFrame) :
     frameLaplacian σ u v ≤ frameLaplacian σ f v := by
