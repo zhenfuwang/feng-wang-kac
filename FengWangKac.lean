@@ -194,6 +194,8 @@ import FengWangKac.KacPairLimitMultiplier
 import FengWangKac.KacPairLimitSquare
 import FengWangKac.KacRadialMass
 import FengWangKac.KacRadialSandwich
+import FengWangKac.KacRadialTrajectory
+import FengWangKac.KacRadialWeight
 import FengWangKac.KacResolventConvex
 import FengWangKac.KacResolventConvexAbs
 import FengWangKac.KacResolventConvexRule
