@@ -162,6 +162,9 @@ import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
 import FengWangKac.KacEntropyDecay
+import FengWangKac.KacMollifiedFlux
+import FengWangKac.KacMollifiedFluxDivergence
+import FengWangKac.KacMollifiedFluxLocal
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestRegularity
 import FengWangKac.KacTestTime
