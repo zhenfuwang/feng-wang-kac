@@ -97,6 +97,7 @@ import FengWangKac.ExceptionalPair
 import FengWangKac.ExceptionalScore
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
+import FengWangKac.ExtendedDissipation
 import FengWangKac.FiniteMoment
 import FengWangKac.FiniteMomentComparison
 import FengWangKac.FiniteMomentRadial
@@ -747,6 +748,7 @@ import FengWangKac.ReferenceFloorFamily
 import FengWangKac.ReferenceFloorInitial
 import FengWangKac.ReferenceFloorShell
 import FengWangKac.RelativeScoreCongr
+import FengWangKac.RelativeScoreUnique
 import FengWangKac.Relaxation
 import FengWangKac.RelaxationTail
 import FengWangKac.Renyi
