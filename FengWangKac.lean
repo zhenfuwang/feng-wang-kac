@@ -867,6 +867,7 @@ import FengWangKac.SharpLocalNested
 import FengWangKac.SharpLocalReduction
 import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpPowerAlgebra
+import FengWangKac.SharpPowerArea
 import FengWangKac.SharpPowerBalance
 import FengWangKac.SharpPowerConvergence
 import FengWangKac.SharpPowerCurve
@@ -890,6 +891,7 @@ import FengWangKac.SharpPowerPrimitive
 import FengWangKac.SharpPowerProduction
 import FengWangKac.SharpPowerRate
 import FengWangKac.SharpPowerScalar
+import FengWangKac.SharpPowerSpatial
 import FengWangKac.SharpPowerTest
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerTime
