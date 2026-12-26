@@ -444,6 +444,10 @@ import FengWangKac.ParticleMollifierProduct
 import FengWangKac.ParticleMollifierSquare
 import FengWangKac.ParticleScoreUnique
 import FengWangKac.Pinsker
+import FengWangKac.PolynomialEntropy
+import FengWangKac.PolynomialEntropyCutoff
+import FengWangKac.PolynomialEntropyDissipation
+import FengWangKac.PolynomialEntropyWeighted
 import FengWangKac.PolynomialInputs
 import FengWangKac.PolynomialMass
 import FengWangKac.PolynomialRadial
