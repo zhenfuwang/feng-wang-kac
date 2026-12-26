@@ -43,6 +43,7 @@ import FengWangKac.CompactMass
 import FengWangKac.CompactMassTest
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
+import FengWangKac.ConstructedRates
 import FengWangKac.Continuum
 import FengWangKac.ContinuumBasic
 import FengWangKac.ContinuumCentering

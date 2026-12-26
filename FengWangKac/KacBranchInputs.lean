@@ -59,7 +59,8 @@ theorem ParticleEntropyInputs.flow (h : ParticleEntropyInputs f F A) (hN : 0 < N
     (tensorDensity_mass_one hf.initial.mass) L
   obtain ⟨hlo,hhi,hs,_⟩ := h.weak.smooth_branches hN a.gaussian_pos h.initial
     hf.initial.pos hf.initial.mass hg
-  refine ⟨hf,h.initial,h.weak,Or.inr ⟨h.unique,?_⟩,?_,?_⟩
+  refine ⟨hf,h.initial,h.weak,Or.inr ⟨fun _ ht =>
+    h.weak.exchangeable_of_tensor h.unique h.initial ht,?_⟩,?_,?_⟩
   · have hd := KacEntropyDecay.of_hTheorem h.weak h.entropy.finite h.entropy.full
     have hh := h.entropy.localized h.weak (ψ := fun x => 1 - ψ x) (contDiff_const.sub hψ)
       (fun x hx => ⟨sub_nonneg.mpr (hr x hx).2, sub_le_self _ (hr x hx).1⟩) hq

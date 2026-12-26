@@ -43,15 +43,11 @@ def lowEntropy (L : ℝ) (t : ℝ) := normalizedEntropy (s.low L t) (s.reference
 def defect (L : ℝ) (t : ℝ) := integratedDefect (s.f t) (s.low L t)
 def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 
-/-- Uniqueness at the specified initial datum alone. -/
-def UniqueFromInitial : Prop :=
-  ∀ {G : ℝ → Configuration N → ℝ}, IsWeakKacSolution G →
-    s.F 0 =ᵐ[volume] G 0 → ∀ t, 0 ≤ t → s.F t =ᵐ[volume] G t
-
-/-- Either a common weak propagator, or uniqueness at the product
-datum together with the H-theorem on the two required trajectories. -/
+/-- Either a common weak propagator, or exchangeability together
+with the entropy law on the two required trajectories. -/
 def ParticleControl (L : ℝ) : Prop :=
-  WeakKacWellPosed N ∨ (s.UniqueFromInitial ∧ KacEntropyDecay s.F ∧ KacEntropyDecay (s.high L))
+  WeakKacWellPosed N ∨ ((∀ t, 0 ≤ t → ExchangeableDensity (s.F t)) ∧
+    KacEntropyDecay s.F ∧ KacEntropyDecay (s.high L))
 
 /-- Analytic inputs to the finite-time estimate. The initial upper bound
 uses the paper's constant L. The time-uniform Gaussian constants are l and U.
@@ -87,10 +83,9 @@ theorem Core.contract {s : LocalizedFlow N} (h : s.Core L l U)
 theorem Core.exchangeable {s : LocalizedFlow N} (h : s.Core L l U)
     (t : ℝ) (ht : 0 ≤ t) : ExchangeableDensity (s.F t) :=
   by
-    apply h.kac.exchangeable_of_tensor _ h.product_initial ht
     rcases h.particles with hw | ⟨hu, _⟩
-    · exact hw.unique h.kac
-    · exact hu
+    · exact h.kac.exchangeable_of_tensor (hw.unique h.kac) h.product_initial ht
+    · exact hu t ht
 
 theorem Core.branches {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hL : 0 < L) :

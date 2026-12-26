@@ -5,8 +5,7 @@ import FengWangKac.BoundedEntropyCore
 /-!
 # Low-energy entropy inequality for a weak particle solution
 
-Uniqueness at the product initial datum identifies the solution with
-the one between Gaussian envelopes. The resulting bounds may depend
+The proof works between any two Gaussian envelopes. Their constants may depend
 on the particle count. The constants in the final estimate are chosen
 from the one-particle data only.
 -/
@@ -38,13 +37,13 @@ theorem Core.lowRate_eq (h : s.Core L l U) (t : ℝ) (ht : 0 ≤ t) :
   rfl
 
 theorem lowRate_tested (hn : 0 < N) (hu : ClassicalInputs a b s.f)
-    (hw : UniqueWeakKacFrom s.F) (hl : 0 < l) (hU : 0 < U)
+    (hw : KacEnvelope s.F) (hl : 0 < l) (hU : 0 < U)
     (h : s.Core a.L₀ l U)
     (he : Estimate b.G b.H (energyThreshold a.L₀) l U C c) (hR : 0 < R)
     (t : ℝ) (ht : 0 < t) :
     IteratedIntegral.Tested (cost s.F (smoothLowWeight a.L₀ N))
       (error N (smoothLowWeight a.L₀ N)) t (s.lowRate a.L₀ C c R t) := by
-  obtain ⟨A,hA,α,hα,D,hD,d,hd,hb⟩ := hw.gaussian hu.initial h.product_initial
+  obtain ⟨A,hA,α,hα,D,hD,d,hd,hb⟩ := hw
   have hi := h.kac.integrable ht.le
   have hbound : ∀ᵐ V ∂volume, s.F t V ∈ Icc 0 A := by
     filter_upwards [hb t ht.le] with V hv
@@ -63,25 +62,37 @@ theorem lowRate_tested (hn : 0 < N) (hu : ClassicalInputs a b s.f)
   exact h.retained_pos hn a.gaussian_pos
 
 /-- The complete particle reduction for both convergence rates. -/
-theorem bounded_estimates (a : InitialBounds) (b : LandauBounds) :
+theorem envelope_estimates (a : InitialBounds) (b : LandauBounds) :
     ∃ l > (0 : ℝ), ∃ U > (0 : ℝ), ∃ C > (0 : ℝ), ∃ c > (0 : ℝ),
     ∀ {n : ℕ}, 0 < n → ∀ s : LocalizedFlow n, ClassicalInputs a b s.f →
-      IsWeakKacSolution s.F → s.F 0 = s.reference 0 → UniqueWeakKacFrom s.F →
+      IsWeakKacSolution s.F → s.F 0 = s.reference 0 → KacEnvelope s.F →
       s.BoundedEntropyEstimates a.L₀ l U C c := by
   obtain ⟨l,hl,U,hU,hp⟩ := ClassicalInputs.profiles a b
   have hK := zero_lt_one.trans (energyThreshold_gt_one a.gaussian_pos)
   obtain ⟨C,c,hC,hc,he⟩ := estimate b.G b.H (energyThreshold a.L₀) l U hK hl hU
   refine ⟨l,hl,U,hU,C,hC,c,hc,?_⟩
   intro n hn s hu hF hi hw
-  have hd := hw.entropy_contraction hn hF hu.initial hi
+  have hiE := hF.integrable_energy_of_gaussian hi hu.initial.pos hu.initial.mass
+    (ae_of_all _ hu.initial.gaussian) (le_refl 0)
+  have hd := hw.entropy_contraction hn hF hiE
   have hf := hp _ hu
   have h := core_of_compact hn hu hi hF hw hd hf
   refine boundedEntropyEstimates_of_compact hn hu hi hF hw hd hl hU hf ?_
   intro R hR T hT
-  refine hw.entropy_drop hn hF hu.initial hi (smoothLowWeight_smooth _ _)
+  refine hw.entropy_drop hn hF hiE (smoothLowWeight_smooth _ _)
     (smoothLowWeight_compact _ hn) (smoothLowWeight_range _ _) le_rfl hT
     (lowRate_intervalIntegrable hn hu hi hF hw hd hl hU hf C c R T hT) ?_
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
   exact lowRate_tested hn hu hw hl hU h he hR t ht
+
+theorem bounded_estimates (a : InitialBounds) (b : LandauBounds) :
+    ∃ l > (0 : ℝ), ∃ U > (0 : ℝ), ∃ C > (0 : ℝ), ∃ c > (0 : ℝ),
+    ∀ {n : ℕ}, 0 < n → ∀ s : LocalizedFlow n, ClassicalInputs a b s.f →
+      IsWeakKacSolution s.F → s.F 0 = s.reference 0 → UniqueWeakKacFrom s.F →
+      s.BoundedEntropyEstimates a.L₀ l U C c := by
+  obtain ⟨l,hl,U,hU,C,hC,c,hc,he⟩ := envelope_estimates a b
+  refine ⟨l,hl,U,hU,C,hC,c,hc,?_⟩
+  intro n hn s hu hF hi hw
+  exact he hn s hu hF hi (hw.gaussian hu.initial hi)
 
 end FengWangKac.LocalizedFlow

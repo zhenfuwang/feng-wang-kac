@@ -33,9 +33,9 @@ variable {s : LocalizedFlow N} {L l U C c : ℝ} {a : InitialBounds} {b : Landau
 /-- The upper envelope passes to the normalized low branch. The bound
 here can depend on N and on the retained mass. -/
 theorem low_bounded (h : s.Core L l U) (hN : 0 < N) (hL : 0 < L)
-    (hf : InitialDensity a (s.f 0)) (hw : UniqueWeakKacFrom s.F) :
+    (hw : KacEnvelope s.F) :
     ∃ M : ℝ, ∀ t, 0 ≤ t → ∀ᵐ V ∂volume, s.low L t V ≤ M := by
-  obtain ⟨B,hB,r,hr,_,_,_,_,he⟩ := hw.gaussian hf h.product_initial
+  obtain ⟨B,hB,r,hr,_,_,_,_,he⟩ := hw
   have hp := h.retained_pos hN hL
   refine ⟨B / s.retained L, ?_⟩
   intro t ht
@@ -61,18 +61,19 @@ structure LowEntropyIdentity (s : LocalizedFlow N) (L : ℝ) : Prop where
 
 theorem lowEntropyIdentity_of_compact (hN : 0 < N) (hu : ClassicalInputs a b s.f)
     (hi : s.F 0 = s.reference 0) (hF : IsWeakKacSolution s.F)
-    (hw : UniqueWeakKacFrom s.F) (hc : CompactEntropyContraction s.F)
+    (hw : KacEnvelope s.F) (hc : CompactEntropyContraction s.F)
     (hl : 0 < l) (hU : 0 < U) (hp : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t)) :
     s.LowEntropyIdentity a.L₀ := by
   have h := core_of_compact hN hu hi hF hw hc hp
   have hL := a.gaussian_pos
   have hret := h.retained_pos hN hL
-  have hf := hw.integrable_mul_log hu.initial hi hF
+  have hf := hw.integrable_entropy hF (hF.integrable_energy_of_gaussian hi hu.initial.pos
+    hu.initial.mass (ae_of_all _ hu.initial.gaussian) le_rfl)
   obtain ⟨hlo, _, hs, _⟩ := h.branches hN hL
   refine ⟨hret, ?_, ?_, ?_, ?_⟩
   · exact weak_logarithmic_test_of_bounded hlo (fun t _ => hs t) hu.smooth
       hu.initial.continuous hu.time_continuous hl hU hp hu.flux hu.divergence
-      (low_bounded h hN hL hu.initial hw)
+      (low_bounded h hN hL hw)
   · rw [s.low_eq_smoothLowWeight]
     exact (hc.localized hF hf (smoothLowWeight_smooth _ _) (smoothLowWeight_range _ _) hret).antitone
   · intro t ht
@@ -136,7 +137,7 @@ end LowEntropyIdentity
 /-- Time integrability of the integrand used in the compact energy estimate. -/
 theorem lowRate_intervalIntegrable (hN : 0 < N) (hu : ClassicalInputs a b s.f)
     (hi : s.F 0 = s.reference 0) (hF : IsWeakKacSolution s.F)
-    (hw : UniqueWeakKacFrom s.F) (hc : CompactEntropyContraction s.F)
+    (hw : KacEnvelope s.F) (hc : CompactEntropyContraction s.F)
     (hl : 0 < l) (hU : 0 < U) (hp : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t))
     (C c R T : ℝ) (hT : 0 ≤ T) :
     IntervalIntegrable (s.lowRate a.L₀ C c R) volume 0 T :=
@@ -146,7 +147,7 @@ theorem lowRate_intervalIntegrable (hN : 0 < N) (hu : ClassicalInputs a b s.f)
 on a smooth compact energy weight on the original law. -/
 theorem boundedEntropyEstimates_of_compact (hN : 0 < N) (hu : ClassicalInputs a b s.f)
     (hi : s.F 0 = s.reference 0) (hF : IsWeakKacSolution s.F)
-    (hw : UniqueWeakKacFrom s.F) (hc : CompactEntropyContraction s.F)
+    (hw : KacEnvelope s.F) (hc : CompactEntropyContraction s.F)
     (hl : 0 < l) (hU : 0 < U) (hp : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t))
     (hlow : ∀ R : ℝ, 0 < R → ∀ T : ℝ, 0 ≤ T →
       (∫ t in (0 : ℝ)..T, s.lowRate a.L₀ C c R t) ≤

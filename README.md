@@ -22,11 +22,15 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
+[ConstructedRates](FengWangKac/ConstructedRates.lean) proves both rates and all the marginal bounds for a particle solution constructed from the initial density. The theorem `constructed_particle_rates` has no particle hypotheses. The theorem `rates_of_bounded_particles` applies to any weak solution that is bounded uniformly in time on each fixed energy sublevel. [KacBoundedUniqueness](FengWangKac/KacBoundedUniqueness.lean) proves uniqueness in this class.
+
 [LandauLocalRates](FengWangKac/LandauLocalRates.lean) proves Theorem 1.3, Corollary 1.4, Theorem 1.5 and Proposition 1.6 with constants depending only on $H_0,I_0,L_0,L_1,L_2$. The continuum assumptions are Assumption 1.2, the classical equation, smoothness at positive times and bounded $L^1$ and $L^\infty$ norms on every finite time interval. These bounds may depend on the solution. [LandauLocalNorms](FengWangKac/LandauLocalNorms.lean) also derives them from a fourth-order decay estimate on each interval.
 
 [PreliminaryEstimates](FengWangKac/PreliminaryEstimates.lean) proves all four estimates of Lemma 2.1 with constants independent of the initial logarithmic derivative bounds. The moment order may be any nonnegative real number.
 
 [InitialHessianBound](FengWangKac/InitialHessianBound.lean) proves the short-time Hessian estimate by comparison of second differences. This argument allows discontinuity of the initial Hessian. [FisherMonotonicity](FengWangKac/FisherMonotonicity.lean) proves that the one-particle Fisher information is nonincreasing, including at time zero. [LandauUniformProfile](FengWangKac/LandauUniformProfile.lean) derives the uniform Gaussian bounds.
+
+[LandauTopology](FengWangKac/LandauTopology.lean) characterizes the local norm condition by continuity into $C_0$ and $L^1$ in the classical solution class. [OrderedInitial](FengWangKac/OrderedInitial.lean) proves Proposition 2.6 for any finite order with the corresponding initial logarithmic derivatives.
 
 [LocalClassicalRates](FengWangKac/LocalClassicalRates.lean) gives another route with a continuous logarithmic Hessian through time zero. A Gaussian upper bound on each finite interval suffices. Unit mass and a local density bound or a local Fisher bound also give this envelope.
 
@@ -34,7 +38,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 [LocalLandauRelaxation](FengWangKac/LocalLandauRelaxation.lean) derives uniform bounds for every natural moment. The proof uses [weighted Fisher coercivity](FengWangKac/WeightedContinuum.lean), a [cutoff entropy estimate](FengWangKac/TruncatedGroundState.lean) and linear moment growth. The fourteenth moment then gives the [Gaussian upper estimate](FengWangKac/MomentQuadraticGaussian.lean). [UpperInputs](FengWangKac/UpperInputs.lean) gives the Gaussian lower bound and both logarithmic derivative estimates. [DirectDissipation](FengWangKac/DirectDissipation.lean) gives stretched exponential relaxation.
 
-The particle hypotheses in both theorems are the weak master equation, the product initial law and uniqueness at this datum. [KacProductExistence](FengWangKac/KacProductExistence.lean) constructs a solution between two Gaussian envelopes. [BoundedEntropyDrop](FengWangKac/BoundedEntropyDrop.lean) proves weighted entropy contraction. [BoundedEntropyProof](FengWangKac/BoundedEntropyProof.lean) proves the low-energy inequality by canceling the dissipation before removing the regularization. Neither rate requires a particle Fisher bound. See the [proof guide](docs/ProofGuide.md) for the remaining one-particle estimates and the alternative route via the weighted H-theorem.
+For the versions in LandauLocalRates, the particle hypotheses are the weak master equation, the product initial law and uniqueness at this datum. [KacProductExistence](FengWangKac/KacProductExistence.lean) constructs a solution between two Gaussian envelopes. [BoundedEntropyDrop](FengWangKac/BoundedEntropyDrop.lean) proves weighted entropy contraction. [BoundedEntropyProof](FengWangKac/BoundedEntropyProof.lean) proves the low-energy inequality by canceling the dissipation before removing the regularization. Neither rate requires a particle Fisher bound. See the [proof guide](docs/ProofGuide.md) for the remaining one-particle estimates and the alternative route via the weighted H-theorem.
 
 ## Build and verify
 

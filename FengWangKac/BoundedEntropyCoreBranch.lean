@@ -1,5 +1,6 @@
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.KacProductComparison
+import FengWangKac.KacBoundedUniqueness
 
 /-!
 # Entropy monotonicity on the full and localized particle laws
@@ -90,13 +91,14 @@ theorem Core.retained_pos (h : s.Core L l U) (hN : 0 < N) (hL : 0 < L) :
 as a limit of compactly supported weights. -/
 theorem core_of_compact (hN : 0 < N) (hu : ClassicalInputs a b s.f)
     (hi : s.F 0 = s.reference 0) (hF : IsWeakKacSolution s.F)
-    (hw : UniqueWeakKacFrom s.F) (hc : CompactEntropyContraction s.F)
+    (hw : KacEnvelope s.F) (hc : CompactEntropyContraction s.F)
     (hp : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t)) : s.Core a.L₀ l U := by
   have hf := hu.initial
-  have hfinit := hw.integrable_mul_log hf hi hF
+  have hfinit := hw.integrable_entropy hF (hF.integrable_energy_of_gaussian hi hf.pos
+    hf.mass (ae_of_all _ hf.gaussian) le_rfl)
   have hq : 0 < 1 - s.retained a.L₀ := discardedMass_pos hN (tensorDensity_pos hf.pos)
     (tensorDensity_mass_one hf.mass) a.L₀
-  refine ⟨hi,hp,ae_of_all _ hf.gaussian,hF,Or.inr ⟨hw,hc.decay hfinit,?_⟩⟩
+  refine ⟨hi,hp,ae_of_all _ hf.gaussian,hF,Or.inr ⟨hw.exchangeable hN hF hi,hc.decay hfinit,?_⟩⟩
   let ψ := fun x : ℝ => smoothCutoff a.L₀ (x / N)
   have hψ : ContDiff ℝ ∞ ψ := (smoothCutoff_smooth a.L₀).comp (contDiff_id.div_const _)
   refine hc.localized hF hfinit (ψ := fun e => 1 - ψ e) (contDiff_const.sub hψ) ?_ hq
