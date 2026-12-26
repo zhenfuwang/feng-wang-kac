@@ -772,6 +772,9 @@ import FengWangKac.ShortFisherFlux
 import FengWangKac.ShortFisherPointwise
 import FengWangKac.ShortFisherRoot
 import FengWangKac.ShortGaussian
+import FengWangKac.ShortTailComparison
+import FengWangKac.ShortTailMoment
+import FengWangKac.ShortTailTensor
 import FengWangKac.SmoothParticleComparison
 import FengWangKac.SmoothParticleCutoff
 import FengWangKac.SmoothParticleDemand
