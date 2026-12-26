@@ -667,6 +667,7 @@ import FengWangKac.OrderedTraceInduction
 import FengWangKac.OrderedTraceInterpolation
 import FengWangKac.OrderedTracePropagation
 import FengWangKac.OrderedTraceSmooth
+import FengWangKac.OriginalPaper
 import FengWangKac.OriginalRates
 import FengWangKac.PairDefectAverage
 import FengWangKac.PairDefectSolution
