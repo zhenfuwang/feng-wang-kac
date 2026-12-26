@@ -454,6 +454,7 @@ import FengWangKac.LandauEntropyFlux
 import FengWangKac.LandauEntropyPair
 import FengWangKac.LandauFluxEquivalence
 import FengWangKac.LandauFluxEquivalenceFrame
+import FengWangKac.LandauFrame
 import FengWangKac.LandauLocalNorms
 import FengWangKac.LandauLocalRates
 import FengWangKac.LandauMarginalUniqueness
@@ -462,6 +463,8 @@ import FengWangKac.LandauMassFlux
 import FengWangKac.LandauMoments
 import FengWangKac.LandauMomentsFlux
 import FengWangKac.LandauMomentsPair
+import FengWangKac.LandauNondivergence
+import FengWangKac.LandauNondivergenceRates
 import FengWangKac.LandauSecond
 import FengWangKac.LandauSecondCancellation
 import FengWangKac.LandauSecondFrame
