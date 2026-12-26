@@ -64,7 +64,7 @@ To build only the coercivity proof and its dependencies, use `lake build FengWan
 ## Research sequence
 
 1. **Original Landau–Coulomb paper.** The estimates and the mean-field limit are verified with the scope and corrections described above. The [proof guide](docs/ProofGuide.md) covers Sections 1–6.
-2. **Sharper Landau bounds.** The finite-time $1/N$ bound for normalized full entropy is verified under the original hypotheses. Work continues on Lacker's optimal local scale for the first $k$ particles, with unnormalized entropy of order $(k/N)^2$ and $L^1$ distance of order $k/N$. Include the sharpness question separately.
+2. **Sharper Landau bounds.** The finite-time $1/N$ bound for normalized full entropy is verified under the original hypotheses. Work continues on Lacker's optimal local scale for the first $k$ particles, with unnormalized entropy of order $(k/N)^2$ and $L^1$ distance of order $k/N$. The [local entropy guide](docs/SharpLocal.md) describes the verified static estimate, power control and reduction to the smoothed first marginal. The matching lower bound remains open in the formalization.
 3. **Boltzmann.** After the Landau results, turn to *From Kac's particle system to the Boltzmann equation by relative entropy*.
 
 The later manuscripts are research references. Their source files are kept outside this repository.
