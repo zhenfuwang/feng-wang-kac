@@ -875,8 +875,11 @@ import FengWangKac.SharpFirstInitial
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFirstWeak
 import FengWangKac.SharpFluxScales
+import FengWangKac.SharpGeometryAffine
 import FengWangKac.SharpGeometryAnnulus
+import FengWangKac.SharpGeometryDivergence
 import FengWangKac.SharpGeometryFixed
+import FengWangKac.SharpGeometryGram
 import FengWangKac.SharpGeometryInverse
 import FengWangKac.SharpGeometryObservation
 import FengWangKac.SharpGeometryRayleigh
