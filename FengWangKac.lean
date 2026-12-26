@@ -857,11 +857,13 @@ import FengWangKac.SharpSmoothRatio
 import FengWangKac.SharpSmoothRatios
 import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpTailBasic
+import FengWangKac.SharpTailBounds
 import FengWangKac.SharpTailEnvelope
 import FengWangKac.SharpTailLower
 import FengWangKac.SharpTailMoment
 import FengWangKac.SharpTailPower
 import FengWangKac.SharpTailThreshold
+import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTangent
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
