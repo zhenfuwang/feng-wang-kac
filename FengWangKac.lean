@@ -912,6 +912,7 @@ import FengWangKac.SharpSelected
 import FengWangKac.SharpSelectedDual
 import FengWangKac.SharpSelectedPairing
 import FengWangKac.SharpSmooth
+import FengWangKac.SharpSmoothAverage
 import FengWangKac.SharpSmoothBounds
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothCoefficient
@@ -920,11 +921,13 @@ import FengWangKac.SharpSmoothComparison
 import FengWangKac.SharpSmoothCovariance
 import FengWangKac.SharpSmoothDerivatives
 import FengWangKac.SharpSmoothDivergence
+import FengWangKac.SharpSmoothDuality
 import FengWangKac.SharpSmoothEntries
 import FengWangKac.SharpSmoothError
 import FengWangKac.SharpSmoothErrorMoment
 import FengWangKac.SharpSmoothFlux
 import FengWangKac.SharpSmoothKernel
+import FengWangKac.SharpSmoothMixed
 import FengWangKac.SharpSmoothMoment
 import FengWangKac.SharpSmoothOscillation
 import FengWangKac.SharpSmoothPowerError
