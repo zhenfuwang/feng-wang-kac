@@ -847,6 +847,7 @@ import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
 import FengWangKac.SharpCrowdedMoment
 import FengWangKac.SharpCrowdedTilt
+import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDual
 import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpPowerDynamics
@@ -856,6 +857,8 @@ import FengWangKac.SharpPowerLoss
 import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerWeighted
+import FengWangKac.SharpRadialFlux
+import FengWangKac.SharpScalarPivot
 import FengWangKac.SharpSmoothCalculus
 import FengWangKac.SharpSmoothDerivatives
 import FengWangKac.SharpSmoothDivergence
