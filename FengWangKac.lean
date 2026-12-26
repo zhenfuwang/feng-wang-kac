@@ -54,6 +54,7 @@ import FengWangKac.FluxTailEstimate
 import FengWangKac.FluxTailMoment
 import FengWangKac.FluxTailPair
 import FengWangKac.FluxTruncation
+import FengWangKac.FrozenBound
 import FengWangKac.GaussianFloor
 import FengWangKac.GeneratorIntegral
 import FengWangKac.HighEnergy
@@ -135,6 +136,7 @@ import FengWangKac.RenyiComparison
 import FengWangKac.RenyiEquilibrium
 import FengWangKac.RenyiFlow
 import FengWangKac.RenyiGaussian
+import FengWangKac.ScoreReference
 import FengWangKac.SmoothPartition
 import FengWangKac.SmoothPartitionAngle
 import FengWangKac.SmoothPartitionExistence
