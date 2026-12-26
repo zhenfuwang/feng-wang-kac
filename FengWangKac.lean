@@ -172,6 +172,7 @@ import FengWangKac.HessianFluxBound
 import FengWangKac.HessianFluxRegularity
 import FengWangKac.HessianTrace
 import FengWangKac.HighEnergy
+import FengWangKac.HighEnergyEntropy
 import FengWangKac.HigherBernsteinAbsorption
 import FengWangKac.HigherBernsteinBasic
 import FengWangKac.HigherBernsteinContraction
@@ -833,6 +834,7 @@ import FengWangKac.ShortTailMarginalMoment
 import FengWangKac.ShortTailMarginalPair
 import FengWangKac.ShortTailMoment
 import FengWangKac.ShortTailTensor
+import FengWangKac.ShortTailTransfer
 import FengWangKac.SmoothParticleComparison
 import FengWangKac.SmoothParticleCutoff
 import FengWangKac.SmoothParticleDemand
