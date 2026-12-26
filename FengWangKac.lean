@@ -714,6 +714,8 @@ import FengWangKac.ProjectedDefectWeight
 import FengWangKac.ProjectedTests
 import FengWangKac.Projection
 import FengWangKac.RareEvent
+import FengWangKac.RareEventExtended
+import FengWangKac.RareEventGeneral
 import FengWangKac.Reduction
 import FengWangKac.ReferenceEvolution
 import FengWangKac.ReferenceFloorEntropy
