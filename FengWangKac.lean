@@ -1,5 +1,12 @@
 import FengWangKac.Basic
+import FengWangKac.Coercivity
+import FengWangKac.Covariance
+import FengWangKac.Dissipation
+import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.FiniteTime
 import FengWangKac.Kernel
+import FengWangKac.Localization
+import FengWangKac.PairSum
+import FengWangKac.Projection
 import FengWangKac.UniformTime
