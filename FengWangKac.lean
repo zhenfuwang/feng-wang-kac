@@ -905,7 +905,11 @@ import FengWangKac.SharpSmoothKernel
 import FengWangKac.SharpSmoothMoment
 import FengWangKac.SharpSmoothOscillation
 import FengWangKac.SharpSmoothPowerError
+import FengWangKac.SharpSmoothPowerZ
+import FengWangKac.SharpSmoothProduct
+import FengWangKac.SharpSmoothProductInput
 import FengWangKac.SharpSmoothProductInsert
+import FengWangKac.SharpSmoothProductMoment
 import FengWangKac.SharpSmoothProductStep
 import FengWangKac.SharpSmoothProductTaylor
 import FengWangKac.SharpSmoothProducts
