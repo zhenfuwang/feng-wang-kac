@@ -18,6 +18,8 @@ import FengWangKac.Entropy
 import FengWangKac.Exchangeable
 import FengWangKac.ExchangeableMixture
 import FengWangKac.FiniteTime
+import FengWangKac.Flux
+import FengWangKac.FluxDerivative
 import FengWangKac.HighEnergy
 import FengWangKac.Initial
 import FengWangKac.Kernel
