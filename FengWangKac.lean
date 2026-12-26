@@ -231,6 +231,9 @@ import FengWangKac.ParallelIntegral
 import FengWangKac.ParallelReduction
 import FengWangKac.ParallelRegularity
 import FengWangKac.ParticleCalculus
+import FengWangKac.ParticleEnvelope
+import FengWangKac.ParticleEnvelopeBounds
+import FengWangKac.ParticleEnvelopeRadial
 import FengWangKac.Pinsker
 import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
