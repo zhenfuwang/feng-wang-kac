@@ -267,7 +267,9 @@ import FengWangKac.SpatialProfile
 import FengWangKac.Superadditivity
 import FengWangKac.SuperadditivityMarginals
 import FengWangKac.UniformTime
+import FengWangKac.UpperInputs
 import FengWangKac.UpperProfile
+import FengWangKac.UpperRates
 import FengWangKac.WeakBalance
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
