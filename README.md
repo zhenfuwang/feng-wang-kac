@@ -22,7 +22,9 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[MomentRates](FengWangKac/MomentRates.lean) derives both entropy rates and all marginal bounds, including $N=1$, under explicit analytic assumptions. [MomentInputs](FengWangKac/MomentInputs.lean) starts from a uniform density bound and a uniform moment of order 44. It derives mass conservation, polynomial decay and a Gaussian upper envelope for smooth classical solutions with continuous initial logarithmic Hessian. [UpperInputs](FengWangKac/UpperInputs.lean) proves the Gaussian lower bound and both logarithmic estimates from an upper envelope, the initial data, the classical equation, positive-time smoothness and continuity of the logarithmic Hessian at the initial boundary. [DirectDissipation](FengWangKac/DirectDissipation.lean) derives one-particle relaxation under the finite-time hypotheses. The [proof guide](docs/ProofGuide.md) records the remaining inputs on the one-particle and particle evolutions.
+[PreliminaryRates](FengWangKac/PreliminaryRates.lean) proves both entropy rates and all marginal bounds, including $N=1$, under explicit analytic assumptions. On the Landau side a uniform bound on the density and its fourteenth moment give the [Gaussian upper estimate](FengWangKac/MomentQuadraticGaussian.lean) for smooth classical solutions with continuous initial logarithmic Hessian. [UpperInputs](FengWangKac/UpperInputs.lean) gives the Gaussian lower bound and both logarithmic derivative estimates. [DirectDissipation](FengWangKac/DirectDissipation.lean) gives relaxation.
+
+On the particle side [KacFisherLaw](FengWangKac/KacFisherLaw.lean) proves the weighted H-theorem from the weak equation, a Fisher bound and Gaussian comparison. The current proof obtains comparison using weak well-posedness for general probability data. The [proof guide](docs/ProofGuide.md) records how this differs from the assumptions of the paper.
 
 ## Build and verify
 

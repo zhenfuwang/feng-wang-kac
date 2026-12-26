@@ -315,6 +315,7 @@ import FengWangKac.PolynomialRadial
 import FengWangKac.PolynomialRates
 import FengWangKac.PolynomialTrace
 import FengWangKac.PreliminaryMoment
+import FengWangKac.PreliminaryRates
 import FengWangKac.ProjectedDefect
 import FengWangKac.ProjectedDefectCenter
 import FengWangKac.ProjectedDefectCoefficients
