@@ -842,6 +842,8 @@ import FengWangKac.SectionSixCutoff
 import FengWangKac.SectionSixEquilibrium
 import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
+import FengWangKac.SharpTailBasic
+import FengWangKac.SharpTailEnvelope
 import FengWangKac.ShortCeiling
 import FengWangKac.ShortFisher
 import FengWangKac.ShortFisherCoefficients
