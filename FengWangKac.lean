@@ -860,8 +860,11 @@ import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
 import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstComparison
+import FengWangKac.SharpFirstCut
 import FengWangKac.SharpFirstEntropy
+import FengWangKac.SharpFirstInitial
 import FengWangKac.SharpFirstScalar
+import FengWangKac.SharpFirstWeak
 import FengWangKac.SharpFluxScales
 import FengWangKac.SharpGeometryAnnulus
 import FengWangKac.SharpGeometryFixed
