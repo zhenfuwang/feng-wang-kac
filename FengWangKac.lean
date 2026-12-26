@@ -349,7 +349,11 @@ import FengWangKac.MovingTestTimeCore
 import FengWangKac.MovingTestTimeData
 import FengWangKac.MovingTestTimeDerivative
 import FengWangKac.MovingTestTimeFrozen
+import FengWangKac.OrderedCoupling
 import FengWangKac.OrderedEnergy
+import FengWangKac.OrderedLocalized
+import FengWangKac.OrderedLogProduct
+import FengWangKac.OrderedPropagation
 import FengWangKac.OrderedRatio
 import FengWangKac.PairRadial
 import FengWangKac.PairSum
