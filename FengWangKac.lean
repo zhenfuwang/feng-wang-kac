@@ -80,8 +80,10 @@ import FengWangKac.LandauDerivative
 import FengWangKac.LandauDerivativeAnisotropic
 import FengWangKac.LandauDerivativeAnisotropicIntegral
 import FengWangKac.LandauDerivativeAnisotropicKernel
+import FengWangKac.LandauDerivativeBernstein
 import FengWangKac.LandauDerivativeKernel
 import FengWangKac.LandauDerivativeLimit
+import FengWangKac.LandauDerivativeSpectral
 import FengWangKac.LandauEntropy
 import FengWangKac.LandauEntropyFlux
 import FengWangKac.LandauEntropyPair
