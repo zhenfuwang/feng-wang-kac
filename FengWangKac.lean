@@ -220,9 +220,13 @@ import FengWangKac.KacRound
 import FengWangKac.KacRoundBasic
 import FengWangKac.KacRoundBounds
 import FengWangKac.KacRoundConvolution
+import FengWangKac.KacRoundError
 import FengWangKac.KacRoundErrorBound
 import FengWangKac.KacRoundErrorCancel
 import FengWangKac.KacRoundErrorKernel
+import FengWangKac.KacRoundErrorSum
+import FengWangKac.KacRoundErrorSumBasic
+import FengWangKac.KacRoundErrorSumPointwise
 import FengWangKac.KacRoundErrorWeight
 import FengWangKac.KacRoundGradient
 import FengWangKac.KacRoundScale
