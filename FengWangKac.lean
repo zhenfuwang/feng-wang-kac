@@ -5,8 +5,12 @@ import FengWangKac.BarrierLandau
 import FengWangKac.Basic
 import FengWangKac.BernsteinAbsorption
 import FengWangKac.BernsteinBasic
+import FengWangKac.BernsteinLog
 import FengWangKac.BernsteinMaximum
+import FengWangKac.BernsteinMixed
 import FengWangKac.BernsteinProduct
+import FengWangKac.BernsteinQuotient
+import FengWangKac.BernsteinTime
 import FengWangKac.BranchEntropy
 import FengWangKac.ClassicalEstimates
 import FengWangKac.ClassicalUniform
