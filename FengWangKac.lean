@@ -70,6 +70,7 @@ import FengWangKac.IMSIdentity
 import FengWangKac.IMSScore
 import FengWangKac.IMSSmall
 import FengWangKac.Initial
+import FengWangKac.KacEntropyDecay
 import FengWangKac.Kernel
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity

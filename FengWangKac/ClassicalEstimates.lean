@@ -94,7 +94,7 @@ structure FlowInputs (a : InitialBounds) (b : LandauBounds) : Prop where
   landau : ClassicalInputs a b s.f
   product_initial : s.F 0 = s.reference 0
   kac : IsWeakKacSolution s.F
-  wellPosed : WeakKacWellPosed N
+  particles : s.ParticleControl a.L₀
   scores : ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)),
     HasWeakRelativeScore (s.low a.L₀ t) (s.f t) (s.P t) ∧
     Integrable (dissipationDensity (s.low a.L₀ t) (absoluteScore (s.f t) (s.P t)))
@@ -112,7 +112,7 @@ theorem estimates_of_inputs (a : InitialBounds) (b : LandauBounds) :
   intro n hn u h
   have hf := hp u.f h.landau
   have hcore : u.Core a.L₀ l U :=
-    ⟨h.product_initial, hf, ae_of_all _ h.landau.initial.gaussian, h.kac, h.wellPosed⟩
+    ⟨h.product_initial, hf, ae_of_all _ h.landau.initial.gaussian, h.kac, h.particles⟩
   obtain ⟨hlo, _, hs, _⟩ := hcore.branches hn hL
   have hspace := h.landau.space
   have hflux := h.landau.flux

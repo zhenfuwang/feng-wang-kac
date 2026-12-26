@@ -1,4 +1,5 @@
 import FengWangKac.WeakLocalization
+import FengWangKac.KacEntropyDecay
 import FengWangKac.Equilibrium
 import FengWangKac.Exchangeable
 import FengWangKac.BranchEntropy
@@ -42,15 +43,25 @@ def lowEntropy (L : ℝ) (t : ℝ) := normalizedEntropy (s.low L t) (s.reference
 def defect (L : ℝ) (t : ℝ) := integratedDefect (s.f t) (s.low L t)
 def loss (L : ℝ) (t : ℝ) := dissipation (s.low L t) (s.P t)
 
+/-- Uniqueness at the specified initial datum alone. -/
+def UniqueFromInitial : Prop :=
+  ∀ {G : ℝ → Configuration N → ℝ}, IsWeakKacSolution G →
+    s.F 0 =ᵐ[volume] G 0 → ∀ t, 0 ≤ t → s.F t =ᵐ[volume] G t
+
+/-- Either a common weak propagator, or uniqueness at the product
+datum together with the H-theorem on the two required trajectories. -/
+def ParticleControl (L : ℝ) : Prop :=
+  WeakKacWellPosed N ∨ (s.UniqueFromInitial ∧ KacEntropyDecay s.F ∧ KacEntropyDecay (s.high L))
+
 /-- Analytic inputs to the finite-time estimate. The initial upper bound
 uses the paper's constant L. The time-uniform Gaussian constants are l and U.
-Weak well-posedness is used to construct the common positive evolution. -/
+The Maxwellian contraction can also be proved directly from entropy decay. -/
 structure Core (L l U : ℝ) : Prop where
   product_initial : s.F 0 = s.reference 0
   profile : ∀ t, 0 ≤ t → GaussianProfile l U (s.f t)
   gaussian : ∀ᵐ v ∂volume, s.f 0 v ≤ L * exp (-‖v‖ ^ 2 / L)
   kac : IsWeakKacSolution s.F
-  wellPosed : WeakKacWellPosed N
+  particles : s.ParticleControl L
 
 /-- Additional analytical estimates for the entropy argument. -/
 structure Estimates (L l U C c : ℝ) : Prop extends s.Core L l U where
@@ -66,11 +77,20 @@ variable {L l U C c : ℝ}
 
 theorem Core.contract {s : LocalizedFlow N} (h : s.Core L l U)
     (r t : ℝ) (hr : 0 ≤ r) (hrt : r ≤ t) : MaxwellianEntropyContraction (s.F r) (s.F t) :=
-  h.kac.contracts h.wellPosed r t hr hrt
+  by
+    rcases h.particles with hw | ⟨_, hd, _⟩
+    · exact h.kac.contracts hw r t hr hrt
+    · have hf := h.profile 0 le_rfl
+      exact hd.contracts h.kac (h.kac.integrable_energy_of_gaussian h.product_initial
+        hf.pos hf.mass h.gaussian le_rfl) r t hr hrt
 
 theorem Core.exchangeable {s : LocalizedFlow N} (h : s.Core L l U)
     (t : ℝ) (ht : 0 ≤ t) : ExchangeableDensity (s.F t) :=
-  h.kac.exchangeable_of_tensor (h.wellPosed.unique h.kac) h.product_initial ht
+  by
+    apply h.kac.exchangeable_of_tensor _ h.product_initial ht
+    rcases h.particles with hw | ⟨hu, _⟩
+    · exact hw.unique h.kac
+    · exact hu
 
 theorem Core.branches {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hL : 0 < L) :
@@ -83,7 +103,14 @@ theorem Core.branches {s : LocalizedFlow N} (h : s.Core L l U)
 theorem Core.high_contract {s : LocalizedFlow N} (h : s.Core L l U)
     (hN : 0 < N) (hL : 0 < L) (t : ℝ) (ht : 0 ≤ t) :
     MaxwellianEntropyContraction (s.high L 0) (s.high L t) :=
-  (h.branches hN hL).2.1.contracts h.wellPosed 0 t le_rfl ht
+  by
+    have hh := (h.branches hN hL).2.1
+    rcases h.particles with hw | ⟨_, _, hd⟩
+    · exact hh.contracts hw 0 t le_rfl ht
+    · have hf := h.profile 0 le_rfl
+      have hi := h.kac.integrable_energy_of_gaussian h.product_initial hf.pos hf.mass
+        h.gaussian le_rfl
+      exact hd.contracts hh (integrable_energy_high L _ hi) 0 t le_rfl ht
 
 theorem Core.energy_law {s : LocalizedFlow N} (h : s.Core L l U)
     (t : ℝ) (ht : 0 ≤ t) : PreservesEnergyLaw (s.reference 0) (s.F t) := by
