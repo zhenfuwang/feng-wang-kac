@@ -1,5 +1,5 @@
 import FengWangKac.MomentQuadraticGaussian
-import FengWangKac.KacFisherLaw
+import FengWangKac.KacProductComparison
 import FengWangKac.UpperRates
 
 /-!
@@ -40,7 +40,7 @@ theorem finite_rates_of_preliminary (a : InitialBounds) {B M : ℝ}
     (hB : 0 < B) (hM : 0 < M) :
     ∃ K > (0 : ℝ), ∀ {n : ℕ}, 0 < n → ∀ f F,
       PreliminaryInputs a B M f → IsWeakKacSolution (N := n) F →
-      F 0 = tensorDensity (f 0) → WeakKacWellPosed n → UniformParticleFisher F →
+      F 0 = tensorDensity (f 0) → UniqueWeakKacFrom F → UniformParticleFisher F →
       ∀ t : ℝ, 0 ≤ t →
       normalizedEntropy (F t) (tensorDensity (f t)) ≤ K / n * exp (K * t * √(log n)) ∧
       ∀ {k : ℕ}, 0 < k → ∀ hkn : k ≤ n,
@@ -50,7 +50,7 @@ theorem finite_rates_of_preliminary (a : InitialBounds) {B M : ℝ}
   obtain ⟨K,hK,hr⟩ := finite_rates_of_upper a hP hα
   refine ⟨K,hK,?_⟩
   intro n hn f F hf hF hi hw hI
-  obtain ⟨A,hA⟩ := hI.entropy_inputs hn hF hw hf.initial hi
+  obtain ⟨A,hA⟩ := hI.entropy_inputs_of_unique hn hF hw hf.initial hi
   exact hr hn f F A (hp f hf) hA
 
 /-- Theorem 1.5 for the same solutions, uniformly in time. -/
@@ -58,7 +58,7 @@ theorem uniform_rates_of_preliminary (a : InitialBounds) {B M : ℝ}
     (hB : 0 < B) (hM : 0 < M) :
     ∃ K > (0 : ℝ), ∃ d > (0 : ℝ), ∀ {n : ℕ}, 0 < n → ∀ f F,
       PreliminaryInputs a B M f → IsWeakKacSolution (N := n) F →
-      F 0 = tensorDensity (f 0) → WeakKacWellPosed n → UniformParticleFisher F →
+      F 0 = tensorDensity (f 0) → UniqueWeakKacFrom F → UniformParticleFisher F →
       sSup ((fun t => normalizedEntropy (F t) (tensorDensity (f t))) '' Ici 0) ≤
         K * exp (-d * (log n) ^ (1 / 5 : ℝ)) ∧
       ∀ {m : ℕ}, 0 < m → ∀ hmn : m ≤ n,
@@ -68,7 +68,7 @@ theorem uniform_rates_of_preliminary (a : InitialBounds) {B M : ℝ}
   obtain ⟨K,hK,d,hd,hr⟩ := uniform_rates_of_upper a hP hα
   refine ⟨K,hK,d,hd,?_⟩
   intro n hn f F hf hF hi hw hI
-  obtain ⟨A,hA⟩ := hI.entropy_inputs hn hF hw hf.initial hi
+  obtain ⟨A,hA⟩ := hI.entropy_inputs_of_unique hn hF hw hf.initial hi
   exact hr hn f F A (hp f hf) hA
 
 end FengWangKac

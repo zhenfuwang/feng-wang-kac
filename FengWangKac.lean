@@ -193,6 +193,7 @@ import FengWangKac.KacPairLimitIdentity
 import FengWangKac.KacPairLimitMultiplier
 import FengWangKac.KacPairLimitSquare
 import FengWangKac.KacProbability
+import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
 import FengWangKac.KacRadialMass
 import FengWangKac.KacRadialSandwich

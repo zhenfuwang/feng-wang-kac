@@ -24,7 +24,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 [PreliminaryRates](FengWangKac/PreliminaryRates.lean) proves both entropy rates and all marginal bounds, including $N=1$, under explicit analytic assumptions. On the Landau side a uniform bound on the density and its fourteenth moment give the [Gaussian upper estimate](FengWangKac/MomentQuadraticGaussian.lean) for smooth classical solutions with continuous initial logarithmic Hessian. [UpperInputs](FengWangKac/UpperInputs.lean) gives the Gaussian lower bound and both logarithmic derivative estimates. [DirectDissipation](FengWangKac/DirectDissipation.lean) gives relaxation.
 
-On the particle side [KacFisherLaw](FengWangKac/KacFisherLaw.lean) proves the weighted H-theorem from the weak equation, a Fisher bound and Gaussian comparison. The current proof obtains comparison using weak well-posedness for general probability data. The [proof guide](docs/ProofGuide.md) records how this differs from the assumptions of the paper.
+On the particle side [KacFisherLaw](FengWangKac/KacFisherLaw.lean) proves the weighted H-theorem from the weak equation, a Fisher bound and Gaussian comparison. [KacProductExistence](FengWangKac/KacProductExistence.lean) constructs a weak solution with two-sided Gaussian bounds. [KacProductComparison](FengWangKac/KacProductComparison.lean) uses uniqueness only at the given product law to obtain comparison for the solution in the paper. See the [proof guide](docs/ProofGuide.md) for the remaining assumptions.
 
 ## Build and verify
 
