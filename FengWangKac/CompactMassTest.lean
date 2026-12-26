@@ -61,7 +61,7 @@ private theorem continuousOn_mass_divergence
   exact (he t ht.1 v).unique hder
 
 set_option maxHeartbeats 500000 in
-private theorem compact_derivative {D : ℝ → Velocity → ℝ}
+theorem compact_derivative {D : ℝ → Velocity → ℝ}
     (hc : ∀ s, 0 < s → Continuous (f s))
     (hD : ContinuousOn (Function.uncurry D) (Ioi 0 ×ˢ univ))
     (he : ∀ s, 0 < s → ∀ v, HasDerivAt (fun r => f r v) (D s v) s)

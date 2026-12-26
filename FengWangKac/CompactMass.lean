@@ -17,9 +17,9 @@ open scoped ContDiff Topology InnerProductSpace
 
 namespace FengWangKac
 
-private def massCutoff (r : ℝ) (v : Velocity) := fluxCutoff 2 (r • v)
+def massCutoff (r : ℝ) (v : Velocity) := fluxCutoff 2 (r • v)
 
-private theorem massCutoff_zero (v : Velocity) : massCutoff 0 v = 1 := by
+theorem massCutoff_zero (v : Velocity) : massCutoff 0 v = 1 := by
   unfold massCutoff
   rw [zero_smul]
   exact fluxCutoff_one (by norm_num [bracket])
@@ -27,14 +27,14 @@ private theorem massCutoff_zero (v : Velocity) : massCutoff 0 v = 1 := by
 private theorem massCutoff_smooth (r : ℝ) : ContDiff ℝ 1 (massCutoff r) :=
   ((fluxCutoff_smooth 2).of_le (by simp)).comp (contDiff_const.smul contDiff_id)
 
-private theorem baseCutoff_compact : HasCompactSupport (fluxCutoff 2) := by
+theorem baseCutoff_compact : HasCompactSupport (fluxCutoff 2) := by
   apply HasCompactSupport.of_support_subset_isCompact (isCompact_closedBall 0 (2 * 2 : ℝ))
   intro v hv
   rw [mem_closedBall,dist_zero_right]
   exact (norm_le_bracket v).trans (le_of_not_gt fun hv' =>
     hv (fluxCutoff_zero (by norm_num : (0 : ℝ) < 2) hv'.le))
 
-private theorem massCutoff_compact {r : ℝ} (hr : 0 < r) : HasCompactSupport (massCutoff r) :=
+theorem massCutoff_compact {r : ℝ} (hr : 0 < r) : HasCompactSupport (massCutoff r) :=
   baseCutoff_compact.comp_homeomorph (Homeomorph.smulOfNeZero r hr.ne')
 
 private theorem massCutoff_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ r : ℝ, 0 < r → ∀ v,
@@ -53,10 +53,10 @@ private theorem massCutoff_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ r : ℝ, 0 < r �
 
 variable {f : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame} {A α : ℝ}
 
-private def truncatedMass (f : ℝ → Velocity → ℝ) (t r : ℝ) :=
+def truncatedMass (f : ℝ → Velocity → ℝ) (t r : ℝ) :=
   ∫ v, massCutoff r v * f t v
 
-private theorem truncatedMass_continuous (h : IsClassicalLandauSolution f σ)
+theorem truncatedMass_continuous (h : IsClassicalLandauSolution f σ)
     (hα : 0 < α) (hg : ∀ t, 0 ≤ t → ∀ᵐ v ∂volume, f t v ≤ A * exp (-α * ‖v‖ ^ 2)) :
     ContinuousOn (Function.uncurry (truncatedMass f)) (Ici 0 ×ˢ univ) := by
   have hc (t : ℝ) (ht : 0 ≤ t) : Continuous (f t) :=
@@ -77,7 +77,7 @@ private theorem truncatedMass_continuous (h : IsClassicalLandauSolution f σ)
     exact hx.continuousOn.mul (h.continuous.comp (continuous_fst.prodMk continuous_const).continuousOn
       (fun _ hz => ⟨hz.1,mem_univ _⟩))
 
-private theorem scalar_change {m : ℝ → ℝ} {T L : ℝ} (hT : 0 < T)
+theorem scalar_change {m : ℝ → ℝ} {T L : ℝ} (hT : 0 < T)
     (hc : ContinuousOn m (Icc 0 T))
     (hd : ∀ s ∈ Ioo 0 T, ∃ d : ℝ, HasDerivAt m d s ∧ ‖d‖ ≤ L) :
     |m T - m 0| ≤ L * T := by
@@ -90,13 +90,13 @@ private theorem scalar_change {m : ℝ → ℝ} {T L : ℝ} (hT : 0 < T)
   rw [← hd'.deriv,he,Real.norm_eq_abs,sub_zero,abs_div,abs_of_pos hT] at hle
   exact (div_le_iff₀ hT).mp hle
 
-private theorem time_section {M : ℝ → ℝ → ℝ}
+theorem time_section {M : ℝ → ℝ → ℝ}
     (hc : ContinuousOn (Function.uncurry M) (Ici 0 ×ˢ univ)) (T r : ℝ) :
     ContinuousOn (fun s => M s r) (Icc 0 T) :=
   hc.comp (show Continuous (fun t : ℝ => (t,r)) from continuous_id.prodMk continuous_const).continuousOn
     (fun _ h => ⟨h.1,mem_univ _⟩)
 
-private theorem parameter_section {M : ℝ → ℝ → ℝ}
+theorem parameter_section {M : ℝ → ℝ → ℝ}
     (hc : ContinuousOn (Function.uncurry M) (Ici 0 ×ˢ univ)) {s : ℝ} (hs : 0 ≤ s) :
     Continuous (M s) :=
   continuousOn_univ.mp (hc.comp (show Continuous (fun r : ℝ => (s,r)) from
