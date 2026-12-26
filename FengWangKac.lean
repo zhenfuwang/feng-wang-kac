@@ -202,6 +202,9 @@ import FengWangKac.HigherScoreBasis
 import FengWangKac.HigherSecond
 import FengWangKac.HigherSum
 import FengWangKac.HigherTime
+import FengWangKac.HigherTrace
+import FengWangKac.HigherTraceCoupling
+import FengWangKac.HigherTraceMaximum
 import FengWangKac.HigherWeighted
 import FengWangKac.HigherWeights
 import FengWangKac.IMS
