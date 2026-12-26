@@ -411,6 +411,8 @@ import FengWangKac.KacPairLimitSquare
 import FengWangKac.KacPathBasic
 import FengWangKac.KacPathConservation
 import FengWangKac.KacPathDiffusion
+import FengWangKac.KacPathForward
+import FengWangKac.KacPathProduct
 import FengWangKac.KacPerturbation
 import FengWangKac.KacPerturbationWeight
 import FengWangKac.KacProbability
@@ -738,6 +740,7 @@ import FengWangKac.ParticleMollifierBasic
 import FengWangKac.ParticleMollifierBound
 import FengWangKac.ParticleMollifierProduct
 import FengWangKac.ParticleMollifierSquare
+import FengWangKac.ParticlePDF
 import FengWangKac.ParticleRatesCongr
 import FengWangKac.ParticleScoreUnique
 import FengWangKac.Pinsker
