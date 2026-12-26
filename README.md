@@ -22,7 +22,7 @@ Other entry points include [energy tails](FengWangKac/EnergyTail.lean), [entropy
 
 ## Entropy and marginal estimates
 
-[GaussianRates](FengWangKac/GaussianRates.lean) derives both entropy rates and all marginal bounds, including $N=1$. The logarithmic gradient and Hessian estimates follow from the Gaussian profile and the initial traces. [CurvatureRates](FengWangKac/CurvatureRates.lean) gives a second route using an upper Gaussian bound and a logarithmic Hessian estimate. The [proof guide](docs/ProofGuide.md) records the remaining analytic inputs, including the weighted particle H-theorem. [DirectDissipation](FengWangKac/DirectDissipation.lean) derives one-particle relaxation from the finite-time hypotheses.
+[UpperRates](FengWangKac/UpperRates.lean) derives both entropy rates and all marginal bounds, including $N=1$. [UpperInputs](FengWangKac/UpperInputs.lean) proves the Gaussian lower bound and both logarithmic estimates from an upper envelope, the initial data, the classical equation, positive-time smoothness and continuity of the logarithmic Hessian at the initial boundary. [DirectDissipation](FengWangKac/DirectDissipation.lean) derives one-particle relaxation under the finite-time hypotheses. The [proof guide](docs/ProofGuide.md) records the remaining inputs on the one-particle and particle evolutions.
 
 ## Build and verify
 
