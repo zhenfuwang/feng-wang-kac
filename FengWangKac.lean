@@ -534,6 +534,7 @@ import FengWangKac.LowEnergyEntropyInterval
 import FengWangKac.LowEnergyEntropyPairs
 import FengWangKac.LowEnergyEntropyScore
 import FengWangKac.LowEnergyEntropyTime
+import FengWangKac.LowEnergyWeak
 import FengWangKac.Macroscopic
 import FengWangKac.MacroscopicCoercivity
 import FengWangKac.MacroscopicCovariance
@@ -717,6 +718,7 @@ import FengWangKac.ReferenceFloorEntropy
 import FengWangKac.ReferenceFloorFamily
 import FengWangKac.ReferenceFloorInitial
 import FengWangKac.ReferenceFloorShell
+import FengWangKac.RelativeScoreCongr
 import FengWangKac.Relaxation
 import FengWangKac.RelaxationTail
 import FengWangKac.Renyi
