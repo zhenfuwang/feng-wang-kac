@@ -858,9 +858,11 @@ import FengWangKac.SharpGoodFlux
 import FengWangKac.SharpIMS
 import FengWangKac.SharpIntegrated
 import FengWangKac.SharpInverseParticle
+import FengWangKac.SharpPowerAlgebra
 import FengWangKac.SharpPowerBalance
 import FengWangKac.SharpPowerConvergence
 import FengWangKac.SharpPowerCurve
+import FengWangKac.SharpPowerCutoff
 import FengWangKac.SharpPowerDynamics
 import FengWangKac.SharpPowerEntropy
 import FengWangKac.SharpPowerFixed
@@ -869,6 +871,7 @@ import FengWangKac.SharpPowerLimit
 import FengWangKac.SharpPowerLocal
 import FengWangKac.SharpPowerLog
 import FengWangKac.SharpPowerLoss
+import FengWangKac.SharpPowerMeasurable
 import FengWangKac.SharpPowerMoving
 import FengWangKac.SharpPowerMultiplier
 import FengWangKac.SharpPowerPair
