@@ -850,6 +850,9 @@ import FengWangKac.SharpCrowdedMoment
 import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDual
+import FengWangKac.SharpFluxScales
+import FengWangKac.SharpGoodCost
+import FengWangKac.SharpIntegrated
 import FengWangKac.SharpPowerBalance
 import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpPowerDynamics
