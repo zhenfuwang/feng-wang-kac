@@ -887,6 +887,7 @@ import FengWangKac.SharpFirstBudget
 import FengWangKac.SharpFirstCalculus
 import FengWangKac.SharpFirstCompact
 import FengWangKac.SharpFirstComparison
+import FengWangKac.SharpFirstCore
 import FengWangKac.SharpFirstCut
 import FengWangKac.SharpFirstDiagonal
 import FengWangKac.SharpFirstEntropy
@@ -898,6 +899,7 @@ import FengWangKac.SharpFirstInitial
 import FengWangKac.SharpFirstJoint
 import FengWangKac.SharpFirstLocalized
 import FengWangKac.SharpFirstParticle
+import FengWangKac.SharpFirstRealization
 import FengWangKac.SharpFirstReference
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFirstScoreLaw
