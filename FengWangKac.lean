@@ -519,6 +519,7 @@ import FengWangKac.RotationLogDifferentiation
 import FengWangKac.RotationModes
 import FengWangKac.RotationResolution
 import FengWangKac.RotationSpectral
+import FengWangKac.RotationSpectralApproximation
 import FengWangKac.RotationSpectralBundle
 import FengWangKac.RotationSpectralPair
 import FengWangKac.RotationTriangular
