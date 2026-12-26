@@ -171,6 +171,7 @@ import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
 import FengWangKac.KacEntropyYoungLimit
 import FengWangKac.KacEntropyYoungWeight
+import FengWangKac.KacFisherLaw
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
