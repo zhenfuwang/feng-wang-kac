@@ -70,6 +70,11 @@ import FengWangKac.CurvatureRates
 import FengWangKac.Cutoff
 import FengWangKac.Defect
 import FengWangKac.DefectEstimate
+import FengWangKac.DefectObstruction
+import FengWangKac.DefectObstructionEntropy
+import FengWangKac.DefectObstructionGaussian
+import FengWangKac.DefectObstructionKernel
+import FengWangKac.DefectObstructionMass
 import FengWangKac.DefectRelative
 import FengWangKac.Deviation
 import FengWangKac.DeviationMacroscopic
