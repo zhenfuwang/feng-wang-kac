@@ -271,3 +271,6 @@ import FengWangKac.UpperProfile
 import FengWangKac.WeakBalance
 import FengWangKac.WeakLocalization
 import FengWangKac.WeakLocalizationGenerator
+import FengWangKac.WeakMass
+import FengWangKac.WeakMassProduct
+import FengWangKac.WeakMassTrace
