@@ -97,6 +97,7 @@ import FengWangKac.DissipationCutoffPair
 import FengWangKac.DissipationReferenceLimit
 import FengWangKac.EmpiricalBasic
 import FengWangKac.EmpiricalExchange
+import FengWangKac.EmpiricalVariance
 import FengWangKac.EnergyTail
 import FengWangKac.Entropy
 import FengWangKac.EntropyBalance
