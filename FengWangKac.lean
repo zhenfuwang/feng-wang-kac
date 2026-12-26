@@ -5,6 +5,7 @@ import FengWangKac.BarrierLandau
 import FengWangKac.Basic
 import FengWangKac.BranchEntropy
 import FengWangKac.Coercivity
+import FengWangKac.CollisionCancellation
 import FengWangKac.CollisionIntegrability
 import FengWangKac.Conservation
 import FengWangKac.ConservationLaw
@@ -25,6 +26,7 @@ import FengWangKac.Markov
 import FengWangKac.MarkovEnergy
 import FengWangKac.MarkovWeak
 import FengWangKac.PairSum
+import FengWangKac.ParticleCalculus
 import FengWangKac.Pinsker
 import FengWangKac.ProjectedTests
 import FengWangKac.Projection
