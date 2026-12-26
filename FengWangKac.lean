@@ -233,6 +233,10 @@ import FengWangKac.InitialBernsteinIdentity
 import FengWangKac.InitialBernsteinLocalized
 import FengWangKac.InitialComparison
 import FengWangKac.InitialComparisonOperator
+import FengWangKac.InitialCoupling
+import FengWangKac.InitialCouplingFrame
+import FengWangKac.InitialCouplingLinear
+import FengWangKac.InitialCouplingTaylor
 import FengWangKac.InitialParticleFisher
 import FengWangKac.InitialSecond
 import FengWangKac.InitialSecondComparison
