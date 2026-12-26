@@ -70,6 +70,10 @@ import FengWangKac.CurvatureRates
 import FengWangKac.Cutoff
 import FengWangKac.Defect
 import FengWangKac.DefectEstimate
+import FengWangKac.DefectLimitIntegrated
+import FengWangKac.DefectLimitMean
+import FengWangKac.DefectLimitPair
+import FengWangKac.DefectLimitPoint
 import FengWangKac.DefectObstruction
 import FengWangKac.DefectObstructionDissipation
 import FengWangKac.DefectObstructionEntropy
