@@ -215,7 +215,12 @@ import FengWangKac.KacResolventConvexRule
 import FengWangKac.KacResolventDual
 import FengWangKac.KacRound
 import FengWangKac.KacRoundBasic
+import FengWangKac.KacRoundBounds
 import FengWangKac.KacRoundConvolution
+import FengWangKac.KacRoundErrorBound
+import FengWangKac.KacRoundErrorCancel
+import FengWangKac.KacRoundErrorKernel
+import FengWangKac.KacRoundErrorWeight
 import FengWangKac.KacRoundGradient
 import FengWangKac.KacRoundScale
 import FengWangKac.KacScoreLocalization
