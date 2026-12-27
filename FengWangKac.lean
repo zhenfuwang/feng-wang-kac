@@ -280,6 +280,7 @@ import FengWangKac.BoltzmannImpactChange
 import FengWangKac.BoltzmannImpactFlux
 import FengWangKac.BoltzmannIncrementLimit
 import FengWangKac.BoltzmannInformationBound
+import FengWangKac.BoltzmannInformationTime
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantCollision
