@@ -1186,6 +1186,7 @@ import FengWangKac.SharpLowerAdmissible
 import FengWangKac.SharpLowerApproximation
 import FengWangKac.SharpLowerBlock
 import FengWangKac.SharpLowerBlockMean
+import FengWangKac.SharpLowerCancellation
 import FengWangKac.SharpLowerCentered
 import FengWangKac.SharpLowerComparison
 import FengWangKac.SharpLowerConservation
