@@ -843,7 +843,9 @@ import FengWangKac.SectionSixEquilibrium
 import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
 import FengWangKac.SharpAdmissible
+import FengWangKac.SharpBalanceCompact
 import FengWangKac.SharpBalanceFiber
+import FengWangKac.SharpBalanceMarginal
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
