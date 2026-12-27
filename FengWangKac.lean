@@ -849,13 +849,16 @@ import FengWangKac.SharpBalanceCompact
 import FengWangKac.SharpBalanceDrift
 import FengWangKac.SharpBalanceExponential
 import FengWangKac.SharpBalanceFiber
+import FengWangKac.SharpBalanceIdentity
 import FengWangKac.SharpBalanceMarginal
 import FengWangKac.SharpBalancePairs
+import FengWangKac.SharpBalanceReference
 import FengWangKac.SharpBalanceResponse
 import FengWangKac.SharpBalanceRows
 import FengWangKac.SharpBalanceShift
 import FengWangKac.SharpBalanceSplit
 import FengWangKac.SharpBalanceVariation
+import FengWangKac.SharpBalanceWeak
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
