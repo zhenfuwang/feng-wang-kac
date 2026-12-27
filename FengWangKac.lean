@@ -882,6 +882,8 @@ import FengWangKac.SharpCommonTime
 import FengWangKac.SharpCommonTrial
 import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
+import FengWangKac.SharpCrossCut
+import FengWangKac.SharpCrossNear
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
 import FengWangKac.SharpCrowdedMoment
