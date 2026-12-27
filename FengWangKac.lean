@@ -243,7 +243,9 @@ import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaskPair
+import FengWangKac.BoltzmannMaskSum
 import FengWangKac.BoltzmannMaskedFlux
+import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellCovariance
