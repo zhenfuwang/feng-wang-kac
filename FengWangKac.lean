@@ -36,6 +36,7 @@ import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
+import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
 import FengWangKac.BoltzmannCompareSector
@@ -262,6 +263,7 @@ import FengWangKac.BoltzmannSignSquare
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSmallCorrection
+import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
