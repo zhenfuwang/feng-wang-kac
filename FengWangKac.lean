@@ -231,6 +231,7 @@ import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
 import FengWangKac.BoltzmannHighMarginal
 import FengWangKac.BoltzmannHighParticle
+import FengWangKac.BoltzmannIncrementLimit
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
@@ -384,6 +385,8 @@ import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileCost
 import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileEntropy
+import FengWangKac.BoltzmannProfileEquation
+import FengWangKac.BoltzmannProfileLimit
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannProjectionBound
