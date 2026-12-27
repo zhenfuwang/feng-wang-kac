@@ -244,6 +244,7 @@ import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
 import FengWangKac.BoltzmannMaxwellEnvelope
 import FengWangKac.BoltzmannMaxwellExcessWeight
+import FengWangKac.BoltzmannMaxwellMarginals
 import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellMoments
 import FengWangKac.BoltzmannMaxwellPairDual
