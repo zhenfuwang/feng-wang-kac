@@ -522,3 +522,27 @@ Here $C_*$ depends only on the upper Gaussian bound, the derivative constant and
 * The [particle carré du champ](../FengWangKac/BoltzmannParticleCarre.lean) uses the same normalization. For any dominated reversible subrate $W'\le W$ and bounded measurable observable, [dissipation_cs](../FengWangKac/BoltzmannDissipationCS.lean) bounds the time-integrated drift per particle by twice the square root of the product of the integrated dissipation and the integrated mean carré du champ. The proof optimizes an inequality valid for every real test multiplier, including when either quadratic coefficient vanishes.
 * The [weighted estimates](../FengWangKac/BoltzmannShortWeight.lean) use the exponent $d=-2-\gamma$ and the empirical moment of $(1+|v|^2)^{1+d/2}$. The [coupled inequalities](../FengWangKac/BoltzmannShortBalance.lean) and [Gronwall estimate](../FengWangKac/BoltzmannShortGronwall.lean) first apply on invariant energy sectors. Subtracting the standard Maxwellian logarithm leaves every collision increment unchanged.
 * [Scaling the entropy](../FengWangKac/BoltzmannPortionEntropy.lean) retains the exact correction from conditioning. The [initial moment](../FengWangKac/BoltzmannPortionMoment.lean), both endpoint entropies and the [integrated loss](../FengWangKac/BoltzmannLossLimit.lean) converge as the sectors exhaust the state space. The [two Gaussian barriers](../FengWangKac/BoltzmannProductBarriers.lean) supply integrable bounds for the limit at fixed $N,W$. This also proves that the thermal entropy drop equals the time integral of the collision dissipation.
+
+## Matching lower bound and packet geometry
+
+[Packets.logarithmic_obstruction](../FengWangKac/BoltzmannPacketCriterion.lean) proves the lower bound from two one-particle estimates. It uses the unconditioned initial product. If $R=1000^j$, put $m=\exp(-R^2)$ and $q=t m^2 R^\gamma$. The estimates are required for all sufficiently large $j$.
+
+* **InputBounds** requires mass at least $\alpha m$ in each of two open $1/R$ neighborhoods of the axial segment $[19R/20,R]e_1$ and the point $-Re_1$. The initial mass at distance at least $R/2$ from the axis must be at most $\exp(-16\cdot1000^2 R^2)$.
+* **Concentration** requires the reference probability to give at most $M q$ to a transverse region and at most $M q/R^6$ to each closed ball of radius $144/R$ with center in that region. The time window runs from $\exp(-16\cdot1000^2 R^2)$ to $\exp(-12R^2)$.
+
+The conclusion holds for every sufficiently large population, including infinite relative entropy. For finite density pairs, the normalized version reads
+$$
+H_N(t_N)\ge c\frac{(\log N)^3}{N},\qquad
+0<t_N\le \min\{N^{-5/6},(\log N)^{(6-\gamma)/2}N^{-7/8}\}.
+$$
+The [scale selection](../FengWangKac/BoltzmannPacketIndex.lean) uses the first threshold strictly above $\log N$. The [times](../FengWangKac/BoltzmannPacketTime.lean) tend to zero and satisfy $Nq=\delta R^6$. The [choice of $\delta$](../FengWangKac/BoltzmannPacketTrade.lean) keeps the accidental matches below half the guaranteed gain. These conclusions concern a sequence of shrinking times.
+
+### How the two estimates enter
+
+1. The [finite matching partition function](../FengWangKac/BoltzmannMatching.lean) gives an [exponential moment](../FengWangKac/BoltzmannMatchingExponential.lean) for the maximum matching under any product law. The factorization uses only disjoint endpoints. [Deletion and insertion](../FengWangKac/BoltzmannMatchingDeletion.lean) control changes at two labels and give an increment of at least one for a new edge between isolated vertices.
+2. A product mollifier smooths the matching number. The [collision increment estimate](../FengWangKac/BoltzmannMatchingJump.lean) uses first and mixed second finite differences in the two affected variables. It retains the factor $\min(r,1)$ needed at small relative speed. The [rare-velocity estimate](../FengWangKac/BoltzmannMatchingRare.lean) and Section 12 bound the [small-change drift](../FengWangKac/BoltzmannMatchingSmall.lean) per particle by $C R^2t^{3/2}$.
+3. The [angular belt](../FengWangKac/BoltzmannPacketBelt.lean) uses scattering cosine in $[0,1/4)$ relative to the incoming direction. We use open tubes around both output orders with absolute axial cosine at most $1/2$. [Every selected collision](../FengWangKac/BoltzmannPacketHit.lean) produces an edge even after smoothing. The [integrated creation rate](../FengWangKac/BoltzmannPacketCreation.lean) is at least $3^\gamma R^\gamma$ times the positive angular mass of the belt. This selection also works for any fixed large-change threshold below $R/2$.
+4. [Recovering the axial input](../FengWangKac/BoltzmannPacketInverse.lean) from the first velocity gives a [fiber diameter](../FengWangKac/BoltzmannPacketFiber.lean) of at most $144/R$ for the enlarged tube. The [product estimate](../FengWangKac/BoltzmannPacketProduct.lean) is then $M^2q^2/R^6$ by integration over the first coordinate.
+5. [Matching.Pattern.full_trade](../FengWangKac/BoltzmannMatchingTrade.lean) passes the observable through the collision cutoff limit and applies the entropy variational bound. The [time-window estimates](../FengWangKac/BoltzmannPacketGain.lean) absorb the losses from the initial pair comparison, rare velocities and the small-change drift.
+
+The criterion separates the matching argument in Section 13 from the construction of the initial density and the short-time reference bounds in Section 11. The latter estimates remain hypotheses of the criterion.
