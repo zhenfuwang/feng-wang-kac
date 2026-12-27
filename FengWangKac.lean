@@ -105,6 +105,7 @@ import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLocalFrequency
+import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
