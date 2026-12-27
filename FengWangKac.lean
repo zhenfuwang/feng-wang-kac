@@ -211,6 +211,7 @@ import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSpherePower
+import FengWangKac.BoltzmannSphereTheorem
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
@@ -221,6 +222,7 @@ import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTestLimit
+import FengWangKac.BoltzmannThermal
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
