@@ -385,6 +385,8 @@ import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSelectedLinear
+import FengWangKac.BoltzmannShellKernel
+import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannSignAverage
 import FengWangKac.BoltzmannSignCharacter
 import FengWangKac.BoltzmannSignCut
