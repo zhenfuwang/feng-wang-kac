@@ -390,6 +390,8 @@ import FengWangKac.BoltzmannSmearOperator
 import FengWangKac.BoltzmannSoftAngleTail
 import FengWangKac.BoltzmannSoftAngular
 import FengWangKac.BoltzmannSoftCancellation
+import FengWangKac.BoltzmannSoftMoments
+import FengWangKac.BoltzmannSoftRadial
 import FengWangKac.BoltzmannSoftRatio
 import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSphere
