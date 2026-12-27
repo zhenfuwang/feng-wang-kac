@@ -68,6 +68,8 @@ import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
 import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCrossYoung
+import FengWangKac.BoltzmannCubicGeometry
+import FengWangKac.BoltzmannCubicScale
 import FengWangKac.BoltzmannCurveAE
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
