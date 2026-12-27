@@ -228,6 +228,8 @@ import FengWangKac.BoltzmannDriftIntegral
 import FengWangKac.BoltzmannDyadicScale
 import FengWangKac.BoltzmannDyadicSum
 import FengWangKac.BoltzmannDynamicBalance
+import FengWangKac.BoltzmannDynamicCutBalance
+import FengWangKac.BoltzmannDynamicCutRate
 import FengWangKac.BoltzmannDynamicMarginal
 import FengWangKac.BoltzmannDynamicMaximum
 import FengWangKac.BoltzmannDynamicProduction
