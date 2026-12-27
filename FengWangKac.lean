@@ -147,6 +147,8 @@ import FengWangKac.BoltzmannDecayBilinear
 import FengWangKac.BoltzmannDecayBudget
 import FengWangKac.BoltzmannDecayCancellation
 import FengWangKac.BoltzmannDecayCollision
+import FengWangKac.BoltzmannDecayContact
+import FengWangKac.BoltzmannDecayContactBound
 import FengWangKac.BoltzmannDecayCutoff
 import FengWangKac.BoltzmannDecayDraw
 import FengWangKac.BoltzmannDecayFlux
