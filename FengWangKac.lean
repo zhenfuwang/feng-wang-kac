@@ -43,6 +43,7 @@ import FengWangKac.BoltzmannBKWEnvelope
 import FengWangKac.BoltzmannBKWExcess
 import FengWangKac.BoltzmannBKWOperator
 import FengWangKac.BoltzmannBKWProfile
+import FengWangKac.BoltzmannBKWSolution
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedFrequency
