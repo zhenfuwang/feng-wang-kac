@@ -850,10 +850,12 @@ import FengWangKac.BoltzmannTiltFixedBalance
 import FengWangKac.BoltzmannTiltFluxSplit
 import FengWangKac.BoltzmannTiltGibbs
 import FengWangKac.BoltzmannTiltGrowth
+import FengWangKac.BoltzmannTiltHighFlux
 import FengWangKac.BoltzmannTiltIntegration
 import FengWangKac.BoltzmannTiltKernel
 import FengWangKac.BoltzmannTiltLogMotion
 import FengWangKac.BoltzmannTiltLowFlux
+import FengWangKac.BoltzmannTiltLowMoment
 import FengWangKac.BoltzmannTiltMarginal
 import FengWangKac.BoltzmannTiltMotion
 import FengWangKac.BoltzmannTiltMovingBalance
@@ -867,9 +869,12 @@ import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
 import FengWangKac.BoltzmannTiltSecondMoment
+import FengWangKac.BoltzmannTiltSmallFlux
 import FengWangKac.BoltzmannTiltSum
 import FengWangKac.BoltzmannTiltTail
+import FengWangKac.BoltzmannTiltTailCarre
 import FengWangKac.BoltzmannTiltTests
+import FengWangKac.BoltzmannTiltThermalFlux
 import FengWangKac.BoltzmannTiltTouch
 import FengWangKac.BoltzmannTiltTwoLabels
 import FengWangKac.BoltzmannTiltUpdate
