@@ -211,6 +211,7 @@ import FengWangKac.BoltzmannGrazingBudget
 import FengWangKac.BoltzmannGrazingMass
 import FengWangKac.BoltzmannGrazingTail
 import FengWangKac.BoltzmannGridCompact
+import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
@@ -236,7 +237,9 @@ import FengWangKac.BoltzmannImpactFlux
 import FengWangKac.BoltzmannIncrementLimit
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
+import FengWangKac.BoltzmannInvariantCollision
 import FengWangKac.BoltzmannInvariantFlow
+import FengWangKac.BoltzmannInvariantFlux
 import FengWangKac.BoltzmannInvariantTest
 import FengWangKac.BoltzmannInverseShift
 import FengWangKac.BoltzmannInverseTest
@@ -273,6 +276,7 @@ import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalData
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
+import FengWangKac.BoltzmannLocalMoments
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalTaylor
 import FengWangKac.BoltzmannLocalUnique
