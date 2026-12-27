@@ -1192,6 +1192,7 @@ import FengWangKac.SharpLowerDiagonal
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerGaps
 import FengWangKac.SharpLowerHardy
+import FengWangKac.SharpLowerKernel
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerLikelihood
 import FengWangKac.SharpLowerMatching
@@ -1203,6 +1204,7 @@ import FengWangKac.SharpLowerProduct
 import FengWangKac.SharpLowerProjection
 import FengWangKac.SharpLowerRadial
 import FengWangKac.SharpLowerRadialCost
+import FengWangKac.SharpLowerRemoval
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWindow
 import FengWangKac.SharpPairAbsorb
