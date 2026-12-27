@@ -1128,9 +1128,11 @@ import FengWangKac.SharpSelectedDual
 import FengWangKac.SharpSelectedPairing
 import FengWangKac.SharpSkew
 import FengWangKac.SharpSkewApproximation
+import FengWangKac.SharpSkewCenter
 import FengWangKac.SharpSkewCutoff
 import FengWangKac.SharpSkewDivergence
 import FengWangKac.SharpSkewDual
+import FengWangKac.SharpSkewMoments
 import FengWangKac.SharpSkewRegularity
 import FengWangKac.SharpSmooth
 import FengWangKac.SharpSmoothAverage
