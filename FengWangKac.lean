@@ -211,6 +211,7 @@ import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
+import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannOperator
@@ -316,7 +317,10 @@ import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSpherePower
 import FengWangKac.BoltzmannSphereTheorem
+import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
+import FengWangKac.BoltzmannSplitMoment
+import FengWangKac.BoltzmannSplitVariance
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
