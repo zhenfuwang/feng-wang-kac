@@ -396,6 +396,8 @@ import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
+import FengWangKac.BoltzmannWeakAngular
+import FengWangKac.BoltzmannWeakCurvature
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedRelaxation
