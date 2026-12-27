@@ -168,3 +168,32 @@ The [loss bound](../FengWangKac/BoltzmannSphereLoss.lean) is $\|v\|+\sqrt E$ for
 ### Transfer to late times
 
 [Equilibrium balance](../FengWangKac/BoltzmannSectorContraction.lean) for unnormalized restrictions and [exhaustion](../FengWangKac/BoltzmannContraction.lean) give monotonicity of the full particle entropy relative to the equilibrium product. The [change of reference](../FengWangKac/BoltzmannTransfer.lean) uses the Rényi interpolation estimate from the Landau project. Its error is proportional to the square root of the one-particle $L^1$ distance. Applying it twice gives a [comparison for all later times](../FengWangKac/BoltzmannRelaxation.lean). The [switch time](../FengWangKac/BoltzmannSwitchTime.lean) is $\kappa\sqrt{\log N}/(2K)$.
+
+## Localized exponential estimates
+
+In Section 5, [localized_linear](../FengWangKac/BoltzmannLocalizedLinear.lean) and [localized_quadratic](../FengWangKac/BoltzmannLocalizedQuadratic.lean) work for an arbitrary probability measure. The sample size $n$ may range from zero to $N$. The normalizations stay at $N$ and $N-1$, respectively. Under the hypotheses of the localization lemma, write $a=1/(32(1+A))$. The proofs give the explicit estimates
+
+$$
+\begin{aligned}
+\mathbb E\left[1_G \exp\left(\frac aN\left|\sum_i l(X_i)\right|^2\right)\right]&\le 2e^{3/2},\\
+\mathbb E\left[1_G \exp\left(\frac a{64}|S(X)|\right)\right]&\le 4e^{1/2}+2e^{5/2}.
+\end{aligned}
+$$
+
+### Why the conditional variance can grow
+
+The row and pool conditions do not imply a constant upper bound for the conditional mixed variance at every $x\in G$. In [TwoPoint.obstruction](../FengWangKac/BoltzmannVarianceObstruction.lean), take two equiprobable points, a sign $h$ distinguishing them, and $L(v,w)=h(v)h(w)$. Use $G$ equal to the whole space and $n=N$. The row and pool bounds hold with $A=4$. At the configuration with all signs positive the normalized mixed sum is exactly $\sum_j h(Y_j)$, with variance $N$.
+
+### Proof with a random variance bound
+
+Keep the row energy $V(x)=\|\sum_i L(x_i,\cdot)\|_{L^2(\mu)}^2$. [Orthogonality](../FengWangKac/BoltzmannRowVariance.lean) gives $\mathbb E V\le nA$. The same exchange argument as for the linear estimate works in the Hilbert space $L^2(\mu)$. The [signed square estimate](../FengWangKac/BoltzmannSignIntegrated.lean) and [row comparison](../FengWangKac/BoltzmannRowExponential.lean) give $\mathbb E[1_G\exp(aV/N)]\le 2e^{3/2}$, with exceptional rows removed on a null set.
+
+Write $\widetilde S$ for the [sum of the double differences](../FengWangKac/BoltzmannDoubleStat.lean). By [pair orthogonality](../FengWangKac/BoltzmannPairCovariance.lean) and the [mixed sum estimate](../FengWangKac/BoltzmannMixedVariance.lean),
+
+$$
+\mathbb E_Y|\widetilde S(x,Y)-S(x)|^2
+\le\frac{2}{(N-1)^2}\left(n^2 A+2(nV(x)+AN)\right)
+\le K(x)=32(1+A+V(x)/N).
+$$
+
+For almost every $x\in G$ the independent copy belongs to $G$ and the discrepancy is at most $2\sqrt{K(x)}$ with joint probability at least $1/2$. For $t=a/32$, this bounds the integral of $\exp(t|S|-2t\sqrt K)$ on $G$ by twice the integral of $\exp(t|\widetilde S|)$ on $G\times G$. The [four pooled arrays](../FengWangKac/BoltzmannPool.lean) control the latter integral by [exchange averaging](../FengWangKac/BoltzmannExchangeAverage.lean) and the [quadratic sign bound](../FengWangKac/BoltzmannSignQuadratic.lean). Finally $2t\sqrt K\le 1+aV/N$. Splitting according to whether $t|S|/2\le 2t\sqrt K$ [recovers the asserted estimate](../FengWangKac/BoltzmannDiscountedPairs.lean) with the original hypotheses.
