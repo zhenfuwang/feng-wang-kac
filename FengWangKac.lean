@@ -895,10 +895,12 @@ import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
 import FengWangKac.SharpDualAdmissible
+import FengWangKac.SharpDualBalanced
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
 import FengWangKac.SharpDualEnvelope
 import FengWangKac.SharpDualFarMoment
+import FengWangKac.SharpDualField
 import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualLikelihood
