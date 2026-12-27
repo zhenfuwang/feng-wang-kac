@@ -82,6 +82,7 @@ import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
+import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDominated
@@ -325,6 +326,7 @@ import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSmearBounds
 import FengWangKac.BoltzmannSmearDerivatives
 import FengWangKac.BoltzmannSmearEvolution
+import FengWangKac.BoltzmannSmearInversion
 import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSmearOperator
 import FengWangKac.BoltzmannSphere
@@ -356,6 +358,7 @@ import FengWangKac.BoltzmannThermalEnvelope
 import FengWangKac.BoltzmannThermalFourier
 import FengWangKac.BoltzmannThermalGain
 import FengWangKac.BoltzmannThermalLaplace
+import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
