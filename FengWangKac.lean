@@ -164,6 +164,8 @@ import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
+import FengWangKac.BoltzmannFrameLaw
+import FengWangKac.BoltzmannFramePair
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannGainComparison
