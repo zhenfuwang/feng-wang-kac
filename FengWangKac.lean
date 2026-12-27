@@ -221,6 +221,7 @@ import FengWangKac.BoltzmannFrameSurface
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannGainComparison
+import FengWangKac.BoltzmannGainCriterion
 import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMoment
@@ -617,6 +618,7 @@ import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocityPolynomial
 import FengWangKac.BoltzmannVelocitySlices
+import FengWangKac.BoltzmannVerySoftInverse
 import FengWangKac.BoltzmannWaveTests
 import FengWangKac.BoltzmannWeakAngular
 import FengWangKac.BoltzmannWeakApproximation
