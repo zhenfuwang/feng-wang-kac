@@ -467,6 +467,7 @@ import FengWangKac.BoltzmannPacketAngular
 import FengWangKac.BoltzmannPacketBelt
 import FengWangKac.BoltzmannPacketBeltMass
 import FengWangKac.BoltzmannPacketCreation
+import FengWangKac.BoltzmannPacketCriterion
 import FengWangKac.BoltzmannPacketFaces
 import FengWangKac.BoltzmannPacketFiber
 import FengWangKac.BoltzmannPacketGain
