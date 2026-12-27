@@ -156,6 +156,9 @@ import FengWangKac.BoltzmannDiagonalProduction
 import FengWangKac.BoltzmannDiagonalZone
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
+import FengWangKac.BoltzmannDimerMoments
+import FengWangKac.BoltzmannDimerRefresh
+import FengWangKac.BoltzmannDimerTests
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
