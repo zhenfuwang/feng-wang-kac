@@ -926,6 +926,7 @@ import FengWangKac.SharpDualPassive
 import FengWangKac.SharpDualPieces
 import FengWangKac.SharpDualReserve
 import FengWangKac.SharpDualResponse
+import FengWangKac.SharpDualScalarIBP
 import FengWangKac.SharpDualScale
 import FengWangKac.SharpDualScoreLimit
 import FengWangKac.SharpDualScoreMajor
@@ -935,6 +936,7 @@ import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
 import FengWangKac.SharpDualTesting
+import FengWangKac.SharpDualVectorIBP
 import FengWangKac.SharpDualWeak
 import FengWangKac.SharpDualWeighted
 import FengWangKac.SharpEntropyComparison
