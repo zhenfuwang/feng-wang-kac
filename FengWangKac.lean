@@ -913,6 +913,9 @@ import FengWangKac.BoltzmannTiltUniformPrice
 import FengWangKac.BoltzmannTiltUniformSwitch
 import FengWangKac.BoltzmannTiltUniformTime
 import FengWangKac.BoltzmannTiltUpdate
+import FengWangKac.BoltzmannTiltUpdateCap
+import FengWangKac.BoltzmannTiltUpdateMass
+import FengWangKac.BoltzmannTiltUpdateVariation
 import FengWangKac.BoltzmannTiltVariation
 import FengWangKac.BoltzmannTiltWindow
 import FengWangKac.BoltzmannTiltedKernel
