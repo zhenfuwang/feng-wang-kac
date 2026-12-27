@@ -841,6 +841,7 @@ import FengWangKac.BoltzmannTiltCarreMean
 import FengWangKac.BoltzmannTiltChangeBalance
 import FengWangKac.BoltzmannTiltClockError
 import FengWangKac.BoltzmannTiltComparison
+import FengWangKac.BoltzmannTiltCutControl
 import FengWangKac.BoltzmannTiltDeletion
 import FengWangKac.BoltzmannTiltDerivative
 import FengWangKac.BoltzmannTiltDifferential
@@ -864,6 +865,7 @@ import FengWangKac.BoltzmannTiltMovingBalance
 import FengWangKac.BoltzmannTiltMovingDerivative
 import FengWangKac.BoltzmannTiltMovingPairing
 import FengWangKac.BoltzmannTiltMovingTest
+import FengWangKac.BoltzmannTiltNoncutoff
 import FengWangKac.BoltzmannTiltOccupation
 import FengWangKac.BoltzmannTiltPairTail
 import FengWangKac.BoltzmannTiltPairTest
@@ -878,6 +880,7 @@ import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltSectorPrice
 import FengWangKac.BoltzmannTiltSmallFlux
 import FengWangKac.BoltzmannTiltSum
+import FengWangKac.BoltzmannTiltSwitch
 import FengWangKac.BoltzmannTiltTail
 import FengWangKac.BoltzmannTiltTailCarre
 import FengWangKac.BoltzmannTiltTests
