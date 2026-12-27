@@ -951,6 +951,8 @@ import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
 import FengWangKac.SharpDualTesting
 import FengWangKac.SharpDualThirdLayout
+import FengWangKac.SharpDualTwistBlock
+import FengWangKac.SharpDualTwistCost
 import FengWangKac.SharpDualTwoGroups
 import FengWangKac.SharpDualVectorIBP
 import FengWangKac.SharpDualWeak
