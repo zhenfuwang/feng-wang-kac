@@ -251,6 +251,8 @@ import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
 import FengWangKac.BoltzmannHighMarginal
 import FengWangKac.BoltzmannHighMark
+import FengWangKac.BoltzmannHighMask
+import FengWangKac.BoltzmannHighPairs
 import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannHighQuota
 import FengWangKac.BoltzmannHighRare
