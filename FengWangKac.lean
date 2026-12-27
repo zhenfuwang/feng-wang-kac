@@ -198,6 +198,7 @@ import FengWangKac.BoltzmannMaxwellMoments
 import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellRate
+import FengWangKac.BoltzmannMaxwellWeak
 import FengWangKac.BoltzmannMaxwellWeight
 import FengWangKac.BoltzmannMeasureDuhamel
 import FengWangKac.BoltzmannMeasureEquation
@@ -304,6 +305,7 @@ import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSmearBounds
 import FengWangKac.BoltzmannSmearLower
+import FengWangKac.BoltzmannSmearOperator
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
