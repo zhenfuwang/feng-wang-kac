@@ -96,11 +96,13 @@ import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHardOperator
+import FengWangKac.BoltzmannHardProjection
 import FengWangKac.BoltzmannHardReference
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
+import FengWangKac.BoltzmannHighMarginal
 import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
