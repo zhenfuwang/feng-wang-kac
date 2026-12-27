@@ -25,6 +25,7 @@ import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannCutoff
+import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannFlow
@@ -36,6 +37,7 @@ import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpTest
+import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
