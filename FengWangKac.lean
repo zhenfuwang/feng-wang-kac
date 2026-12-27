@@ -266,6 +266,7 @@ import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannMomentForm
+import FengWangKac.BoltzmannMomentumLimit
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNormComparison
@@ -286,6 +287,7 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPenalty
+import FengWangKac.BoltzmannPhaseScaling
 import FengWangKac.BoltzmannPhaseTaylor
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPool
