@@ -269,6 +269,7 @@ import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
+import FengWangKac.BoltzmannModeratelySoft
 import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMomentumLimit
 import FengWangKac.BoltzmannMomentumTest
@@ -388,6 +389,7 @@ import FengWangKac.BoltzmannSmearEvolution
 import FengWangKac.BoltzmannSmearInversion
 import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSmearOperator
+import FengWangKac.BoltzmannSoftAdditive
 import FengWangKac.BoltzmannSoftAngleTail
 import FengWangKac.BoltzmannSoftAngular
 import FengWangKac.BoltzmannSoftBalance
