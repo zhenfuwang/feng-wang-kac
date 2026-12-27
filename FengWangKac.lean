@@ -232,6 +232,7 @@ import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellProduction
 import FengWangKac.BoltzmannMaxwellRate
+import FengWangKac.BoltzmannMaxwellSolution
 import FengWangKac.BoltzmannMaxwellUniqueness
 import FengWangKac.BoltzmannMaxwellWeak
 import FengWangKac.BoltzmannMaxwellWeakLaw
@@ -408,6 +409,7 @@ import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWaveTests
 import FengWangKac.BoltzmannWeakAngular
+import FengWangKac.BoltzmannWeakApproximation
 import FengWangKac.BoltzmannWeakBobylev
 import FengWangKac.BoltzmannWeakCurvature
 import FengWangKac.BoltzmannWeakGain
