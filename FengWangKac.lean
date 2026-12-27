@@ -177,6 +177,7 @@ import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
 import FengWangKac.BoltzmannEntropyLinear
 import FengWangKac.BoltzmannEntropyLipschitz
+import FengWangKac.BoltzmannEntropyObservable
 import FengWangKac.BoltzmannEntropyRemoval
 import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropyTail
@@ -525,6 +526,7 @@ import FengWangKac.BoltzmannRowEnvelope
 import FengWangKac.BoltzmannRowExponential
 import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
+import FengWangKac.BoltzmannSampleCarre
 import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannSampling
 import FengWangKac.BoltzmannScaledVariance
@@ -537,6 +539,7 @@ import FengWangKac.BoltzmannSectorError
 import FengWangKac.BoltzmannSectorEvolution
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorMoments
+import FengWangKac.BoltzmannSectorObservable
 import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
