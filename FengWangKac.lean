@@ -1189,6 +1189,7 @@ import FengWangKac.SharpLowerComparison
 import FengWangKac.SharpLowerConservation
 import FengWangKac.SharpLowerControl
 import FengWangKac.SharpLowerCovariance
+import FengWangKac.SharpLowerDecompose
 import FengWangKac.SharpLowerDiagonal
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerGaps
