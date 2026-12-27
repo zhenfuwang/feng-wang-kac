@@ -221,6 +221,7 @@ import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMaxwellDensity
 import FengWangKac.BoltzmannMaxwellExcessWeight
 import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellMoments
@@ -349,6 +350,7 @@ import FengWangKac.BoltzmannSmallCorrection
 import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSmearBounds
+import FengWangKac.BoltzmannSmearCauchy
 import FengWangKac.BoltzmannSmearDerivatives
 import FengWangKac.BoltzmannSmearEvolution
 import FengWangKac.BoltzmannSmearInversion
