@@ -82,6 +82,7 @@ import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannBoundedSector
 import FengWangKac.BoltzmannBudgetLimit
 import FengWangKac.BoltzmannCancellation
+import FengWangKac.BoltzmannCarriedAverage
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCenterTransfer
 import FengWangKac.BoltzmannClosePair
@@ -638,6 +639,7 @@ import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
 import FengWangKac.BoltzmannTransportCut
 import FengWangKac.BoltzmannTransverseVariance
+import FengWangKac.BoltzmannTrialConditioning
 import FengWangKac.BoltzmannTrilinear
 import FengWangKac.BoltzmannTrilinearDerivative
 import FengWangKac.BoltzmannTruncatedWeight
