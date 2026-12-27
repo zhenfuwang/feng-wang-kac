@@ -165,12 +165,15 @@ import FengWangKac.BoltzmannDimerMoments
 import FengWangKac.BoltzmannDimerPaths
 import FengWangKac.BoltzmannDimerPopulation
 import FengWangKac.BoltzmannDimerPowers
+import FengWangKac.BoltzmannDimerPrimitive
 import FengWangKac.BoltzmannDimerRefresh
+import FengWangKac.BoltzmannDimerSecondMoment
 import FengWangKac.BoltzmannDimerSeries
 import FengWangKac.BoltzmannDimerSystem
 import FengWangKac.BoltzmannDimerTests
 import FengWangKac.BoltzmannDimerTrace
 import FengWangKac.BoltzmannDimerTriangle
+import FengWangKac.BoltzmannDimerWeight
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
