@@ -932,9 +932,12 @@ import FengWangKac.SharpCrowdedMoment
 import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
+import FengWangKac.SharpDifferenceFourth
+import FengWangKac.SharpDifferenceJet
 import FengWangKac.SharpDifferenceLocal
 import FengWangKac.SharpDifferenceOrigin
 import FengWangKac.SharpDifferenceRadial
+import FengWangKac.SharpDifferenceWeight
 import FengWangKac.SharpDual
 import FengWangKac.SharpDualAction
 import FengWangKac.SharpDualActiveMoment
