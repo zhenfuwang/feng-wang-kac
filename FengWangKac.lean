@@ -161,7 +161,10 @@ import FengWangKac.BoltzmannDimerCoefficients
 import FengWangKac.BoltzmannDimerMoments
 import FengWangKac.BoltzmannDimerPopulation
 import FengWangKac.BoltzmannDimerRefresh
+import FengWangKac.BoltzmannDimerSeries
+import FengWangKac.BoltzmannDimerSystem
 import FengWangKac.BoltzmannDimerTests
+import FengWangKac.BoltzmannDimerTrace
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
