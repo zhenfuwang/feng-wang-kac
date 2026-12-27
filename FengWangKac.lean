@@ -900,10 +900,12 @@ import FengWangKac.SharpDualAdmissible
 import FengWangKac.SharpDualAverage
 import FengWangKac.SharpDualBalanced
 import FengWangKac.SharpDualCentered
+import FengWangKac.SharpDualColumn
 import FengWangKac.SharpDualComparison
 import FengWangKac.SharpDualCompensator
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
+import FengWangKac.SharpDualDeviation
 import FengWangKac.SharpDualDirection
 import FengWangKac.SharpDualDivIntegral
 import FengWangKac.SharpDualDivergence
@@ -939,6 +941,7 @@ import FengWangKac.SharpDualScalarIBP
 import FengWangKac.SharpDualScale
 import FengWangKac.SharpDualScoreLimit
 import FengWangKac.SharpDualScoreMajor
+import FengWangKac.SharpDualSecondary
 import FengWangKac.SharpDualShortScale
 import FengWangKac.SharpDualSingular
 import FengWangKac.SharpDualSkewMoment
