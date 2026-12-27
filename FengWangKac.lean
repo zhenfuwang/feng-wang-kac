@@ -160,6 +160,7 @@ import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEnergyIteration
 import FengWangKac.BoltzmannEnergyRate
 import FengWangKac.BoltzmannEnergyRemainder
+import FengWangKac.BoltzmannEnergySum
 import FengWangKac.BoltzmannEnergyWindow
 import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyBalance
@@ -509,6 +510,7 @@ import FengWangKac.BoltzmannSignQuadratic
 import FengWangKac.BoltzmannSignSquare
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
+import FengWangKac.BoltzmannSmallChanges
 import FengWangKac.BoltzmannSmallCorrection
 import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
