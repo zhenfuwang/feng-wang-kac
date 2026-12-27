@@ -77,6 +77,7 @@ import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
+import FengWangKac.BoltzmannGaussianOperator
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
@@ -144,6 +145,7 @@ import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
+import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
