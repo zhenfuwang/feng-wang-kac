@@ -76,6 +76,7 @@ import FengWangKac.BoltzmannBandSquare
 import FengWangKac.BoltzmannBandStatistic
 import FengWangKac.BoltzmannBandWeight
 import FengWangKac.BoltzmannBobylev
+import FengWangKac.BoltzmannBoundedEvolution
 import FengWangKac.BoltzmannBoundedExcess
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
@@ -393,6 +394,7 @@ import FengWangKac.BoltzmannMatchingInputs
 import FengWangKac.BoltzmannMatchingIsolation
 import FengWangKac.BoltzmannMatchingJump
 import FengWangKac.BoltzmannMatchingKernel
+import FengWangKac.BoltzmannMatchingMaster
 import FengWangKac.BoltzmannMatchingNumber
 import FengWangKac.BoltzmannMatchingOffsets
 import FengWangKac.BoltzmannMatchingProduct
@@ -401,6 +403,7 @@ import FengWangKac.BoltzmannMatchingRelabel
 import FengWangKac.BoltzmannMatchingShift
 import FengWangKac.BoltzmannMatchingSmall
 import FengWangKac.BoltzmannMatchingSmooth
+import FengWangKac.BoltzmannMatchingSplit
 import FengWangKac.BoltzmannMatchingStep
 import FengWangKac.BoltzmannMatchingSum
 import FengWangKac.BoltzmannMatchingVariation
