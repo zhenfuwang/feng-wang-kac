@@ -301,6 +301,7 @@ import FengWangKac.BoltzmannSwitchTime
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
+import FengWangKac.BoltzmannTensorLaplace
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
 import FengWangKac.BoltzmannThermalLaplace
@@ -308,6 +309,7 @@ import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
+import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTruncatedWeight
 import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
