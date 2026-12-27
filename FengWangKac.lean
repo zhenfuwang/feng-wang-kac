@@ -846,6 +846,8 @@ import FengWangKac.SharpAdmissible
 import FengWangKac.SharpBalanceCauchy
 import FengWangKac.SharpBalanceColumn
 import FengWangKac.SharpBalanceCompact
+import FengWangKac.SharpBalanceDrift
+import FengWangKac.SharpBalanceExponential
 import FengWangKac.SharpBalanceFiber
 import FengWangKac.SharpBalanceMarginal
 import FengWangKac.SharpBalancePairs
