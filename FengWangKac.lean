@@ -556,6 +556,7 @@ import FengWangKac.BoltzmannPacketLineSites
 import FengWangKac.BoltzmannPacketLocation
 import FengWangKac.BoltzmannPacketLogDerivative
 import FengWangKac.BoltzmannPacketLogWeak
+import FengWangKac.BoltzmannPacketLogWindow
 import FengWangKac.BoltzmannPacketLower
 import FengWangKac.BoltzmannPacketMix
 import FengWangKac.BoltzmannPacketMixtures
