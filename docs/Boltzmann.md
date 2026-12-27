@@ -656,3 +656,21 @@ The theorem includes every $N\ge2$ and the corresponding marginal estimates. The
 * [The choice of radius](../FengWangKac/BoltzmannTiltForwardPower.lean) gives a relative error at most $N^{-770/960}$ and an integrated error at most $N^{-985/960}$ for all sufficiently large $N$. [The transfer theorem](../FengWangKac/BoltzmannTiltForwardTransfer.lean) combines these estimates with the constructed trial likelihood.
 
 This proves the regular case of Section 14. Applying the upper bound to a local solution from the Schwartz example without assuming propagated logarithmic derivative bounds requires a separate reference estimate.
+
+## The sharp window from an initial expansion
+
+[QuadraticStart.cubic_rate](../FengWangKac/BoltzmannTiltFirstRate.lean) needs the Gaussian and logarithmic derivative estimates only at the initial density $h$. At later times it uses probability densities with a common Gaussian lower bound and the estimate
+
+$$
+\|f_t-h-tQ(h,h)\|_1\le Mt^2 .
+$$
+
+The upper bound uses [a direct comparison with the retained step](../FengWangKac/BoltzmannTiltFirstOrder.lean). For the lower bound [soft_weak_test](../FengWangKac/BoltzmannPacketSoftTest.lean) identifies the full first variation against a compactly supported smooth function. The proof uses reflected angular averages and an integrable radial majorant for singular relative speeds. [Testing the remainder](../FengWangKac/BoltzmannPacketTaylorProbe.lean) against the shell and ball cutoffs gives the required probability estimates.
+
+For the fixed Schwartz datum, [Example.taylor_window](../FengWangKac/BoltzmannPacketTaylorWindow.lean) consequently proves that for all sufficiently large $N$,
+
+$$
+d(\log N)^3/N\le \sup_{0\le t\le N^{-5/6}}H_N(t)\le K(\log N)^3/N
+$$
+
+with $d,K>0$. The same reference curve appears on both sides. The Taylor criterion does not require a positive-time weak equation. For a regular solution, [Example.regular_window](../FengWangKac/BoltzmannPacketLogWindow.lean) gives the same two-sided bound directly. It derives the weak tests and initial continuity estimate from the density equation, and uses the regular upper bound above. The Taylor estimate and the Gaussian lower bound for a more general local classical solution are separate analytical steps.
