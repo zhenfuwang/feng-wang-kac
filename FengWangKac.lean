@@ -27,6 +27,7 @@ import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
+import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
@@ -38,6 +39,7 @@ import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFrequency
+import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
