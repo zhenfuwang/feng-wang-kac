@@ -125,6 +125,7 @@ import FengWangKac.BoltzmannGainVariation
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
+import FengWangKac.BoltzmannGaussianMixture
 import FengWangKac.BoltzmannGaussianOperator
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMaximum
@@ -301,6 +302,8 @@ import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSmallCorrection
 import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
+import FengWangKac.BoltzmannSmearBounds
+import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
