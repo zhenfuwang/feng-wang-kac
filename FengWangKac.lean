@@ -57,6 +57,7 @@ import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCenterTransfer
+import FengWangKac.BoltzmannClosePair
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
@@ -241,6 +242,7 @@ import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
+import FengWangKac.BoltzmannMaskPair
 import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
@@ -420,6 +422,7 @@ import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
 import FengWangKac.BoltzmannSplitVariance
+import FengWangKac.BoltzmannSquarePair
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
