@@ -79,6 +79,7 @@ import FengWangKac.BoltzmannBoundedExcess
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannBoundedSector
+import FengWangKac.BoltzmannBudgetLimit
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCenterTransfer
@@ -197,6 +198,7 @@ import FengWangKac.BoltzmannFactorBounds
 import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
+import FengWangKac.BoltzmannFiniteRate
 import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
