@@ -876,8 +876,10 @@ import FengWangKac.BoltzmannStaticProduct
 import FengWangKac.BoltzmannStaticProduction
 import FengWangKac.BoltzmannStaticProjection
 import FengWangKac.BoltzmannStaticScale
+import FengWangKac.BoltzmannStaticTheorem
 import FengWangKac.BoltzmannStaticTilt
 import FengWangKac.BoltzmannStaticUniform
+import FengWangKac.BoltzmannStaticWitness
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
