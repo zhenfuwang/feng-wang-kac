@@ -224,6 +224,7 @@ import FengWangKac.BoltzmannMeasureDuhamel
 import FengWangKac.BoltzmannMeasureEquation
 import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMeasureStability
+import FengWangKac.BoltzmannMirrorIntegral
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
@@ -236,6 +237,7 @@ import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairEntropy
+import FengWangKac.BoltzmannPairEnvelope
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairMean
