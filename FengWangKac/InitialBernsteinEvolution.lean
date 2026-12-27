@@ -42,7 +42,7 @@ theorem residual_square_evolution (h : IsClassicalLandauSolution u σ)
 
 def source (a : InitialBounds) (K : ℝ) := 32 * π * K * slopeBound a ^ 2
 
-private theorem reaction_bound (hi : InitialDensity a (u 0))
+private theorem reaction_bound (hi : InitialControl a (u 0))
     (hd : Differentiable ℝ (u t)) (x v : Velocity) (hn : 0 ≤ u t v) (hu : u t v ≤ K) :
     let p := gradient (residual u x t) v
     32 * π * u t v * ⟪gradient (u t) v,p⟫_ℝ ≤
@@ -67,7 +67,7 @@ private theorem reaction_bound (hi : InitialDensity a (u 0))
   change _ ≤ 32 * π * (2*K) * bracket v ^ 3 * ‖p‖ ^ 2 + _
   linarith only [hh]
 
-theorem residual_gradient_evolution (hi : InitialDensity a (u 0))
+theorem residual_gradient_evolution (hi : InitialControl a (u 0))
     (h : IsClassicalLandauSolution u σ)
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hc : 0 < c) (ht : 0 < t) (ha : Coefficients (u t) C c)

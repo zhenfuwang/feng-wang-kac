@@ -92,14 +92,14 @@ theorem gradient_difference_bound (a : InitialBounds) (hK : 0 < K) (hC : 0 < C) 
     · intro t ht v hvR
       exact residual_operator h hs ht.1 x v (hu t ⟨ht.1.le,ht.2⟩ v hvR)
     · intro v
-      exact (residual_initial hi x v).trans (mul_le_mul_of_nonneg_right hb (sq_nonneg _))
+      exact (residual_initial hi.control x v).trans (mul_le_mul_of_nonneg_right hb (sq_nonneg _))
     · intro t ht v hvR
       rw [mul_add,mul_one]
       refine le_trans ?_ (add_le_add hb' (mul_le_mul_of_nonneg_right hb'' (norm_nonneg (v-x))))
       rw [show V t v = residual u x t v from rfl,InitialBernstein.residual,← sub_sub]
       refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _).trans ?_)
         ((abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right
-          (slope_bound hi x) (norm_nonneg _))))
+          (slope_bound hi.control x) (norm_nonneg _))))
       rw [abs_of_nonneg (h.nonneg t ht.1 v), ← Real.norm_eq_abs]
       exact add_le_add (hu t ht v hvR) (hi.bounded x)
   have hh : Z T x ≤ A*T := by
@@ -118,7 +118,7 @@ theorem gradient_difference_bound (a : InitialBounds) (hK : 0 < K) (hC : 0 < C) 
     · intro t ht v hvR hpos
       have hv' : 0 < χ v := lt_of_le_of_ne (hr v).1 fun hzero => by
         simp only [Z,φ,weightedCutoff,← hzero,zero_div,zero_mul,lt_self_iff_false] at hpos
-      exact InitialBernstein.localized_evolution hi h hs hc hK hd ht.1 (ha t ht) x v
+      exact InitialBernstein.localized_evolution hi.control h hs hc hK hd ht.1 (ha t ht) x v
         (hu t ⟨ht.1.le,ht.2⟩ v hvR) hχ hv' (hr v).2
         (hcost v _ (weightedCutoff_pos 3 hv') (hσ t ht v))
     · intro t ht v hvR

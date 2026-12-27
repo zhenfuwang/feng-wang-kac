@@ -22,12 +22,12 @@ open InitialBernstein MomentGrowth
 variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
 
 theorem coefficients_of_local_norms (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hi : InitialControl a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) (T : ℝ) (hT : 0 ≤ T) :
     ∃ K > (0:ℝ), ∃ C > (0:ℝ), ∃ c > (0:ℝ),
       (∀ t ∈ Icc 0 T, ∀ v, u t v ≤ K) ∧ ∀ t ∈ Ioc 0 T, Moment.Coefficients (u t) C c := by
-  have hu := h.local_upper_of_local_norms hi hb
-  have hm := h.mass_of_local_upper hi hs hu
+  have hu := h.local_upper_of_control hi hb
+  have hm := h.mass_of_upper_control hi hs hu
   obtain ⟨K,hK,α,hα,hg⟩ := hu T hT
   let M := ∫ v : Velocity, bracket v ^ 2 * (K * exp (-α * ‖v‖ ^ 2))
   obtain ⟨C,hC,c,hc,hco⟩ := moment_coefficients_of_order K M (by decide : 2 ≠ 0)
@@ -44,7 +44,7 @@ theorem coefficients_of_local_norms (h : IsClassicalLandauSolution u σ)
     (fun v => mul_le_mul_of_nonneg_left (hg t ht' v) (sq_nonneg _))
 
 theorem initial_gradient_estimate (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hi : InitialControl a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     ∃ A > (0:ℝ), ∀ t ∈ Icc (0:ℝ) 1, ∀ v,
       ‖gradient (u t) v - gradient (u 0) v‖ ^ 2 ≤ A * t * bracket v ^ 6 := by
@@ -58,7 +58,7 @@ theorem initial_gradient_estimate (h : IsClassicalLandauSolution u σ)
     (fun s hs => ha s ⟨hs.1,hs.2.trans ht.2⟩) v
 
 theorem gradient_continuous_of_local_norms (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hi : InitialControl a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     ContinuousOn (fun z : ℝ × Velocity => gradient (u z.1) z.2) (Ici 0 ×ˢ univ) := by
   obtain ⟨A,_,ha⟩ := h.initial_gradient_estimate hi hs hb
@@ -88,17 +88,17 @@ theorem gradient_continuous_of_local_norms (h : IsClassicalLandauSolution u σ)
     exact (Real.sqrt_sq (norm_nonneg _)).symm.trans_le
       (sqrt_le_sqrt (ha y.1 ⟨hy'.1,hy.le⟩ y.2))
   have h₀ : Continuous (fun y : ℝ × Velocity => gradient (u 0) y.2) :=
-    (initial_gradient_diff hi).continuous.comp continuous_snd
+    (gradient_continuous hi).comp continuous_snd
   simpa only [ContinuousWithinAt,sub_add_cancel,zero_add,← ht] using
     he.add (h₀.continuousWithinAt (s := S) (x := z)).tendsto
 
 theorem score_continuous_of_local_norms (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hi : InitialControl a (u 0)) (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     ContinuousOn (fun z : ℝ × Velocity => logGradient (u z.1) z.2) (Ici 0 ×ˢ univ) := by
-  have hu := h.local_upper_of_local_norms hi hb
+  have hu := h.local_upper_of_control hi hb
   have hp (t : ℝ) (ht : 0 ≤ t) : ∀ v, 0 < u t v := by
-    obtain ⟨_,_,_,_,hg⟩ := h.profiles_of_local_upper hi (h.mass_of_local_upper hi hs hu) hu t ht
+    obtain ⟨_,_,_,_,hg⟩ := h.profiles_of_upper_control hi (h.mass_of_upper_control hi hs hu) hu t ht
     exact (hg t ht le_rfl).pos
   have hd (t : ℝ) (ht : 0 ≤ t) : Differentiable ℝ (u t) := by
     rcases ht.eq_or_lt with rfl | ht

@@ -15,7 +15,7 @@ variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {σ : ℝ → Veloci
   {D K R ε : ℝ}
 
 theorem propagate (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0))
+    (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hR : 0 < R) (hε : 0 < ε) (hK : 0 < K) (hD : 0 < D)
     (hb : ∀ t, 0 < t → t ≤ 1 → ∀ v, ‖v‖ ≤ R+1+1 →

@@ -53,7 +53,7 @@ theorem gradient_derivative_le_hessianSquare {f : Velocity → ℝ} (hf : ContDi
 up to one, obtained without any initial continuity of the Hessian. -/
 theorem IsClassicalLandauSolution.rough_initial_bounds {u : ℝ → Velocity → ℝ}
     {σ : ℝ → Velocity → DiffusionFrame} {a : InitialBounds}
-    (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+    (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     ∃ l > (0:ℝ), ∃ L > (0:ℝ), ∃ G > (0:ℝ),
@@ -61,12 +61,12 @@ theorem IsClassicalLandauSolution.rough_initial_bounds {u : ℝ → Velocity →
       (∀ t, 0 ≤ t → t ≤ 1 → ∀ v, ‖logGradient (u t) v‖ ≤ G * bracket v) ∧
       (∀ R : ℝ, ∃ K > (0:ℝ), ∀ t, 0 < t → t ≤ 1 → ∀ v, ‖v‖ ≤ R →
         ‖fderiv ℝ (gradient (u t)) v‖ ≤ K) := by
-  have hu := h.local_upper_of_local_norms hi hb
-  have hp := LandauUpperTrace.positive_profiles h hi hs hb
-  obtain ⟨l,hl,L,hL,hg⟩ := h.profiles_of_local_upper hi
-    (h.mass_of_local_upper hi hs hu) hu 1 zero_le_one
-  obtain ⟨G,hG,hgrad⟩ := LocalBernstein.finite_gradient_bound hi h hs
-    (h.score_continuous_of_local_norms hi hs hb) hp hl hL hg
+  have hu := h.local_upper_of_control hi hb
+  have hp := LandauUpperTrace.positive_of_control h hi hs hb
+  obtain ⟨l,hl,L,hL,hg⟩ := h.profiles_of_upper_control hi
+    (h.mass_of_upper_control hi hs hu) hu 1 zero_le_one
+  obtain ⟨G,hG,hb'⟩ := LocalBernstein.uniform_gradient_control a hl hL
+  have hgrad := hb' 1 u σ hi h hs (h.score_continuous_of_local_norms hi hs hb) hp hg
   refine ⟨l,hl,L,hL,G,hG,hg,hgrad,?_⟩
   intro R
   obtain ⟨K,hK,hr⟩ := local_hessian_ratio_bound h hi hs (fun t ht => hp t ht.le)

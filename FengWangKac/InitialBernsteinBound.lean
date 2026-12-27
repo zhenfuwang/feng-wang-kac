@@ -46,7 +46,7 @@ private theorem weighted_range {χ : Velocity → ℝ} {x : Velocity} (hx : χ x
       (pow_le_pow_right₀ (bracket_ge_one x) (by decide)))⟩
 
 theorem gradient_difference_bound (a : InitialBounds) (hK : 0 < K) (hC : 0 < C) (hc : 0 < c) :
-    ∃ A > (0 : ℝ), ∀ u σ, InitialDensity a (u 0) → IsClassicalLandauSolution u σ →
+    ∃ A > (0 : ℝ), ∀ u σ, InitialControl a (u 0) → IsClassicalLandauSolution u σ →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
       ∀ T : ℝ, 0 < T → T ≤ 1 → (∀ t ∈ Icc 0 T, ∀ v, u t v ≤ K) →
       (∀ t ∈ Ioc 0 T, Coefficients (u t) C c) →

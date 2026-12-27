@@ -1,12 +1,12 @@
 import FengWangKac.InitialBernsteinIdentity
-import FengWangKac.MomentTrace
+import FengWangKac.InitialControl
 
 /-!
 # Uniform affine approximation of the initial density
 
 The initial Gaussian absorbs the quadratic growth allowed for the
-logarithmic derivatives. This gives a global Hessian bound, even when
-the initial second derivatives are discontinuous.
+logarithmic derivatives. This gives a global Lipschitz bound on the gradient, including for weak
+second derivatives.
 -/
 
 noncomputable section
@@ -35,7 +35,7 @@ theorem slopeBound_pos (a : InitialBounds) : 0 < slopeBound a :=
 theorem curvatureBound_pos (a : InitialBounds) : 0 < curvatureBound a :=
   mul_pos (size_pos a) (add_pos_of_pos_of_nonneg a.hessian_pos (sq_nonneg _))
 
-theorem size_bound (hi : InitialDensity a f) (v : Velocity) :
+theorem size_bound (hi : InitialControl a f) (v : Velocity) :
     ‖f v‖ * bracket v ^ 2 ≤ size a := by
   have hL := a.gaussian_pos
   rw [Real.norm_of_nonneg (hi.nonneg _)]
@@ -48,7 +48,7 @@ theorem size_bound (hi : InitialDensity a f) (v : Velocity) :
   field_simp
   nlinarith [sq_nonneg ‖v‖]
 
-theorem slope_bound (hi : InitialDensity a f) (v : Velocity) :
+theorem slope_bound (hi : InitialControl a f) (v : Velocity) :
     ‖gradient f v‖ ≤ slopeBound a := by
   rw [gradient_eq_density_smul_logGradient hi.differentiable hi.pos,norm_smul]
   have hv := bracket_pos v
@@ -69,24 +69,30 @@ theorem initial_gradient_diff (hi : InitialDensity a f) : Differentiable ℝ (gr
 
 theorem curvature_bound (hi : InitialDensity a f) (v : Velocity) :
     ‖fderiv ℝ (gradient f) v‖ ≤ curvatureBound a := by
-  have he : gradient f = f • logGradient f :=
-    funext (gradient_eq_density_smul_logGradient hi.differentiable hi.pos)
-  have hdf : ‖fderiv ℝ f v‖ ≤ ‖f v‖ * (a.L₁ * bracket v) := by
-    have he' : ‖gradient f v‖ = ‖fderiv ℝ f v‖ := (toDual ℝ Velocity).symm.norm_map _
-    rw [← he',gradient_eq_density_smul_logGradient hi.differentiable hi.pos,norm_smul]
-    exact mul_le_mul_of_nonneg_left (hi.gradient_bound v) (norm_nonneg _)
-  rw [he,fderiv_smul (hi.differentiable v) (hi.gradient_diff v)]
-  refine (norm_add_le _ _).trans ?_
-  rw [norm_smul, ContinuousLinearMap.norm_smulRight_apply]
-  calc
-    _ ≤ ‖f v‖ * (a.L₂ * bracket v^2) + ‖f v‖ * (a.L₁ * bracket v) * (a.L₁ * bracket v) :=
-      add_le_add (mul_le_mul_of_nonneg_left (hi.hessian_bound v) (norm_nonneg _))
-        (mul_le_mul hdf (hi.gradient_bound v) (norm_nonneg _) ((norm_nonneg _).trans hdf))
-    _ = ‖f v‖ * bracket v^2 * (a.L₂ + a.L₁^2) := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right (size_bound hi v)
-      (add_nonneg a.hessian_pos.le (sq_nonneg _))
+  refine (hi.local_curvature v).trans ?_
+  have he := size_bound hi.control v
+  rw [Real.norm_of_nonneg (hi.nonneg _)] at he
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right he
+    (add_nonneg a.hessian_pos.le (sq_nonneg a.L₁)))
+  exact le_of_eq (by ring)
 
-theorem residual_initial (hi : InitialDensity a (u 0)) (x v : Velocity) :
+theorem gradient_lip (hi : InitialControl a f) (x y : Velocity) :
+    ‖gradient f x - gradient f y‖ ≤ curvatureBound a * ‖x-y‖ := by
+  refine hi.lip y ‖x-y‖ (curvatureBound a) ?_ x
+    (by rw [Metric.mem_closedBall,dist_eq_norm]) y (Metric.mem_closedBall_self (norm_nonneg _))
+  intro w _
+  have he := size_bound hi w
+  rw [Real.norm_of_nonneg (hi.nonneg _)] at he
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right he
+    (add_nonneg a.hessian_pos.le (sq_nonneg a.L₁)))
+  exact le_of_eq (by ring)
+
+theorem gradient_continuous (hi : InitialControl a f) : Continuous (gradient f) := by
+  have hl : LipschitzWith ⟨curvatureBound a,(curvatureBound_pos a).le⟩ (gradient f) :=
+    lipschitzWith_iff_norm_sub_le.mpr (gradient_lip hi)
+  exact hl.continuous
+
+theorem residual_initial (hi : InitialControl a (u 0)) (x v : Velocity) :
     |residual u x 0 v| ≤ curvatureBound a * ‖v-x‖^2 := by
   let γ := fun r : ℝ => x + r • (v-x)
   let g := fun r : ℝ => u 0 (γ r)
@@ -102,9 +108,7 @@ theorem residual_initial (hi : InitialDensity a (u 0)) (x v : Velocity) :
   have h₀ : γ 0 = x := by simp [γ]
   have h₁ : γ 1 = v := by simp [γ]
   simp only [g,h₀,h₁,sub_zero,div_one] at he
-  have hm := (convex_univ (𝕜 := ℝ)).norm_image_sub_le_of_norm_fderiv_le
-    (fun y _ => initial_gradient_diff hi y) (fun y _ => curvature_bound hi y)
-    (x := x) (y := γ r) (mem_univ _) (mem_univ _)
+  have hm := gradient_lip hi (γ r) x
   have hγ : ‖γ r - x‖ ≤ ‖v-x‖ := by
     rw [show γ r = x + r • (v-x) from rfl,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg hr.1.le]
     exact mul_le_of_le_one_left (norm_nonneg _) hr.2.le
@@ -114,7 +118,7 @@ theorem residual_initial (hi : InitialDensity a (u 0)) (x v : Velocity) :
   exact mul_le_mul_of_nonneg_right
     (hm.trans (mul_le_mul_of_nonneg_left hγ (curvatureBound_pos _).le)) (norm_nonneg _)
 
-theorem residual_linear (hi : InitialDensity a (u 0)) (h : IsClassicalLandauSolution u σ)
+theorem residual_linear (hi : InitialControl a (u 0)) (h : IsClassicalLandauSolution u σ)
     {t : ℝ} (ht : 0 ≤ t) (hu : ∀ v, u t v ≤ K) (x v : Velocity) :
     |residual u x t v| ≤ K + a.L₀ + slopeBound a * ‖v-x‖ := by
   rw [residual,← sub_sub]

@@ -19,7 +19,7 @@ namespace FengWangKac.InitialSharp
 
 variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
 
-private theorem tolerance (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+private theorem tolerance (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
     (R : ℝ) :
     ∃ ε > (0:ℝ), ∀ t, 0 < t → t ≤ ε → ∀ v, ‖v‖ ≤ R →
       3 * ((a.L₂+a.L₁^2) * bracket v ^ 2 * u 0 v + ε)^2 <
@@ -60,7 +60,7 @@ private theorem tolerance (h : IsClassicalLandauSolution u σ) (hi : InitialDens
     hUV (show ((t,r/2),v) ∈ U ×ˢ V from ⟨htU,hV⟩)
   simpa only [F,G,max_eq_left ht.le] using hh
 
-theorem trace (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+theorem trace (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hd : ∀ R > (0:ℝ), ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ t, 0 < t → t ≤ δ →
       ∀ v, ‖v‖ ≤ R → ∀ p : Velocity, ‖p‖ = 1 → |directionalSecond (u t) v p| ≤

@@ -52,7 +52,7 @@ private theorem weight_algebra {r E X M a y F : ℝ} (hr : 1 ≤ r) (hE : 0 ≤ 
   nlinarith only [mul_le_mul_of_nonneg_right ha' (show 0 ≤ M * r ^ 3 * X by positivity),
     mul_le_mul_of_nonneg_left (one_le_pow₀ (n := 3) hr) (show 0 ≤ D * X by positivity)]
 
-theorem localized_evolution (hi : InitialDensity a (u 0)) (h : IsClassicalLandauSolution u σ)
+theorem localized_evolution (hi : InitialControl a (u 0)) (h : IsClassicalLandauSolution u σ)
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hc : 0 < c) (hK : 0 < K) (hD : 0 < D) (ht : 0 < t)
     (ha : Coefficients (u t) C c) (x v : Velocity) (hu : u t v ≤ K)

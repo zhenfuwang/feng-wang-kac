@@ -17,13 +17,13 @@ namespace FengWangKac.InitialSharp
 
 variable {a : InitialBounds} {f : Velocity → ℝ} {C R ε : ℝ}
 
-/-- Local operator norm control of the Hessian, with no loss in the
+/-- Local Lipschitz control of the gradient, with no loss in the
 coefficient of the squared increment. -/
-theorem second_difference_bound (hd : Differentiable ℝ f) (x h : Velocity)
-    (hg : ∀ z ∈ closedBall x ‖h‖, DifferentiableAt ℝ (gradient f) z)
-    (hb : ∀ z ∈ closedBall x ‖h‖, ‖fderiv ℝ (gradient f) z‖ ≤ C) :
+theorem second_difference_of_lipschitz (hd : Differentiable ℝ f) (x h : Velocity)
+    (hC : 0 ≤ C)
+    (hl : ∀ v ∈ closedBall x ‖h‖, ∀ w ∈ closedBall x ‖h‖,
+      ‖gradient f v - gradient f w‖ ≤ C * ‖v-w‖) :
     |f (x+h) + f (x-h) - 2*f x| ≤ C * ‖h‖^2 := by
-  have hC := (norm_nonneg _).trans (hb x (mem_closedBall_self (norm_nonneg _)))
   let g := fun s : ℝ => f (x+s • h) + f (x-s • h) - 2*f x
   let d := fun s : ℝ => ⟪gradient f (x+s • h) - gradient f (x-s • h),h⟫_ℝ
   have hder (s : ℝ) : HasDerivAt g (d s) s := by
@@ -47,7 +47,7 @@ theorem second_difference_bound (hd : Differentiable ℝ f) (x h : Velocity)
       rwa [mem_closedBall,dist_eq_norm,add_sub_cancel_left]
     have hm : x-s • h ∈ closedBall x ‖h‖ := by
       rwa [mem_closedBall,dist_eq_norm,sub_right_comm,sub_self,zero_sub,norm_neg]
-    have he := (convex_closedBall x ‖h‖).norm_image_sub_le_of_norm_fderiv_le hg hb hm hp
+    have he := hl _ hp _ hm
     rw [Real.norm_eq_abs]
     refine (abs_real_inner_le_norm _ _).trans ((mul_le_mul_of_nonneg_right he
       (norm_nonneg _)).trans ?_)
@@ -62,24 +62,19 @@ theorem second_difference_bound (hd : Differentiable ℝ f) (x h : Velocity)
     (fun s _ => (hder s).hasDerivWithinAt) hi hB hbound (right_mem_Icc.mpr zero_le_one)
   simpa only [g,B,one_smul,one_pow,mul_one,Real.norm_eq_abs] using he
 
-theorem initial_curvature (hi : InitialDensity a f) (v : Velocity) :
-    ‖fderiv ℝ (gradient f) v‖ ≤ (a.L₂ + a.L₁^2) * bracket v^2 * f v := by
-  have he : gradient f = f • logGradient f :=
-    funext (gradient_eq_density_smul_logGradient hi.differentiable hi.pos)
-  have hdf : ‖fderiv ℝ f v‖ ≤ ‖f v‖ * (a.L₁ * bracket v) := by
-    have he' : ‖gradient f v‖ = ‖fderiv ℝ f v‖ := (toDual ℝ Velocity).symm.norm_map _
-    rw [← he',gradient_eq_density_smul_logGradient hi.differentiable hi.pos,norm_smul]
-    exact mul_le_mul_of_nonneg_left (hi.gradient_bound v) (norm_nonneg _)
-  rw [he,fderiv_smul (hi.differentiable v) (hi.gradient_diff v)]
-  refine (norm_add_le _ _).trans ?_
-  rw [norm_smul, ContinuousLinearMap.norm_smulRight_apply]
-  calc
-    _ ≤ ‖f v‖ * (a.L₂ * bracket v^2) + ‖f v‖ * (a.L₁ * bracket v) * (a.L₁ * bracket v) :=
-      add_le_add (mul_le_mul_of_nonneg_left (hi.hessian_bound v) (norm_nonneg _))
-        (mul_le_mul hdf (hi.gradient_bound v) (norm_nonneg _) ((norm_nonneg _).trans hdf))
-    _ = _ := by rw [Real.norm_of_nonneg (hi.nonneg v)]; ring
+theorem second_difference_bound (hd : Differentiable ℝ f) (x h : Velocity)
+    (hg : ∀ z ∈ closedBall x ‖h‖, DifferentiableAt ℝ (gradient f) z)
+    (hb : ∀ z ∈ closedBall x ‖h‖, ‖fderiv ℝ (gradient f) z‖ ≤ C) :
+    |f (x+h) + f (x-h) - 2*f x| ≤ C * ‖h‖^2 := by
+  have hC := (norm_nonneg _).trans (hb x (mem_closedBall_self (norm_nonneg _)))
+  exact second_difference_of_lipschitz hd x h hC fun _ hv _ hw =>
+    (convex_closedBall x ‖h‖).norm_image_sub_le_of_norm_fderiv_le hg hb hw hv
 
-theorem initial_difference (hi : InitialDensity a f) (_hR : 0 < R) (hε : 0 < ε) :
+theorem initial_curvature (hi : InitialDensity a f) (v : Velocity) :
+    ‖fderiv ℝ (gradient f) v‖ ≤ (a.L₂ + a.L₁^2) * bracket v^2 * f v :=
+  hi.local_curvature v
+
+theorem initial_difference (hi : InitialControl a f) (_hR : 0 < R) (hε : 0 < ε) :
     ∃ ρ > (0:ℝ), ∀ y : Velocity, ‖y‖ ≤ R → ∀ x h : Velocity, ‖x-y‖ ≤ ρ → ‖h‖ ≤ ρ →
       |f (x+h) + f (x-h) - 2*f x| ≤
         ((a.L₂+a.L₁^2) * bracket y ^ 2 * f y + ε) * ‖h‖^2 := by
@@ -95,8 +90,9 @@ theorem initial_difference (hi : InitialDensity a f) (_hR : 0 < R) (hε : 0 < ε
   have hr' : ρ + ρ ≤ min 1 δ := by unfold ρ; exact le_of_eq (add_halves _)
   refine ⟨ρ,hr,?_⟩
   intro y hy x h hx hh
-  refine second_difference_bound hi.differentiable x h
-    (fun z _ => InitialBernstein.initial_gradient_diff hi z) ?_
+  have hC := add_nonneg (mul_nonneg (mul_nonneg
+    (add_nonneg a.hessian_pos.le (sq_nonneg a.L₁)) (sq_nonneg (bracket y))) (hi.nonneg y)) hε.le
+  refine second_difference_of_lipschitz hi.differentiable x h hC (hi.lip x ‖h‖ _ ?_)
   intro z hz
   rw [mem_closedBall] at hz
   have hd : dist z y ≤ min 1 δ := by
@@ -111,8 +107,7 @@ theorem initial_difference (hi : InitialDensity a f) (_hR : 0 < R) (hε : 0 < ε
     exact add_le_add (hd.trans (min_le_left _ _)) hy
   have he := hb z hz' y hy' (hd.trans (min_le_right _ _))
   rw [Real.dist_eq] at he
-  exact (initial_curvature hi z).trans (by
-    change B z ≤ B y + ε
-    linarith only [(abs_le.mp he).2])
+  change B z ≤ B y + ε
+  linarith only [(abs_le.mp he).2]
 
 end FengWangKac.InitialSharp

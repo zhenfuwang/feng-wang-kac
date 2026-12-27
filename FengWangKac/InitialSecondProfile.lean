@@ -56,13 +56,7 @@ theorem coefficients (hl : 0 < l) (hL : 0 < L) :
       (mul_le_mul_of_nonneg_right ((div_le_self hB.le
         (one_le_pow₀ (bracket_ge_one v))).trans (le_max_right _ _)) (sq_nonneg _))
 
-private theorem gradient_initial_lipschitz (hi : InitialDensity a (u 0)) (v y : Velocity) :
-    ‖gradient (u 0) v - gradient (u 0) y‖ ≤ curvatureBound a * ‖v-y‖ :=
-  (convex_univ (𝕜 := ℝ)).norm_image_sub_le_of_norm_fderiv_le
-    (fun w _ => initial_gradient_diff hi w) (fun w _ => curvature_bound hi w)
-    (mem_univ y) (mem_univ v)
-
-theorem residual_bound (hi : InitialDensity a (u 0)) (h : IsClassicalLandauSolution u σ)
+theorem residual_bound (hi : InitialControl a (u 0)) (h : IsClassicalLandauSolution u σ)
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hR : 1 ≤ R) (hL : 0 < L) (hC : 0 < C) (hc : 0 < c) (hG : 0 ≤ G)
     (hu : ∀ t ∈ Icc (0:ℝ) 1, ∀ v, u t v ≤ L)
@@ -93,7 +87,7 @@ theorem residual_bound (hi : InitialDensity a (u 0)) (h : IsClassicalLandauSolut
       (fun s hs => hu s ⟨hs.1,hs.2.trans ht.2⟩)
       (fun s hs => ha s ⟨hs.1,hs.2.trans ht.2⟩) v).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (bracket_pos _).le he 6) (by positivity))
-    have h₂ := pow_le_pow_left₀ (norm_nonneg _) (gradient_initial_lipschitz hi v y) 2
+    have h₂ := pow_le_pow_left₀ (norm_nonneg _) (gradient_lip hi v y) 2
     have h₃ := pow_le_pow_left₀ (norm_nonneg _)
       (norm_sub_le_norm_sub_add_norm_sub (gradient (u t) v) (gradient (u 0) v)
         (gradient (u 0) y)) 2

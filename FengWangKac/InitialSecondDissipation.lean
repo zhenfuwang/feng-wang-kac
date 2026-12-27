@@ -60,7 +60,7 @@ theorem dissipation_ratio {f : Velocity → ℝ} (hd : Differentiable ℝ (gradi
 def residualEnergy (u : ℝ → Velocity → ℝ) (y : Velocity) (t : ℝ) :=
   gradientSquare (residual u y t)
 
-theorem residual_operator_bound (hi : InitialDensity a (u 0))
+theorem residual_operator_bound (hi : InitialControl a (u 0))
     (h : IsClassicalLandauSolution u σ)
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hc : 0 < c) (ht : 0 < t) (ha : Coefficients (u t) C c)

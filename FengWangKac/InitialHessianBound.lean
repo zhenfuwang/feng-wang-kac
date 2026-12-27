@@ -21,7 +21,7 @@ namespace FengWangKac.IsClassicalLandauSolution
 
 variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
 
-theorem sharp_initial_bound (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+theorem sharp_control_bound (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     ∀ R > (0:ℝ), ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ t, 0 < t → t ≤ δ →
@@ -35,11 +35,25 @@ theorem sharp_initial_bound (h : IsClassicalLandauSolution u σ) (hi : InitialDe
   intro t ht ht₁
   exact hc h t ht (Bernstein.smooth_space hs ht) (hp t ht.le ht₁) (hg t ht.le ht₁) (hk t ht ht₁)
 
+theorem sharp_initial_bound (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+    (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hb : LocallyBoundedLandau u) :
+    ∀ R > (0:ℝ), ∀ ε > (0:ℝ), ∃ δ > (0:ℝ), ∀ t, 0 < t → t ≤ δ →
+      ∀ v, ‖v‖ ≤ R → ∀ p : Velocity, ‖p‖ = 1 → |directionalSecond (u t) v p| ≤
+        (a.L₂+a.L₁^2) * bracket v ^ 2 * u 0 v + ε :=
+  sharp_control_bound h hi.control hs hb
+
+theorem ratio_trace_of_control (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
+    (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hb : LocallyBoundedLandau u) :
+    HessianRatioTrace u (initialRatioBound a) := by
+  exact InitialSharp.trace h hi hs (h.sharp_control_bound hi hs hb)
+
 theorem initial_ratio_trace (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     HessianRatioTrace u (initialRatioBound a) :=
-  InitialSharp.trace h hi hs (h.sharp_initial_bound hi hs hb)
+  ratio_trace_of_control h hi.control hs hb
 
 theorem upper_trace (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))

@@ -25,7 +25,7 @@ variable {u : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFram
   {a : InitialBounds} {l L G R C c J d : ℝ}
 
 private theorem lower_evolution (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0))
+    (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hL : 0 < L) (hR : 1 ≤ R) (hc : 0 < c) (hd : 0 < d) (hj : 0 < J)
     (hu : ∀ t ∈ Icc (0:ℝ) 1, ∀ v, u t v ≤ L)
@@ -49,7 +49,7 @@ private theorem lower_evolution (h : IsClassicalLandauSolution u σ)
     (bracket_pos _).le (bracket_bound hv) _) he) hx (hres t ht y hy v).1 (by positivity)
 
 private theorem top_bound (h : IsClassicalLandauSolution u σ)
-    (hi : InitialDensity a (u 0))
+    (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hp : ∀ t, 0 < t → ∀ v, 0 < u t v)
     (hl : 0 < l) (hL : 0 < L) (hG : 0 ≤ G) (hR : 1 ≤ R)
@@ -112,7 +112,7 @@ end InitialSecond
 to time zero. The constant may depend on the radius. -/
 theorem local_hessian_ratio_bound {l L G : ℝ} {u : ℝ → Velocity → ℝ}
     {σ : ℝ → Velocity → DiffusionFrame} {a : InitialBounds}
-    (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+    (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hp : ∀ t, 0 < t → ∀ v, 0 < u t v)
     (hl : 0 < l) (hL : 0 < L) (hG : 0 ≤ G)
