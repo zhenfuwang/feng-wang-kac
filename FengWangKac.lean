@@ -559,6 +559,7 @@ import FengWangKac.BoltzmannShellSplit
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
 import FengWangKac.BoltzmannShortBalance
+import FengWangKac.BoltzmannShortDrop
 import FengWangKac.BoltzmannShortGronwall
 import FengWangKac.BoltzmannShortLog
 import FengWangKac.BoltzmannShortRadial
@@ -646,6 +647,7 @@ import FengWangKac.BoltzmannThermalEnvelope
 import FengWangKac.BoltzmannThermalFourier
 import FengWangKac.BoltzmannThermalGain
 import FengWangKac.BoltzmannThermalLaplace
+import FengWangKac.BoltzmannThermalLimit
 import FengWangKac.BoltzmannThermalMoments
 import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTest
