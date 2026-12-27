@@ -70,6 +70,7 @@ import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCrossYoung
 import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
+import FengWangKac.BoltzmannCubicRelaxation
 import FengWangKac.BoltzmannCubicScale
 import FengWangKac.BoltzmannCurveAE
 import FengWangKac.BoltzmannCutoff
@@ -135,6 +136,7 @@ import FengWangKac.BoltzmannGainVariation
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
+import FengWangKac.BoltzmannGaussianInitial
 import FengWangKac.BoltzmannGaussianMixture
 import FengWangKac.BoltzmannGaussianOperator
 import FengWangKac.BoltzmannGaussianWave
