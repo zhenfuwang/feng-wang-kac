@@ -66,6 +66,7 @@ import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannOperator
+import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairs
