@@ -143,6 +143,7 @@ import FengWangKac.BoltzmannPovznerAngular
 import FengWangKac.BoltzmannPovznerGeometry
 import FengWangKac.BoltzmannPovznerJump
 import FengWangKac.BoltzmannPovznerScalar
+import FengWangKac.BoltzmannPovznerSpeed
 import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerReversal
