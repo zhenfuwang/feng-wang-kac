@@ -33,7 +33,7 @@ private theorem gaussian_to_two {B β : ℝ} (hB : 0 < B) (hβ : 0 < β) (v : Ve
       field_simp
 
 theorem quadratic_ceiling_basic (H I : ℝ) (hL : 0 < L) :
-    ∃ P > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.I₀ = I → a.L₀ = L →
+    ∃ P > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → a.I₀ ≤ I → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → ∀ t, 0 ≤ t → ∀ v, u t v ≤ P / bracket v ^ 2 := by
   obtain ⟨K,hK,hk⟩ := uniform_density_basic H I hL
   obtain ⟨M,hM,hm⟩ := uniform_moment_basic H I hL (by decide : 2 ≤ 17)
@@ -77,7 +77,7 @@ theorem quadratic_ceiling_basic (H I : ℝ) (hL : 0 < L) :
 
 theorem uniform_gaussian_upper_basic (H I : ℝ) (hL : 0 < L) :
     ∃ A > (0 : ℝ), ∃ α > (0 : ℝ),
-      ∀ {a : InitialBounds}, a.H₀ = H → a.I₀ = I → a.L₀ = L →
+      ∀ {a : InitialBounds}, a.H₀ ≤ H → a.I₀ ≤ I → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → ∀ t, 0 ≤ t → ∀ v, u t v ≤ A * exp (-α * ‖v‖ ^ 2) := by
   obtain ⟨K,hK,hk⟩ := uniform_density_basic H I hL
   obtain ⟨M,hM,hm⟩ := uniform_moment_basic H I hL (by decide : 2 ≤ 14)

@@ -39,7 +39,7 @@ theorem entropy_le_initial (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) 
   (h.entropy_antitone left_mem_Ici ht ht).trans_eq h.initial.velocityEntropy_maxwellian
 
 theorem weighted_fisher_of_entropy_basic (H : ℝ) :
-    ∃ B > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H →
+    ∃ B > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H →
       ∀ u, LocalLandauInputs a u → ∀ t, 0 < t →
       Integrable (fun v => bracket v ^ 5 * u t v) →
       1 ≤ (∫ v, bracket v ^ 5 * u t v) →
@@ -53,7 +53,6 @@ theorem weighted_fisher_of_entropy_basic (H : ℝ) :
   have hc : 0 < c := lt_min h₁ h₂
   refine ⟨(64*c^2+32) / c^4,by positivity,?_⟩
   intro a heq u h t ht hi hm hw
-  subst H
   have hf := h.positiveDensity t ht.le
   have hd := (h.space t ht).differentiable (by norm_num)
   have hz := h.continuum_centered ht
@@ -61,7 +60,8 @@ theorem weighted_fisher_of_entropy_basic (H : ℝ) :
   have ha := hD.mixed_centered hd (logGradient_maxwellian_ratio hd hf.pos) hz.velocity
   have he := h.energy t ht.le
   have hs := h.entropy_integrable t ht.le
-  have hp := h.entropy_le_initial t ht.le
+  have hp : velocityEntropy (u t) maxwellian ≤ D :=
+    (h.entropy_le_initial t ht.le).trans (by unfold D; gcongr)
   refine hD.weighted_fisher hz ha hi (h.dissipation_integrable ht) hw hf rfl hm hc ?_ ?_
   · intro T
     exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (sq_nonneg _)).trans
@@ -71,7 +71,7 @@ theorem weighted_fisher_of_entropy_basic (H : ℝ) :
       (hcross (u t) hf hD.density he hs hp x)
 
 theorem polynomial_cutoff_basic (H : ℝ) {P : ℝ} (hP : 0 < P) :
-    ∃ A > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H →
+    ∃ A > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H →
       ∀ u, LocalLandauInputs a u →
       ∀ t : ℝ, 0 < t → (∀ v, u t v ≤ P * bracket v ^ 6) →
       Integrable (fun v => bracket v ^ 100 * u t v) →
@@ -109,7 +109,7 @@ theorem weighted_fisher_of_entropy (a : InitialBounds) :
       (∫ v, weightedFisher (u t) v) ≤
         B * (∫ v, bracket v ^ 5 * u t v)^2 * landauEntropyDissipation (u t) := by
   obtain ⟨B,hB,h⟩ := weighted_fisher_of_entropy_basic a.H₀
-  exact ⟨B,hB,h (a := a) rfl⟩
+  exact ⟨B,hB,h (a := a) le_rfl⟩
 
 theorem polynomial_cutoff (a : InitialBounds) {P : ℝ} (hP : 0 < P) :
     ∃ A > (0 : ℝ), ∀ u, LocalLandauInputs a u →
@@ -119,6 +119,6 @@ theorem polynomial_cutoff (a : InitialBounds) {P : ℝ} (hP : 0 < P) :
         A * R^5 * (∫ v, bracket v ^ 5 * u t v)^2 * landauEntropyDissipation (u t) +
         A / R^98 * (1 + ∫ v, bracket v ^ 100 * u t v) := by
   obtain ⟨A,hA,h⟩ := polynomial_cutoff_basic a.H₀ hP
-  exact ⟨A,hA,h (a := a) rfl⟩
+  exact ⟨A,hA,h (a := a) le_rfl⟩
 
 end FengWangKac.LocalLandauInputs

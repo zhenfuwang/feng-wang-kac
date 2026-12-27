@@ -21,23 +21,24 @@ namespace LocalLandauInputs
 
 variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {L : ℝ}
 
-theorem fisher_basic (h : LocalLandauInputs a u) {I : ℝ} (hi : a.I₀ = I)
+theorem fisher_basic (h : LocalLandauInputs a u) {I : ℝ} (hi : a.I₀ ≤ I)
     (t : ℝ) (ht : 0 < t) : (∫ v, ‖logGradient (u t) v‖ ^ 2 * u t v) ≤ |I| + 1 :=
-  (h.fisher_le_initial t ht.le).trans (hi.le.trans ((le_abs_self _).trans
+  (h.fisher_le_initial t ht.le).trans (hi.trans ((le_abs_self _).trans
     (le_add_of_nonneg_right zero_le_one)))
 
 theorem diffusion_lower_basic (H : ℝ) :
-    ∃ c > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → ∀ u, LocalLandauInputs a u →
+    ∃ c > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → ∀ u, LocalLandauInputs a u →
       ∀ t, 0 < t → ∀ v p, c / bracket v ^ 3 * ‖p‖ ^ 2 ≤ landauQuadratic (u t) v p := by
   obtain ⟨c,hc,hl⟩ := entropy_diffusion_lower (H + log maxwellianScale + 3/2)
   refine ⟨c,hc,?_⟩
   intro a hH u h t ht
   exact hl (u t) (h.positiveDensity t ht.le) (h.continuous t ht.le)
-    (h.energy t ht.le) (h.entropy_integrable t ht.le) (by rw [← hH]; exact h.entropy_le_initial t ht.le)
+    (h.energy t ht.le) (h.entropy_integrable t ht.le)
+      ((h.entropy_le_initial t ht.le).trans (by gcongr))
     (h.classical.choose_spec.coeff_integrable t ht)
 
 theorem polynomial_ceiling_basic (H I : ℝ) (hL : 0 < L) :
-    ∃ P > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.I₀ = I → a.L₀ = L →
+    ∃ P > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → a.I₀ ≤ I → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → ∀ t, 0 ≤ t → ∀ v, u t v ≤ P * bracket v ^ 6 := by
   obtain ⟨c,hc,hl⟩ := diffusion_lower_basic H
   obtain ⟨P,hP,hp⟩ := fisher_weighted_density_bound_of_local_score_basic hL hc
@@ -45,7 +46,7 @@ theorem polynomial_ceiling_basic (H I : ℝ) (hL : 0 < L) :
   exact ⟨P,hP,fun hH hI h₀ u h => hp h₀ u h (hl hH u h) (h.fisher_basic hI)⟩
 
 theorem uniform_moment_basic (H I : ℝ) (hL : 0 < L) {n : ℕ} (hn : 2 ≤ n) :
-    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.I₀ = I → a.L₀ = L →
+    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → a.I₀ ≤ I → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → ∀ t, 0 ≤ t →
         Integrable (fun v => bracket v ^ n * u t v) ∧ (∫ v, bracket v ^ n * u t v) ≤ M := by
   obtain ⟨P,hP,hp⟩ := polynomial_ceiling_basic H I hL
@@ -53,7 +54,7 @@ theorem uniform_moment_basic (H I : ℝ) (hL : 0 < L) {n : ℕ} (hn : 2 ≤ n) :
   exact ⟨M,hM,fun hH hI h₀ u h => hm hH h₀ u h (hp hH hI h₀ u h)⟩
 
 theorem uniform_density_basic (H I : ℝ) (hL : 0 < L) :
-    ∃ K > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.I₀ = I → a.L₀ = L →
+    ∃ K > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → a.I₀ ≤ I → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → ∀ t, 0 ≤ t → ∀ v, u t v ≤ K := by
   obtain ⟨c,hc,hl⟩ := diffusion_lower_basic H
   obtain ⟨M,hM,hm⟩ := uniform_moment_basic H I hL (by decide : 2 ≤ 14)
@@ -86,8 +87,8 @@ theorem preliminary_estimates (H I : ℝ) {L : ℝ} (hL : 0 < L) :
   refine ⟨M,hM,?_⟩
   intro a hH hI h₀ u σ hi hu hs hn t ht
   have h := (hu.upper_trace hi hs hn).local_inputs
-  have h₁₄ := hb hH hI h₀ u h t ht
-  exact ⟨hm hH h₀ u h (hp hH hI h₀ u h) t ht,
-    hc (u t) (hu.nonneg t ht) (h.mass t ht) (hd hH hI h₀ u h t ht) h₁₄.1 h₁₄.2⟩
+  have h₁₄ := hb hH.le hI.le h₀ u h t ht
+  exact ⟨hm hH.le h₀ u h (hp hH.le hI.le h₀ u h) t ht,
+    hc (u t) (hu.nonneg t ht) (h.mass t ht) (hd hH.le hI.le h₀ u h t ht) h₁₄.1 h₁₄.2⟩
 
 end FengWangKac

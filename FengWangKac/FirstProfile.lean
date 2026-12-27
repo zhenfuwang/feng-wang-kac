@@ -26,7 +26,7 @@ theorem uniform_profile_first (H I : ℝ) {L J : ℝ} (hL : 0 < L) (hJ : 0 < J) 
   refine ⟨l,hl,B,hB,?_⟩
   intro a hH hI h₀ h₁ u h
   exact hg h₁ u _ h.initial h.classical.choose_spec h.smooth
-    h.score_continuous h.mass fun t ht => ae_of_all _ (hu hH hI h₀ u h t ht)
+    h.score_continuous h.mass fun t ht => ae_of_all _ (hu hH.le hI.le h₀ u h t ht)
 
 theorem gradient_first (H I : ℝ) {L J : ℝ} (hL : 0 < L) (hJ : 0 < J) :
     ∃ G > (0 : ℝ), ∀ {a : InitialBounds},

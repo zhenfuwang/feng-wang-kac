@@ -16,7 +16,7 @@ namespace FengWangKac
 
 theorem entropy_decay_of_polynomial_basic (H : ℝ) {P : ℝ} (hP : 0 < P)
     {B : ℝ} (hB : 0 < B) :
-    ∃ C > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H →
+    ∃ C > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H →
       ∀ u, LocalLandauInputs a u →
       (∀ t, 0 ≤ t → ∀ v, u t v ≤ P * bracket v ^ 6) →
       (∀ t, 0 ≤ t → Integrable (fun v => bracket v ^ 100 * u t v) ∧
@@ -26,23 +26,22 @@ theorem entropy_decay_of_polynomial_basic (H : ℝ) {P : ℝ} (hP : 0 < P)
   obtain ⟨C,hC,hc⟩ := moment_entropy_decay (H + log maxwellianScale + 3/2) hA hB
   refine ⟨C,hC,?_⟩
   intro a heq u h hu hi
-  subst H
   have hm (t : ℝ) (ht : 0 < t) :=
     moment5_of_moment100 (h.positiveDensity t ht.le) (hi t ht.le).1
   exact hc (fun t => velocityEntropy (u t) maxwellian) (fun t => landauEntropyDissipation (u t))
     (fun t => ∫ v, bracket v ^ 5 * u t v) (fun t => ∫ v, bracket v ^ 100 * u t v)
     h.entropy_continuous (fun t ht => (h.entropy_identity t ht).2)
     (fun t ht => landauEntropyDissipation_nonneg (fun v => (h.pos t ht.le v).le))
-    h.initial.velocityEntropy_maxwellian.le (fun t ht => (hm t ht).2.1)
+    (h.initial.velocityEntropy_maxwellian.le.trans (by gcongr)) (fun t ht => (hm t ht).2.1)
     (fun t ht => (hm t ht).2.2) (fun t ht => (hi t ht.le).2)
-    (fun t ht => ha (a := a) rfl u h t ht (hu t ht.le) (hi t ht.le).1)
+    (fun t ht => ha (a := a) heq u h t ht (hu t ht.le) (hi t ht.le).1)
 
 /-- The order and growth constants follow the convention for linear
 moment estimates. The interpolation itself also works at lower orders
 and uses only the given upper bound for the doubled moment. -/
 theorem uniform_moment_of_polynomial_basic (H : ℝ) {P : ℝ} (hP : 0 < P)
     {k : ℕ} (_hk : 2 ≤ k) {B B' : ℝ} (hB : 0 < B) (_hB' : 0 < B') :
-    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H →
+    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H →
       ∀ u, LocalLandauInputs a u →
       (∀ t, 0 ≤ t → ∀ v, u t v ≤ P * bracket v ^ 6) →
       (∀ t, 0 ≤ t → Integrable (fun v => bracket v ^ 100 * u t v) ∧
@@ -67,7 +66,7 @@ theorem entropy_decay_of_polynomial (a : InitialBounds) {P : ℝ} (hP : 0 < P)
         (∫ v, bracket v ^ 100 * u t v) ≤ B * (1+t)) →
       ∀ t, 0 ≤ t → velocityEntropy (u t) maxwellian ≤ C / (1 + t)^2 := by
   obtain ⟨C,hC,h⟩ := entropy_decay_of_polynomial_basic a.H₀ hP hB
-  exact ⟨C,hC,h (a := a) rfl⟩
+  exact ⟨C,hC,h (a := a) le_rfl⟩
 
 theorem uniform_moment_of_polynomial (a : InitialBounds) {P : ℝ} (hP : 0 < P)
     {k : ℕ} (_hk : 2 ≤ k) {B B' : ℝ} (hB : 0 < B) (_hB' : 0 < B') :
@@ -80,6 +79,6 @@ theorem uniform_moment_of_polynomial (a : InitialBounds) {P : ℝ} (hP : 0 < P)
       ∀ t, 0 ≤ t → Integrable (fun v => bracket v ^ k * u t v) ∧
         (∫ v, bracket v ^ k * u t v) ≤ M := by
   obtain ⟨M,hM,h⟩ := uniform_moment_of_polynomial_basic a.H₀ hP _hk hB _hB'
-  exact ⟨M,hM,h (a := a) rfl⟩
+  exact ⟨M,hM,h (a := a) le_rfl⟩
 
 end FengWangKac

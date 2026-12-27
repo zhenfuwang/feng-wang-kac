@@ -17,7 +17,7 @@ namespace FengWangKac
 /-- Combining the two linear growth bounds with entropy decay. -/
 theorem uniform_moment_of_ceiling_basic (H : ℝ) {L P : ℝ} (hL : 0 < L) (hP : 0 < P)
     {k : ℕ} (hk : 2 ≤ k) :
-    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.L₀ = L →
+    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → (∀ t, 0 ≤ t → ∀ v, u t v ≤ P * bracket v ^ 6) →
       ∀ t, 0 ≤ t → Integrable (fun v => bracket v ^ k * u t v) ∧
         (∫ v, bracket v ^ k * u t v) ≤ M := by
@@ -49,7 +49,7 @@ theorem bracket_moment_real_le_nat {f : Velocity → ℝ} {k : ℝ} {n : ℕ}
 /-- Lemma 2.1(1) for a polynomially bounded trajectory, for every nonnegative real order. -/
 theorem uniform_moment_of_ceiling_real_basic (H : ℝ) {L P : ℝ} (hL : 0 < L) (hP : 0 < P)
     (k : ℝ) (hk : 0 ≤ k) :
-    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ = H → a.L₀ = L →
+    ∃ M > (0 : ℝ), ∀ {a : InitialBounds}, a.H₀ ≤ H → a.L₀ = L →
       ∀ u, LocalLandauInputs a u → (∀ t, 0 ≤ t → ∀ v, u t v ≤ P * bracket v ^ 6) →
       ∀ t, 0 ≤ t → Integrable (fun v => bracket v ^ k * u t v) ∧
         (∫ v, bracket v ^ k * u t v) ≤ M := by

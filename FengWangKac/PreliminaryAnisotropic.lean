@@ -28,7 +28,7 @@ theorem anisotropic_estimates (H I : ℝ) {L : ℝ} (hL : 0 < L) :
   refine ⟨C,hC,c,hc,?_⟩
   intro a hH hI h₀ u σ hi h hs hb t ht
   have hf := (h.upper_trace hi hs hb).local_inputs
-  exact ha _ (h.nonneg t ht) (hf.mass t ht) (ae_of_all _ (hu hH hI h₀ u hf t ht))
+  exact ha _ (h.nonneg t ht) (hf.mass t ht) (ae_of_all _ (hu hH.le hI.le h₀ u hf t ht))
 
 /-- The two radial estimates and the projected cubic inequality with
 a single common constant, as written in Lemma 2.2. -/
