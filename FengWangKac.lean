@@ -346,6 +346,7 @@ import FengWangKac.BoltzmannLogTaylor
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
+import FengWangKac.BoltzmannMarginalRatio
 import FengWangKac.BoltzmannMaskPair
 import FengWangKac.BoltzmannMaskPrice
 import FengWangKac.BoltzmannMaskSum
@@ -603,6 +604,7 @@ import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
+import FengWangKac.BoltzmannTimeGain
 import FengWangKac.BoltzmannTimeGrid
 import FengWangKac.BoltzmannTinyProduction
 import FengWangKac.BoltzmannTransfer
