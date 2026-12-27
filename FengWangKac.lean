@@ -162,6 +162,9 @@ import FengWangKac.BoltzmannDimerCellMass
 import FengWangKac.BoltzmannDimerCoefficients
 import FengWangKac.BoltzmannDimerContraction
 import FengWangKac.BoltzmannDimerDecay
+import FengWangKac.BoltzmannDimerGeometry
+import FengWangKac.BoltzmannDimerGrid
+import FengWangKac.BoltzmannDimerHarmonic
 import FengWangKac.BoltzmannDimerLogDerivative
 import FengWangKac.BoltzmannDimerMajorant
 import FengWangKac.BoltzmannDimerMarkedBounds
