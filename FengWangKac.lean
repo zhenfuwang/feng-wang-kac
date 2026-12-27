@@ -169,6 +169,7 @@ import FengWangKac.BoltzmannLaplaceInterchange
 import FengWangKac.BoltzmannLaplaceMoment
 import FengWangKac.BoltzmannLaplacePropagation
 import FengWangKac.BoltzmannLaplaceSector
+import FengWangKac.BoltzmannLaplaceSlope
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearLaw
@@ -309,6 +310,7 @@ import FengWangKac.BoltzmannSphereTheorem
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
+import FengWangKac.BoltzmannSubgaussian
 import FengWangKac.BoltzmannSubsetGaussian
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
