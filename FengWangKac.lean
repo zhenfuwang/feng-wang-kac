@@ -181,6 +181,7 @@ import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
+import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
