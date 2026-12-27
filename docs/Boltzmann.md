@@ -585,3 +585,27 @@ Dividing by $1+m$ gives the [required moments](../FengWangKac/BoltzmannPacketBal
 * For any rate bounded in integrated frequency by $K$, use a [clock](../FengWangKac/BoltzmannUniformization.lean) of rate $L=2(1+K)$. The probability of holding is at least $1/2$. The [Markov step](../FengWangKac/BoltzmannUniformProbability.lean) permits a [global Wild expansion](../FengWangKac/BoltzmannUniformSeries.lean). Its [weak derivative](../FengWangKac/BoltzmannUniformEquation.lean) equals the original collision generator against every bounded measurable test. The [stability theorem](../FengWangKac/BoltzmannUniformStability.lean) gives uniqueness in this class.
 * [Reversal and projection](../FengWangKac/BoltzmannUniformDensity.lean) preserve absolute continuity of each collision tree. The [zero-collision term](../FengWangKac/BoltzmannUniformRemainder.lean) leaves a lower bound $e^{-Lt}f_0$. The [$L^1$ modulus](../FengWangKac/BoltzmannUniformL1.lean) is $2L|t-s|$. The lower comparison also gives [finite logarithmic integrals](../FengWangKac/BoltzmannUniformEntropy.lean) for the particle law against this product.
 * For tests bounded by one the [Taylor remainder](../FengWangKac/BoltzmannUniformTaylor.lean) is bounded by $6L^2t^2$. The [hit estimate](../FengWangKac/BoltzmannUniformResponse.lean) needs only domination by the full collision kernel. On the particle side [the single-rate comparison](../FengWangKac/BoltzmannPacketSingleGain.lean) uses the integrated drift for the whole retained generator. The belt events are retained once $R>2\tau$. [Example.threshold_rate](../FengWangKac/BoltzmannPacketThresholdRate.lean) gives the normalized inequality with both time bounds.
+
+### Second moment of the matching reference
+
+Section 14 uses an unnormalized matching density $\mathcal R$ at a fixed time. Write $h$ for the initial velocity density and $Q=A_R/(h\otimes h)$ for a bounded, symmetric, nonnegative [pair likelihood](../FengWangKac/BoltzmannMatchingTilt.lean) of mean one. Let $a_R$ be the first marginal of $A_R$ and $g=(1-\tau)h+\tau a_R$. The [Lebesgue density](../FengWangKac/BoltzmannTiltPartition.lean) is
+
+$$
+\mathcal R(X)=e^{N\tau/2}(1-\tau)^N h^{\otimes N}(X)
+  \sum_M\prod_{\{i,j\}\in M}\frac{\tau Q(X_i,X_j)}{N(1-\tau)^2}.
+$$
+
+[Tilt.Law.logarithmic_moment](../FengWangKac/BoltzmannTiltSecondMoment.lean) proves $\log\int\mathcal R^2/g^{\otimes N}\le C(L)R^6$ for $N\ge1$, $R^2\ge1+\log(N+1)$, $0\le\tau\le1/2$, and $8\tau B\le1$. The [local comparison](../FengWangKac/BoltzmannTiltComparison.lean) requires $Q(v,x)\le B$ for $|x|>2R$ and $Q(v,x)\le e^{LR|x-y|}Q(v,y)$ for $|x|,|y|\le2R$. The [entropy comparison](../FengWangKac/BoltzmannTiltEntropy.lean) gives
+
+$$
+D(F\mid g^{\otimes N})\le 2D(F\mid\mathcal R)+C(L)R^6.
+$$
+
+The second entropy uses the integral of $F\log(F/\mathcal R)$ with no mass correction. This is the static part of the argument. The collision estimates for the particular $Q$ and the comparison along the particle dynamics are separate requirements.
+
+The formal proof works directly with finite matching sums. It uses the following steps.
+
+1. Under $\mu=g\,dv$ the [singleton and pair weights](../FengWangKac/BoltzmannTiltKernel.lean) are $u=(1-\tau)h/g$ and $T=\tau A_R/(g\otimes g)$. They satisfy $u+T1=1$ and $\int u\,d\mu=1-\tau$. The edge weight in the matching sum is $T/N$.
+2. [Deleting one label](../FengWangKac/BoltzmannMatchingRoot.lean) and [integrating its replacement](../FengWangKac/BoltzmannDimerRefresh.lean) gives four quadratic moments. They distinguish zero, one and two marked endpoints, with the two endpoints on the same or different copies of the matching. [Induction](../FengWangKac/BoltzmannDimerPopulation.lean) proves that the ambient labels affect these moments only through their active count.
+3. The [finite exponential generating functions](../FengWangKac/BoltzmannDimerSystem.lean) give a [differential inequality](../FengWangKac/BoltzmannDimerLogDerivative.lean) with open paths and even cycles. A path of length $j$ has [at most $j+1$ possible cuts](../FengWangKac/BoltzmannDimerTriangle.lean). Integration cancels this factor. The singleton row identity and [coefficient extraction](../FengWangKac/BoltzmannDimerWeight.lean) then give a [logarithmic cost](../FengWangKac/BoltzmannDimerSecondMoment.lean) at most $1+\log N+\sum_{k=1}^N H_k/(2k)$, where $H_k=\int\!\int |T^k(x,y)|^2\,d\mu(x)d\mu(y)$.
+4. On rows with mass above $1/2$, [cellwise variance](../FengWangKac/BoltzmannDimerCell.lean) yields [contraction](../FengWangKac/BoltzmannDimerContraction.lean) $H_{k+1}\le(1-\delta/2)H_k+(\delta/2)\#\text{cells}$ when the kernel on each cell compares from below by a factor $\delta$. Lighter rows are controlled directly. The [measurable grid](../FengWangKac/BoltzmannDimerGrid.lean) has spacing proportional to $(1+\log k)/(LR)$. The [trace sum](../FengWangKac/BoltzmannDimerGeometry.lean) follows by telescoping in $1/(1+\log k)$. The finest grid also bounds the [first cycle](../FengWangKac/BoltzmannDimerFirstTrace.lean), giving the [sixth power of the velocity radius](../FengWangKac/BoltzmannDimerScale.lean).
