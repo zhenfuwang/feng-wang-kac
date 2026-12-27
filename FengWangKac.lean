@@ -110,6 +110,7 @@ import FengWangKac.BoltzmannHardProjection
 import FengWangKac.BoltzmannHardRadius
 import FengWangKac.BoltzmannHardReference
 import FengWangKac.BoltzmannHardSphereKernel
+import FengWangKac.BoltzmannHardSpheres
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
@@ -206,6 +207,7 @@ import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
+import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
