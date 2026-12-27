@@ -41,6 +41,8 @@ import FengWangKac.BoltzmannConditionalLog
 import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
+import FengWangKac.BoltzmannCorrectedBalance
+import FengWangKac.BoltzmannCorrectedRate
 import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
