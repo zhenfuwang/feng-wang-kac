@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBKWAngular
+import FengWangKac.BoltzmannBKWDecay
 import FengWangKac.BoltzmannBKWDensity
 import FengWangKac.BoltzmannBKWDerivative
 import FengWangKac.BoltzmannBKWEnvelope
@@ -48,6 +49,7 @@ import FengWangKac.BoltzmannBKWExcess
 import FengWangKac.BoltzmannBKWOperator
 import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBKWSolution
+import FengWangKac.BoltzmannBKWTheorem
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedFrequency
