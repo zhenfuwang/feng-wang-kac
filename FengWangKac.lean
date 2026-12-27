@@ -51,6 +51,7 @@ import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBKWSolution
 import FengWangKac.BoltzmannBKWTheorem
 import FengWangKac.BoltzmannBallCount
+import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedFrequency
@@ -303,6 +304,7 @@ import FengWangKac.BoltzmannParticleLaw
 import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
+import FengWangKac.BoltzmannPeakMoment
 import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPhaseScaling
 import FengWangKac.BoltzmannPhaseTaylor
@@ -362,6 +364,7 @@ import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
+import FengWangKac.BoltzmannRowCount
 import FengWangKac.BoltzmannRowEnvelope
 import FengWangKac.BoltzmannRowExponential
 import FengWangKac.BoltzmannRowSwap
