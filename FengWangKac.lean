@@ -484,6 +484,7 @@ import FengWangKac.BoltzmannPacketCrossing
 import FengWangKac.BoltzmannPacketDamping
 import FengWangKac.BoltzmannPacketData
 import FengWangKac.BoltzmannPacketDensityStart
+import FengWangKac.BoltzmannPacketDilation
 import FengWangKac.BoltzmannPacketDistance
 import FengWangKac.BoltzmannPacketErrors
 import FengWangKac.BoltzmannPacketExpansion
@@ -503,6 +504,8 @@ import FengWangKac.BoltzmannPacketLogDerivative
 import FengWangKac.BoltzmannPacketLower
 import FengWangKac.BoltzmannPacketMix
 import FengWangKac.BoltzmannPacketMixtures
+import FengWangKac.BoltzmannPacketOffsetDensity
+import FengWangKac.BoltzmannPacketOffsetMass
 import FengWangKac.BoltzmannPacketOffsets
 import FengWangKac.BoltzmannPacketOpposite
 import FengWangKac.BoltzmannPacketOrders
