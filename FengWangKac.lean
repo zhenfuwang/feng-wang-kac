@@ -29,6 +29,7 @@ import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
+import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
