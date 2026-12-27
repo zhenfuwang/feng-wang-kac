@@ -32,6 +32,7 @@ import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCollision
+import FengWangKac.BoltzmannCollisionCongr
 import FengWangKac.BoltzmannCompareSector
 import FengWangKac.BoltzmannCondition
 import FengWangKac.BoltzmannConditionalChain
@@ -188,6 +189,7 @@ import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
+import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannReversal
