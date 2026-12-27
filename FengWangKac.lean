@@ -140,6 +140,7 @@ import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorProduction
+import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
