@@ -356,6 +356,7 @@ import FengWangKac.BoltzmannQuadraticComparison
 import FengWangKac.BoltzmannQuadraticEvolution
 import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannQuadraticIdentification
+import FengWangKac.BoltzmannRadialLaw
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRareCluster
 import FengWangKac.BoltzmannRate
@@ -385,6 +386,7 @@ import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
+import FengWangKac.BoltzmannScatteringMeasure
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
 import FengWangKac.BoltzmannSectorEvolution
