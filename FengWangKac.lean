@@ -1182,6 +1182,8 @@ import FengWangKac.SharpLocalTests
 import FengWangKac.SharpLocalUpper
 import FengWangKac.SharpLocalWeighted
 import FengWangKac.SharpLowerComparison
+import FengWangKac.SharpLowerDistance
+import FengWangKac.SharpLowerTest
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
 import FengWangKac.SharpPairBand
