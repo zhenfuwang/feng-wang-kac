@@ -847,6 +847,7 @@ import FengWangKac.BoltzmannTiltComparison
 import FengWangKac.BoltzmannTiltConvolution
 import FengWangKac.BoltzmannTiltCore
 import FengWangKac.BoltzmannTiltCoreBound
+import FengWangKac.BoltzmannTiltCoreLaw
 import FengWangKac.BoltzmannTiltCoreVariation
 import FengWangKac.BoltzmannTiltCoupled
 import FengWangKac.BoltzmannTiltCoupledIntegral
@@ -902,6 +903,8 @@ import FengWangKac.BoltzmannTiltRenyiGap
 import FengWangKac.BoltzmannTiltRenyiMoment
 import FengWangKac.BoltzmannTiltRenyiTransfer
 import FengWangKac.BoltzmannTiltRetained
+import FengWangKac.BoltzmannTiltRounded
+import FengWangKac.BoltzmannTiltRoundedBounds
 import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltSectorPrice
 import FengWangKac.BoltzmannTiltSmallFlux
