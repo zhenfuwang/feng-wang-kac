@@ -28,6 +28,7 @@ import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannRate
