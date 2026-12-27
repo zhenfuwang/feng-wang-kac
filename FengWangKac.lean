@@ -906,6 +906,7 @@ import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualScale
 import FengWangKac.SharpDualShortScale
 import FengWangKac.SharpDualSingular
+import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstAbsorb
