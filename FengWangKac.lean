@@ -81,7 +81,9 @@ import FengWangKac.BoltzmannCutoffReference
 import FengWangKac.BoltzmannCutoffUnique
 import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
+import FengWangKac.BoltzmannDecayingBalance
 import FengWangKac.BoltzmannDecayingExcess
+import FengWangKac.BoltzmannDecayingGronwall
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDensityKL
 import FengWangKac.BoltzmannDifference
