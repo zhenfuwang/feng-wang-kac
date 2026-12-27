@@ -933,6 +933,7 @@ import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDifferenceAverage
+import FengWangKac.SharpDifferenceBudget
 import FengWangKac.SharpDifferenceCombined
 import FengWangKac.SharpDifferenceComparison
 import FengWangKac.SharpDifferenceControl
