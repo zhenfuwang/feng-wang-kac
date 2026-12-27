@@ -145,6 +145,7 @@ import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
+import FengWangKac.BoltzmannJointLaplace
 import FengWangKac.BoltzmannJointProduct
 import FengWangKac.BoltzmannJointWeight
 import FengWangKac.BoltzmannJump
@@ -292,6 +293,7 @@ import FengWangKac.BoltzmannSphereTheorem
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
+import FengWangKac.BoltzmannSubsetGaussian
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
 import FengWangKac.BoltzmannSwapAxes
