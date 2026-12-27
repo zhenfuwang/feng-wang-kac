@@ -228,6 +228,7 @@ import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMarginal
 import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainOrder
+import FengWangKac.BoltzmannGainQuotient
 import FengWangKac.BoltzmannGainSplit
 import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGainVariation
@@ -278,6 +279,7 @@ import FengWangKac.BoltzmannHighRare
 import FengWangKac.BoltzmannImpactChange
 import FengWangKac.BoltzmannImpactFlux
 import FengWangKac.BoltzmannIncrementLimit
+import FengWangKac.BoltzmannInformationBound
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantCollision
@@ -471,6 +473,7 @@ import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRareCluster
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
+import FengWangKac.BoltzmannRatioBall
 import FengWangKac.BoltzmannRatioEnvelope
 import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannRecenter
