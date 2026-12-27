@@ -1288,6 +1288,7 @@ import FengWangKac.SharpPowerTilt
 import FengWangKac.SharpPowerTime
 import FengWangKac.SharpPowerVarying
 import FengWangKac.SharpPowerWeighted
+import FengWangKac.SharpPrecision
 import FengWangKac.SharpProjectedCost
 import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
