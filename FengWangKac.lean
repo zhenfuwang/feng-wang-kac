@@ -204,6 +204,7 @@ import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
+import FengWangKac.BoltzmannProductEnvelope
 import FengWangKac.BoltzmannProductTilt
 import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileCost
@@ -211,6 +212,7 @@ import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
+import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
