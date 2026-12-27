@@ -1419,6 +1419,7 @@ import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpSquareDivergence
 import FengWangKac.SharpSquareEigen
+import FengWangKac.SharpSquareExample
 import FengWangKac.SharpSquareFailure
 import FengWangKac.SharpSquareGaussian
 import FengWangKac.SharpSquareGrowth
