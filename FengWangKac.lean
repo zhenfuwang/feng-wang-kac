@@ -1182,7 +1182,9 @@ import FengWangKac.SharpLocalTests
 import FengWangKac.SharpLocalUpper
 import FengWangKac.SharpLocalWeighted
 import FengWangKac.SharpLowerBlock
+import FengWangKac.SharpLowerBlockMean
 import FengWangKac.SharpLowerComparison
+import FengWangKac.SharpLowerCovariance
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerPower
