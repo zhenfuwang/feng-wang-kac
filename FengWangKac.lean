@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExtendedCost
+import FengWangKac.BoltzmannExtendedLog
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
@@ -93,6 +94,7 @@ import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLogDistance
+import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSum
