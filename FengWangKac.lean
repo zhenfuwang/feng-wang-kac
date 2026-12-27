@@ -463,9 +463,12 @@ import FengWangKac.BoltzmannOuterBand
 import FengWangKac.BoltzmannOuterGain
 import FengWangKac.BoltzmannOuterPower
 import FengWangKac.BoltzmannOutwardBall
+import FengWangKac.BoltzmannPacketFaces
 import FengWangKac.BoltzmannPacketGain
 import FengWangKac.BoltzmannPacketIndex
+import FengWangKac.BoltzmannPacketLine
 import FengWangKac.BoltzmannPacketLower
+import FengWangKac.BoltzmannPacketPattern
 import FengWangKac.BoltzmannPacketScale
 import FengWangKac.BoltzmannPacketTime
 import FengWangKac.BoltzmannPacketTrade
