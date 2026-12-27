@@ -86,6 +86,7 @@ import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
+import FengWangKac.BoltzmannEveryRow
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
@@ -212,6 +213,7 @@ import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
+import FengWangKac.BoltzmannProjectionBound
 import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
@@ -226,6 +228,7 @@ import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
+import FengWangKac.BoltzmannRestrictedRows
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannRowEnvelope
