@@ -164,6 +164,7 @@ import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
+import FengWangKac.BoltzmannFrameGain
 import FengWangKac.BoltzmannFrameLaw
 import FengWangKac.BoltzmannFramePair
 import FengWangKac.BoltzmannFrameSurface
@@ -220,6 +221,7 @@ import FengWangKac.BoltzmannJumpEntropy
 import FengWangKac.BoltzmannJumpForm
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpTest
+import FengWangKac.BoltzmannKick
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
