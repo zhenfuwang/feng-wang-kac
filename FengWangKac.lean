@@ -79,6 +79,7 @@ import FengWangKac.BoltzmannCorrectedRate
 import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
+import FengWangKac.BoltzmannCovarianceGap
 import FengWangKac.BoltzmannCrossCost
 import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
@@ -267,6 +268,7 @@ import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMomentumLimit
+import FengWangKac.BoltzmannMomentumTest
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNormComparison
