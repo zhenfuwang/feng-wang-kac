@@ -159,6 +159,7 @@ import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
 import FengWangKac.BoltzmannLaplaceInterchange
+import FengWangKac.BoltzmannLaplaceMoment
 import FengWangKac.BoltzmannLaplacePropagation
 import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLargeMass
@@ -300,6 +301,7 @@ import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
+import FengWangKac.BoltzmannThermalLaplace
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
