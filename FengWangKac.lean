@@ -198,6 +198,7 @@ import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalSolution
+import FengWangKac.BoltzmannLocalTaylor
 import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
@@ -268,6 +269,7 @@ import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannProductEnvelope
+import FengWangKac.BoltzmannProductTaylor
 import FengWangKac.BoltzmannProductTilt
 import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileCost
