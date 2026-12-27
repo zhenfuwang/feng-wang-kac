@@ -166,6 +166,8 @@ import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
+import FengWangKac.BoltzmannFluxDerivative
+import FengWangKac.BoltzmannFluxDomination
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFourier
@@ -515,6 +517,7 @@ import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrilinear
+import FengWangKac.BoltzmannTrilinearDerivative
 import FengWangKac.BoltzmannTruncatedWeight
 import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
