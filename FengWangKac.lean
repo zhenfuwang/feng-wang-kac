@@ -1186,6 +1186,7 @@ import FengWangKac.SharpLowerComparison
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerPower
+import FengWangKac.SharpLowerProjection
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
