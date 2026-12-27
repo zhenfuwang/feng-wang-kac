@@ -413,7 +413,9 @@ import FengWangKac.BoltzmannWeakCurvature
 import FengWangKac.BoltzmannWeakGain
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
+import FengWangKac.BoltzmannWeakRateLimit
 import FengWangKac.BoltzmannWeakTail
+import FengWangKac.BoltzmannWeakTimeLimit
 import FengWangKac.BoltzmannWeightedRelaxation
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
