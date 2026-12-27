@@ -1181,6 +1181,7 @@ import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
 import FengWangKac.SharpLocalUpper
 import FengWangKac.SharpLocalWeighted
+import FengWangKac.SharpLowerAdmissible
 import FengWangKac.SharpLowerApproximation
 import FengWangKac.SharpLowerBlock
 import FengWangKac.SharpLowerBlockMean
@@ -1213,6 +1214,7 @@ import FengWangKac.SharpLowerRowApprox
 import FengWangKac.SharpLowerRowError
 import FengWangKac.SharpLowerRowLimit
 import FengWangKac.SharpLowerTest
+import FengWangKac.SharpLowerWeakKernel
 import FengWangKac.SharpLowerWindow
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
