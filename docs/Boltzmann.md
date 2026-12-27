@@ -434,3 +434,23 @@ A [single subsequence](../FengWangKac/BoltzmannGridLimit.lean) converges at ever
 The [regularized angular kernel](../FengWangKac/BoltzmannTiltedKernel.lean) has finite angular mass. [Absolute flux control](../FengWangKac/BoltzmannImpactFlux.lean) justifies testing the unbounded collision frequency against every collision invariant integrable under $M_a$. [Reversal and exchange](../FengWangKac/BoltzmannInvariantFlux.lean) give [exact conservation](../FengWangKac/BoltzmannGridInvariant.lean) on the grid. Gaussian domination gives [the same moments](../FengWangKac/BoltzmannLocalMoments.lean) in the limit. The [operator identity](../FengWangKac/BoltzmannProfileOperator.lean) identifies the limit with the reflected formulation of the original Boltzmann equation pointwise.
 
 [local_entropy](../FengWangKac/BoltzmannLocalTheorem.lean) constructs the continuum solution before quantifying over $N$. For every $N\ge2$ it supplies a weak master solution, the estimate $H_N(t)\le(e^{Kt}-1)/N$ and the entropy and $L^1$ bounds for every marginal up to time $T$. The same file proves uniqueness on the common interval with any other regular solution having the same data almost everywhere.
+
+## Small velocity changes
+
+[small_changes](../FengWangKac/BoltzmannSmallChanges.lean) proves the estimate of Section 9 for $-3<\gamma\le-2$ under the angular power bounds with $0<\nu<2$. The reference [LogSlice](../FengWangKac/BoltzmannLogControl.lean) may have different Gaussian exponents in its upper and lower bounds. The logarithmic gradient grows at most linearly, with local Lipschitz constant at most $L(1+R^2)$ on the ball of radius $R$. The stated Hessian bound implies this condition. For any bounded-frequency portion of the kernel supported on $r\theta\le1$ and any symmetric state bounded above and away from zero on the energy sector and vanishing off it, the result is
+$$
+\mathcal J_W\le C_*(H_N+1/N).
+$$
+The sector is $\sum_i(1+|v_i|^2)\le K N$. The choice of $C_*$ precedes the frequency cutoff, the state, $N$ and the reference slice.
+
+### The diagonal and the energy bands
+
+Write $M=1+|v|^2+|w|^2$. The proof splits off $r\le1$ with $M^2r^{\gamma+3}\le1$. In this region the two energy factors fit into the radial powers in the [diagonal estimates](../FengWangKac/BoltzmannDiagonalProduction.lean). The shell argument for soft potentials applies with logarithmic bounds required only on the support of each rate.
+
+Outside this region use $m\le M<2m$ with $m=2^j$. Mark a velocity if $4(1+|v|^2)\ge m$. At least one velocity is marked. If $64r^2\le m$, both are marked. In the separated case the angular moment of order $2-2s$ is finite for $s=(2-\nu)/4$. This yields the [saving](../FengWangKac/BoltzmannSeparatedEnergy.lean) $m^{-s}$. The [band estimates](../FengWangKac/BoltzmannBandBounds.lean) distinguish the absolute excess, its negative part and the angular integral of the squared logarithmic increment.
+
+Set $t=e^{-\delta m}$ with $\delta=a/128$, where $a$ is the upper Gaussian decay exponent. The reference probability of a mark is at most $B t^{16}$. The [empirical fraction](../FengWangKac/BoltzmannHighCount.lean) $Z$ has an explicit exponential moment under the product law. If $Nt^8\ge1$, use $q=(1+4B/\delta)t^4$. The [exceptional set estimate](../FengWangKac/BoltzmannHighRare.lean) controls the expectation of $Z$ on $Z\ge q$ under the particle law by $C(H_N+1/N)/m$. On $Z\le 2q$ the [weight for the squared centered kernel](../FengWangKac/BoltzmannBandWeight.lean) gives the row and double-sum bounds for the [localized entropy estimate](../FengWangKac/BoltzmannBandStatistic.lean). When $Nt^8\le1$ the exponential moment controls $Z$ everywhere.
+
+The [mask](../FengWangKac/BoltzmannHighMask.lean) omits the colliding labels, so it is invariant under the collision. The deletion changes $Z$ by at most $2/N$. The [masked dissipation](../FengWangKac/BoltzmannMaskedSquare.lean) pays for the squared logarithmic increment. The fraction of [doubly marked pairs](../FengWangKac/BoltzmannHighPairs.lean) in the production normalization is at most $Z^2$, and $mZ\le4K$ on the sector. The [one-band result](../FengWangKac/BoltzmannBandProduction.lean) is $C m^{-s}(H_N+1/N)$ in both regimes.
+
+The [finite iteration](../FengWangKac/BoltzmannEnergyIteration.lean) keeps an explicit remainder. Above the last band the particle-pair kernel eventually vanishes on the sector. Its reference projection can still involve an arbitrarily fast partner. The [Gaussian tail estimate](../FengWangKac/BoltzmannEnergyRemainder.lean) sends this contribution to zero at fixed cutoff, so the [sum](../FengWangKac/BoltzmannEnergySum.lean) has a constant independent of that cutoff.
