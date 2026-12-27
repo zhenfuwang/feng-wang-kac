@@ -140,6 +140,7 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelete
+import FengWangKac.BoltzmannDensityError
 import FengWangKac.BoltzmannDensityKL
 import FengWangKac.BoltzmannDiagonalInput
 import FengWangKac.BoltzmannDiagonalParameters
@@ -620,6 +621,8 @@ import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeakRateLimit
 import FengWangKac.BoltzmannWeakTail
 import FengWangKac.BoltzmannWeakTimeLimit
+import FengWangKac.BoltzmannWeightedAngular
+import FengWangKac.BoltzmannWeightedIncrement
 import FengWangKac.BoltzmannWeightedRelaxation
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
