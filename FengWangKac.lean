@@ -207,6 +207,7 @@ import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSupportedGain
+import FengWangKac.BoltzmannSwitchTime
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
@@ -215,6 +216,7 @@ import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTwoGaussians
+import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
