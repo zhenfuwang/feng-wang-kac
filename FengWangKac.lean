@@ -203,6 +203,7 @@ import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
+import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
@@ -214,6 +215,7 @@ import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSignAverage
 import FengWangKac.BoltzmannSignCut
+import FengWangKac.BoltzmannSignIntegrated
 import FengWangKac.BoltzmannSignLinear
 import FengWangKac.BoltzmannSignMatrix
 import FengWangKac.BoltzmannSignQuadratic
