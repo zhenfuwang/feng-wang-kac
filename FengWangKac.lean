@@ -228,6 +228,7 @@ import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellProduction
 import FengWangKac.BoltzmannMaxwellRate
+import FengWangKac.BoltzmannMaxwellUniqueness
 import FengWangKac.BoltzmannMaxwellWeak
 import FengWangKac.BoltzmannMaxwellWeakLaw
 import FengWangKac.BoltzmannMaxwellWeight
@@ -294,6 +295,7 @@ import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannProjectionBound
+import FengWangKac.BoltzmannQuadraticComparison
 import FengWangKac.BoltzmannQuadraticEvolution
 import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannQuadraticIdentification
