@@ -1417,6 +1417,7 @@ import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
+import FengWangKac.SharpSquareContrast
 import FengWangKac.SharpSquareDivergence
 import FengWangKac.SharpSquareEigen
 import FengWangKac.SharpSquareExample
