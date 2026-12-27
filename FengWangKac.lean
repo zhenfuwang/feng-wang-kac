@@ -93,6 +93,7 @@ import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLogDistance
+import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannMaster
