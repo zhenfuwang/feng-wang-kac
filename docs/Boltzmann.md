@@ -388,3 +388,20 @@ The [single-time estimate](../FengWangKac/BoltzmannDyadicSum.lean) covers any bo
 4. For $N\rho^4\ge1$, write $\rho=r^4$, $q=r^{10}$. The maximal fraction $M$ of particles in a closed ball of radius $\rho$ is [attained](../FengWangKac/BoltzmannBallCount.lean) and [measurable](../FengWangKac/BoltzmannOccupancy.lean). [Conditioning on a sample center](../FengWangKac/BoltzmannRowCount.lean) bounds $\mathbb E_G e^{2NM}$ by $N e^{2+CN\rho^3}$ under the product law. The [explicit threshold](../FengWangKac/BoltzmannClusterScale.lean) yields [a tail bound](../FengWangKac/BoltzmannRareCluster.lean) of $e^{-Ns}/4$ for $s\ge q$. [Localized Gibbs](../FengWangKac/BoltzmannNormalizedGibbs.lean) gives $\mathbb E_F[M\mathbf1_{\{M\ge q\}}]\le5E/4$.
 5. The [two-sample square sum](../FengWangKac/BoltzmannShellPool.lean) controls the centered kernel divided by $r$ on $M\le2q$. [Localization](../FengWangKac/BoltzmannSparseStatistic.lean) bounds the sparse contribution by $CrE$. In the complementary term the [empirical projection](../FengWangKac/BoltzmannShellMean.lean) costs $Cr^3 E$. [Omitting the two labels](../FengWangKac/BoltzmannCrowding.lean) makes each weight collision-invariant at a [cost](../FengWangKac/BoltzmannMaskPrice.lean) of $Cr^2 E$. The [weighted close pairs](../FengWangKac/BoltzmannCrowdedPairs.lean) then contribute at most $Cr^4 E$ after dissipation.
 6. The four [intermediate contributions](../FengWangKac/BoltzmannShellProduction.lean) are summable with ratio $2^{-1/4}$. [Finite induction](../FengWangKac/BoltzmannDyadicScale.lean) stops at the first sufficiently small ball. The previously proved time integral and cutoff limits finish the argument.
+
+## Local existence for very soft potentials
+
+### Fixed-angle estimates
+
+The [uniform frame](../FengWangKac/BoltzmannFrameLaw.lean) has probability Haar measure on the full orthogonal group. Two [frame averages](../FengWangKac/BoltzmannFramePair.lean) agree if their ordered pairs have the same Gram matrix, including linearly dependent pairs. [Disintegration](../FengWangKac/BoltzmannFrameSurface.lean) separates the angle from the frame. The [angular marginal](../FengWangKac/BoltzmannScatteringMeasure.lean) has second sine moment $\beta_2$, even when its total mass is infinite. The [sampling formula](../FengWangKac/BoltzmannSampling.lean) recovers the original collision measure at each fixed incoming velocity. The factor $4\pi$ belongs to the measure of radii.
+
+In the [gain transformation](../FengWangKac/BoltzmannFrameGain.lean) the new partner is $y=w'$. The transverse displacement $d$ satisfies $v'=v+d$ and $w=y+d$. [Radial dilation](../FengWangKac/BoltzmannRadialLaw.lean) gives the factor $J=\cos(\theta/2)^{-3-\gamma}$. For $-3<\gamma\le-2$, [half-angle estimates](../FengWangKac/BoltzmannHalfAngle.lean) give $1\le J\le2$ and $|J-1|\le2\sin^2\theta$.
+
+[Translated moments](../FengWangKac/BoltzmannSpinMoment.lean) are uniform in the incoming velocity. The kernel is integrable at the origin and bounded at infinity after multiplication by $1+r^2$. The proof uses [both endpoints](../FengWangKac/BoltzmannRecoilMoment.lean) of the displacement. Each [ordered derivative](../FengWangKac/BoltzmannHermite.lean) of $M_a$ is a polynomial times $M_a$. A common [majorant](../FengWangKac/BoltzmannFactorBounds.lean) controls the factors $P$, their first two derivatives within distance one and $P^2/M_a$. The [weighted Taylor estimate](../FengWangKac/BoltzmannFactorTaylor.lean) uses the local Hessian for $|d|\le1$ and the endpoint bounds for $|d|>1$.
+
+For $A$ with two bounded derivatives and $B$ bounded and continuous, [fixedIncrement_low](../FengWangKac/BoltzmannFixedIncrement.lean) proves
+$$
+\left|\int r^\gamma P(w)\big[A(v') B(w')-A(v) B(w)\big]\,dw\,d\omega\right|
+\le C \sin^2\theta.
+$$
+The [linear term cancels](../FengWangKac/BoltzmannSpinLinear.lean) by reversing the transverse direction at fixed $y$. In particular no derivative of $B$ enters. For bounded continuous $A$, the same estimate holds after subtracting the motion term with integrand $r^\gamma P(w)B(w')[A(v')-A(v)]$.
