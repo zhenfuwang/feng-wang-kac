@@ -261,6 +261,8 @@ import FengWangKac.BoltzmannSignQuadratic
 import FengWangKac.BoltzmannSignSquare
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
+import FengWangKac.BoltzmannSmallCorrection
+import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
