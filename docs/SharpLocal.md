@@ -1,6 +1,6 @@
 # Local relative entropy for the Landau particle system
 
-Write $D_k=H(F_{N,k}\mid f^{\otimes k})$ for the **total** entropy of a block. Thus $D_k=kH_k$ in the notation used for the original paper. The target on a fixed interval $[0,T]$ is
+Write $D_k=H(F_{N,k}\mid f^{\otimes k})$ for the **total** entropy of a block. Thus $D_k=kH_k$ in the notation used for the original paper. The upper bound on a fixed interval $[0,T]$ is
 
 $$
 \sup_{0\le t\le T}D_k(t)\le K_T(k/N)^2,\qquad
@@ -8,7 +8,9 @@ $$
 \le \sqrt{2K_T}\,k/N.
 $$
 
-The proof currently reduces these estimates to a bound for the first marginal of an auxiliary system. The matching lower bound is a separate question.
+[Sharp.sharp_local_rate](../FengWangKac/SharpLocalUpper.lean) proves both inequalities under the original paper's hypotheses on the continuum solution and initial data, for every weak particle solution with product initial law. The proof chooses $K_T$ before the solutions and the particle and marginal counts. The theorem also applies to $N=1$. [LocalRates](../FengWangKac/SharpSmoothLocalRates.lean) includes pointwise inequalities and actual suprema.
+
+The current statement uses classical differentiability of the initial logarithmic gradient, with constants allowed to depend on $H_0,I_0,L_0,L_1,L_2$ and $T$. Extending it to the manuscript's local Sobolev hypotheses and restricting the dependence to $L_0,L_1,L_2,T$ are separate steps. The matching lower bound for anisotropic Gaussian data is also separate.
 
 ## Static reduction
 
@@ -30,7 +32,7 @@ The constant is chosen before the density, the reference and the particle counts
 
 [SharpTailOriginal](../FengWangKac/SharpTailOriginal.lean) proves a common power estimate for the original and smoothed master equations under the initial assumptions and solution class of the original paper. One exponent $1<p<2$ works for all particle counts and all radii $0<h\le1$. [GlobalPowerEstimate](../FengWangKac/SharpTailCommon.lean) records both a moment bound at every time and an integrated collision cost. The smoothed solution is constructed and unique in the weak density class.
 
-[SharpSmoothLocalRates](../FengWangKac/SharpSmoothLocalRates.lean) combines this estimate with the static reduction, the smoothing comparison and Pinsker's inequality. Its remaining input [SmoothFirstBound](../FengWangKac/SharpSmoothLocalFirst.lean) asks for $D_1(P_t\mid\rho_t)\le D/N^2$ at $h=N^{-1/2-\eta}$ for all sufficiently large $N$. Here $P$ starts from the product of the smoothed initial profile and $\rho_t$ is the smoothing of $f_t$. The constants and the large-particle threshold must be uniform in the solutions. The proof handles the smaller counts separately.
+[SharpSmoothLocalRates](../FengWangKac/SharpSmoothLocalRates.lean) combines this estimate with the static reduction, the smoothing comparison and Pinsker's inequality. Its input [SmoothFirstBound](../FengWangKac/SharpSmoothLocalFirst.lean) asks for $D_1(P_t\mid\rho_t)\le D/N^2$ at $h=N^{-1/2-\eta}$ for all sufficiently large $N$. Here $P$ starts from the product of the smoothed initial profile and $\rho_t$ is the smoothing of $f_t$. The constants and the large-particle threshold must be uniform in the solutions. The proof handles the smaller counts separately.
 
 ## Regularity and particle geometry
 
@@ -106,4 +108,20 @@ $$
 
 [SharpBalanceSnapshot](../FengWangKac/SharpBalanceSnapshot.lean) verifies the score, moment, tail and Hardy inputs at almost every time along the same weak solution used in the integrated chain rule. [Balance.smooth_rate](../FengWangKac/SharpBalanceTrajectory.lean) then proves the smoothed $D_1$ bound conditional on a uniform two-point estimate for the smoothed samples.
 
-**Remaining work for the upper bound.** Prove the two-point estimate [Differences](../FengWangKac/SharpBalanceTrajectory.lean) with $D=K^2(Z+N^{-2})^2$ at the prescribed radius, choose the moment order and assemble the estimates under the initial-data hypotheses.
+## The short distance estimate
+
+[Balance.differences](../FengWangKac/SharpDifferences.lean) proves that for $h=N^{-1/2-\eta}$ there is a nonnegative measurable $W$ such that
+
+$$
+|\phi(v)-\phi(w)|\le |v-w|(W(v)+W(w)),\qquad
+N^{-1-1/(2r)}\int W^2s\le K^2(Z+N^{-2})^2.
+$$
+
+The proof works with one local integral on a ball. Its radius is fixed independently of the center.
+
+1. Set $X=N^{\eta/4}$ and $R=h/X^4$. Choose a positive integer $q$ large enough that $N^6X^4\le X^q$. The [fourth moment estimate](../FengWangKac/SharpDifferenceLocal.lean) applied to powers of scaled derivatives times $s^{1/4}$ gives [pointwise bounds](../FengWangKac/SharpDifferenceControl.lean) with weight $a=s^{1/(4q)}$. In particular $a$ has Lipschitz constant at most $CX/h$.
+2. If $Xa(v)\ge1$, [density comparison](../FengWangKac/SharpDifferenceGood.lean) gives $a(v)\le 2a(z)$ throughout the ball of radius $R$. The order $q$ derivatives there, multiplied by $R^q$, are bounded by $2C/N^2$. [Local interpolation](../FengWangKac/SharpDifferenceInterpolation.lean) subtracts a smooth average at each derivative order. The next derivative bounds its oscillation, while integration by parts puts the derivatives of the average on the kernel. Cauchy–Schwarz and [translation invariance](../FengWangKac/SharpDifferenceMeanIntegral.lean) then bound the square integral.
+3. For [two low density endpoints](../FengWangKac/SharpDifferenceSparse.lean), the bound uses $18C^2N^{-2}s^{-1/4}$. Its weighted square integrates by [the Gaussian tail](../FengWangKac/SharpDifferenceThinEnergy.lean). At distance at least $R$, the term $|\phi|/R$ suffices.
+4. The [combined majorant](../FengWangKac/SharpDifferenceMajorant.lean) works for every pair. The [metric comparison](../FengWangKac/SharpDifferenceMetric.lean) uses a velocity moment and the scaled fourth moment of the score at large velocities. The [power calculation](../FengWangKac/SharpDifferenceBudget.lean) absorbs the loss $(R^{-1}X^4)^2$ into the short distance factor.
+
+[SharpSmoothedRate](../FengWangKac/SharpSmoothedRate.lean) takes $r=\lceil (p-1)^{-1}\rceil$ and $\eta=(p-1)/200$. The resulting estimate for the smoothed first marginal feeds into [local_rates_of_reference](../FengWangKac/SharpLocalUpper.lean), which handles the change of initial law, every smaller particle count, and all marginal orders.
