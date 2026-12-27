@@ -43,6 +43,7 @@ import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
+import FengWangKac.BoltzmannArcIntegration
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBKWAngular
@@ -512,6 +513,7 @@ import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
 import FengWangKac.BoltzmannTransverseVariance
+import FengWangKac.BoltzmannTrilinear
 import FengWangKac.BoltzmannTruncatedWeight
 import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
