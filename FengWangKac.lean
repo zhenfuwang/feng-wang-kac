@@ -50,6 +50,7 @@ import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
+import FengWangKac.BoltzmannAxisGap
 import FengWangKac.BoltzmannBKWAngular
 import FengWangKac.BoltzmannBKWDecay
 import FengWangKac.BoltzmannBKWDensity
@@ -395,6 +396,8 @@ import FengWangKac.BoltzmannMomentumTest
 import FengWangKac.BoltzmannMotionLinear
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
+import FengWangKac.BoltzmannNearCollision
+import FengWangKac.BoltzmannNearTurn
 import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannNormalizedGibbs
 import FengWangKac.BoltzmannOccupancy
