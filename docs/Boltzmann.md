@@ -197,3 +197,16 @@ $$
 $$
 
 For almost every $x\in G$ the independent copy belongs to $G$ and the discrepancy is at most $2\sqrt{K(x)}$ with joint probability at least $1/2$. For $t=a/32$, this bounds the integral of $\exp(t|S|-2t\sqrt K)$ on $G$ by twice the integral of $\exp(t|\widetilde S|)$ on $G\times G$. The [four pooled arrays](../FengWangKac/BoltzmannPool.lean) control the latter integral by [exchange averaging](../FengWangKac/BoltzmannExchangeAverage.lean) and the [quadratic sign bound](../FengWangKac/BoltzmannSignQuadratic.lean). Finally $2t\sqrt K\le 1+aV/N$. Splitting according to whether $t|S|/2\le 2t\sqrt K$ [recovers the asserted estimate](../FengWangKac/BoltzmannDiscountedPairs.lean) with the original hypotheses.
+
+## Additive exponential estimate
+
+[additive](../FengWangKac/BoltzmannAdditive.lean) assumes that the symmetric measurable kernel $L$ is centered almost everywhere, $|L(v,w)|\le U(v)+U(w)$, $U\ge0$, and $\int e^{aU}\,d\mu\le A$ for $a>0$. Put $D=32A/a^2$. For every $N\ge2$ it gives
+
+$$
+\mathbb E e^{c|S_N(L)|}\le 2e^{1/2},\qquad
+c=\min\left\{\frac a{16},\frac1{64(1+A/a+D)}\right\}.
+$$
+
+The proof begins with the [exact conditional mean](../FengWangKac/BoltzmannPairMean.lean) of the double difference and Jensen's inequality. Independent exchanges of the two samples give a quadratic polynomial in independent signs. The [character comparison](../FengWangKac/BoltzmannSignDomination.lean) follows by expanding one factor at a time using $e^{t\chi}=\cosh t+\chi\sinh t$ for $\chi=\pm1$. This bounds either signed exponential moment by the moment obtained from a nonnegative coefficient majorant.
+
+Here the majorant is [additive in the two labels](../FengWangKac/BoltzmannAdditiveSwap.lean). Its quadratic form factors into the product of the sum of signs and a weighted sum of signs. Conditional on the signs, [one exponential moment](../FengWangKac/BoltzmannTilt.lean) gives $\log\int e^{sU}\,d\mu\le s\int U\,d\mu+Ds^2$ for $|s|\le a/2$. Multiplying over the [independent coordinates and copies](../FengWangKac/BoltzmannProductTilt.lean) leaves an exponential of the squared sum of signs. The [choice of scale](../FengWangKac/BoltzmannAdditiveScale.lean) makes its average at most $e^{1/2}$.
