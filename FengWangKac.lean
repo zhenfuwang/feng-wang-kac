@@ -900,9 +900,11 @@ import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
 import FengWangKac.SharpCrossCut
 import FengWangKac.SharpCrossFisher
+import FengWangKac.SharpCrossKernel
 import FengWangKac.SharpCrossMajor
 import FengWangKac.SharpCrossMarginal
 import FengWangKac.SharpCrossNear
+import FengWangKac.SharpCrossNearIntegral
 import FengWangKac.SharpCrossPotential
 import FengWangKac.SharpCrossProfile
 import FengWangKac.SharpCrossPropagation
