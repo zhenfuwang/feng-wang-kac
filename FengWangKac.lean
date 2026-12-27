@@ -219,6 +219,7 @@ import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMoment
+import FengWangKac.BoltzmannGainOrder
 import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGainVariation
 import FengWangKac.BoltzmannGapIntegral
@@ -300,6 +301,8 @@ import FengWangKac.BoltzmannLaplacePowers
 import FengWangKac.BoltzmannLaplacePropagation
 import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLaplaceSlope
+import FengWangKac.BoltzmannLargeChanges
+import FengWangKac.BoltzmannLargeGain
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearGibbs
