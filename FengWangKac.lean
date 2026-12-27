@@ -47,6 +47,7 @@ import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExtendedCost
+import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
@@ -90,6 +91,7 @@ import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannSector
+import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
