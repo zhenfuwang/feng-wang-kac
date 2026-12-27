@@ -906,6 +906,7 @@ import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
 import FengWangKac.BoltzmannTiltRadius
 import FengWangKac.BoltzmannTiltRateSplit
+import FengWangKac.BoltzmannTiltRawDrift
 import FengWangKac.BoltzmannTiltRegime
 import FengWangKac.BoltzmannTiltRenyiError
 import FengWangKac.BoltzmannTiltRenyiGap
@@ -927,7 +928,9 @@ import FengWangKac.BoltzmannTiltTests
 import FengWangKac.BoltzmannTiltThermalFlux
 import FengWangKac.BoltzmannTiltTouch
 import FengWangKac.BoltzmannTiltTranslateKernel
+import FengWangKac.BoltzmannTiltTrialConstruction
 import FengWangKac.BoltzmannTiltTrialMotion
+import FengWangKac.BoltzmannTiltTrialScale
 import FengWangKac.BoltzmannTiltTwoLabels
 import FengWangKac.BoltzmannTiltUniformMixture
 import FengWangKac.BoltzmannTiltUniformPrice
