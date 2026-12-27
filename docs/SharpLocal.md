@@ -8,9 +8,20 @@ $$
 \le \sqrt{2K_T}\,k/N.
 $$
 
-[Sharp.sharp_local_rate](../FengWangKac/SharpLocalUpper.lean) proves both inequalities under the original paper's hypotheses on the continuum solution and initial data, for every weak particle solution with product initial law. The proof chooses $K_T$ before the solutions and the particle and marginal counts. The theorem also applies to $N=1$. [LocalRates](../FengWangKac/SharpSmoothLocalRates.lean) includes pointwise inequalities and actual suprema.
+[Sharp.local_rate_of_sobolev](../FengWangKac/SharpSobolevRate.lean) proves both inequalities with $K_T$ chosen from $L_0,L_1,L_2,T$ before the solutions, particle count or marginal order. The result holds for all $1\le k\le N$, including $N=1$. [LocalRates](../FengWangKac/SharpSmoothLocalRates.lean) contains the pointwise bounds, finite entropy pairs and actual suprema.
 
-The current statement uses classical differentiability of the initial logarithmic gradient, with constants allowed to depend on $H_0,I_0,L_0,L_1,L_2$ and $T$. Extending it to the manuscript's local Sobolev hypotheses and restricting the dependence to $L_0,L_1,L_2,T$ are separate steps. The matching lower bound for anisotropic Gaussian data is also separate.
+The given Landau solution is nonnegative and jointly continuous up to time zero. It is smooth for $t>0$, has locally bounded mass and density, and satisfies the scalar Landau equation for positive times. The alternative theorem [local_rate_of_sobolev_continuity](../FengWangKac/SharpSobolevRate.lean) uses continuity in $C_0$ and $L^1$ instead of the joint continuity and local bounds. As in the original estimates, continuum existence is an input. On the particle side, [SobolevData.exists_unique_kac](../FengWangKac/SharpSobolevKac.lean) constructs the weak solution and proves uniqueness in the full weak class. The estimate allows equality with the product law almost everywhere at time zero.
+
+## Initial regularity and uniformity
+
+[SobolevData](../FengWangKac/SharpSobolevData.lean) requires a strictly positive probability density with zero momentum, energy three and upper bound $L_0\exp(-|v|^2/L_0)$. The initial trace supplies the continuous representative. [WeakLog](../FengWangKac/SharpSobolevWeak.lean) tests the first and second derivatives of $\log f_0$ against every smooth compactly supported scalar test, in arbitrary directions. The fields obey the weighted bounds $L_1\langle v\rangle$ and $L_2\langle v\rangle^2$ almost everywhere, with the operator norm for the Hessian.
+
+1. [Convolution](../FengWangKac/SharpSobolevBounds.lean) moves both derivatives to smooth kernels. A [quadratic remainder](../FengWangKac/SharpSobolevTaylor.lean) identifies subsequential limits of the gradients. Applying this at two points and [exponentiating](../FengWangKac/SharpSobolevDensity.lean) gives a weighted local Lipschitz estimate for the density gradient.
+2. [InitialControl](../FengWangKac/InitialControl.lean) retains just the estimates used for parabolic comparison. [Centered differences](../FengWangKac/InitialSharpDifference.lean) give the [upper trace](../FengWangKac/InitialHessianBound.lean) for the Hessian ratio. Its [positive-time propagation](../FengWangKac/HigherTrace.lean) uses no pointwise values of the initial second derivatives.
+3. The [Gaussian envelopes](../FengWangKac/SharpControlGaussian.lean) and [flux bounds](../FengWangKac/SharpControlFlow.lean) give [common classical data](../FengWangKac/SharpControlSlices.lean) for every sufficiently early positive time. Only the length of this interval depends on the solution. [local_rate_of_data](../FengWangKac/SharpDataRate.lean) uses upper bounds for initial entropy and Fisher information, so its constants work for all these slices.
+4. For each $\delta>0$ in this interval, [time translation](../FengWangKac/SharpSliceShift.lean) compares the particle law started at $f_\delta^{\otimes N}$ with $f_{t+\delta}^{\otimes k}$. [Convergence of products](../FengWangKac/SharpSliceProducts.lean) and [$L^1$ contraction](../FengWangKac/SharpSliceTransport.lean) yield convergence of each marginal. [Lower semicontinuity](../FengWangKac/SharpSliceEntropy.lean) passes the entropy bound to the limit at fixed $N,k,t$. [Taking suprema](../FengWangKac/SharpSliceLimit.lean) then gives the asserted uniform estimates.
+
+The earlier [sharp_local_rate](../FengWangKac/SharpLocalUpper.lean) remains available for the original paper's hypotheses. The matching lower bound for anisotropic Gaussian data is a separate result.
 
 ## Static reduction
 
