@@ -222,6 +222,7 @@ import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
 import FengWangKac.BoltzmannMaxwellEnvelope
 import FengWangKac.BoltzmannMaxwellExcessWeight
@@ -388,6 +389,7 @@ import FengWangKac.BoltzmannThermalFourier
 import FengWangKac.BoltzmannThermalGain
 import FengWangKac.BoltzmannThermalLaplace
 import FengWangKac.BoltzmannThermalSemigroup
+import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
