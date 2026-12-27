@@ -959,6 +959,7 @@ import FengWangKac.SharpDifferenceSparse
 import FengWangKac.SharpDifferenceThin
 import FengWangKac.SharpDifferenceThinEnergy
 import FengWangKac.SharpDifferenceWeight
+import FengWangKac.SharpDifferences
 import FengWangKac.SharpDual
 import FengWangKac.SharpDualAction
 import FengWangKac.SharpDualActiveMoment
