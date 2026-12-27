@@ -896,6 +896,7 @@ import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
 import FengWangKac.SharpDualAdmissible
 import FengWangKac.SharpDualBalanced
+import FengWangKac.SharpDualComparison
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
 import FengWangKac.SharpDualEnvelope
@@ -904,6 +905,7 @@ import FengWangKac.SharpDualField
 import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualLikelihood
+import FengWangKac.SharpDualLoss
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualPieces
