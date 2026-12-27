@@ -219,6 +219,7 @@ import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLaplaceSlope
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
+import FengWangKac.BoltzmannLinearGibbs
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLinearSwap
 import FengWangKac.BoltzmannLinearVariance
@@ -392,6 +393,7 @@ import FengWangKac.BoltzmannSoftAngular
 import FengWangKac.BoltzmannSoftCancellation
 import FengWangKac.BoltzmannSoftError
 import FengWangKac.BoltzmannSoftMoments
+import FengWangKac.BoltzmannSoftProduction
 import FengWangKac.BoltzmannSoftProjection
 import FengWangKac.BoltzmannSoftRadial
 import FengWangKac.BoltzmannSoftRatio
