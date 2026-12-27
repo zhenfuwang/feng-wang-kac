@@ -384,10 +384,12 @@ import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMatching
 import FengWangKac.BoltzmannMatchingCarre
+import FengWangKac.BoltzmannMatchingCreation
 import FengWangKac.BoltzmannMatchingDeficit
 import FengWangKac.BoltzmannMatchingDeletion
 import FengWangKac.BoltzmannMatchingEntropy
 import FengWangKac.BoltzmannMatchingExponential
+import FengWangKac.BoltzmannMatchingInputs
 import FengWangKac.BoltzmannMatchingIsolation
 import FengWangKac.BoltzmannMatchingJump
 import FengWangKac.BoltzmannMatchingKernel
@@ -399,6 +401,7 @@ import FengWangKac.BoltzmannMatchingRelabel
 import FengWangKac.BoltzmannMatchingShift
 import FengWangKac.BoltzmannMatchingSmall
 import FengWangKac.BoltzmannMatchingSmooth
+import FengWangKac.BoltzmannMatchingStep
 import FengWangKac.BoltzmannMatchingSum
 import FengWangKac.BoltzmannMatchingVariation
 import FengWangKac.BoltzmannMaxwellCovariance
