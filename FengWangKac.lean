@@ -1191,6 +1191,7 @@ import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerGaps
 import FengWangKac.SharpLowerHardy
 import FengWangKac.SharpLowerKinetic
+import FengWangKac.SharpLowerLikelihood
 import FengWangKac.SharpLowerMatching
 import FengWangKac.SharpLowerPower
 import FengWangKac.SharpLowerProduct
