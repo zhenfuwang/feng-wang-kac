@@ -523,6 +523,7 @@ import FengWangKac.BoltzmannWildEquation
 import FengWangKac.BoltzmannWildSeries
 import FengWangKac.BoltzmannWildTime
 import FengWangKac.BoltzmannWindowEstimate
+import FengWangKac.BoltzmannWords
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
