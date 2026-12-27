@@ -1190,6 +1190,7 @@ import FengWangKac.SharpSelectedDual
 import FengWangKac.SharpSelectedPairing
 import FengWangKac.SharpSkew
 import FengWangKac.SharpSkewApproximation
+import FengWangKac.SharpSkewCancellation
 import FengWangKac.SharpSkewCenter
 import FengWangKac.SharpSkewContraction
 import FengWangKac.SharpSkewCutoff
