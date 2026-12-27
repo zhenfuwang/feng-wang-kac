@@ -386,7 +386,9 @@ import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannShellKernel
+import FengWangKac.BoltzmannShellPool
 import FengWangKac.BoltzmannShellSquare
+import FengWangKac.BoltzmannShellVariance
 import FengWangKac.BoltzmannSignAverage
 import FengWangKac.BoltzmannSignCharacter
 import FengWangKac.BoltzmannSignCut
@@ -425,6 +427,7 @@ import FengWangKac.BoltzmannSoftRemoval
 import FengWangKac.BoltzmannSoftSolution
 import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSoftUniqueness
+import FengWangKac.BoltzmannSparseStatistic
 import FengWangKac.BoltzmannSpeedProduction
 import FengWangKac.BoltzmannSpeedRate
 import FengWangKac.BoltzmannSphere
