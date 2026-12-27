@@ -104,6 +104,7 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
+import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannProfile
