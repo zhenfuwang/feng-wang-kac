@@ -900,6 +900,7 @@ import FengWangKac.SharpDualCentered
 import FengWangKac.SharpDualComparison
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
+import FengWangKac.SharpDualEigen
 import FengWangKac.SharpDualEnvelope
 import FengWangKac.SharpDualFarMoment
 import FengWangKac.SharpDualField
@@ -908,6 +909,7 @@ import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualLikelihood
 import FengWangKac.SharpDualLoss
 import FengWangKac.SharpDualModes
+import FengWangKac.SharpDualMoment
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualObservable
