@@ -804,11 +804,14 @@ import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformCutoff
+import FengWangKac.BoltzmannUniformDensity
 import FengWangKac.BoltzmannUniformDerivative
 import FengWangKac.BoltzmannUniformEquation
 import FengWangKac.BoltzmannUniformHard
+import FengWangKac.BoltzmannUniformL1
 import FengWangKac.BoltzmannUniformProbability
 import FengWangKac.BoltzmannUniformRelaxation
+import FengWangKac.BoltzmannUniformRemainder
 import FengWangKac.BoltzmannUniformSeries
 import FengWangKac.BoltzmannUniformStability
 import FengWangKac.BoltzmannUniformStep
