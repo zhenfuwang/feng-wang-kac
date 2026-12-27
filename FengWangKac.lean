@@ -578,6 +578,8 @@ import FengWangKac.BoltzmannPacketGain
 import FengWangKac.BoltzmannPacketGainDrift
 import FengWangKac.BoltzmannPacketHit
 import FengWangKac.BoltzmannPacketIndex
+import FengWangKac.BoltzmannPacketInformation
+import FengWangKac.BoltzmannPacketInformationReal
 import FengWangKac.BoltzmannPacketInputMass
 import FengWangKac.BoltzmannPacketInverse
 import FengWangKac.BoltzmannPacketJets
