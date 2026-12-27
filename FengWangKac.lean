@@ -144,10 +144,13 @@ import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDecayAngular
 import FengWangKac.BoltzmannDecayBilinear
 import FengWangKac.BoltzmannDecayBudget
+import FengWangKac.BoltzmannDecayCancellation
 import FengWangKac.BoltzmannDecayCollision
+import FengWangKac.BoltzmannDecayCutoff
 import FengWangKac.BoltzmannDecayFlux
 import FengWangKac.BoltzmannDecayJet
 import FengWangKac.BoltzmannDecayJetShift
+import FengWangKac.BoltzmannDecayMass
 import FengWangKac.BoltzmannDecayMirror
 import FengWangKac.BoltzmannDecayRadial
 import FengWangKac.BoltzmannDecaySecond
