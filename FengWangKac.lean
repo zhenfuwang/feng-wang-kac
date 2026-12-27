@@ -65,6 +65,9 @@ import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBandBounds
 import FengWangKac.BoltzmannBandFlux
+import FengWangKac.BoltzmannBandMaskedCost
+import FengWangKac.BoltzmannBandPointwise
+import FengWangKac.BoltzmannBandPrice
 import FengWangKac.BoltzmannBandProjection
 import FengWangKac.BoltzmannBandSquare
 import FengWangKac.BoltzmannBandStatistic
