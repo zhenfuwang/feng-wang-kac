@@ -166,6 +166,7 @@ import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrameLaw
 import FengWangKac.BoltzmannFramePair
+import FengWangKac.BoltzmannFrameSurface
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannGainComparison
@@ -283,6 +284,7 @@ import FengWangKac.BoltzmannMeasureDuhamel
 import FengWangKac.BoltzmannMeasureEquation
 import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMeasureStability
+import FengWangKac.BoltzmannMeridian
 import FengWangKac.BoltzmannMirrorIntegral
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
