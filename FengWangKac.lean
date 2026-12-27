@@ -160,6 +160,7 @@ import FengWangKac.BoltzmannDiscreteIntegral
 import FengWangKac.BoltzmannDissipationTest
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
+import FengWangKac.BoltzmannDriftIntegral
 import FengWangKac.BoltzmannDyadicScale
 import FengWangKac.BoltzmannDyadicSum
 import FengWangKac.BoltzmannEmpirical
@@ -535,6 +536,7 @@ import FengWangKac.BoltzmannScatteringMeasure
 import FengWangKac.BoltzmannSectionPenalty
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
+import FengWangKac.BoltzmannSectorDrift
 import FengWangKac.BoltzmannSectorError
 import FengWangKac.BoltzmannSectorEvolution
 import FengWangKac.BoltzmannSectorMass
@@ -554,6 +556,7 @@ import FengWangKac.BoltzmannShellProduction
 import FengWangKac.BoltzmannShellSplit
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
+import FengWangKac.BoltzmannShortBalance
 import FengWangKac.BoltzmannShortLog
 import FengWangKac.BoltzmannShortRadial
 import FengWangKac.BoltzmannShortWeight
