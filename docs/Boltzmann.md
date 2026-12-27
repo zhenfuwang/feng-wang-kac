@@ -338,3 +338,15 @@ $$
 1. [Gaussian moments](../FengWangKac/BoltzmannThermalMoments.lean) from the moment generating function give $3T$, $15T^2$ and $T|\xi|^2$ for the mean squared speed, the fourth moment and the directional second moment. These identities verify [mass one, momentum zero and energy three](../FengWangKac/BoltzmannBKWDensity.lean).
 2. The [angular average](../FengWangKac/BoltzmannBKWAngular.lean) of the change in the product of squared speeds gives the [exact excess kernel](../FengWangKac/BoltzmannBKWExcess.lean), also at equal velocities. Its [projection](../FengWangKac/BoltzmannBKWOperator.lean) yields $Q(f,f)=M_T\beta_2 c^2(|v|^4-10T|v|^2+15T^2)/4$. This equals the [time derivative](../FengWangKac/BoltzmannBKWDerivative.lean) pointwise. The [solution theorem](../FengWangKac/BoltzmannBKWSolution.lean) passes to singular angular densities using the preceding weak stability result.
 3. The centered kernel is bounded by $3\beta_2(c/a)(2+|v|^2+|w|^2)$. The [time coefficient](../FengWangKac/BoltzmannBKWDecay.lean) is at most $3(1-T_0)\beta_2 e^{-\beta_2 t/4}/(T_0(5T_0-3))$. [Additive statistics](../FengWangKac/BoltzmannAdditiveStatistic.lean) and [integration in time](../FengWangKac/BoltzmannAdditiveRate.lean) give a constant independent of the angular second moment. The same calculation works for each cutoff with its own second moment.
+
+### Maxwell marginals and sharpness
+
+[maxwell_marginals and BKW.marginals](../FengWangKac/BoltzmannMaxwellMarginals.lean) give
+$\sup_{t\ge0}\|F_{N,k}(t)-f_t^{\otimes k}\|_1\le\sqrt{2Kk/N}$ for $1\le k\le N$. The [normalized marginal inequality](../FengWangKac/NormalizedMarginal.lean) uses exchangeability and includes the last incomplete block.
+
+[Covariance separation](../FengWangKac/BoltzmannCovarianceGap.lean) gives a positive lower bound on the full $L^1$ distance, and thus on $NH_N(t)$, for every sufficiently large $N$. The proof tests the conserved momentum with the real part of a [plane wave](../FengWangKac/BoltzmannMomentumTest.lean) of frequency $\xi/\sqrt N$. The [central limit calculation](../FengWangKac/BoltzmannMomentumLimit.lean) only needs centering and a finite second moment. The limit of the difference of the tests is
+$$
+e^{-\xi^\top\Sigma_0\xi/2}-e^{-\xi^\top\Sigma_t\xi/2}.
+$$
+
+[maxwell_sharpness](../FengWangKac/BoltzmannMaxwellSharpness.lean) proves $\liminf_{N\to\infty}NH_N(t)>0$ at each fixed $t>0$ for subgaussian convolution data with nonzero anisotropy in some direction. This includes the [equal mixture of the atoms at $u$ and $-u$](../FengWangKac/BoltzmannSymmetricAtoms.lean) for $0<|u|^2<a/2$, for which the Laplace bound follows from $\cosh x\le e^{x^2/2}$.
