@@ -40,6 +40,7 @@ import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannRate
+import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannTensor
