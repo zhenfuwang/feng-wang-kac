@@ -34,6 +34,7 @@ import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBand
+import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
@@ -319,6 +320,8 @@ import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTensorLaplace
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
+import FengWangKac.BoltzmannThermalFourier
+import FengWangKac.BoltzmannThermalGain
 import FengWangKac.BoltzmannThermalLaplace
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
