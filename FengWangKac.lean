@@ -272,6 +272,7 @@ import FengWangKac.BoltzmannMaxwellUniqueness
 import FengWangKac.BoltzmannMaxwellWeak
 import FengWangKac.BoltzmannMaxwellWeakLaw
 import FengWangKac.BoltzmannMaxwellWeight
+import FengWangKac.BoltzmannMeanSquare
 import FengWangKac.BoltzmannMeasureDuhamel
 import FengWangKac.BoltzmannMeasureEquation
 import FengWangKac.BoltzmannMeasureGibbs
@@ -386,6 +387,7 @@ import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannShellKernel
+import FengWangKac.BoltzmannShellMean
 import FengWangKac.BoltzmannShellPool
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
