@@ -346,11 +346,14 @@ import FengWangKac.BoltzmannJointLaplace
 import FengWangKac.BoltzmannJointProduct
 import FengWangKac.BoltzmannJointWeight
 import FengWangKac.BoltzmannJump
+import FengWangKac.BoltzmannJumpComparison
 import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpEntropy
 import FengWangKac.BoltzmannJumpForm
 import FengWangKac.BoltzmannJumpIntegral
+import FengWangKac.BoltzmannJumpTangent
 import FengWangKac.BoltzmannJumpTest
+import FengWangKac.BoltzmannJumpWeightedGain
 import FengWangKac.BoltzmannKick
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
