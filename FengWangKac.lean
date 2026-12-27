@@ -62,6 +62,7 @@ import FengWangKac.BoltzmannEntropyIdentity
 import FengWangKac.BoltzmannEntropyLinear
 import FengWangKac.BoltzmannEntropyLipschitz
 import FengWangKac.BoltzmannEntropySum
+import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
