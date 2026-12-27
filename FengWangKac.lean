@@ -351,6 +351,7 @@ import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpEntropy
 import FengWangKac.BoltzmannJumpForm
 import FengWangKac.BoltzmannJumpIntegral
+import FengWangKac.BoltzmannJumpScore
 import FengWangKac.BoltzmannJumpTangent
 import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannJumpWeightedGain
@@ -839,8 +840,10 @@ import FengWangKac.BoltzmannTiltEntropy
 import FengWangKac.BoltzmannTiltGrowth
 import FengWangKac.BoltzmannTiltKernel
 import FengWangKac.BoltzmannTiltOccupation
+import FengWangKac.BoltzmannTiltPairTest
 import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltSecondMoment
+import FengWangKac.BoltzmannTiltTests
 import FengWangKac.BoltzmannTiltUpdate
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
