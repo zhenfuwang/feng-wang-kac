@@ -38,6 +38,7 @@ import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannInvariantFlow
+import FengWangKac.BoltzmannInvariantTest
 import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpForm
