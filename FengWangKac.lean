@@ -28,6 +28,7 @@ import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
+import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
