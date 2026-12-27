@@ -443,6 +443,7 @@ import FengWangKac.BoltzmannMatchingSmooth
 import FengWangKac.BoltzmannMatchingSplit
 import FengWangKac.BoltzmannMatchingStep
 import FengWangKac.BoltzmannMatchingSum
+import FengWangKac.BoltzmannMatchingTilt
 import FengWangKac.BoltzmannMatchingTrade
 import FengWangKac.BoltzmannMatchingUpdate
 import FengWangKac.BoltzmannMatchingVariation
@@ -824,6 +825,8 @@ import FengWangKac.BoltzmannThermalMoments
 import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
+import FengWangKac.BoltzmannTiltComparison
+import FengWangKac.BoltzmannTiltKernel
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
