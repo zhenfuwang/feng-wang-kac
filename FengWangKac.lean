@@ -1221,6 +1221,7 @@ import FengWangKac.SharpLowerRemoval
 import FengWangKac.SharpLowerRowApprox
 import FengWangKac.SharpLowerRowError
 import FengWangKac.SharpLowerRowLimit
+import FengWangKac.SharpLowerShortTime
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWeakKernel
 import FengWangKac.SharpLowerWindow
