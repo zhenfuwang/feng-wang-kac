@@ -24,6 +24,7 @@ import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannDirection
+import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
