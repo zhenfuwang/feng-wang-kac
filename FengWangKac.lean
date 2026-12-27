@@ -21,6 +21,7 @@ import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
+import FengWangKac.BoltzmannAdditiveSwap
 import FengWangKac.BoltzmannAffineAverage
 import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannAngularLimit
@@ -227,6 +228,7 @@ import FengWangKac.BoltzmannSignAverage
 import FengWangKac.BoltzmannSignCharacter
 import FengWangKac.BoltzmannSignCut
 import FengWangKac.BoltzmannSignDomination
+import FengWangKac.BoltzmannSignEnvelope
 import FengWangKac.BoltzmannSignIntegrated
 import FengWangKac.BoltzmannSignLinear
 import FengWangKac.BoltzmannSignMatrix
