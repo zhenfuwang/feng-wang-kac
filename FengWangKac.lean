@@ -122,8 +122,10 @@ import FengWangKac.BoltzmannDecayingBalance
 import FengWangKac.BoltzmannDecayingExcess
 import FengWangKac.BoltzmannDecayingGronwall
 import FengWangKac.BoltzmannDeflection
+import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityKL
+import FengWangKac.BoltzmannDiagonalZone
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDirection
@@ -154,6 +156,7 @@ import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEnvelopeDifference
 import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
+import FengWangKac.BoltzmannEventCut
 import FengWangKac.BoltzmannEveryRow
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
