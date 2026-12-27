@@ -398,8 +398,10 @@ import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakAngular
 import FengWangKac.BoltzmannWeakCurvature
+import FengWangKac.BoltzmannWeakGain
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
+import FengWangKac.BoltzmannWeakTail
 import FengWangKac.BoltzmannWeightedRelaxation
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
