@@ -388,6 +388,7 @@ import FengWangKac.BoltzmannMatchingCarre
 import FengWangKac.BoltzmannMatchingCreation
 import FengWangKac.BoltzmannMatchingDeficit
 import FengWangKac.BoltzmannMatchingDeletion
+import FengWangKac.BoltzmannMatchingDimer
 import FengWangKac.BoltzmannMatchingEndpoint
 import FengWangKac.BoltzmannMatchingEntropy
 import FengWangKac.BoltzmannMatchingExponential
@@ -405,6 +406,7 @@ import FengWangKac.BoltzmannMatchingProduct
 import FengWangKac.BoltzmannMatchingRare
 import FengWangKac.BoltzmannMatchingRecursion
 import FengWangKac.BoltzmannMatchingRelabel
+import FengWangKac.BoltzmannMatchingRoot
 import FengWangKac.BoltzmannMatchingShift
 import FengWangKac.BoltzmannMatchingSmall
 import FengWangKac.BoltzmannMatchingSmooth
@@ -412,6 +414,7 @@ import FengWangKac.BoltzmannMatchingSplit
 import FengWangKac.BoltzmannMatchingStep
 import FengWangKac.BoltzmannMatchingSum
 import FengWangKac.BoltzmannMatchingTrade
+import FengWangKac.BoltzmannMatchingUpdate
 import FengWangKac.BoltzmannMatchingVariation
 import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
