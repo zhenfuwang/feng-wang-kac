@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
+import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
