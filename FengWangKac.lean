@@ -1194,6 +1194,7 @@ import FengWangKac.SharpLowerDecompose
 import FengWangKac.SharpLowerDiagonal
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerGaps
+import FengWangKac.SharpLowerGenerator
 import FengWangKac.SharpLowerHardy
 import FengWangKac.SharpLowerKernel
 import FengWangKac.SharpLowerKinetic
