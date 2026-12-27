@@ -1360,6 +1360,7 @@ import FengWangKac.SharpSobolevData
 import FengWangKac.SharpSobolevDensity
 import FengWangKac.SharpSobolevExponential
 import FengWangKac.SharpSobolevGradient
+import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
