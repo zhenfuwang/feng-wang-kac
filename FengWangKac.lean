@@ -529,6 +529,7 @@ import FengWangKac.BoltzmannPacketCovers
 import FengWangKac.BoltzmannPacketCreation
 import FengWangKac.BoltzmannPacketCriterion
 import FengWangKac.BoltzmannPacketCrossing
+import FengWangKac.BoltzmannPacketCubic
 import FengWangKac.BoltzmannPacketDamping
 import FengWangKac.BoltzmannPacketData
 import FengWangKac.BoltzmannPacketDensityStart
@@ -607,6 +608,7 @@ import FengWangKac.BoltzmannPacketTruncation
 import FengWangKac.BoltzmannPacketVariation
 import FengWangKac.BoltzmannPacketWeak
 import FengWangKac.BoltzmannPacketWeakExpansion
+import FengWangKac.BoltzmannPacketWindow
 import FengWangKac.BoltzmannPacketZoom
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairDeparture
