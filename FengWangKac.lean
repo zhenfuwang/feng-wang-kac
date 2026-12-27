@@ -514,6 +514,7 @@ import FengWangKac.BoltzmannPacketOffsetMass
 import FengWangKac.BoltzmannPacketOffsets
 import FengWangKac.BoltzmannPacketOpposite
 import FengWangKac.BoltzmannPacketOrders
+import FengWangKac.BoltzmannPacketOtherScales
 import FengWangKac.BoltzmannPacketPattern
 import FengWangKac.BoltzmannPacketPerturbation
 import FengWangKac.BoltzmannPacketPolynomial
@@ -546,7 +547,9 @@ import FengWangKac.BoltzmannPacketThermal
 import FengWangKac.BoltzmannPacketTime
 import FengWangKac.BoltzmannPacketTotals
 import FengWangKac.BoltzmannPacketTrade
+import FengWangKac.BoltzmannPacketTransverse
 import FengWangKac.BoltzmannPacketTriple
+import FengWangKac.BoltzmannPacketTruncation
 import FengWangKac.BoltzmannPacketVariation
 import FengWangKac.BoltzmannPacketWeak
 import FengWangKac.BoltzmannPacketWeakExpansion
