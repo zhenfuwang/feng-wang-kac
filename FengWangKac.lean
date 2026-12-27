@@ -454,7 +454,9 @@ import FengWangKac.BoltzmannPhaseScaling
 import FengWangKac.BoltzmannPhaseTaylor
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPool
+import FengWangKac.BoltzmannPortionEntropy
 import FengWangKac.BoltzmannPortionLaplace
+import FengWangKac.BoltzmannPortionMoment
 import FengWangKac.BoltzmannPortionRate
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannPovzner
@@ -557,6 +559,7 @@ import FengWangKac.BoltzmannShellSplit
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
 import FengWangKac.BoltzmannShortBalance
+import FengWangKac.BoltzmannShortGronwall
 import FengWangKac.BoltzmannShortLog
 import FengWangKac.BoltzmannShortRadial
 import FengWangKac.BoltzmannShortWeight
