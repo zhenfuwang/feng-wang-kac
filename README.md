@@ -14,7 +14,7 @@ Section and result numbers for the original paper refer to arXiv v1.
 
 **Global second moment.** The [same Gaussian example](FengWangKac/SharpSquareContrast.lean) satisfies the optimal entropy bounds and has exponentially growing full likelihood second moment in $N$ at every sufficiently late fixed time. The [variance criterion](docs/SharpLocal.md#why-a-global-square-bound-can-fail) also applies to non-Gaussian data.
 
-**Boltzmann equation.** The [Boltzmann guide](docs/Boltzmann.md) covers collision reversal, the weak collision operator, the first equation of the particle hierarchy and frequency cutoffs. The particle time normalization in this manuscript uses $1/(N-1)$. The work on singular dynamics and entropy rates is in progress.
+**Boltzmann equation.** [particle_limit](FengWangKac/BoltzmannParticleLimit.lean) constructs the weak particle law for $-3<\gamma\le 0$ under a Gaussian upper bound. It proves $L^1$ convergence at each time, exchangeability and preservation of the joint momentum and energy law. The [Boltzmann guide](docs/Boltzmann.md) also covers collision reversal and the first equation of the hierarchy. Work on the entropy estimates continues.
 
 ## Original estimates
 
