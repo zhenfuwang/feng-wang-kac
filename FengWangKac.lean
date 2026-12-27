@@ -862,8 +862,11 @@ import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
 import FengWangKac.BoltzmannSplitVariance
 import FengWangKac.BoltzmannSquarePair
+import FengWangKac.BoltzmannStaticCharge
+import FengWangKac.BoltzmannStaticChargeRow
 import FengWangKac.BoltzmannStaticDensity
 import FengWangKac.BoltzmannStaticEntropy
+import FengWangKac.BoltzmannStaticHits
 import FengWangKac.BoltzmannStaticInputs
 import FengWangKac.BoltzmannStaticMarginal
 import FengWangKac.BoltzmannStaticOtherHit
