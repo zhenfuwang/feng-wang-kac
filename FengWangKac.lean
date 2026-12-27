@@ -199,6 +199,7 @@ import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixture
+import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannOperator
@@ -331,6 +332,7 @@ import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildDiagonal
 import FengWangKac.BoltzmannWildDifferential
+import FengWangKac.BoltzmannWildEquation
 import FengWangKac.BoltzmannWildSeries
 import FengWangKac.BoltzmannWildTime
 import FengWangKac.BoltzmannWindowEstimate
