@@ -87,6 +87,8 @@ import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMixedIntegral
+import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairForm
@@ -127,6 +129,7 @@ import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannWeakLimit
+import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
