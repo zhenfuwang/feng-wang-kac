@@ -31,6 +31,8 @@ import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
+import FengWangKac.BoltzmannAngularTensor
+import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBand
@@ -340,6 +342,7 @@ import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
+import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTruncatedWeight
 import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
