@@ -118,6 +118,8 @@ import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
+import FengWangKac.BoltzmannDyadicScale
+import FengWangKac.BoltzmannDyadicSum
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEnergyRate
