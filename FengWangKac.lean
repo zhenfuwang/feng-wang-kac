@@ -893,6 +893,10 @@ import FengWangKac.BoltzmannTiltTests
 import FengWangKac.BoltzmannTiltThermalFlux
 import FengWangKac.BoltzmannTiltTouch
 import FengWangKac.BoltzmannTiltTwoLabels
+import FengWangKac.BoltzmannTiltUniformMixture
+import FengWangKac.BoltzmannTiltUniformPrice
+import FengWangKac.BoltzmannTiltUniformSwitch
+import FengWangKac.BoltzmannTiltUniformTime
 import FengWangKac.BoltzmannTiltUpdate
 import FengWangKac.BoltzmannTiltVariation
 import FengWangKac.BoltzmannTiltWindow
