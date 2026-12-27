@@ -943,6 +943,7 @@ import FengWangKac.SharpDifferenceOrigin
 import FengWangKac.SharpDifferenceOscillation
 import FengWangKac.SharpDifferencePower
 import FengWangKac.SharpDifferenceRadial
+import FengWangKac.SharpDifferenceScale
 import FengWangKac.SharpDifferenceScore
 import FengWangKac.SharpDifferenceWeight
 import FengWangKac.SharpDual
