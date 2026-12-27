@@ -155,6 +155,7 @@ import FengWangKac.BoltzmannFactorBounds
 import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
+import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
@@ -462,6 +463,7 @@ import FengWangKac.BoltzmannSpin
 import FengWangKac.BoltzmannSpinFlux
 import FengWangKac.BoltzmannSpinLinear
 import FengWangKac.BoltzmannSpinMoment
+import FengWangKac.BoltzmannSpinRemainder
 import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
