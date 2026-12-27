@@ -24,6 +24,7 @@ import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
+import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannDifference
