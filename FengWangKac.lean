@@ -201,6 +201,7 @@ import FengWangKac.BoltzmannHardReference
 import FengWangKac.BoltzmannHardSphereKernel
 import FengWangKac.BoltzmannHardSpheres
 import FengWangKac.BoltzmannHardSplit
+import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
@@ -501,6 +502,7 @@ import FengWangKac.BoltzmannUniformCutoff
 import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannVarianceObstruction
+import FengWangKac.BoltzmannVelocityPolynomial
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWaveTests
 import FengWangKac.BoltzmannWeakAngular
