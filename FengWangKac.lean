@@ -1215,6 +1215,7 @@ import FengWangKac.SharpLowerPower
 import FengWangKac.SharpLowerProduct
 import FengWangKac.SharpLowerProductRate
 import FengWangKac.SharpLowerProjection
+import FengWangKac.SharpLowerQuadratic
 import FengWangKac.SharpLowerRadial
 import FengWangKac.SharpLowerRadialCost
 import FengWangKac.SharpLowerRemoval
