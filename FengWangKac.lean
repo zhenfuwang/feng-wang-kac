@@ -215,9 +215,11 @@ import FengWangKac.BoltzmannFourierBarrier
 import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFourthFlux
+import FengWangKac.BoltzmannFourthInduction
 import FengWangKac.BoltzmannFourthReversal
 import FengWangKac.BoltzmannFourthRoot
 import FengWangKac.BoltzmannFourthScale
+import FengWangKac.BoltzmannFourthTheorem
 import FengWangKac.BoltzmannFourthTrial
 import FengWangKac.BoltzmannFourthWeights
 import FengWangKac.BoltzmannFourthYoung
