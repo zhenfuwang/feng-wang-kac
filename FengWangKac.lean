@@ -28,6 +28,7 @@ import FengWangKac.BoltzmannAdditiveSwap
 import FengWangKac.BoltzmannAffineAverage
 import FengWangKac.BoltzmannAllCuts
 import FengWangKac.BoltzmannAngular
+import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAverage
@@ -114,6 +115,7 @@ import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
+import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGapIntegral
@@ -264,6 +266,7 @@ import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannScaledVariance
+import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
 import FengWangKac.BoltzmannSectorEvolution
