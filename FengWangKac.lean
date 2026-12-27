@@ -899,9 +899,12 @@ import FengWangKac.SharpCommonTrial
 import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
 import FengWangKac.SharpCrossCut
+import FengWangKac.SharpCrossFarColumn
 import FengWangKac.SharpCrossFarIntegrable
+import FengWangKac.SharpCrossFarIntegral
 import FengWangKac.SharpCrossFarKernel
 import FengWangKac.SharpCrossFisher
+import FengWangKac.SharpCrossIntegral
 import FengWangKac.SharpCrossKernel
 import FengWangKac.SharpCrossMajor
 import FengWangKac.SharpCrossMarginal
