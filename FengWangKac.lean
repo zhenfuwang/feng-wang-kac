@@ -140,8 +140,10 @@ import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPortionRate
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannPovznerAngular
+import FengWangKac.BoltzmannPovznerBudget
 import FengWangKac.BoltzmannPovznerGeometry
 import FengWangKac.BoltzmannPovznerJump
+import FengWangKac.BoltzmannPovznerPair
 import FengWangKac.BoltzmannPovznerScalar
 import FengWangKac.BoltzmannPovznerSpeed
 import FengWangKac.BoltzmannPowerAverage
