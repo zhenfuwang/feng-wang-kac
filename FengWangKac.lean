@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
+import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
@@ -301,6 +302,7 @@ import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMeasureStability
 import FengWangKac.BoltzmannMeridian
 import FengWangKac.BoltzmannMirrorIntegral
+import FengWangKac.BoltzmannMixedArc
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
