@@ -805,7 +805,11 @@ import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformCutoff
 import FengWangKac.BoltzmannUniformHard
+import FengWangKac.BoltzmannUniformProbability
 import FengWangKac.BoltzmannUniformRelaxation
+import FengWangKac.BoltzmannUniformStep
+import FengWangKac.BoltzmannUniformTrial
+import FengWangKac.BoltzmannUniformization
 import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocityPolynomial
 import FengWangKac.BoltzmannVelocitySlices
