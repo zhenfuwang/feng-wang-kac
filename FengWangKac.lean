@@ -505,6 +505,7 @@ import FengWangKac.BoltzmannPacketLower
 import FengWangKac.BoltzmannPacketMix
 import FengWangKac.BoltzmannPacketMixtures
 import FengWangKac.BoltzmannPacketOffsetDensity
+import FengWangKac.BoltzmannPacketOffsetLower
 import FengWangKac.BoltzmannPacketOffsetMass
 import FengWangKac.BoltzmannPacketOffsets
 import FengWangKac.BoltzmannPacketOpposite
@@ -518,6 +519,8 @@ import FengWangKac.BoltzmannPacketProfile
 import FengWangKac.BoltzmannPacketRelative
 import FengWangKac.BoltzmannPacketRemote
 import FengWangKac.BoltzmannPacketResponse
+import FengWangKac.BoltzmannPacketRing
+import FengWangKac.BoltzmannPacketRingLaw
 import FengWangKac.BoltzmannPacketRoot
 import FengWangKac.BoltzmannPacketRows
 import FengWangKac.BoltzmannPacketScale
