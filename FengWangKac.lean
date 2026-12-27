@@ -88,6 +88,8 @@ import FengWangKac.BoltzmannCutoffMaxwell
 import FengWangKac.BoltzmannCutoffReference
 import FengWangKac.BoltzmannCutoffUnique
 import FengWangKac.BoltzmannCutoffWeak
+import FengWangKac.BoltzmannCutoffWeakIdentity
+import FengWangKac.BoltzmannCutoffWeakTests
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDecayingBalance
 import FengWangKac.BoltzmannDecayingExcess
