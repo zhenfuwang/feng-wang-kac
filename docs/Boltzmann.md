@@ -102,3 +102,15 @@ for arbitrary positive Gaussian exponents.
 ### The extended logarithmic term
 
 The [Gibbs inequality](../FengWangKac/BoltzmannGibbs.lean) gives [finite kinetic energy](../FengWangKac/BoltzmannEnergyGibbs.lean) and hence [integrability of the positive part](../FengWangKac/BoltzmannLogPositive.lean). The [negative part](../FengWangKac/BoltzmannLogLoss.lean) includes infinite loss when a jump goes from positive density to zero. The [extended production](../FengWangKac/BoltzmannExtendedProduction.lean) sums the signed extended integrals over unordered pairs. It equals the real production on its finite domain and takes value $-\infty$ otherwise, provided the projected term is integrable.
+
+### Dynamics and cutoff Maxwell molecules
+
+[cutoff_maxwell](../FengWangKac/BoltzmannCutoffMaxwell.lean) constructs the particle solution. [CutoffSolution.maxwell_rate](../FengWangKac/BoltzmannMaxwellRate.lean) gives, for every solution in that class and $0\le t\le T$,
+
+$$
+H_N(t)\le N^{-\kappa}\left(e^{C_\lambda\|b\|_1t}-1\right).
+$$
+
+The class requires a product Gaussian upper bound and the weak differential equation against all square-integrable tests. The [uniqueness proof](../FengWangKac/BoltzmannCutoffUnique.lean) first proves strong continuity from [scalar derivative bounds](../FengWangKac/BoltzmannWeakLinear.lean). The two solutions may have different Gaussian envelopes. The [reference equation](../FengWangKac/BoltzmannCutoffReference.lean) is the time-integrated Boltzmann equation for almost every velocity with a jointly measurable probability density and uniform two-sided Gaussian bounds. The solution of this continuum equation is an input to the corollary.
+
+The same proof works for every reversible rate of uniformly bounded frequency $L$, with $L$ replacing $\|b\|_1$. The [pointwise estimate on the collision operator](../FengWangKac/BoltzmannGaussianOperator.lean) supplies local derivative bounds for the reference. The [integrated inequality on sectors](../FengWangKac/BoltzmannSectorRate.lean) has a constant independent of the energy level. [Conditioning](../FengWangKac/BoltzmannCondition.lean) costs $-N^{-1}\log p$ in initial entropy when the retained mass is $p$. As the sets [exhaust the space](../FengWangKac/BoltzmannExhaustion.lean), $p\to1$ and the conditioned data converge in $L^2$. The [strong limit theorem](../FengWangKac/BoltzmannStrongEntropy.lean) uses Fatou's lemma for the nonnegative entropy cost. It proves both finiteness and the [claimed upper bound](../FengWangKac/BoltzmannPortionRate.lean) at the limit.
