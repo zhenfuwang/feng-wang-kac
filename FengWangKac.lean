@@ -901,6 +901,7 @@ import FengWangKac.SharpDualComparison
 import FengWangKac.SharpDualCompensator
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
+import FengWangKac.SharpDualDirection
 import FengWangKac.SharpDualDivergence
 import FengWangKac.SharpDualEigen
 import FengWangKac.SharpDualEnvelope
@@ -928,6 +929,7 @@ import FengWangKac.SharpDualSingular
 import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
+import FengWangKac.SharpDualTesting
 import FengWangKac.SharpDualWeak
 import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstAbsorb
