@@ -158,7 +158,9 @@ import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDimerAction
 import FengWangKac.BoltzmannDimerCoefficients
+import FengWangKac.BoltzmannDimerLogDerivative
 import FengWangKac.BoltzmannDimerMajorant
+import FengWangKac.BoltzmannDimerMarkedBounds
 import FengWangKac.BoltzmannDimerMoments
 import FengWangKac.BoltzmannDimerPaths
 import FengWangKac.BoltzmannDimerPopulation
@@ -168,6 +170,7 @@ import FengWangKac.BoltzmannDimerSeries
 import FengWangKac.BoltzmannDimerSystem
 import FengWangKac.BoltzmannDimerTests
 import FengWangKac.BoltzmannDimerTrace
+import FengWangKac.BoltzmannDimerTriangle
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
