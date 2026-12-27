@@ -30,6 +30,7 @@ import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConditionalChain
+import FengWangKac.BoltzmannConditionalEvent
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannCutoff
@@ -111,6 +112,7 @@ import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRatio
+import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSplitJump
