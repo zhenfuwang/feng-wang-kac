@@ -78,6 +78,7 @@ import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedExcess
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
+import FengWangKac.BoltzmannBoundedSector
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCenterTransfer
@@ -333,6 +334,7 @@ import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
+import FengWangKac.BoltzmannLogSolution
 import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
@@ -437,6 +439,7 @@ import FengWangKac.BoltzmannProductProduction
 import FengWangKac.BoltzmannProductStatistic
 import FengWangKac.BoltzmannProductTaylor
 import FengWangKac.BoltzmannProductTilt
+import FengWangKac.BoltzmannProductionBudget
 import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileCost
 import FengWangKac.BoltzmannProfileDensity
