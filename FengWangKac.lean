@@ -172,6 +172,7 @@ import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPolar
+import FengWangKac.BoltzmannPool
 import FengWangKac.BoltzmannPortionRate
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannPovzner
@@ -193,6 +194,7 @@ import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
+import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
 import FengWangKac.BoltzmannRationalDerivative
