@@ -854,6 +854,7 @@ import FengWangKac.BoltzmannTiltFinite
 import FengWangKac.BoltzmannTiltFixedBalance
 import FengWangKac.BoltzmannTiltFluxSplit
 import FengWangKac.BoltzmannTiltFrequencyGap
+import FengWangKac.BoltzmannTiltGainGap
 import FengWangKac.BoltzmannTiltGibbs
 import FengWangKac.BoltzmannTiltGrowth
 import FengWangKac.BoltzmannTiltHighFlux
@@ -880,6 +881,8 @@ import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltPopulation
 import FengWangKac.BoltzmannTiltPowerBound
 import FengWangKac.BoltzmannTiltProfile
+import FengWangKac.BoltzmannTiltProfileGap
+import FengWangKac.BoltzmannTiltProfileRatio
 import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
 import FengWangKac.BoltzmannTiltRadius
