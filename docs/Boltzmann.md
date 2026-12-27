@@ -210,3 +210,31 @@ $$
 The proof begins with the [exact conditional mean](../FengWangKac/BoltzmannPairMean.lean) of the double difference and Jensen's inequality. Independent exchanges of the two samples give a quadratic polynomial in independent signs. The [character comparison](../FengWangKac/BoltzmannSignDomination.lean) follows by expanding one factor at a time using $e^{t\chi}=\cosh t+\chi\sinh t$ for $\chi=\pm1$. This bounds either signed exponential moment by the moment obtained from a nonnegative coefficient majorant.
 
 Here the majorant is [additive in the two labels](../FengWangKac/BoltzmannAdditiveSwap.lean). Its quadratic form factors into the product of the sum of signs and a weighted sum of signs. Conditional on the signs, [one exponential moment](../FengWangKac/BoltzmannTilt.lean) gives $\log\int e^{sU}\,d\mu\le s\int U\,d\mu+Ds^2$ for $|s|\le a/2$. Multiplying over the [independent coordinates and copies](../FengWangKac/BoltzmannProductTilt.lean) leaves an exponential of the squared sum of signs. The [choice of scale](../FengWangKac/BoltzmannAdditiveScale.lean) makes its average at most $e^{1/2}$.
+
+## Multiplicative entropy estimate
+
+[multiplicative](../FengWangKac/BoltzmannMultiplicative.lean) gives integrability and the bound
+
+$$
+\mathbb E_F |S_N(L)| \le C(p,A)\left(1+D(F\mid\mu^{\otimes N})\right).
+$$
+
+It uses Mathlib's `InformationTheory.klDiv` for an arbitrary particle law $F$. The [joint moment hypothesis](../FengWangKac/BoltzmannJointWeight.lean) requires $\mathbb E_F\prod_{i\in I}g(X_i)^p\le A^{|I|}$ for every subset of distinct labels. The remaining hypotheses are $p>2$, $g\ge1$, $\int g^p\,d\mu\le A$, centering, symmetry of $L$ and $|L|\le g\otimes g$. The particle law may have dependent coordinates and need not be exchangeable. The finite-entropy statement uses [localized Gibbs](../FengWangKac/BoltzmannMeasureGibbs.lean). Its companion `multiplicative_extended` includes infinite entropy.
+
+### Truncation under the correlated law
+
+Choose $T=N^{1/(2(p-1))}$, let $u=g1_{\{g\le T\}}$, $w=g-u$, $B=\sum_i w(X_i)$ and $G=\{\sum_i u(X_i)^2\le 4AN\}$. The [cost estimates](../FengWangKac/BoltzmannTruncationCost.lean) use
+
+$$
+\mathbb E_F B^2/N\le A+A^2,\qquad
+F(G^c)\le e^{-N/T^2},\qquad
+\mu^{\otimes N}(G)\ge 3/4.
+$$
+
+The [tail estimate](../FengWangKac/BoltzmannRegionTail.lean) follows by multiplying $e^{u^2/(2T^2)}\le 1+g^p/T^2$ over all labels and [expanding the product](../FengWangKac/BoltzmannJointProduct.lean). Since $N/T^2=N^{1-1/(p-1)}$, even $N^2F(G^c)$ is controlled for every $N\ge2$.
+
+### Restoring cancellation and handling mixed pairs
+
+After a [null-set modification](../FengWangKac/BoltzmannEveryRow.lean), split the kernel into its small square, large square and the two mixed rectangles. Work with the original one-site measure throughout. For the small square, [the one-site projection and its mean](../FengWangKac/BoltzmannProjectionBound.lean) are bounded in absolute value by $Au(x)/\sqrt N$ and $A^2/N$, respectively. The [recentered kernel](../FengWangKac/BoltzmannRecenter.lean) has product envelope $(u+A)\otimes(u+A)$. Localized quadratic and linear estimates [control the retained square](../FengWangKac/BoltzmannSmallCost.lean). The large square costs at most $2B^2/N$.
+
+For the mixed rectangles, [split the labels across a cut](../FengWangKac/BoltzmannCrossIdentity.lean). Fix the labels on one side. The centered sum on the other side, divided by one plus the large-coordinate mass on the fixed side, satisfies the [conditional linear estimate](../FengWangKac/BoltzmannConditionalLinear.lean). [Young's inequality](../FengWangKac/BoltzmannCrossYoung.lean) and the preceding costs give a bound uniform in the cut. [Averaging over all cuts](../FengWangKac/BoltzmannAllCuts.lean) recovers every ordered mixed pair with weight $1/4$. The [combined estimate](../FengWangKac/BoltzmannMultiplicativeCost.lean) is affine in the total relative entropy.
