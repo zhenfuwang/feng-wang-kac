@@ -126,6 +126,7 @@ import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
+import FengWangKac.BoltzmannDiscreteIntegral
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
 import FengWangKac.BoltzmannDyadicScale
@@ -208,6 +209,8 @@ import FengWangKac.BoltzmannGoodCut
 import FengWangKac.BoltzmannGrazingBudget
 import FengWangKac.BoltzmannGrazingMass
 import FengWangKac.BoltzmannGrazingTail
+import FengWangKac.BoltzmannGridCompact
+import FengWangKac.BoltzmannGridLimit
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
