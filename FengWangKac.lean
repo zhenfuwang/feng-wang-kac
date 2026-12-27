@@ -236,6 +236,7 @@ import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
+import FengWangKac.BoltzmannPairDeparture
 import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairEnvelope
 import FengWangKac.BoltzmannPairForm
@@ -286,6 +287,7 @@ import FengWangKac.BoltzmannQuadraticIdentification
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
+import FengWangKac.BoltzmannRatioEnvelope
 import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannRecenter
 import FengWangKac.BoltzmannReference
