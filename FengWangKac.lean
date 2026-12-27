@@ -155,10 +155,12 @@ import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannOperator
+import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairTrial
+import FengWangKac.BoltzmannPairVariance
 import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
