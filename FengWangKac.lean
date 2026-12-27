@@ -36,6 +36,7 @@ import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannForm
+import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannInvariantFlow
@@ -61,6 +62,7 @@ import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannStepLimit
+import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
