@@ -87,6 +87,7 @@ import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
 import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCrossYoung
+import FengWangKac.BoltzmannCrowding
 import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
 import FengWangKac.BoltzmannCubicRelaxation
@@ -105,6 +106,7 @@ import FengWangKac.BoltzmannDecayingBalance
 import FengWangKac.BoltzmannDecayingExcess
 import FengWangKac.BoltzmannDecayingGronwall
 import FengWangKac.BoltzmannDeflection
+import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityKL
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
