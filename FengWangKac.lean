@@ -40,6 +40,7 @@ import FengWangKac.BoltzmannConditionalLog
 import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
+import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannCutoffReference
@@ -149,6 +150,7 @@ import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
+import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
