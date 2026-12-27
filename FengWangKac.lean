@@ -433,6 +433,7 @@ import FengWangKac.BoltzmannSoftReference
 import FengWangKac.BoltzmannSoftRemoval
 import FengWangKac.BoltzmannSoftSolution
 import FengWangKac.BoltzmannSoftTaylor
+import FengWangKac.BoltzmannSoftTheorem
 import FengWangKac.BoltzmannSoftUniqueness
 import FengWangKac.BoltzmannSparseStatistic
 import FengWangKac.BoltzmannSpeedProduction
