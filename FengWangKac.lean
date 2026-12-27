@@ -76,6 +76,7 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
+import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannResolvent
