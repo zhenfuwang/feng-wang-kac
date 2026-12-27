@@ -25,6 +25,7 @@ import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAverage
+import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCollision
