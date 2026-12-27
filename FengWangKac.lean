@@ -270,6 +270,7 @@ import FengWangKac.InitialBernsteinIdentity
 import FengWangKac.InitialBernsteinLocalized
 import FengWangKac.InitialComparison
 import FengWangKac.InitialComparisonOperator
+import FengWangKac.InitialControl
 import FengWangKac.InitialCoupling
 import FengWangKac.InitialCouplingComparison
 import FengWangKac.InitialCouplingComparisonReaction
@@ -1347,6 +1348,7 @@ import FengWangKac.SharpSmoothTransportPower
 import FengWangKac.SharpSmoothTransportProduct
 import FengWangKac.SharpSmoothedRate
 import FengWangKac.SharpSobolevBounds
+import FengWangKac.SharpSobolevData
 import FengWangKac.SharpSobolevDensity
 import FengWangKac.SharpSobolevExponential
 import FengWangKac.SharpSobolevGradient
