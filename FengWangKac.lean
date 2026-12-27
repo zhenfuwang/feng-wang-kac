@@ -22,6 +22,7 @@ import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannCollision
+import FengWangKac.BoltzmannDirection
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
