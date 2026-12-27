@@ -21,12 +21,15 @@ import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
+import FengWangKac.BoltzmannAdditiveDouble
+import FengWangKac.BoltzmannAdditiveScale
 import FengWangKac.BoltzmannAdditiveSwap
 import FengWangKac.BoltzmannAffineAverage
 import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAverage
+import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
@@ -192,6 +195,7 @@ import FengWangKac.BoltzmannPovznerSum
 import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerReversal
+import FengWangKac.BoltzmannProductTilt
 import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileCost
 import FengWangKac.BoltzmannProfileDensity
