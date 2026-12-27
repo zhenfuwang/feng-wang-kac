@@ -856,6 +856,7 @@ import FengWangKac.SharpBalanceIdentity
 import FengWangKac.SharpBalanceMarginal
 import FengWangKac.SharpBalanceObservable
 import FengWangKac.SharpBalancePairs
+import FengWangKac.SharpBalancePointwise
 import FengWangKac.SharpBalanceRate
 import FengWangKac.SharpBalanceReference
 import FengWangKac.SharpBalanceResponse
@@ -863,6 +864,7 @@ import FengWangKac.SharpBalanceRows
 import FengWangKac.SharpBalanceScalar
 import FengWangKac.SharpBalanceShift
 import FengWangKac.SharpBalanceSmoothed
+import FengWangKac.SharpBalanceSnapshot
 import FengWangKac.SharpBalanceSplit
 import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpBalanceWeak
