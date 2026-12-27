@@ -38,8 +38,10 @@ import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBKWAngular
 import FengWangKac.BoltzmannBKWDensity
+import FengWangKac.BoltzmannBKWDerivative
 import FengWangKac.BoltzmannBKWEnvelope
 import FengWangKac.BoltzmannBKWExcess
+import FengWangKac.BoltzmannBKWOperator
 import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
