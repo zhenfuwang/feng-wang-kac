@@ -1194,6 +1194,7 @@ import FengWangKac.SharpLowerCovariance
 import FengWangKac.SharpLowerDecompose
 import FengWangKac.SharpLowerDiagonal
 import FengWangKac.SharpLowerDistance
+import FengWangKac.SharpLowerEndpoint
 import FengWangKac.SharpLowerExhaust
 import FengWangKac.SharpLowerGaps
 import FengWangKac.SharpLowerGenerator
