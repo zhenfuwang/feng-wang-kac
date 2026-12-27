@@ -142,6 +142,7 @@ import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityError
 import FengWangKac.BoltzmannDensityKL
+import FengWangKac.BoltzmannDensityProjection
 import FengWangKac.BoltzmannDiagonalInput
 import FengWangKac.BoltzmannDiagonalParameters
 import FengWangKac.BoltzmannDiagonalProduction
@@ -487,6 +488,7 @@ import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
+import FengWangKac.BoltzmannSectorError
 import FengWangKac.BoltzmannSectorEvolution
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorMoments
@@ -623,6 +625,7 @@ import FengWangKac.BoltzmannWeakTail
 import FengWangKac.BoltzmannWeakTimeLimit
 import FengWangKac.BoltzmannWeightedAngular
 import FengWangKac.BoltzmannWeightedIncrement
+import FengWangKac.BoltzmannWeightedRadial
 import FengWangKac.BoltzmannWeightedRelaxation
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
