@@ -95,6 +95,8 @@ import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
+import FengWangKac.BoltzmannHardOperator
+import FengWangKac.BoltzmannHardReference
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
