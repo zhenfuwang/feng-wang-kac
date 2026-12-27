@@ -1418,6 +1418,7 @@ import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpSquareGaussian
+import FengWangKac.SharpSquareGrowth
 import FengWangKac.SharpSquareMoment
 import FengWangKac.SharpSquareRelaxation
 import FengWangKac.SharpSquareTilt
