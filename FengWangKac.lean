@@ -92,6 +92,9 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
+import FengWangKac.BoltzmannProfile
+import FengWangKac.BoltzmannProfileDensity
+import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
