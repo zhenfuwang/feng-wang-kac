@@ -145,6 +145,7 @@ import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGainVariation
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
+import FengWangKac.BoltzmannGaussianApproximation
 import FengWangKac.BoltzmannGaussianGain
 import FengWangKac.BoltzmannGaussianInitial
 import FengWangKac.BoltzmannGaussianMixture
@@ -222,6 +223,7 @@ import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellDensity
+import FengWangKac.BoltzmannMaxwellEnvelope
 import FengWangKac.BoltzmannMaxwellExcessWeight
 import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellMoments
