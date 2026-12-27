@@ -223,6 +223,7 @@ import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellMoments
 import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
+import FengWangKac.BoltzmannMaxwellProduction
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMaxwellWeak
 import FengWangKac.BoltzmannMaxwellWeight
@@ -388,6 +389,7 @@ import FengWangKac.BoltzmannTruncatedWeight
 import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
+import FengWangKac.BoltzmannUniformCutoff
 import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannVarianceObstruction
