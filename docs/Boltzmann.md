@@ -350,3 +350,23 @@ e^{-\xi^\top\Sigma_0\xi/2}-e^{-\xi^\top\Sigma_t\xi/2}.
 $$
 
 [maxwell_sharpness](../FengWangKac/BoltzmannMaxwellSharpness.lean) proves $\liminf_{N\to\infty}NH_N(t)>0$ at each fixed $t>0$ for subgaussian convolution data with nonzero anisotropy in some direction. This includes the [equal mixture of the atoms at $u$ and $-u$](../FengWangKac/BoltzmannSymmetricAtoms.lean) for $0<|u|^2<a/2$, for which the Laplace bound follows from $\cosh x\le e^{x^2/2}$.
+
+## Soft potentials
+
+[SoftSolution](../FengWangKac/BoltzmannSoftSolution.lean) requires a probability density $f_t=M_a h_t$ on $[0,T]$, $h_t\ge m>0$, and a uniform $C_b^2$ bound $L$ on $h_t$. The equation holds in time-integrated form at each velocity. Its [collision integral](../FengWangKac/BoltzmannReflectedOperator.lean) pairs two outgoing directions related by reflection about the incoming axis before integrating over the angle. At zero relative speed the increment vanishes. Time continuity at every velocity and [joint measurability](../FengWangKac/BoltzmannSoftReference.lean) follow from these hypotheses.
+
+For $-2\le\gamma\le0$, [moderately_soft](../FengWangKac/BoltzmannModeratelySoft.lean) proves
+$$
+  H_N(t)\le\frac{e^{Ct}-1}{N},\qquad
+  C=1+\mathrm{softLinearConstant}(a,m,L,\beta_2,1)
+$$
+for every $N\ge2$ and $0\le t\le T$. No angular cutoff is needed. [moderately_soft_unique](../FengWangKac/BoltzmannSoftUniqueness.lean) identifies solutions pointwise on their common time interval from almost everywhere agreement at time zero. The bounds and temperatures of the two solutions can differ. The proof uses [the same particle density](../FengWangKac/BoltzmannEntropyUniqueness.lean) in the two entropy estimates. Each $k$-particle marginal has $L^1$ error at most $\sqrt{2k(e^{Ct}-1)/N}$.
+
+### Angular cancellation and the time integral
+
+The following steps apply throughout $-3<\gamma\le0$.
+
+1. [Taylor estimates](../FengWangKac/BoltzmannSoftTaylor.lean) for the relative profile, the [mirrored product](../FengWangKac/BoltzmannProductMirror.lean) and the [log gain ratio](../FengWangKac/BoltzmannSoftRatio.lean) give [angular cancellation](../FengWangKac/BoltzmannSoftCancellation.lean) with a factor $r^2\sin^2\theta$ for the paired increment. [The resulting kernel estimate](../FengWangKac/BoltzmannSoftAngleTail.lean) is $|K|\le(5L^2/m^2)\beta_2 r^{\gamma+2}$ for positive relative speed.
+2. The [radial estimates](../FengWangKac/BoltzmannSoftRadial.lean) use the three-dimensional inverse-square integral on a ball. [The error in the logarithmic derivative](../FengWangKac/BoltzmannSoftError.lean) is bounded by a constant times $(1+|v|^2)$ times the discarded angular second moment, plus a constant times $\varepsilon^{\gamma+5}$.
+3. A [one-coordinate Gibbs bound](../FengWangKac/BoltzmannLinearGibbs.lean) controls the mean of $1+|v|^2$ by a multiple of $H_N+1$. For each fixed $N$ the [bias coefficient](../FengWangKac/BoltzmannSoftProduction.lean) is eventually at most $1/N$. A uniform instantaneous production bound $K(H_N+1/N)$ then gives the [integrated estimate](../FengWangKac/BoltzmannSoftBalance.lean) with constant $K+1$. [The limit argument](../FengWangKac/BoltzmannSoftRemoval.lean) removes the energy restriction first and the collision cutoff second.
+4. [Additive centering](../FengWangKac/BoltzmannSoftAdditive.lean) proves the instantaneous bound whenever the radial factor stays bounded at small active speeds. This covers all speeds for $\gamma\ge-2$. Below that threshold the close-pair estimate is a separate step.
