@@ -1280,6 +1280,8 @@ import FengWangKac.SharpSkewReference
 import FengWangKac.SharpSkewRegularity
 import FengWangKac.SharpSkewSplit
 import FengWangKac.SharpSkewWeak
+import FengWangKac.SharpSliceEntropy
+import FengWangKac.SharpSliceProducts
 import FengWangKac.SharpSliceTransport
 import FengWangKac.SharpSmooth
 import FengWangKac.SharpSmoothAverage
