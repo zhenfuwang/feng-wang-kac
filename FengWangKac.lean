@@ -62,6 +62,7 @@ import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
+import FengWangKac.BoltzmannBoundedExcess
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
@@ -126,6 +127,9 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityKL
+import FengWangKac.BoltzmannDiagonalInput
+import FengWangKac.BoltzmannDiagonalParameters
+import FengWangKac.BoltzmannDiagonalProduction
 import FengWangKac.BoltzmannDiagonalZone
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
