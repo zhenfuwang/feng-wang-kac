@@ -1196,6 +1196,7 @@ import FengWangKac.SharpLowerKernel
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerLikelihood
 import FengWangKac.SharpLowerMatching
+import FengWangKac.SharpLowerOffDiagonal
 import FengWangKac.SharpLowerOrigin
 import FengWangKac.SharpLowerPair
 import FengWangKac.SharpLowerPairControl
