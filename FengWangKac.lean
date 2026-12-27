@@ -38,6 +38,7 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
+import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannFlow
