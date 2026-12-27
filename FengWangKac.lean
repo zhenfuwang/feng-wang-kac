@@ -128,6 +128,7 @@ import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
 import FengWangKac.BoltzmannCubicGrid
 import FengWangKac.BoltzmannCubicLimit
+import FengWangKac.BoltzmannCubicRate
 import FengWangKac.BoltzmannCubicRelaxation
 import FengWangKac.BoltzmannCubicScale
 import FengWangKac.BoltzmannCurveAE
@@ -868,6 +869,8 @@ import FengWangKac.BoltzmannTiltFixedBalance
 import FengWangKac.BoltzmannTiltFluxSplit
 import FengWangKac.BoltzmannTiltForward
 import FengWangKac.BoltzmannTiltForwardDistance
+import FengWangKac.BoltzmannTiltForwardPower
+import FengWangKac.BoltzmannTiltForwardRemainder
 import FengWangKac.BoltzmannTiltForwardTransfer
 import FengWangKac.BoltzmannTiltFrequencyGap
 import FengWangKac.BoltzmannTiltGainGap
