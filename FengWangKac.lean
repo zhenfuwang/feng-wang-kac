@@ -25,6 +25,7 @@ import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannReversal
