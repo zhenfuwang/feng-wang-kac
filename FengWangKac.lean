@@ -79,6 +79,7 @@ import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
+import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExhaustion
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
@@ -138,6 +139,7 @@ import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalization
+import FengWangKac.BoltzmannLocalizedComparison
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
