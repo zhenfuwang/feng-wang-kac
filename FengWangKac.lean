@@ -850,6 +850,7 @@ import FengWangKac.SharpBalanceCompact
 import FengWangKac.SharpBalanceDrift
 import FengWangKac.SharpBalanceExponential
 import FengWangKac.SharpBalanceFiber
+import FengWangKac.SharpBalanceFrame
 import FengWangKac.SharpBalanceIdentity
 import FengWangKac.SharpBalanceMarginal
 import FengWangKac.SharpBalancePairs
@@ -859,6 +860,7 @@ import FengWangKac.SharpBalanceResponse
 import FengWangKac.SharpBalanceRows
 import FengWangKac.SharpBalanceScalar
 import FengWangKac.SharpBalanceShift
+import FengWangKac.SharpBalanceSmoothed
 import FengWangKac.SharpBalanceSplit
 import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpBalanceWeak
