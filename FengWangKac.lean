@@ -866,6 +866,7 @@ import FengWangKac.SharpBalanceShift
 import FengWangKac.SharpBalanceSmoothed
 import FengWangKac.SharpBalanceSnapshot
 import FengWangKac.SharpBalanceSplit
+import FengWangKac.SharpBalanceTrajectory
 import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpBalanceWeak
 import FengWangKac.SharpCoercivity
