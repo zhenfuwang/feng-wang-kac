@@ -26,6 +26,7 @@ import FengWangKac.BoltzmannAdditiveDouble
 import FengWangKac.BoltzmannAdditiveScale
 import FengWangKac.BoltzmannAdditiveSwap
 import FengWangKac.BoltzmannAffineAverage
+import FengWangKac.BoltzmannAllCuts
 import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
@@ -180,6 +181,7 @@ import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
+import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairEntropy
