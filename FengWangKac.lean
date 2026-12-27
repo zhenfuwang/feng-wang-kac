@@ -188,7 +188,9 @@ import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellMoments
 import FengWangKac.BoltzmannMaxwellPairDual
+import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellRate
+import FengWangKac.BoltzmannMaxwellWeight
 import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
