@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCenterTransfer
 import FengWangKac.BoltzmannClosePair
+import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
@@ -345,6 +346,7 @@ import FengWangKac.BoltzmannQuadraticEvolution
 import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannQuadraticIdentification
 import FengWangKac.BoltzmannRandomScale
+import FengWangKac.BoltzmannRareCluster
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
 import FengWangKac.BoltzmannRatioEnvelope
