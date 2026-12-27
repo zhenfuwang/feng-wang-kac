@@ -846,6 +846,7 @@ import FengWangKac.SharpAdmissible
 import FengWangKac.SharpBalanceCompact
 import FengWangKac.SharpBalanceFiber
 import FengWangKac.SharpBalanceMarginal
+import FengWangKac.SharpBalanceShift
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
