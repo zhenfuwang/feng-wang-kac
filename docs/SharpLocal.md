@@ -79,4 +79,31 @@ The prefactor $C$ depends only on the reference bounds, the power bound and the 
 * [Frame.secondary_rate](../FengWangKac/SharpDualSecondary.lean) handles the doubly centered scalar remainder. [Frame.tertiary_rate](../FengWangKac/SharpDualTertiary.lean) handles the skew score term. Averaging over both groups and using [the ordered-pair identity](../FengWangKac/SharpDualPairs.lean) avoids choosing a pointwise equivariant version of the score.
 * [Skew.centered_bound](../FengWangKac/SharpSkewCancellation.lean) combines the last two estimates. The contraction with the skew matrix has zero integral under both the reference law and the joint particle density.
 
-**Remaining work for the upper bound.** Construct the difference majorant with $D\le C(\lVert\phi\rVert_{s,\mathbb L}+N^{-2})^2$ and verify the instantaneous hypotheses for the smoothed evolution. Identify the two centered terms in its entropy rate. Bound the one-velocity terms, including the cross derivative and the smoothing error, and absorb the small contributions into the coercive term.
+## The one-velocity terms and the rate
+
+[SharpBalanceShift](../FengWangKac/SharpBalanceShift.lean) identifies the marginal score against every measurable $Y$ with $\int |Y|^2g<\infty$,
+
+$$
+\mathbb E_P[S_i\cdot Y(v_i)]=\int s\,\phi\cdot Y.
+$$
+
+The proof uses $\nabla g-g\nabla\log\rho=s\phi$, which also holds at zeros of $g$. [SharpBalanceIdentity](../FengWangKac/SharpBalanceIdentity.lean) combines the ordered pair sums with the reference flux. The mean drift enters with coefficient $1/N$. The other one-velocity term from centering the scalar kernel is a [column of zero reference mean](../FengWangKac/SharpBalanceColumn.lean). Its expected value is controlled by testing $g-\rho$ against a polynomially growing function.
+
+Write $Z^2=\int s|\phi|_{\mathbb L}^2$. The [mean response](../FengWangKac/SharpCrossResponse.lean) equals the Landau quadratic form integrated against $s$ minus
+
+$$
+\iint \rho(v)s(w)\,\phi(v)\cdot a(v-w)\phi(w)\,dv\,dw .
+$$
+
+[SharpCrossPropagation](../FengWangKac/SharpCrossPropagation.lean) obtains a Hardy bound for $s$ independent of $N$. With the Gaussian moment it controls the [near part](../FengWangKac/SharpCrossNearIntegral.lean) by $C\sqrt d\, Z^2$ for a cutoff radius $d$. For the [far part](../FengWangKac/SharpCrossFarIntegral.lean), integration by parts gives $C_d\sqrt{\mathcal H}\, Z$. The radial cutoff derivative vanishes after contraction with the Coulomb tensor. [SharpCrossCoercive](../FengWangKac/SharpCrossCoercive.lean) absorbs the near part using the anisotropic lower bound on the Landau quadratic form.
+
+[SharpBalanceRate](../FengWangKac/SharpBalanceRate.lean) proves the instantaneous estimate
+
+$$
+\mathrm{smoothedRate}\le -c Z^2+B\sqrt{\mathcal H}\,Z+
+\frac B N(1+\sqrt{\mathcal D_p})(Z+N^{-2}).
+$$
+
+[SharpBalanceSnapshot](../FengWangKac/SharpBalanceSnapshot.lean) verifies the score, moment, tail and Hardy inputs at almost every time along the same weak solution used in the integrated chain rule. [Balance.smooth_rate](../FengWangKac/SharpBalanceTrajectory.lean) then proves the smoothed $D_1$ bound conditional on a uniform two-point estimate for the smoothed samples.
+
+**Remaining work for the upper bound.** Prove the two-point estimate [Differences](../FengWangKac/SharpBalanceTrajectory.lean) with $D=K^2(Z+N^{-2})^2$ at the prescribed radius, choose the moment order and assemble the estimates under the initial-data hypotheses.
