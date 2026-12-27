@@ -128,6 +128,7 @@ import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
+import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
@@ -373,6 +374,7 @@ import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformHard
+import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
