@@ -253,7 +253,9 @@ import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTwoGaussians
+import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformHard
+import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
