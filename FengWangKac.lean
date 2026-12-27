@@ -1341,6 +1341,7 @@ import FengWangKac.SharpSmoothTransportMoment
 import FengWangKac.SharpSmoothTransportOrder
 import FengWangKac.SharpSmoothTransportPower
 import FengWangKac.SharpSmoothTransportProduct
+import FengWangKac.SharpSmoothedRate
 import FengWangKac.SharpStatic
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
