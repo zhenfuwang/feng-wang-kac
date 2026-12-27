@@ -213,6 +213,8 @@ import FengWangKac.BoltzmannFourier
 import FengWangKac.BoltzmannFourierBarrier
 import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
+import FengWangKac.BoltzmannFourthRoot
+import FengWangKac.BoltzmannFourthYoung
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrameGain
