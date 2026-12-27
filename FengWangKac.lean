@@ -1417,6 +1417,7 @@ import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
+import FengWangKac.SharpSquareTilt
 import FengWangKac.SharpStatic
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
