@@ -36,6 +36,7 @@ import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannSphere
+import FengWangKac.BoltzmannTensor
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
