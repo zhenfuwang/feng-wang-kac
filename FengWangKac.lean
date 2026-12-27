@@ -44,6 +44,7 @@ import FengWangKac.BoltzmannEntropyBalance
 import FengWangKac.BoltzmannEntropyChain
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
+import FengWangKac.BoltzmannEntropyLinear
 import FengWangKac.BoltzmannEntropyLipschitz
 import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropyTangent
@@ -90,6 +91,7 @@ import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannRate
+import FengWangKac.BoltzmannRateLinear
 import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
