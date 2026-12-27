@@ -216,7 +216,9 @@ import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFourthFlux
 import FengWangKac.BoltzmannFourthReversal
 import FengWangKac.BoltzmannFourthRoot
+import FengWangKac.BoltzmannFourthScale
 import FengWangKac.BoltzmannFourthTrial
+import FengWangKac.BoltzmannFourthWeights
 import FengWangKac.BoltzmannFourthYoung
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
