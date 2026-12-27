@@ -162,6 +162,7 @@ import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLowLaw
+import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellRate
@@ -215,6 +216,7 @@ import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
+import FengWangKac.BoltzmannRegionTail
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannRepresentative
