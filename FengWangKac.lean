@@ -27,6 +27,7 @@ import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
+import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
