@@ -935,6 +935,7 @@ import FengWangKac.SharpDualPieces
 import FengWangKac.SharpDualPolynomial
 import FengWangKac.SharpDualPrimary
 import FengWangKac.SharpDualPrimaryRate
+import FengWangKac.SharpDualRate
 import FengWangKac.SharpDualReserve
 import FengWangKac.SharpDualResponse
 import FengWangKac.SharpDualScalarIBP
