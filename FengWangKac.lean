@@ -948,6 +948,7 @@ import FengWangKac.SharpDualSkewMoment
 import FengWangKac.SharpDualSkewRows
 import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
+import FengWangKac.SharpDualTertiary
 import FengWangKac.SharpDualTest
 import FengWangKac.SharpDualTesting
 import FengWangKac.SharpDualThirdLayout
@@ -958,6 +959,7 @@ import FengWangKac.SharpDualTwistExpense
 import FengWangKac.SharpDualTwistField
 import FengWangKac.SharpDualTwistFourth
 import FengWangKac.SharpDualTwistGroup
+import FengWangKac.SharpDualTwistPair
 import FengWangKac.SharpDualTwistPart
 import FengWangKac.SharpDualTwoGroups
 import FengWangKac.SharpDualVectorIBP
