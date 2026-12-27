@@ -935,10 +935,12 @@ import FengWangKac.SharpDefect
 import FengWangKac.SharpDifferenceAverage
 import FengWangKac.SharpDifferenceControl
 import FengWangKac.SharpDifferenceFourth
+import FengWangKac.SharpDifferenceInterpolation
 import FengWangKac.SharpDifferenceJet
 import FengWangKac.SharpDifferenceLipschitz
 import FengWangKac.SharpDifferenceLocal
 import FengWangKac.SharpDifferenceOrigin
+import FengWangKac.SharpDifferenceOscillation
 import FengWangKac.SharpDifferencePower
 import FengWangKac.SharpDifferenceRadial
 import FengWangKac.SharpDifferenceScore
