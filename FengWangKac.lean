@@ -99,7 +99,9 @@ import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
+import FengWangKac.BoltzmannHardLow
 import FengWangKac.BoltzmannHardOperator
+import FengWangKac.BoltzmannHardPotential
 import FengWangKac.BoltzmannHardProjection
 import FengWangKac.BoltzmannHardRadius
 import FengWangKac.BoltzmannHardReference
