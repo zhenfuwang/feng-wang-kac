@@ -418,10 +418,12 @@ import FengWangKac.BoltzmannLinearSwap
 import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalData
 import FengWangKac.BoltzmannLocalDetailedBalance
+import FengWangKac.BoltzmannLocalDrift
 import FengWangKac.BoltzmannLocalEvolution
 import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalExpansion
 import FengWangKac.BoltzmannLocalFrequency
+import FengWangKac.BoltzmannLocalIntegral
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalMixture
 import FengWangKac.BoltzmannLocalMoments
@@ -433,6 +435,7 @@ import FengWangKac.BoltzmannLocalTheorem
 import FengWangKac.BoltzmannLocalTree
 import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalUpdate
+import FengWangKac.BoltzmannLocalWildSolution
 import FengWangKac.BoltzmannLocalWindow
 import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
