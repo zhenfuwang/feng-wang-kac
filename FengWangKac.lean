@@ -383,10 +383,13 @@ import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMatching
+import FengWangKac.BoltzmannMatchingDeficit
+import FengWangKac.BoltzmannMatchingDeletion
 import FengWangKac.BoltzmannMatchingEntropy
 import FengWangKac.BoltzmannMatchingExponential
 import FengWangKac.BoltzmannMatchingNumber
 import FengWangKac.BoltzmannMatchingProduct
+import FengWangKac.BoltzmannMatchingRelabel
 import FengWangKac.BoltzmannMatchingSum
 import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
