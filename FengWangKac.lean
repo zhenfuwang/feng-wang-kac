@@ -406,6 +406,8 @@ import FengWangKac.BoltzmannSoftRemoval
 import FengWangKac.BoltzmannSoftSolution
 import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSoftUniqueness
+import FengWangKac.BoltzmannSpeedProduction
+import FengWangKac.BoltzmannSpeedRate
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
