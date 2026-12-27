@@ -85,6 +85,7 @@ import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannRate
+import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
@@ -102,6 +103,7 @@ import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTestLimit
+import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
