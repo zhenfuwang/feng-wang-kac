@@ -912,11 +912,13 @@ import FengWangKac.SharpFirstGradient
 import FengWangKac.SharpFirstInitial
 import FengWangKac.SharpFirstJoint
 import FengWangKac.SharpFirstLocalized
+import FengWangKac.SharpFirstMarginal
 import FengWangKac.SharpFirstParticle
 import FengWangKac.SharpFirstRealization
 import FengWangKac.SharpFirstReference
 import FengWangKac.SharpFirstScalar
 import FengWangKac.SharpFirstScoreLaw
+import FengWangKac.SharpFirstSingular
 import FengWangKac.SharpFirstSmoothed
 import FengWangKac.SharpFirstSpatial
 import FengWangKac.SharpFirstTest
