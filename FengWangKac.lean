@@ -900,6 +900,7 @@ import FengWangKac.SharpDualCentered
 import FengWangKac.SharpDualComparison
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
+import FengWangKac.SharpDualDivergence
 import FengWangKac.SharpDualEigen
 import FengWangKac.SharpDualEnvelope
 import FengWangKac.SharpDualFarMoment
