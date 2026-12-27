@@ -387,10 +387,13 @@ import FengWangKac.BoltzmannMatchingDeficit
 import FengWangKac.BoltzmannMatchingDeletion
 import FengWangKac.BoltzmannMatchingEntropy
 import FengWangKac.BoltzmannMatchingExponential
+import FengWangKac.BoltzmannMatchingKernel
 import FengWangKac.BoltzmannMatchingNumber
+import FengWangKac.BoltzmannMatchingOffsets
 import FengWangKac.BoltzmannMatchingProduct
 import FengWangKac.BoltzmannMatchingRelabel
 import FengWangKac.BoltzmannMatchingSum
+import FengWangKac.BoltzmannMatchingVariation
 import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
 import FengWangKac.BoltzmannMaxwellEnvelope
