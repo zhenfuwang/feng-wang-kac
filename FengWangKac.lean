@@ -123,6 +123,7 @@ import FengWangKac.BoltzmannFourier
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
+import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMoment
@@ -219,6 +220,7 @@ import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
+import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairEntropy
