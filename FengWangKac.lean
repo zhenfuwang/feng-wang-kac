@@ -158,8 +158,11 @@ import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDimerAction
 import FengWangKac.BoltzmannDimerCoefficients
+import FengWangKac.BoltzmannDimerMajorant
 import FengWangKac.BoltzmannDimerMoments
+import FengWangKac.BoltzmannDimerPaths
 import FengWangKac.BoltzmannDimerPopulation
+import FengWangKac.BoltzmannDimerPowers
 import FengWangKac.BoltzmannDimerRefresh
 import FengWangKac.BoltzmannDimerSeries
 import FengWangKac.BoltzmannDimerSystem
