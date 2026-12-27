@@ -313,6 +313,7 @@ import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannProductEnvelope
+import FengWangKac.BoltzmannProductMirror
 import FengWangKac.BoltzmannProductProduction
 import FengWangKac.BoltzmannProductStatistic
 import FengWangKac.BoltzmannProductTaylor
@@ -384,6 +385,7 @@ import FengWangKac.BoltzmannSmearEvolution
 import FengWangKac.BoltzmannSmearInversion
 import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSmearOperator
+import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
