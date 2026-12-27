@@ -555,3 +555,25 @@ The criterion separates the matching argument in Section 13 from the constructio
 * The [smooth majorants](../FengWangKac/BoltzmannPacketCovers.lean) cost at most $C R^2$ in Hessian norm and vanish below transverse speed $7R/10$. From retained inputs, reaching this region requires [opposite packets](../FengWangKac/BoltzmannPacketSelection.lean), relative speed at least $R$ and scattering cosine at most $19/20$ on the folded angular support. The [positive variation](../FengWangKac/BoltzmannPacketVariation.lean) is bounded by the rate of hits in the two output coordinates.
 * The [cap estimate](../FengWangKac/BoltzmannPacketCapArea.lean) follows by moving the center along a [latitude](../FengWangKac/BoltzmannPacketLatitude.lean), applying rotation invariance and [integrating over a transverse coordinate](../FengWangKac/BoltzmannPacketCapAverage.lean). For a ball of radius $A/R$ the angular factor costs $O_A(R^{-4})$. The [admissible interval](../FengWangKac/BoltzmannPacketLocation.lean) of axial locations in velocity units has length at most $20(A/R+|\xi|+|\eta|)$. Normalized length measure and [the first moments of the offsets](../FengWangKac/BoltzmannPacketTriple.lean) give the other $O_A(R^{-2})$.
 * [Split](../FengWangKac/BoltzmannPacketSplit.lean) decomposes the initial law exactly into a central measure, two translated packet measures with a common offset law and an exceptional measure of mass at most $M\exp(-40R^2)$. [AtScale](../FengWangKac/BoltzmannPacketData.lean) also requires the two input lower bounds and a transverse tail at most $\exp(-20\cdot 1000^2 R^2)$. All three [error terms](../FengWangKac/BoltzmannPacketErrors.lean) together cost at most $q/R^6$ for all sufficiently large scales throughout the chosen window.
+
+### A single Schwartz datum for the lower bound
+
+[Packets.logarithmic_lower](../FengWangKac/BoltzmannPacketTheorem.lean) chooses a strictly positive Schwartz probability density $f$ of mean zero and energy three **before** the parameters of the collision law. For each very soft kernel with the stated two-sided power law on $(0,\pi/2]$, the bound holds for every [DensityStart](../FengWangKac/BoltzmannPacketDensityStart.lean) from $f$. In the extended relative entropy convention the conclusion is
+$$
+\frac{1}{N}D(F_{N,t_N}\mid f_{t_N}^{\otimes N})\ge c\,\frac{(\log N)^3}{N}.
+$$
+The [times](../FengWangKac/BoltzmannPacketLower.lean) are positive, tend to zero and satisfy both upper bounds above. The statement for densities with finite logarithmic integrals is `Example.normalized`. The weak solution is quantified as an input. The construction of a local solution from this particular datum is a separate question from the lower bound.
+
+The [construction](../FengWangKac/BoltzmannPacketCandidate.lean) uses the same packet shapes and locations as in Section 11. It absorbs the individual normalizing factors into the packet masses, with a common positive coefficient and uniform upper and lower bounds. It also starts the geometric sequence at $R=1$. For $B=10^{14}$ and $R=1000^j$ the offset density at scale $R$ is
+$$
+\varepsilon e^{-R^2}R^3 \exp\bigl(-B|x|^2-\sqrt{1+R^2|x|^2}\bigr).
+$$
+Each scale contributes two copies, one translated by $-Re_1$ and the other averaged along $[19R/20,R]e_1$. All [derivatives](../FengWangKac/BoltzmannPacketSchwartz.lean) pass through the integral over scales and centers using a [summable weight](../FengWangKac/BoltzmannPacketTailSites.lean). The [far-center estimate](../FengWangKac/BoltzmannPacketRemote.lean) and a central Gaussian give [relative derivative bounds](../FengWangKac/BoltzmannPacketRelative.lean). The logarithmic gradient grows at most linearly and the [Hessian](../FengWangKac/BoltzmannPacketSlice.lean) at most quadratically.
+
+For exact centering and energy normalization we adjust the Gaussian core. Before final normalization, let $m,z,E$ be the [mass, momentum and energy of the packets](../FengWangKac/BoltzmannPacketBudget.lean), chosen with $m,|z|,E\le 1/8$. Add four Gaussians of temperature $a=1/(2B)$ and mass $1/4$ each, centered at $0,-4z,\pm se_1$ with
+$$
+s^2=2\bigl(3(1+m)-E-3a-4|z|^2\bigr).
+$$
+Dividing by $1+m$ gives the [required moments](../FengWangKac/BoltzmannPacketBalance.lean). This construction keeps the original velocity coordinates in the collision estimates.
+
+[The law of the mixture](../FengWangKac/BoltzmannPacketLaw.lean) agrees exactly with the sum of translated offset laws and the Gaussian core. The [inner balls](../FengWangKac/BoltzmannPacketOffsetLower.lean) supply the mass in each input region. The [transverse tail](../FengWangKac/BoltzmannPacketTransverse.lean), the [estimates for all other scales](../FengWangKac/BoltzmannPacketOtherScales.lean) and the [truncation of current offsets](../FengWangKac/BoltzmannPacketTruncation.lean) prove the required [decomposition](../FengWangKac/BoltzmannPacketSelected.lean). Thus [example_exists](../FengWangKac/BoltzmannPacketExample.lean) supplies all the initial-data hypotheses of the criterion.
