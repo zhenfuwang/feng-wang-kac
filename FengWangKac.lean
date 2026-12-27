@@ -1347,6 +1347,8 @@ import FengWangKac.SharpSmoothTransportPower
 import FengWangKac.SharpSmoothTransportProduct
 import FengWangKac.SharpSmoothedRate
 import FengWangKac.SharpSobolevBounds
+import FengWangKac.SharpSobolevDensity
+import FengWangKac.SharpSobolevExponential
 import FengWangKac.SharpSobolevGradient
 import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevTaylor
