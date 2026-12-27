@@ -850,7 +850,10 @@ import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltSum
 import FengWangKac.BoltzmannTiltTail
 import FengWangKac.BoltzmannTiltTests
+import FengWangKac.BoltzmannTiltTouch
+import FengWangKac.BoltzmannTiltTwoLabels
 import FengWangKac.BoltzmannTiltUpdate
+import FengWangKac.BoltzmannTiltVariation
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
