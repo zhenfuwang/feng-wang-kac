@@ -1198,6 +1198,7 @@ import FengWangKac.SharpLowerExhaust
 import FengWangKac.SharpLowerGaps
 import FengWangKac.SharpLowerGenerator
 import FengWangKac.SharpLowerHardy
+import FengWangKac.SharpLowerKacMoment
 import FengWangKac.SharpLowerKernel
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerLikelihood
