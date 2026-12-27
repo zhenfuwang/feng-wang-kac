@@ -26,6 +26,7 @@ import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannDirection
+import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannJump
