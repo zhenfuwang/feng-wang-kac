@@ -812,8 +812,11 @@ import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannUniformL1
 import FengWangKac.BoltzmannUniformPair
 import FengWangKac.BoltzmannUniformProbability
+import FengWangKac.BoltzmannUniformProbe
 import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannUniformRemainder
+import FengWangKac.BoltzmannUniformResponse
+import FengWangKac.BoltzmannUniformRows
 import FengWangKac.BoltzmannUniformSeries
 import FengWangKac.BoltzmannUniformSolution
 import FengWangKac.BoltzmannUniformStability
