@@ -66,6 +66,7 @@ import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
+import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
