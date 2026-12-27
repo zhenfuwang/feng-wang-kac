@@ -43,6 +43,7 @@ import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
+import FengWangKac.BoltzmannCutoffMaxwell
 import FengWangKac.BoltzmannCutoffReference
 import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
