@@ -56,6 +56,7 @@ import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleDuality
+import FengWangKac.BoltzmannParticleLaw
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
