@@ -231,6 +231,7 @@ import FengWangKac.BoltzmannDynamicBalance
 import FengWangKac.BoltzmannDynamicCutBalance
 import FengWangKac.BoltzmannDynamicCutLower
 import FengWangKac.BoltzmannDynamicCutRate
+import FengWangKac.BoltzmannDynamicCutViolation
 import FengWangKac.BoltzmannDynamicMarginal
 import FengWangKac.BoltzmannDynamicMaximum
 import FengWangKac.BoltzmannDynamicProduction
