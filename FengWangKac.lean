@@ -56,6 +56,7 @@ import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEnergyRate
+import FengWangKac.BoltzmannEnergyWindow
 import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyBalance
 import FengWangKac.BoltzmannEntropyChain
@@ -180,6 +181,7 @@ import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
+import FengWangKac.BoltzmannWindowEstimate
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
