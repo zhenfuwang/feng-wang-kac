@@ -1212,6 +1212,7 @@ import FengWangKac.SharpLowerPair
 import FengWangKac.SharpLowerPairControl
 import FengWangKac.SharpLowerPower
 import FengWangKac.SharpLowerProduct
+import FengWangKac.SharpLowerProductRate
 import FengWangKac.SharpLowerProjection
 import FengWangKac.SharpLowerRadial
 import FengWangKac.SharpLowerRadialCost
