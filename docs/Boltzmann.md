@@ -683,3 +683,16 @@ with $d,K>0$. The same reference curve appears on both sides. The Taylor criteri
 2. [Removing the angular and radial cutoffs](../FengWangKac/BoltzmannDecayCancellation.lean) gives a vanishing mass derivative. [Mass conservation](../FengWangKac/BoltzmannDecayMass.lean) follows even before strict positivity is known.
 3. [The signed angles](../FengWangKac/BoltzmannDecayFrame.lean) have opposite transverse displacements after changing to the outgoing partner. At a spatial minimum of the density minus a Gaussian $G$, their sum gives $Q(f,f)(v)\ge -C G(v)$ by [the Gaussian tangent inequality](../FengWangKac/BoltzmannDecayContact.lean) and the [angular second moment](../FengWangKac/BoltzmannDecayContactBound.lean).
 4. For the barrier $e^{-(C+1)t}G$, a negative minimum over space and time would be attained at positive time. The one-sided time derivative there would have to be nonpositive, contradicting [strict comparison](../FengWangKac/BoltzmannDecayGaussian.lean). This proves the uniform lower envelope needed above.
+
+## The time-integrated gain obstruction
+
+[Example.cost_obstruction](../FengWangKac/BoltzmannPacketTimeCost.lean) proves the first proposition of Section 15 under the same bounded weak density and initial $L^1$ assumptions as the matching lower bound. Write $W_*$ for the full rate restricted to large changes. For every sufficiently large packet radius $R=1000^j$ there is a common $c>0$ such that
+
+$$
+S_{3R}(t)\ge cR^6/t \quad(e^{-20R^2}\le t\le e^{-12R^2}),
+\qquad \int_{e^{-20R^2}}^{e^{-12R^2}} S_{3R}(t)\,dt\ge 8cR^8 .
+$$
+
+The [extended integral](../FengWangKac/BoltzmannPacketInformation.lean) charges zero for zero gain and infinity for positive gain over a zero denominator. It is [invariant under changes on null sets](../FengWangKac/BoltzmannPacketInformationAE.lean). The proof tests the quotient against a constant on the outgoing tube. [Reversal](../FengWangKac/BoltzmannPacketReversal.lean) and the two incoming packets give a [lower bound on its gain mass](../FengWangKac/BoltzmannPacketCloseGain.lean). The [upper bound on its gain marginal](../FengWangKac/BoltzmannPacketZoneGain.lean) uses a measurable zone containing the first projection. The fiber diameter and the ball estimate then [give the factor $R^6/t$](../FengWangKac/BoltzmannPacketTubeCost.lean).
+
+[Packets.schwartz_obstructions](../FengWangKac/BoltzmannPacketSchwartzCost.lean) exhibits one initial density giving both the two-sided cubic entropy order on the shrinking time window and this obstruction for the same weighted classical solution. [Example.regular_cost](../FengWangKac/BoltzmannPacketSchwartzCost.lean) treats the regular logarithmic class. In both cases the gain quotient is [integrable on every bounded energy set](../FengWangKac/BoltzmannPacketCostBound.lean), and the result uses the [ordinary real-valued time integral](../FengWangKac/BoltzmannPacketOrdinaryCost.lean). This rules out an $O(R^6)$ bound on the integrated coefficient in general. A fourth-power logarithmic entropy lower bound at a single time does not follow.
