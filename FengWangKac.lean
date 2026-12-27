@@ -53,6 +53,7 @@ import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpForm
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpTest
+import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannMaster
