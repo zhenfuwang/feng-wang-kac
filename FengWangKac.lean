@@ -645,6 +645,7 @@ import FengWangKac.BoltzmannPacketThermal
 import FengWangKac.BoltzmannPacketThreshold
 import FengWangKac.BoltzmannPacketThresholdRate
 import FengWangKac.BoltzmannPacketTime
+import FengWangKac.BoltzmannPacketTimeCost
 import FengWangKac.BoltzmannPacketTotals
 import FengWangKac.BoltzmannPacketTrade
 import FengWangKac.BoltzmannPacketTransverse
