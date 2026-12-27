@@ -637,4 +637,22 @@ The comparison works for any decomposition of the bounded cutoff rate meeting th
 * The [rotation comparison](../FengWangKac/BoltzmannTiltCoupledIntegral.lean) bounds both the gain and the reverse change of frequency. Near zero relative speed the linear profile gives an additive error. The holding probability absorbs this error and gives the [local logarithmic Lipschitz estimate](../FengWangKac/BoltzmannTiltUpdateVariation.lean).
 * The [energy discount](../FengWangKac/BoltzmannTiltDiscount.lean) preserves the exact likelihood at energies at most $R^2$ and equals $1/2$ at energies at least $2R^2$. A product mollifier of scale $\delta=N^{-1/5}$ preserves symmetry. [Normalization](../FengWangKac/BoltzmannTiltRounded.lean) gives a probability law under the initial product measure. Its first marginal has a uniform [Gaussian upper envelope](../FengWangKac/BoltzmannTiltPartnerBound.lean).
 * [One difference on the kernel](../FengWangKac/BoltzmannTiltMixedBound.lean) costs $\delta^{-1}$. The other uses the spatial estimate. The [two label orders](../FengWangKac/BoltzmannTiltSymmetricDifference.lean) make their sum a mixed difference and supply the extra factor of relative speed near the diagonal. This verifies [all three matching patterns](../FengWangKac/BoltzmannTiltTrialMotion.lean) with a common constant.
-* The first marginal differs from the exact updated marginal in $L^1$ by at most $N^{-187/960}$. [The drift identity](../FengWangKac/BoltzmannTiltRawDrift.lean) identifies the latter with one forward step for the retained collision operator. It remains to compare the short-time forward step to the actual one-particle solution.
+* The first marginal differs from the exact updated marginal in $L^1$ by at most $N^{-187/960}$. [The drift identity](../FengWangKac/BoltzmannTiltRawDrift.lean) identifies the latter with one forward step for the retained collision operator.
+
+## The short-time cubic bound for regular solutions
+
+[LogSolution.two_time_scales](../FengWangKac/BoltzmannCubicRate.lean) gives a single constant for the same weak particle solution in both time regimes. For $-3<\gamma\le-2$, power-law angles and a reference solution with uniform two-sided Gaussian and logarithmic derivative bounds on $[0,T]$, it proves
+
+$$
+\sup_{0\le t\le\min(T,N^{-5/6})} H_N(t)\le K(1+\log N)^3/N,
+\qquad
+\sup_{0\le t\le T} H_N(t)\le K(1+\log N)^4/N.
+$$
+
+The theorem includes every $N\ge2$ and the corresponding marginal estimates. There is no restriction on the ratio of the two Gaussian exponents.
+
+* [The retained remainder](../FengWangKac/BoltzmannTiltRemainder.lean) separates an error relative to the initial density from an integrable Gaussian tail.
+* [The time estimate](../FengWangKac/BoltzmannTiltForwardRemainder.lean) compares the true solution with one retained forward step. It controls the motion of the reference using the propagated bounds.
+* [The choice of radius](../FengWangKac/BoltzmannTiltForwardPower.lean) gives a relative error at most $N^{-770/960}$ and an integrated error at most $N^{-985/960}$ for all sufficiently large $N$. [The transfer theorem](../FengWangKac/BoltzmannTiltForwardTransfer.lean) combines these estimates with the constructed trial likelihood.
+
+This proves the regular case of Section 14. Applying the upper bound to a local solution from the Schwartz example without assuming propagated logarithmic derivative bounds requires a separate reference estimate.
