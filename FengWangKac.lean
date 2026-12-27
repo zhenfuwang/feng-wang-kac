@@ -143,6 +143,7 @@ import FengWangKac.BoltzmannCutoffWeakTests
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDecayAngular
 import FengWangKac.BoltzmannDecayBackground
+import FengWangKac.BoltzmannDecayBarrier
 import FengWangKac.BoltzmannDecayBilinear
 import FengWangKac.BoltzmannDecayBudget
 import FengWangKac.BoltzmannDecayCancellation
@@ -158,6 +159,7 @@ import FengWangKac.BoltzmannDecayImpact
 import FengWangKac.BoltzmannDecayJet
 import FengWangKac.BoltzmannDecayJetShift
 import FengWangKac.BoltzmannDecayMass
+import FengWangKac.BoltzmannDecayMinimum
 import FengWangKac.BoltzmannDecayMirror
 import FengWangKac.BoltzmannDecayRadial
 import FengWangKac.BoltzmannDecaySecond
