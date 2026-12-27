@@ -1194,6 +1194,8 @@ import FengWangKac.SharpLowerMatching
 import FengWangKac.SharpLowerPower
 import FengWangKac.SharpLowerProduct
 import FengWangKac.SharpLowerProjection
+import FengWangKac.SharpLowerRadial
+import FengWangKac.SharpLowerRadialCost
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWindow
 import FengWangKac.SharpPairAbsorb
