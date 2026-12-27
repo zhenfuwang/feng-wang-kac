@@ -85,6 +85,7 @@ import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
+import FengWangKac.BoltzmannExponentialWeight
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
 import FengWangKac.BoltzmannExtendedProduction
@@ -253,6 +254,7 @@ import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
+import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
