@@ -917,6 +917,7 @@ import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualGroupCost
 import FengWangKac.SharpDualGroups
 import FengWangKac.SharpDualIdentity
+import FengWangKac.SharpDualInput
 import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualLikelihood
 import FengWangKac.SharpDualLoss
