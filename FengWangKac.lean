@@ -203,10 +203,12 @@ import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
+import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSupportedGain
+import FengWangKac.BoltzmannSurvival
 import FengWangKac.BoltzmannSwitchTime
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
