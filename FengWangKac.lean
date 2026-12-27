@@ -304,6 +304,7 @@ import FengWangKac.BoltzmannSmallCorrection
 import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSmearBounds
+import FengWangKac.BoltzmannSmearEvolution
 import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSmearOperator
 import FengWangKac.BoltzmannSphere
@@ -345,6 +346,7 @@ import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
+import FengWangKac.BoltzmannWildDensity
 import FengWangKac.BoltzmannWildDiagonal
 import FengWangKac.BoltzmannWildDifferential
 import FengWangKac.BoltzmannWildEquation
