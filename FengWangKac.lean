@@ -67,6 +67,7 @@ import FengWangKac.BoltzmannBandBounds
 import FengWangKac.BoltzmannBandFlux
 import FengWangKac.BoltzmannBandProjection
 import FengWangKac.BoltzmannBandSquare
+import FengWangKac.BoltzmannBandStatistic
 import FengWangKac.BoltzmannBandWeight
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedExcess
@@ -324,6 +325,7 @@ import FengWangKac.BoltzmannMaskPair
 import FengWangKac.BoltzmannMaskPrice
 import FengWangKac.BoltzmannMaskSum
 import FengWangKac.BoltzmannMaskedFlux
+import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
