@@ -134,6 +134,7 @@ import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearLaw
+import FengWangKac.BoltzmannLinearSwap
 import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
@@ -141,6 +142,7 @@ import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
+import FengWangKac.BoltzmannLocalizedLinear
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
