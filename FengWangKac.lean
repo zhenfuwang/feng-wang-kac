@@ -242,11 +242,14 @@ import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
+import FengWangKac.BoltzmannHighCount
 import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
 import FengWangKac.BoltzmannHighMarginal
 import FengWangKac.BoltzmannHighMark
 import FengWangKac.BoltzmannHighParticle
+import FengWangKac.BoltzmannHighQuota
+import FengWangKac.BoltzmannHighRare
 import FengWangKac.BoltzmannImpactChange
 import FengWangKac.BoltzmannImpactFlux
 import FengWangKac.BoltzmannIncrementLimit
