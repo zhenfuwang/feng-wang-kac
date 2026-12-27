@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
+import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBKWAngular
@@ -95,6 +96,7 @@ import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCrossYoung
 import FengWangKac.BoltzmannCrowdedPairs
 import FengWangKac.BoltzmannCrowding
+import FengWangKac.BoltzmannCubic
 import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
 import FengWangKac.BoltzmannCubicRelaxation
