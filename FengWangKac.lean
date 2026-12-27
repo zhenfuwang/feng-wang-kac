@@ -546,6 +546,9 @@ import FengWangKac.BoltzmannShellProduction
 import FengWangKac.BoltzmannShellSplit
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
+import FengWangKac.BoltzmannShortLog
+import FengWangKac.BoltzmannShortRadial
+import FengWangKac.BoltzmannShortWeight
 import FengWangKac.BoltzmannSignAverage
 import FengWangKac.BoltzmannSignCharacter
 import FengWangKac.BoltzmannSignCut
