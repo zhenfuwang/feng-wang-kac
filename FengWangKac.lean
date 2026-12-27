@@ -367,6 +367,7 @@ import FengWangKac.BoltzmannRateLinear
 import FengWangKac.BoltzmannRatioEnvelope
 import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannRecenter
+import FengWangKac.BoltzmannRecoilMoment
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflectedOperator
