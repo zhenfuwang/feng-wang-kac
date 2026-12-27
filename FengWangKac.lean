@@ -459,6 +459,8 @@ import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSpherePower
 import FengWangKac.BoltzmannSphereTheorem
 import FengWangKac.BoltzmannSpin
+import FengWangKac.BoltzmannSpinFlux
+import FengWangKac.BoltzmannSpinLinear
 import FengWangKac.BoltzmannSpinMoment
 import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
