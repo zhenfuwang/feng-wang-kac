@@ -23,7 +23,9 @@ import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
+import FengWangKac.BoltzmannAdditiveEnergy
 import FengWangKac.BoltzmannAdditiveProduction
+import FengWangKac.BoltzmannAdditiveRate
 import FengWangKac.BoltzmannAdditiveScale
 import FengWangKac.BoltzmannAdditiveStatistic
 import FengWangKac.BoltzmannAdditiveSwap
