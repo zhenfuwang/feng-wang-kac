@@ -862,6 +862,9 @@ import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
 import FengWangKac.BoltzmannSplitVariance
 import FengWangKac.BoltzmannSquarePair
+import FengWangKac.BoltzmannStaticDensity
+import FengWangKac.BoltzmannStaticEntropy
+import FengWangKac.BoltzmannStaticTilt
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
