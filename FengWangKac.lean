@@ -489,6 +489,7 @@ import FengWangKac.BoltzmannPacketDensityStart
 import FengWangKac.BoltzmannPacketDilation
 import FengWangKac.BoltzmannPacketDistance
 import FengWangKac.BoltzmannPacketErrors
+import FengWangKac.BoltzmannPacketExample
 import FengWangKac.BoltzmannPacketExpansion
 import FengWangKac.BoltzmannPacketFaces
 import FengWangKac.BoltzmannPacketFiber
@@ -532,6 +533,7 @@ import FengWangKac.BoltzmannPacketRows
 import FengWangKac.BoltzmannPacketScale
 import FengWangKac.BoltzmannPacketSchwartz
 import FengWangKac.BoltzmannPacketScore
+import FengWangKac.BoltzmannPacketSelected
 import FengWangKac.BoltzmannPacketSelection
 import FengWangKac.BoltzmannPacketSeries
 import FengWangKac.BoltzmannPacketShape
@@ -543,6 +545,7 @@ import FengWangKac.BoltzmannPacketSumBound
 import FengWangKac.BoltzmannPacketSuperposition
 import FengWangKac.BoltzmannPacketTailSites
 import FengWangKac.BoltzmannPacketTaylor
+import FengWangKac.BoltzmannPacketTheorem
 import FengWangKac.BoltzmannPacketThermal
 import FengWangKac.BoltzmannPacketTime
 import FengWangKac.BoltzmannPacketTotals
