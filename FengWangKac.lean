@@ -918,6 +918,7 @@ import FengWangKac.SharpDualMoment
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualObservable
+import FengWangKac.SharpDualPassive
 import FengWangKac.SharpDualPieces
 import FengWangKac.SharpDualReserve
 import FengWangKac.SharpDualResponse
@@ -927,6 +928,7 @@ import FengWangKac.SharpDualSingular
 import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
+import FengWangKac.SharpDualWeak
 import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstAbsorb
 import FengWangKac.SharpFirstAdditive
