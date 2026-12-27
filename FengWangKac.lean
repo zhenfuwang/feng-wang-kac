@@ -119,6 +119,7 @@ import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainTest
+import FengWangKac.BoltzmannGainVariation
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
@@ -194,7 +195,9 @@ import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMaxwellWeight
+import FengWangKac.BoltzmannMeasureEquation
 import FengWangKac.BoltzmannMeasureGibbs
+import FengWangKac.BoltzmannMeasureStability
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
