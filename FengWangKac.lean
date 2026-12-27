@@ -275,11 +275,13 @@ import FengWangKac.BoltzmannLinearSwap
 import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalData
 import FengWangKac.BoltzmannLocalEvolution
+import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalMoments
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalTaylor
+import FengWangKac.BoltzmannLocalTheorem
 import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
