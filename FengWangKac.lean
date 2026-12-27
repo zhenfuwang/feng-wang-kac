@@ -250,6 +250,7 @@ import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellProduction
 import FengWangKac.BoltzmannMaxwellRate
+import FengWangKac.BoltzmannMaxwellSharpness
 import FengWangKac.BoltzmannMaxwellSolution
 import FengWangKac.BoltzmannMaxwellTheorem
 import FengWangKac.BoltzmannMaxwellUniqueness
@@ -400,6 +401,7 @@ import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
 import FengWangKac.BoltzmannSwapAxes
 import FengWangKac.BoltzmannSwitchTime
+import FengWangKac.BoltzmannSymmetricAtoms
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
