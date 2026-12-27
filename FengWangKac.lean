@@ -470,6 +470,7 @@ import FengWangKac.BoltzmannPacketBeltMass
 import FengWangKac.BoltzmannPacketBulk
 import FengWangKac.BoltzmannPacketCapArea
 import FengWangKac.BoltzmannPacketCapAverage
+import FengWangKac.BoltzmannPacketCapped
 import FengWangKac.BoltzmannPacketCenters
 import FengWangKac.BoltzmannPacketCreation
 import FengWangKac.BoltzmannPacketCriterion
@@ -493,6 +494,7 @@ import FengWangKac.BoltzmannPacketPattern
 import FengWangKac.BoltzmannPacketPerturbation
 import FengWangKac.BoltzmannPacketProduct
 import FengWangKac.BoltzmannPacketResponse
+import FengWangKac.BoltzmannPacketRows
 import FengWangKac.BoltzmannPacketScale
 import FengWangKac.BoltzmannPacketSelection
 import FengWangKac.BoltzmannPacketSplit
@@ -500,6 +502,7 @@ import FengWangKac.BoltzmannPacketStrip
 import FengWangKac.BoltzmannPacketTime
 import FengWangKac.BoltzmannPacketTrade
 import FengWangKac.BoltzmannPacketTriple
+import FengWangKac.BoltzmannPacketWeak
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairDeparture
 import FengWangKac.BoltzmannPairEntropy
