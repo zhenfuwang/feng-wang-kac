@@ -382,6 +382,9 @@ import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMatching
+import FengWangKac.BoltzmannMatchingProduct
+import FengWangKac.BoltzmannMatchingSum
 import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
 import FengWangKac.BoltzmannMaxwellEnvelope
