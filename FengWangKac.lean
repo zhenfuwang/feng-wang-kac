@@ -934,6 +934,7 @@ import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDifferenceAverage
 import FengWangKac.SharpDifferenceControl
+import FengWangKac.SharpDifferenceEnergy
 import FengWangKac.SharpDifferenceFourth
 import FengWangKac.SharpDifferenceGood
 import FengWangKac.SharpDifferenceInterpolation
@@ -948,6 +949,7 @@ import FengWangKac.SharpDifferenceScale
 import FengWangKac.SharpDifferenceScore
 import FengWangKac.SharpDifferenceSparse
 import FengWangKac.SharpDifferenceThin
+import FengWangKac.SharpDifferenceThinEnergy
 import FengWangKac.SharpDifferenceWeight
 import FengWangKac.SharpDual
 import FengWangKac.SharpDualAction
