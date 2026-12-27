@@ -80,6 +80,7 @@ import FengWangKac.BoltzmannBoundedExcess
 import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannBoundedSector
+import FengWangKac.BoltzmannBoundedTests
 import FengWangKac.BoltzmannBudgetLimit
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCarre
@@ -157,6 +158,7 @@ import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
+import FengWangKac.BoltzmannDissipationCS
 import FengWangKac.BoltzmannDissipationTest
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
@@ -631,12 +633,14 @@ import FengWangKac.BoltzmannSquarePair
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
+import FengWangKac.BoltzmannSubrateDrift
 import FengWangKac.BoltzmannSubsetGaussian
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
 import FengWangKac.BoltzmannSwapAxes
 import FengWangKac.BoltzmannSwitchTime
 import FengWangKac.BoltzmannSymmetricAtoms
+import FengWangKac.BoltzmannSymmetricLoss
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTailTest
 import FengWangKac.BoltzmannTailYoung
