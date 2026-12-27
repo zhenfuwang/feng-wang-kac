@@ -33,6 +33,7 @@ import FengWangKac.BoltzmannAffineAverage
 import FengWangKac.BoltzmannAllCuts
 import FengWangKac.BoltzmannAngleRestriction
 import FengWangKac.BoltzmannAngular
+import FengWangKac.BoltzmannAngularEnergy
 import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
@@ -287,6 +288,7 @@ import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
 import FengWangKac.BoltzmannLocalizedLinear
 import FengWangKac.BoltzmannLocalizedQuadratic
+import FengWangKac.BoltzmannLogAngularFlux
 import FengWangKac.BoltzmannLogControl
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogIncrement
@@ -418,6 +420,7 @@ import FengWangKac.BoltzmannRecenter
 import FengWangKac.BoltzmannRecoilMoment
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
+import FengWangKac.BoltzmannReflectedLogBounds
 import FengWangKac.BoltzmannReflectedOperator
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRegionTail
