@@ -306,6 +306,7 @@ import FengWangKac.BoltzmannMirrorIntegral
 import FengWangKac.BoltzmannMixedArc
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
+import FengWangKac.BoltzmannMixedTrilinear
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixedVariation
 import FengWangKac.BoltzmannMixture
