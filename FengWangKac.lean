@@ -64,8 +64,10 @@ import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
+import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannGainMoment
+import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGeneratorBound
