@@ -57,6 +57,9 @@ import FengWangKac.BoltzmannCorrectedRate
 import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
+import FengWangKac.BoltzmannCrossIdentity
+import FengWangKac.BoltzmannCrossKernel
+import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCurveAE
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
