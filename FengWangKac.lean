@@ -530,6 +530,8 @@ import FengWangKac.BoltzmannPacketCreation
 import FengWangKac.BoltzmannPacketCriterion
 import FengWangKac.BoltzmannPacketCrossing
 import FengWangKac.BoltzmannPacketCubic
+import FengWangKac.BoltzmannPacketCutLimit
+import FengWangKac.BoltzmannPacketCutTest
 import FengWangKac.BoltzmannPacketDamping
 import FengWangKac.BoltzmannPacketData
 import FengWangKac.BoltzmannPacketDensityStart
