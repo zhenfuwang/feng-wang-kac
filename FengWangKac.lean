@@ -870,6 +870,10 @@ import FengWangKac.BoltzmannTiltPairTest
 import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
+import FengWangKac.BoltzmannTiltRenyiError
+import FengWangKac.BoltzmannTiltRenyiGap
+import FengWangKac.BoltzmannTiltRenyiMoment
+import FengWangKac.BoltzmannTiltRenyiTransfer
 import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltSectorPrice
 import FengWangKac.BoltzmannTiltSmallFlux
