@@ -884,9 +884,12 @@ import FengWangKac.BoltzmannTiltMovingTest
 import FengWangKac.BoltzmannTiltNoncutoff
 import FengWangKac.BoltzmannTiltNumerical
 import FengWangKac.BoltzmannTiltOccupation
+import FengWangKac.BoltzmannTiltPairBudget
+import FengWangKac.BoltzmannTiltPairGap
 import FengWangKac.BoltzmannTiltPairTail
 import FengWangKac.BoltzmannTiltPairTest
 import FengWangKac.BoltzmannTiltPartition
+import FengWangKac.BoltzmannTiltPartnerBound
 import FengWangKac.BoltzmannTiltPopulation
 import FengWangKac.BoltzmannTiltPowerBound
 import FengWangKac.BoltzmannTiltProfile
