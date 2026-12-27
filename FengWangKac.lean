@@ -834,6 +834,7 @@ import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTiltApprox
 import FengWangKac.BoltzmannTiltBounded
+import FengWangKac.BoltzmannTiltCarre
 import FengWangKac.BoltzmannTiltClockError
 import FengWangKac.BoltzmannTiltComparison
 import FengWangKac.BoltzmannTiltDeletion
@@ -842,6 +843,8 @@ import FengWangKac.BoltzmannTiltEntropy
 import FengWangKac.BoltzmannTiltGibbs
 import FengWangKac.BoltzmannTiltGrowth
 import FengWangKac.BoltzmannTiltKernel
+import FengWangKac.BoltzmannTiltLogMotion
+import FengWangKac.BoltzmannTiltMotion
 import FengWangKac.BoltzmannTiltOccupation
 import FengWangKac.BoltzmannTiltPairTail
 import FengWangKac.BoltzmannTiltPairTest
