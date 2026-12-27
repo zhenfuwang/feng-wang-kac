@@ -1422,6 +1422,7 @@ import FengWangKac.SharpSquareFailure
 import FengWangKac.SharpSquareGaussian
 import FengWangKac.SharpSquareGrowth
 import FengWangKac.SharpSquareMoment
+import FengWangKac.SharpSquareNormal
 import FengWangKac.SharpSquareRelaxation
 import FengWangKac.SharpSquareTilt
 import FengWangKac.SharpSquareVariance
