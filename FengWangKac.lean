@@ -24,6 +24,7 @@ import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannDirection
+import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpTest
