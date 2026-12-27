@@ -43,6 +43,7 @@ import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyChain
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
+import FengWangKac.BoltzmannEntropyLipschitz
 import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
@@ -72,6 +73,7 @@ import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannOperator
