@@ -897,6 +897,7 @@ import FengWangKac.SharpDual
 import FengWangKac.SharpDualAction
 import FengWangKac.SharpDualActiveMoment
 import FengWangKac.SharpDualAdmissible
+import FengWangKac.SharpDualAverage
 import FengWangKac.SharpDualBalanced
 import FengWangKac.SharpDualCentered
 import FengWangKac.SharpDualComparison
@@ -928,6 +929,7 @@ import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualObservable
 import FengWangKac.SharpDualPassive
 import FengWangKac.SharpDualPieces
+import FengWangKac.SharpDualPolynomial
 import FengWangKac.SharpDualPrimary
 import FengWangKac.SharpDualPrimaryRate
 import FengWangKac.SharpDualReserve
