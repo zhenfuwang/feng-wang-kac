@@ -238,3 +238,22 @@ The [tail estimate](../FengWangKac/BoltzmannRegionTail.lean) follows by multiply
 After a [null-set modification](../FengWangKac/BoltzmannEveryRow.lean), split the kernel into its small square, large square and the two mixed rectangles. Work with the original one-site measure throughout. For the small square, [the one-site projection and its mean](../FengWangKac/BoltzmannProjectionBound.lean) are bounded in absolute value by $Au(x)/\sqrt N$ and $A^2/N$, respectively. The [recentered kernel](../FengWangKac/BoltzmannRecenter.lean) has product envelope $(u+A)\otimes(u+A)$. Localized quadratic and linear estimates [control the retained square](../FengWangKac/BoltzmannSmallCost.lean). The large square costs at most $2B^2/N$.
 
 For the mixed rectangles, [split the labels across a cut](../FengWangKac/BoltzmannCrossIdentity.lean). Fix the labels on one side. The centered sum on the other side, divided by one plus the large-coordinate mass on the fixed side, satisfies the [conditional linear estimate](../FengWangKac/BoltzmannConditionalLinear.lean). [Young's inequality](../FengWangKac/BoltzmannCrossYoung.lean) and the preceding costs give a bound uniform in the cut. [Averaging over all cuts](../FengWangKac/BoltzmannAllCuts.lean) recovers every ordered mixed pair with weight $1/4$. The [combined estimate](../FengWangKac/BoltzmannMultiplicativeCost.lean) is affine in the total relative entropy.
+
+## Maxwell particle moments
+
+[maxwell_particle_moments](../FengWangKac/BoltzmannMaxwellMoments.lean) applies to a positive initial density with two Gaussian envelopes and
+$\int e^{v\cdot\xi} f_0(v)\,dv \le e^{B|\xi|^2/2}$.
+For every $N\ge 2$, $t\ge 0$, subset $I$ and $\lambda>0$ with $2B\lambda<1$, both the angular cutoff laws and their limit satisfy
+
+$$
+\mathbb E e^{\Xi\cdot V(t)} \le e^{B|\Xi|^2/2},
+\qquad
+\mathbb E \exp\left(\lambda\sum_{i\in I}|V_i(t)|^2\right)
+\le (1-2B\lambda)^{-3|I|/2}.
+$$
+
+The [axis exchange](../FengWangKac/BoltzmannMaxwellPairDual.lean) works for real and complex tests, including zero relative velocities. It implies [generator duality](../FengWangKac/BoltzmannMaxwellMasterDual.lean) for the particle system. On bounded energy regions the [dual evolution](../FengWangKac/BoltzmannLaplacePropagation.lean) obeys a maximum principle on each sphere of dual configurations. The proof only uses a common bound on that sphere and time regularity for each fixed test.
+
+The [normalized restriction](../FengWangKac/BoltzmannPortionLaplace.lean) costs the reciprocal of the retained mass. This factor tends to one. [Fatou's lemma](../FengWangKac/BoltzmannTransformLimit.lean) along a subsequence of the strong limit removes first the energy restriction and then the angular cutoff. [Gaussian averaging](../FengWangKac/BoltzmannJointLaplace.lean) over the coordinates in $I$ gives the second inequality, including integrability.
+
+When $B=a+\tau$ and $0\le\tau<a/2$, the [choice of parameters](../FengWangKac/BoltzmannMaxwellParameters.lean) gives $B'>B$, $\delta>1/(2a)-1/(2B')$ and $p>2$ with $2Bp\delta<1$. The [weight](../FengWangKac/BoltzmannMaxwellWeight.lean) $g(v)=e^{\delta |v|^2}$ then satisfies the joint moment hypothesis of the multiplicative entropy estimate. Its one-site hypothesis holds for any law with the same Laplace bound.
