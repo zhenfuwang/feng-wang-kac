@@ -93,6 +93,7 @@ import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairMajorant
+import FengWangKac.BoltzmannPairTrial
 import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
