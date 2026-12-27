@@ -1420,6 +1420,7 @@ import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpSquareGaussian
 import FengWangKac.SharpSquareMoment
 import FengWangKac.SharpSquareTilt
+import FengWangKac.SharpSquareVariance
 import FengWangKac.SharpStatic
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
