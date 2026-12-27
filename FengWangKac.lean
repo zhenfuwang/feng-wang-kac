@@ -42,6 +42,7 @@ import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannCorrectedBalance
+import FengWangKac.BoltzmannCorrectedInitial
 import FengWangKac.BoltzmannCorrectedRate
 import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
@@ -100,6 +101,7 @@ import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHardOperator
 import FengWangKac.BoltzmannHardProjection
+import FengWangKac.BoltzmannHardRadius
 import FengWangKac.BoltzmannHardReference
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHierarchy
