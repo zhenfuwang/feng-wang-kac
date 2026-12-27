@@ -53,6 +53,7 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
+import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEnergyRate
 import FengWangKac.BoltzmannEntropyAE
