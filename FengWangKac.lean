@@ -575,6 +575,7 @@ import FengWangKac.BoltzmannPacketFaces
 import FengWangKac.BoltzmannPacketFiber
 import FengWangKac.BoltzmannPacketFlux
 import FengWangKac.BoltzmannPacketGain
+import FengWangKac.BoltzmannPacketGainDrift
 import FengWangKac.BoltzmannPacketHit
 import FengWangKac.BoltzmannPacketIndex
 import FengWangKac.BoltzmannPacketInputMass
@@ -650,6 +651,7 @@ import FengWangKac.BoltzmannPacketVariation
 import FengWangKac.BoltzmannPacketWeak
 import FengWangKac.BoltzmannPacketWeakExpansion
 import FengWangKac.BoltzmannPacketWindow
+import FengWangKac.BoltzmannPacketZoneGain
 import FengWangKac.BoltzmannPacketZoom
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairDeparture
