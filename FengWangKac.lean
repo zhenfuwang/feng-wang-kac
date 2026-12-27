@@ -287,12 +287,15 @@ import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
 import FengWangKac.BoltzmannLocalizedLinear
 import FengWangKac.BoltzmannLocalizedQuadratic
+import FengWangKac.BoltzmannLogControl
 import FengWangKac.BoltzmannLogDistance
+import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
+import FengWangKac.BoltzmannLogTaylor
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaskPair
