@@ -38,6 +38,7 @@ import FengWangKac.BoltzmannAngularEnergy
 import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
+import FengWangKac.BoltzmannAngularPowers
 import FengWangKac.BoltzmannAngularTensor
 import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularTriangle
@@ -125,6 +126,7 @@ import FengWangKac.BoltzmannDecayingExcess
 import FengWangKac.BoltzmannDecayingGronwall
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDeflectionCut
+import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityKL
 import FengWangKac.BoltzmannDiagonalInput
@@ -460,6 +462,7 @@ import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSelectedLinear
+import FengWangKac.BoltzmannSeparatedEnergy
 import FengWangKac.BoltzmannShellDensity
 import FengWangKac.BoltzmannShellInput
 import FengWangKac.BoltzmannShellKernel
