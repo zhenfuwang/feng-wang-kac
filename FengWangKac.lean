@@ -950,6 +950,7 @@ import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
 import FengWangKac.SharpDualTesting
+import FengWangKac.SharpDualThirdLayout
 import FengWangKac.SharpDualTwoGroups
 import FengWangKac.SharpDualVectorIBP
 import FengWangKac.SharpDualWeak
