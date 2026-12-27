@@ -896,6 +896,7 @@ import FengWangKac.SharpDefect
 import FengWangKac.SharpDual
 import FengWangKac.SharpDualAdmissible
 import FengWangKac.SharpDualBalanced
+import FengWangKac.SharpDualCentered
 import FengWangKac.SharpDualComparison
 import FengWangKac.SharpDualCoulomb
 import FengWangKac.SharpDualCutoff
@@ -909,7 +910,9 @@ import FengWangKac.SharpDualLoss
 import FengWangKac.SharpDualModes
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
+import FengWangKac.SharpDualObservable
 import FengWangKac.SharpDualPieces
+import FengWangKac.SharpDualResponse
 import FengWangKac.SharpDualScale
 import FengWangKac.SharpDualShortScale
 import FengWangKac.SharpDualSingular
