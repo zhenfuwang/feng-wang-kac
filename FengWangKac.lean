@@ -193,6 +193,8 @@ import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannGoodCut
+import FengWangKac.BoltzmannGrazingBudget
+import FengWangKac.BoltzmannGrazingMass
 import FengWangKac.BoltzmannGrazingTail
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
