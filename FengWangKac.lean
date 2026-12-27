@@ -231,6 +231,8 @@ import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
 import FengWangKac.BoltzmannInverseShift
 import FengWangKac.BoltzmannInverseTest
+import FengWangKac.BoltzmannJetMotion
+import FengWangKac.BoltzmannJetRate
 import FengWangKac.BoltzmannJointLaplace
 import FengWangKac.BoltzmannJointProduct
 import FengWangKac.BoltzmannJointWeight
