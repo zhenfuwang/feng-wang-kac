@@ -806,13 +806,16 @@ import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformCutoff
 import FengWangKac.BoltzmannUniformDensity
 import FengWangKac.BoltzmannUniformDerivative
+import FengWangKac.BoltzmannUniformEntropy
 import FengWangKac.BoltzmannUniformEquation
 import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannUniformL1
+import FengWangKac.BoltzmannUniformPair
 import FengWangKac.BoltzmannUniformProbability
 import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannUniformRemainder
 import FengWangKac.BoltzmannUniformSeries
+import FengWangKac.BoltzmannUniformSolution
 import FengWangKac.BoltzmannUniformStability
 import FengWangKac.BoltzmannUniformStep
 import FengWangKac.BoltzmannUniformTaylor
