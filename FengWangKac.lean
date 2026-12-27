@@ -149,6 +149,7 @@ import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannSector
+import FengWangKac.BoltzmannSectorEvolution
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
