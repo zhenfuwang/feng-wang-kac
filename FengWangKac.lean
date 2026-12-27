@@ -213,6 +213,7 @@ import FengWangKac.BoltzmannFourier
 import FengWangKac.BoltzmannFourierBarrier
 import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
+import FengWangKac.BoltzmannFourthFlux
 import FengWangKac.BoltzmannFourthRoot
 import FengWangKac.BoltzmannFourthYoung
 import FengWangKac.BoltzmannFractionalProduction
@@ -601,6 +602,8 @@ import FengWangKac.BoltzmannSwapAxes
 import FengWangKac.BoltzmannSwitchTime
 import FengWangKac.BoltzmannSymmetricAtoms
 import FengWangKac.BoltzmannSymmetry
+import FengWangKac.BoltzmannTailTest
+import FengWangKac.BoltzmannTailYoung
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTensorLaplace
