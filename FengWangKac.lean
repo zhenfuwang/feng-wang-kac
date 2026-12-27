@@ -224,8 +224,10 @@ import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainCriterion
 import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
+import FengWangKac.BoltzmannGainMarginal
 import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainOrder
+import FengWangKac.BoltzmannGainSplit
 import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGainVariation
 import FengWangKac.BoltzmannGapIntegral
@@ -341,6 +343,7 @@ import FengWangKac.BoltzmannLogSolution
 import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
+import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaskPair
