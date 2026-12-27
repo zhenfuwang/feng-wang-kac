@@ -74,6 +74,7 @@ import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
+import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExhaustion
 import FengWangKac.BoltzmannExtendedCost
@@ -187,6 +188,7 @@ import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannSector
+import FengWangKac.BoltzmannSectorContraction
 import FengWangKac.BoltzmannSectorEvolution
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorMoments
