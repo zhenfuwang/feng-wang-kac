@@ -1181,6 +1181,7 @@ import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
 import FengWangKac.SharpLocalUpper
 import FengWangKac.SharpLocalWeighted
+import FengWangKac.SharpLowerAdditive
 import FengWangKac.SharpLowerAdmissible
 import FengWangKac.SharpLowerApproximation
 import FengWangKac.SharpLowerBlock
@@ -1203,6 +1204,7 @@ import FengWangKac.SharpLowerLikelihood
 import FengWangKac.SharpLowerMatching
 import FengWangKac.SharpLowerOffDiagonal
 import FengWangKac.SharpLowerOffGap
+import FengWangKac.SharpLowerOffMean
 import FengWangKac.SharpLowerOrigin
 import FengWangKac.SharpLowerPair
 import FengWangKac.SharpLowerPairControl
