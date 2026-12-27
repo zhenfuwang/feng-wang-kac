@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannConditionalLog
 import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
+import FengWangKac.BoltzmannContraction
 import FengWangKac.BoltzmannCorrectedBalance
 import FengWangKac.BoltzmannCorrectedInitial
 import FengWangKac.BoltzmannCorrectedRate
@@ -185,6 +186,7 @@ import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannResolvent
+import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannSector
