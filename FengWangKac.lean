@@ -910,6 +910,7 @@ import FengWangKac.SharpDualEnvelope
 import FengWangKac.SharpDualExpense
 import FengWangKac.SharpDualFarMoment
 import FengWangKac.SharpDualField
+import FengWangKac.SharpDualFrame
 import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualGroupCost
 import FengWangKac.SharpDualGroups
