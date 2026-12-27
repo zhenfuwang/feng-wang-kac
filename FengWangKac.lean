@@ -71,6 +71,7 @@ import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
+import FengWangKac.BoltzmannCollisionTerm
 import FengWangKac.BoltzmannCompareSector
 import FengWangKac.BoltzmannComparisonDefect
 import FengWangKac.BoltzmannCondition
@@ -498,6 +499,7 @@ import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTensorLaplace
+import FengWangKac.BoltzmannTermRule
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
 import FengWangKac.BoltzmannThermalDerivatives
