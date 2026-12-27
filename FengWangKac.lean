@@ -865,7 +865,10 @@ import FengWangKac.BoltzmannSquarePair
 import FengWangKac.BoltzmannStaticDensity
 import FengWangKac.BoltzmannStaticEntropy
 import FengWangKac.BoltzmannStaticInputs
+import FengWangKac.BoltzmannStaticMarginal
+import FengWangKac.BoltzmannStaticOtherHit
 import FengWangKac.BoltzmannStaticProduct
+import FengWangKac.BoltzmannStaticProjection
 import FengWangKac.BoltzmannStaticTilt
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
