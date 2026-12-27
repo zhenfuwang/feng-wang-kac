@@ -109,6 +109,7 @@ import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannOperator
