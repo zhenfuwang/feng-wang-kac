@@ -1197,6 +1197,7 @@ import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerEndpoint
 import FengWangKac.SharpLowerExhaust
 import FengWangKac.SharpLowerGaps
+import FengWangKac.SharpLowerGaussian
 import FengWangKac.SharpLowerGenerator
 import FengWangKac.SharpLowerHardy
 import FengWangKac.SharpLowerIncrement
