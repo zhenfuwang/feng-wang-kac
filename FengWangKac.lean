@@ -133,6 +133,8 @@ import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
+import FengWangKac.BoltzmannJointProduct
+import FengWangKac.BoltzmannJointWeight
 import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpEntropy
@@ -266,6 +268,7 @@ import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
+import FengWangKac.BoltzmannTruncatedWeight
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformHard
