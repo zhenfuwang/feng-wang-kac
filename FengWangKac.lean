@@ -395,6 +395,8 @@ import FengWangKac.BoltzmannSoftMoments
 import FengWangKac.BoltzmannSoftProjection
 import FengWangKac.BoltzmannSoftRadial
 import FengWangKac.BoltzmannSoftRatio
+import FengWangKac.BoltzmannSoftReference
+import FengWangKac.BoltzmannSoftSolution
 import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
