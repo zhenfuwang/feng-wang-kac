@@ -908,6 +908,7 @@ import FengWangKac.SharpFirstAbsorb
 import FengWangKac.SharpFirstAdditive
 import FengWangKac.SharpFirstBudget
 import FengWangKac.SharpFirstCalculus
+import FengWangKac.SharpFirstChain
 import FengWangKac.SharpFirstCompact
 import FengWangKac.SharpFirstComparison
 import FengWangKac.SharpFirstCore
