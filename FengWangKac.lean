@@ -96,7 +96,9 @@ import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHierarchy
+import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
+import FengWangKac.BoltzmannHighFrequency
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
