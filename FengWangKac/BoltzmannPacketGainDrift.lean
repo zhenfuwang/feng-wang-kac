@@ -69,11 +69,11 @@ theorem gain_drift (hw : W.pair.Bounded L) (hm : MeasurableSet H₁) (p : Pair) 
   unfold Uniformization.gain
   linarith
 
-theorem marginal_drift (hw : W.pair.Bounded L) (hf : PositiveDensity f)
+theorem marginal_drift (hw : W.pair.Bounded L) (hf : PlainDensity f)
     (hm : MeasurableSet H₁) :
     (∫ v in H₁, gainMarginal W f v) ≤
       Uniformization.drift W (mark H₁) (velocityLaw f) + L*(velocityLaw f).real H₁ := by
-  haveI := velocityLaw_prob hf
+  haveI := hf.probability
   have hi : Integrable (firstDrift W (mark H₁)) ((velocityLaw f).prod (velocityLaw f)) :=
     Integrable.of_bound (firstDrift_meas W (mark_meas hm)).aestronglyMeasurable _
       (ae_of_all _ ((clock_of_bound hw).first_bound (mark_meas hm) (mark_norm _)))
@@ -87,11 +87,11 @@ theorem marginal_drift (hw : W.pair.Bounded L) (hf : PositiveDensity f)
     measureReal_univ_eq_one,one_smul,mark_mean hm]
   rfl
 
-theorem compare_marginal (hw : Clock W L) (hf : PositiveDensity f) [IsProbabilityMeasure μ]
+theorem compare_marginal (hw : Clock W L) (hf : PlainDensity f) [IsProbabilityMeasure μ]
     (he : Close (velocityLaw f) μ r) (hm : MeasurableSet H₁) :
     (∫ v in H₁, gainMarginal W f v) ≤
       meanPair (above (both W (mark H₁))) μ μ + 2*(2*L)*r + L*(velocityLaw f).real H₁ := by
-  haveI := velocityLaw_prob hf
+  haveI := hf.probability
   refine (marginal_drift hw.bounded hf hm).trans (add_le_add_right ?_ _)
   have h := he.square (both_swap W (mark H₁))
     (hw.both_rows (mark_meas hm) (mark_norm _)) (hw.both_rows (mark_meas hm) (mark_norm _))

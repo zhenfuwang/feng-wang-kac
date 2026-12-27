@@ -66,12 +66,12 @@ theorem marked_gain_int (hw : W.pair.Bounded L) [IsFiniteMeasure π₀]
   Integrable.of_bound (gain_meas W hm).aestronglyMeasurable L
     (ae_of_all _ (marked_gain_bound hw hu))
 
-theorem opposite_gain (hw : W.pair.Bounded L) (hf : PositiveDensity f)
+theorem opposite_gain (hw : W.pair.Bounded L) (hf : PlainDensity f)
     (hc : Creates W H₁ H₂ H₃ A₁ R a) (hs : A₁ ⊆ A₂)
     (hm : MeasurableSet A₂) (h₂ : MeasurableSet H₂) (h₃ : MeasurableSet H₃) :
     (velocityLaw f).real H₂ * (velocityLaw f).real H₃ * a ≤
       ∫ p in A₂, averagedGain W f p := by
-  haveI := velocityLaw_prob hf
+  haveI := hf.probability
   let J' := A₂.indicator (fun _ => (1 : ℝ))
   have hj : Measurable J' := measurable_const.indicator hm
   have hn (p : Pair) : 0 ≤ J' p := indicator_nonneg (fun _ _ => zero_le_one) _

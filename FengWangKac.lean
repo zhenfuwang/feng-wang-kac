@@ -647,6 +647,7 @@ import FengWangKac.BoltzmannPacketTransverse
 import FengWangKac.BoltzmannPacketTriple
 import FengWangKac.BoltzmannPacketTruncation
 import FengWangKac.BoltzmannPacketTubeGain
+import FengWangKac.BoltzmannPacketVacuum
 import FengWangKac.BoltzmannPacketVariation
 import FengWangKac.BoltzmannPacketWeak
 import FengWangKac.BoltzmannPacketWeakExpansion

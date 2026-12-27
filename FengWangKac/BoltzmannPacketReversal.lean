@@ -1,6 +1,4 @@
-import FengWangKac.BoltzmannSchwartzWindow
-import FengWangKac.BoltzmannUniformResponse
-import FengWangKac.BoltzmannGainPenalty
+import FengWangKac.BoltzmannPacketVacuum
 
 /-! # Testing the gain against a bounded pair observable by reversal -/
 
@@ -56,16 +54,17 @@ variable {π₀' : Measure Pair} {m₀ : ℝ → ℝ} {S₃ S₄ : Set Pair}
 variable {F₁ F₂ : Pair → ℝ} {v₁ v₂ : Velocity} {P' : Set Velocity}
 variable {d₁ d₂ d₃ Q₁ Q₂ : ℝ}
 
-theorem reversal_test (hw : W.pair.Bounded L) (hf : PositiveDensity f)
+theorem reversal_test (hw : W.pair.Bounded L) (hf : PlainDensity f)
     (hm : Measurable J) (hu : ∀ p, ‖J p‖ ≤ B) :
     (∫ p, J p * averagedGain W f p) =
       meanPair (Uniformization.gain W J) (velocityLaw f) (velocityLaw f) := by
   have hi : Integrable (product f f) := hf.integrable.mul_prod hf.integrable
   have hj := hw.test_target hi hm.aestronglyMeasurable hu
   have hh : Integrable (fun z : Event => J z.1 * outgoingMass f z) W.pair.law :=
-    (outgoing_int hw hf).bdd_mul (W.pair.source_meas hm.aestronglyMeasurable) ⟨B,fun _ => hu _⟩
+    (hf.outgoing hw).bdd_mul (W.pair.source_meas hm.aestronglyMeasurable) ⟨B,fun _ => hu _⟩
   have he := W.pair.reverse_integral (fun p q => J p * product f f q)
-  refine Eq.trans ?_ (pairReference_integral hf (Uniformization.gain W J)).symm
+  refine Eq.trans ?_ (law_pair_integral hf.integrable hf.integrable hf.nonneg hf.nonneg
+    (Uniformization.gain W J)).symm
   rw [← (gain_weighted hh).2]
   have ho (z : Event) : outgoingMass f z = product f f (W.pair.target z) := by
     rw [Rate.pair_target]; rfl
@@ -87,7 +86,7 @@ theorem mark_mean (hm : MeasurableSet H₁) (μ : Measure Velocity) :
     (∫ v, mark H₁ v ∂μ) = μ.real H₁ := by
   rw [mark,integral_indicator hm,setIntegral_const,smul_eq_mul,mul_one]
 
-theorem gain_mass (hw : W.pair.Bounded L) (hf : PositiveDensity f)
+theorem gain_mass (hw : W.pair.Bounded L) (hf : PlainDensity f)
     (hm : MeasurableSet A₁) :
     (∫ p in A₁, averagedGain W f p) =
       meanPair (Uniformization.gain W (A₁.indicator (fun _ => 1)))
@@ -97,13 +96,13 @@ theorem gain_mass (hw : W.pair.Bounded L) (hf : PositiveDensity f)
   rw [← reversal_test hw hf (measurable_const.indicator hm) hu,← integral_indicator hm]
   simp only [← Set.indicator_mul_left,one_mul]
 
-theorem marginal_mass (hw : W.pair.Bounded L) (hf : PositiveDensity f)
+theorem marginal_mass (hw : W.pair.Bounded L) (hf : PlainDensity f)
     (hm : MeasurableSet H₁) :
     (∫ v in H₁, gainMarginal W f v) =
       meanPair (Uniformization.gain W (fun p => mark H₁ p.1))
         (velocityLaw f) (velocityLaw f) := by
   have hi : Integrable (fun p : Pair => mark H₁ p.1 * averagedGain W f p) :=
-    (averagedGain_integrable hw hf).bdd_mul
+    (hf.gain_int hw).bdd_mul
       ((mark_meas hm).comp measurable_fst).aestronglyMeasurable ⟨1,fun _ => mark_norm _ _⟩
   rw [← reversal_test hw hf (J := fun p => mark H₁ p.1) ((mark_meas hm).comp measurable_fst)
     (fun _ => mark_norm _ _),← integral_indicator hm]

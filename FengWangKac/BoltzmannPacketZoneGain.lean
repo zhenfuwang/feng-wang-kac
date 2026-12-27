@@ -90,7 +90,7 @@ theorem zoneFactor_pos (ν D M : ℝ) : 0 < zoneFactor ν D M := by
 theorem zone_gain [IsProbabilityMeasure μ] (hw : Clock W L) (hd : ∀ z, W z ≤ full b γ z)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hγ : VerySoft γ) (hK : 0 ≤ K) :
     ∀ᶠ R in atTop, ∀ t ∈ window R, ∀ f, AtScale μ R α M →
-      PositiveDensity f → Close (velocityLaw f) μ (K*t) →
+      PlainDensity f → Close (velocityLaw f) μ (K*t) →
       (∫ v in zone R, gainMarginal W f v) ≤ zoneFactor ν₀ D M * intensity γ R := by
   let B := 2*(2*L)*K + L*(1+K)
   have hL := hw.positive

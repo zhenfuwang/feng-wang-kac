@@ -72,7 +72,7 @@ theorem tubeFactor_pos (hb : PowerAngles b β ν₀ (π/2) l D) (γ : ℝ) (hα 
 theorem tube_gain (hb : PowerAngles b β ν₀ (π/2) l D) (hγ : VerySoft γ)
     (hα : 0 < α) (hL : 0 ≤ L) :
     ∀ᶠ R in atTop, ∀ t ∈ window R, ∀ μ f, AtScale μ R α M →
-      PositiveDensity f → Close (velocityLaw f) μ (L*t) →
+      PlainDensity f → Close (velocityLaw f) μ (L*t) →
       tubeFactor b γ α * intensity γ R ≤
         ∫ p in tube R 6, averagedGain (largeRate b γ) f p := by
   filter_upwards [eventually_ge_atTop (100 : ℝ),
