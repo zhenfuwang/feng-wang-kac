@@ -101,6 +101,7 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
+import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileMap
@@ -114,6 +115,7 @@ import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorMass
 import FengWangKac.BoltzmannSectorProduction
