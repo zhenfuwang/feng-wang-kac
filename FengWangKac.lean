@@ -229,11 +229,13 @@ import FengWangKac.BoltzmannDyadicScale
 import FengWangKac.BoltzmannDyadicSum
 import FengWangKac.BoltzmannDynamicBalance
 import FengWangKac.BoltzmannDynamicCutBalance
+import FengWangKac.BoltzmannDynamicCutLower
 import FengWangKac.BoltzmannDynamicCutRate
 import FengWangKac.BoltzmannDynamicMarginal
 import FengWangKac.BoltzmannDynamicMaximum
 import FengWangKac.BoltzmannDynamicProduction
 import FengWangKac.BoltzmannDynamicProjection
+import FengWangKac.BoltzmannDynamicScale
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyCut
 import FengWangKac.BoltzmannEnergyGibbs
