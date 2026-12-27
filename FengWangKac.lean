@@ -931,6 +931,8 @@ import FengWangKac.SharpCrowdedEntropy
 import FengWangKac.SharpCrowdedMoment
 import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
+import FengWangKac.SharpDataProfile
+import FengWangKac.SharpDataRate
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDifferenceAverage
 import FengWangKac.SharpDifferenceBudget
