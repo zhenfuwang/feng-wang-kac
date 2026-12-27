@@ -125,10 +125,10 @@ theorem IsClassicalLandauSolution.local_upper_of_local_bound
 
 /-- On a finite interval the upper envelope and mass normalization
 also give a strict Gaussian lower envelope. -/
-theorem IsClassicalLandauSolution.profiles_of_local_upper
+theorem IsClassicalLandauSolution.profiles_of_upper_control
     {f : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
     {a : InitialBounds} (h : IsClassicalLandauSolution f σ)
-    (hi : InitialDensity a (f 0))
+    (hi : InitialControl a (f 0))
     (hm : ∀ t, 0 ≤ t → (∫ v, f t v) = 1) (hu : LocalGaussianUpper f)
     (T : ℝ) (hT : 0 ≤ T) :
     ∃ l > (0:ℝ), ∃ L > (0:ℝ), ∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (f t) := by
@@ -156,7 +156,7 @@ theorem IsClassicalLandauSolution.profiles_of_local_upper
   have hl : 0 < l := lt_min hα (by positivity)
   refine ⟨l,hl,L,hK.trans_le hL,?_⟩
   intro t ht htT
-  have hh (v) : gaussianBarrier d b κ t v ≤ f t v := h.finite_lower_until hi hC hc t ht htT v
+  have hh (v) : gaussianBarrier d b κ t v ≤ f t v := h.finite_lower_control hi hC hc t ht htT v
   have hp (v) := (gaussianBarrier_pos hd b κ t v).trans_le (hh v)
   refine ⟨⟨hp,hm t ht⟩,ae_of_all _ (fun v => ?_),ae_of_all _ (fun v => ?_)⟩
   · refine le_trans ?_ (hh v)
@@ -168,5 +168,14 @@ theorem IsClassicalLandauSolution.profiles_of_local_upper
   · exact (hg t ⟨ht,htT⟩ v).trans (mul_le_mul hL
       (exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg (min_le_left _ _)) (sq_nonneg _)))
       (exp_pos _).le (hK.trans_le hL).le)
+
+theorem IsClassicalLandauSolution.profiles_of_local_upper
+    {f : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
+    {a : InitialBounds} (h : IsClassicalLandauSolution f σ)
+    (hi : InitialDensity a (f 0))
+    (hm : ∀ t, 0 ≤ t → (∫ v, f t v) = 1) (hu : LocalGaussianUpper f)
+    (T : ℝ) (hT : 0 ≤ T) :
+    ∃ l > (0:ℝ), ∃ L > (0:ℝ), ∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (f t) :=
+  IsClassicalLandauSolution.profiles_of_upper_control h hi.control hm hu T hT
 
 end FengWangKac

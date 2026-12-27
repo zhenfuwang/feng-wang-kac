@@ -41,14 +41,20 @@ namespace LandauUpperTrace
 
 variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame}
 
-theorem positive_profiles (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+theorem positive_of_control (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
     (hb : LocallyBoundedLandau u) :
     ∀ t, 0 ≤ t → ∀ v, 0 < u t v := by
-  have hu := h.local_upper_of_local_norms hi hb
+  have hu := h.local_upper_of_control hi hb
   intro t ht
-  obtain ⟨_,_,_,_,hg⟩ := h.profiles_of_local_upper hi (h.mass_of_local_upper hi hs hu) hu t ht
+  obtain ⟨_,_,_,_,hg⟩ := h.profiles_of_upper_control hi (h.mass_of_upper_control hi hs hu) hu t ht
   exact (hg t ht le_rfl).pos
+
+theorem positive_profiles (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
+    (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))
+    (hb : LocallyBoundedLandau u) :
+    ∀ t, 0 ≤ t → ∀ v, 0 < u t v :=
+  positive_of_control h hi.control hs hb
 
 theorem of_smooth (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ))

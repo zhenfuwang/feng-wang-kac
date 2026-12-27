@@ -100,8 +100,8 @@ variable {a : InitialBounds} {u : ℝ → Velocity → ℝ}
   {σ : ℝ → Velocity → DiffusionFrame} {C : ℝ}
 
 /-- A trace bound suffices for the decaying Gaussian subsolution. -/
-theorem IsClassicalLandauSolution.finite_lower_until
-    (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0)) (hC : 0 < C)
+theorem IsClassicalLandauSolution.finite_lower_control
+    (h : IsClassicalLandauSolution u σ) (hi : InitialControl a (u 0)) (hC : 0 < C)
     (hu : ∀ t, 0 < t → t ≤ S → ∀ v p, landauQuadratic (u t) v p ≤ C * ‖p‖ ^ 2) :
     ∀ t, 0 ≤ t → t ≤ S → ∀ v, gaussianBarrier
       (exp (-log maxwellianScale - 3 / 2 - 8 * a.L₁)) (2 * a.L₁)
@@ -122,5 +122,13 @@ theorem IsClassicalLandauSolution.finite_lower_until
   have hq : 0 ≤ frameQuadratic (σ t v) v := Finset.sum_nonneg fun _ _ => sq_nonneg _
   linarith only [mul_le_mul_of_nonneg_left htr (mul_pos zero_lt_two hb).le,
     mul_nonneg (by positivity : 0 ≤ 4 * (2 * a.L₁) ^ 2) hq]
+
+theorem IsClassicalLandauSolution.finite_lower_until
+    (h : IsClassicalLandauSolution u σ) (hi : InitialDensity a (u 0)) (hC : 0 < C)
+    (hu : ∀ t, 0 < t → t ≤ S → ∀ v p, landauQuadratic (u t) v p ≤ C * ‖p‖ ^ 2) :
+    ∀ t, 0 ≤ t → t ≤ S → ∀ v, gaussianBarrier
+      (exp (-log maxwellianScale - 3 / 2 - 8 * a.L₁)) (2 * a.L₁)
+      (2 * (2 * a.L₁) * (3 * C) + 1) t v ≤ u t v :=
+  IsClassicalLandauSolution.finite_lower_control h hi.control hC hu
 
 end FengWangKac

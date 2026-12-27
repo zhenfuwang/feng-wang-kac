@@ -19,16 +19,15 @@ open Higher
 variable {l L G I : ℝ}
 
 /-- Uniform constants for every finite interval with the same input bounds. -/
-theorem hessian_ratio_on_intervals (hl : 0 < l) (hL : 0 < L)
+theorem positive_hessian_ratio_on_intervals (hl : 0 < l) (hL : 0 < L)
     (hG : 0 ≤ G) (hI : 0 ≤ I) :
     ∃ K > (0 : ℝ), ∀ T u σ, IsClassicalLandauSolution u σ →
       ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
       (∀ t, 0 < t → ∀ v, 0 < u t v) →
       HessianRatioTrace u I →
-      (∀ v, hessianRatio (u 0) v / bracket v ^ 4 ≤ I) →
       (∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (u t)) →
       (∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖logGradient (u t) v‖ ≤ G * bracket v) →
-      ∀ t, 0 ≤ t → t ≤ T → ∀ v, hessianRatio (u t) v / bracket v ^ 4 ≤ K := by
+      ∀ t, 0 < t → t ≤ T → ∀ v, hessianRatio (u t) v / bracket v ^ 4 ≤ K := by
   obtain ⟨A,hA,c,hc,P,hP,hs⟩ := localized_score_of_gaussian hl hL hG
   obtain ⟨Q,hQ,hr⟩ := localized_hessian_of_gaussian hl hL hG
   obtain ⟨D,hD,hw,hcut⟩ := exists_weightedCutoff hA hG
@@ -42,9 +41,7 @@ theorem hessian_ratio_on_intervals (hl : 0 < l) (hL : 0 < L)
   have hK : 0 < K := add_pos_of_pos_of_nonneg
     (lt_of_lt_of_le (by positivity : 0 < C + (C+1)/b * E) (le_max_right _ _)) (by positivity)
   refine ⟨K,hK,?_⟩
-  intro T u σ h hu hp htrace hi hg hgrad S hS hST v
-  rcases hS.eq_or_lt with rfl | hS
-  · exact (hi v).trans ((le_max_left _ _).trans (le_add_of_nonneg_right (by positivity)))
+  intro T u σ h hu hp htrace hg hgrad S hS hST v
   obtain ⟨χ,hχ,hk,hχb,hv,hχe⟩ := hcut v
   have hlow (t) (ht : 0 < t) (htS : t ≤ S) := hs u σ h hu hp t ht
     (hg t ht.le (htS.trans hST)) (hgrad t ht.le (htS.trans hST))
@@ -60,6 +57,23 @@ theorem hessian_ratio_on_intervals (hl : 0 < l) (hL : 0 < L)
       (add_le_of_nonpos_left (neg_nonpos.mpr hn))
   · intro t ht htS x
     exact (hlow t ht htS x).2 (D 1) (hD 1).le (hw 1)
+
+theorem hessian_ratio_on_intervals (hl : 0 < l) (hL : 0 < L)
+    (hG : 0 ≤ G) (hI : 0 ≤ I) :
+    ∃ K > (0 : ℝ), ∀ T u σ, IsClassicalLandauSolution u σ →
+      ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) →
+      (∀ t, 0 < t → ∀ v, 0 < u t v) →
+      HessianRatioTrace u I →
+      (∀ v, hessianRatio (u 0) v / bracket v ^ 4 ≤ I) →
+      (∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (u t)) →
+      (∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖logGradient (u t) v‖ ≤ G * bracket v) →
+      ∀ t, 0 ≤ t → t ≤ T → ∀ v, hessianRatio (u t) v / bracket v ^ 4 ≤ K := by
+  obtain ⟨K,hK,hb⟩ := positive_hessian_ratio_on_intervals hl hL hG hI
+  refine ⟨max I K,hK.trans_le (le_max_right _ _),?_⟩
+  intro T u σ h hu hp htrace hi hg hgrad t ht htT v
+  rcases ht.eq_or_lt with rfl | ht
+  · exact (hi v).trans (le_max_left _ _)
+  exact (hb T u σ h hu hp htrace hg hgrad t ht htT v).trans (le_max_right _ _)
 
 theorem LocalBernstein.ratio_bound_of_trace {T : ℝ} {u : ℝ → Velocity → ℝ}
     {σ : ℝ → Velocity → DiffusionFrame} (hl : 0 < l) (hL : 0 < L) (hG : 0 ≤ G) (hI : 0 ≤ I)

@@ -1,5 +1,5 @@
 import FengWangKac.MomentGrowthUpper
-import FengWangKac.MomentTrace
+import FengWangKac.InitialControl
 
 /-!
 # Mass conservation and two-sided envelopes on bounded time intervals
@@ -51,7 +51,7 @@ private theorem continuous_truncated_local (h : IsClassicalLandauSolution f σ)
     with x hx hx'
   exact ⟨⟨hx.1,hx'.le⟩,hx.2⟩
 
-theorem mass_of_local_upper (h : IsClassicalLandauSolution f σ) (hi : InitialDensity a (f 0))
+theorem mass_of_upper_control (h : IsClassicalLandauSolution f σ) (hi : InitialControl a (f 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ))
     (hu : LocalGaussianUpper f) (T : ℝ) (hT : 0 ≤ T) :
     (∫ v, f T v) = 1 := by
@@ -78,6 +78,12 @@ theorem mass_of_local_upper (h : IsClassicalLandauSolution f σ) (hi : InitialDe
     exact mul_le_mul (hb _ hw v _ (h.factor s hs'.1 v) r hr hr') (hg' v)
       (h.nonneg s hs'.1.le v) (by positivity)
   simpa only [truncatedMass,massCutoff_zero,one_mul,hi.mass] using hl
+
+theorem mass_of_local_upper (h : IsClassicalLandauSolution f σ) (hi : InitialDensity a (f 0))
+    (hs : ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ))
+    (hu : LocalGaussianUpper f) (T : ℝ) (hT : 0 ≤ T) :
+    (∫ v, f T v) = 1 :=
+  mass_of_upper_control h hi.control hs hu T hT
 
 theorem local_profiles (h : IsClassicalLandauSolution f σ) (hi : InitialDensity a (f 0))
     (hK : 0 < K) (hb : ∀ t, 0 ≤ t → ∀ v, f t v ≤ K)

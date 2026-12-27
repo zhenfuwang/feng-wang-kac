@@ -1,4 +1,5 @@
 import FengWangKac.BernsteinPropagation
+import FengWangKac.InitialControl
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
@@ -57,15 +58,21 @@ private theorem aux_operator {t U : ℝ} (ht : 0 < t)
   rw [hnear.deriv_eq,he]
 
 /-- The gradient constant uses the Gaussian envelopes only on [0,T]. -/
-theorem finite_gradient_bound (hi : InitialDensity a (f 0))
-    (hsol : IsClassicalLandauSolution f σ)
-    (hsm : ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ))
-    (hgrad : ContinuousOn (fun z : ℝ × Velocity => logGradient (f z.1) z.2) (Ici 0 ×ˢ univ))
-    (hp : ∀ t, 0 ≤ t → ∀ v, 0 < f t v)
-    (hl : 0 < l) (hL : 0 < L)
-    (hprof : ∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (f t)) :
-    ∃ G > (0:ℝ), ∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
+theorem uniform_gradient_control (a : InitialBounds) (hl : 0 < l) (hL : 0 < L) :
+    ∃ G > (0:ℝ), ∀ T f σ, InitialControl a (f 0) →
+      IsClassicalLandauSolution f σ →
+      ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ) →
+      ContinuousOn (fun z : ℝ × Velocity => logGradient (f z.1) z.2) (Ici 0 ×ˢ univ) →
+      (∀ t, 0 ≤ t → ∀ v, 0 < f t v) →
+      (∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (f t)) →
+      ∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
   obtain ⟨U,C,hC,c,hc,hg⟩ := bernstein_gaussian_estimates hl hL
+  obtain ⟨D,hD,hcut⟩ := exists_bernsteinCutoff hC hC
+  let K := max (a.L₁ ^ 2 / c) (max (1 * (4*C^2 + 4*C)) (4*D/c))
+  have hK : 0 < K := lt_of_lt_of_le (show 0 < 4 * D / c by positivity)
+    ((le_max_right _ _).trans (le_max_right _ _))
+  refine ⟨√C * √K, by positivity, ?_⟩
+  intro T f σ hi hsol hsm hgrad hp hprof
   have hp' := fun t (ht : 0 < t) => hp t ht.le
   have hY (t) (ht : 0 ≤ t) (ht' : t ≤ T) : BernsteinGaussianBounds U C c (f t) := by
     apply hg _ (hprof t ht ht')
@@ -91,11 +98,6 @@ theorem finite_gradient_bound (hi : InitialDensity a (f 0))
       DifferentiableAt ℝ (fun s => aux U (f s) v) t := by
     have hd : DifferentiableAt ℝ (fun s : ℝ => (s,v)) t := by fun_prop
     exact ((Bernstein.smooth_at hψ ht v).differentiableAt (by simp)).comp t hd
-  obtain ⟨D,hD,hcut⟩ := exists_bernsteinCutoff hC hC
-  let K := max (a.L₁ ^ 2 / c) (max (1 * (4*C^2 + 4*C)) (4*D/c))
-  have hK : 0 < K := lt_of_lt_of_le (show 0 < 4 * D / c by positivity)
-    ((le_max_right _ _).trans (le_max_right _ _))
-  refine ⟨√C * √K, by positivity, ?_⟩
   intro S hS hST v
   obtain ⟨χ,hs,hk,hr,hv,he⟩ := hcut v
   obtain ⟨R,hR⟩ := hk.isCompact.isBounded.subset_closedBall (0 : Velocity)
@@ -134,5 +136,16 @@ theorem finite_gradient_bound (hi : InitialDensity a (f 0))
       simpa [bernsteinError] using he w (σ t w) (bernsteinY U (f t) w) hw h1 h2 (hy.upper w)
   rw [hv, one_mul, heq S hS hST] at hpsi
   exact (hY S hS hST).gradient_le_of_psi hC v hpsi
+
+theorem finite_gradient_bound (hi : InitialDensity a (f 0))
+    (hsol : IsClassicalLandauSolution f σ)
+    (hsm : ContDiffOn ℝ ∞ (Function.uncurry f) (Ioi 0 ×ˢ univ))
+    (hgrad : ContinuousOn (fun z : ℝ × Velocity => logGradient (f z.1) z.2) (Ici 0 ×ˢ univ))
+    (hp : ∀ t, 0 ≤ t → ∀ v, 0 < f t v)
+    (hl : 0 < l) (hL : 0 < L)
+    (hprof : ∀ t, 0 ≤ t → t ≤ T → GaussianProfile l L (f t)) :
+    ∃ G > (0:ℝ), ∀ t, 0 ≤ t → t ≤ T → ∀ v, ‖logGradient (f t) v‖ ≤ G * bracket v := by
+  obtain ⟨G,hG,hg⟩ := uniform_gradient_control a hl hL
+  exact ⟨G,hG,hg T f σ hi.control hsol hsm hgrad hp hprof⟩
 
 end FengWangKac.LocalBernstein

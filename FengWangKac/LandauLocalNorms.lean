@@ -59,8 +59,8 @@ open MomentGrowth
 
 variable {f : ℝ → Velocity → ℝ} {σ : ℝ → Velocity → DiffusionFrame} {a : InitialBounds}
 
-theorem IsClassicalLandauSolution.local_upper_of_local_norms
-    (h : IsClassicalLandauSolution f σ) (hi : InitialDensity a (f 0))
+theorem IsClassicalLandauSolution.local_upper_of_control
+    (h : IsClassicalLandauSolution f σ) (hi : InitialControl a (f 0))
     (hb : LocallyBoundedLandau f) : LocalGaussianUpper f := by
   intro T hT
   obtain ⟨M,hm⟩ := hb (T+1) (by linarith)
@@ -92,6 +92,11 @@ theorem IsClassicalLandauSolution.local_upper_of_local_norms
     (by unfold decay; positivity))) ?_ (by positivity) (by positivity)
   exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr
     (mul_le_mul_of_nonneg_right (neg_le_neg hβ) (sq_nonneg _))) hL.le
+
+theorem IsClassicalLandauSolution.local_upper_of_local_norms
+    (h : IsClassicalLandauSolution f σ) (hi : InitialDensity a (f 0))
+    (hb : LocallyBoundedLandau f) : LocalGaussianUpper f :=
+  IsClassicalLandauSolution.local_upper_of_control h hi.control hb
 
 
 theorem locallyBoundedLandau_of_decay
