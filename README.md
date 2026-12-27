@@ -10,6 +10,8 @@ Section and result numbers for the original paper refer to arXiv v1.
 
 **Local upper bounds.** [`local_rate_of_sobolev`](FengWangKac/SharpSobolevRate.lean) proves the finite-time bounds $D_k\le K_T(k/N)^2$ and $d_{N,k}\le\sqrt{2K_T}\,k/N$ for weak initial logarithmic derivatives. The constant depends only on $L_0,L_1,L_2,T$. Here $D_k$ is the total relative entropy of the first $k$ particles. The [local entropy guide](docs/SharpLocal.md) traces the proof and the scope of the initial-data assumptions.
 
+**Optimality.** For every centered non-isotropic Gaussian of energy three and $T>0$, [optimal_local_rates](FengWangKac/SharpOptimalLocal.lean) gives matching lower bounds $d_{N,k}(t_*)\ge b\,k/N$ and $D_k(t_*)\ge (b^2/2)(k/N)^2$. The same $t_*\in(0,T]$ and $b>0$ work for all sufficiently large $N$ and all $1\le k\le N$. The [proof](docs/SharpLocal.md#matching-lower-bounds) treats the first marginal by a short-time expansion and larger blocks by conservation of total momentum.
+
 ## Original estimates
 
 Let $H_N(t)=N^{-1}H(F_N(t)\mid f_t^{\otimes N})$ be the relative entropy per particle. Write $d_{N,k}(t)=\lVert F_{N,k}(t)-f_t^{\otimes k}\rVert_1$ for the distance of the first $k$ particles from the product. For every $N\ge 1$, $1\le k\le N$ and $t\ge 0$, [`OriginalRates`](FengWangKac/OriginalRates.lean) gives

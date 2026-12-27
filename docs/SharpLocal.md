@@ -21,7 +21,7 @@ The given Landau solution is nonnegative and jointly continuous up to time zero.
 3. The [Gaussian envelopes](../FengWangKac/SharpControlGaussian.lean) and [flux bounds](../FengWangKac/SharpControlFlow.lean) give [common classical data](../FengWangKac/SharpControlSlices.lean) for every sufficiently early positive time. Only the length of this interval depends on the solution. [local_rate_of_data](../FengWangKac/SharpDataRate.lean) uses upper bounds for initial entropy and Fisher information, so its constants work for all these slices.
 4. For each $\delta>0$ in this interval, [time translation](../FengWangKac/SharpSliceShift.lean) compares the particle law started at $f_\delta^{\otimes N}$ with $f_{t+\delta}^{\otimes k}$. [Convergence of products](../FengWangKac/SharpSliceProducts.lean) and [$L^1$ contraction](../FengWangKac/SharpSliceTransport.lean) yield convergence of each marginal. [Lower semicontinuity](../FengWangKac/SharpSliceEntropy.lean) passes the entropy bound to the limit at fixed $N,k,t$. [Taking suprema](../FengWangKac/SharpSliceLimit.lean) then gives the asserted uniform estimates.
 
-The earlier [sharp_local_rate](../FengWangKac/SharpLocalUpper.lean) remains available for the original paper's hypotheses. The matching lower bound for anisotropic Gaussian data is a separate result.
+The earlier [sharp_local_rate](../FengWangKac/SharpLocalUpper.lean) remains available for the original paper's hypotheses. The [matching lower bounds](#matching-lower-bounds) below give optimality for anisotropic Gaussian data.
 
 ## Static reduction
 
@@ -136,3 +136,35 @@ The proof works with one local integral on a ball. Its radius is fixed independe
 4. The [combined majorant](../FengWangKac/SharpDifferenceMajorant.lean) works for every pair. The [metric comparison](../FengWangKac/SharpDifferenceMetric.lean) uses a velocity moment and the scaled fourth moment of the score at large velocities. The [power calculation](../FengWangKac/SharpDifferenceBudget.lean) absorbs the loss $(R^{-1}X^4)^2$ into the short distance factor.
 
 [SharpSmoothedRate](../FengWangKac/SharpSmoothedRate.lean) takes $r=\lceil (p-1)^{-1}\rceil$ and $\eta=(p-1)/200$. The resulting estimate for the smoothed first marginal feeds into [local_rates_of_reference](../FengWangKac/SharpLocalUpper.lean), which handles the change of initial law, every smaller particle count, and all marginal orders.
+
+## Matching lower bounds
+
+For a centered Gaussian of energy three with non-scalar covariance and any $T>0$, [sharp_local_lower](../FengWangKac/SharpLocalLower.lean) produces $t_*\in(0,T]$, $b>0$ and a particle threshold. For every $N$ beyond that threshold, every weak solution with the product initial law and **all** $1\le k\le N$, [Matching](../FengWangKac/SharpLowerMatching.lean) gives
+
+$$
+\lVert F_{N,k}(t_*)-f_{t_*}^{\otimes k}\rVert_1\ge b\,k/N,\qquad
+D_k(t_*)\ge \tfrac12 b^2(k/N)^2.
+$$
+
+[optimal_local_rates](../FengWangKac/SharpOptimalLocal.lean) combines these estimates with the upper bounds on the whole interval and weak particle existence and uniqueness. The version [optimal_local_rates_of_continuity](../FengWangKac/SharpOptimalLocal.lean) uses the same continuum assumptions as the continuity formulation of the original theorem. Write $q(v)=\langle Av,v\rangle$ with $A$ equal to minus half the [precision operator](../FengWangKac/SharpPrecision.lean). [Anisotropic.initial](../FengWangKac/SharpLowerGaussian.lean) derives the initial bounds from the Gaussian shape, strict negative definiteness, symmetry, non-isotropy, mass and energy.
+
+### A quadratic test for the first marginal
+
+Let $m(t)=\int q f_t$ and $m_N(t)=\int q F_{N,1}(t)$. The proof uses the same unbounded quadratic test for the first marginal and for larger blocks.
+
+1. The [weak generator](../FengWangKac/SharpLowerGenerator.lean) gives a symmetrized pair kernel $B_q$ with a [Coulomb bound](../FengWangKac/SharpLowerWeakKernel.lean). [Energy cutoffs](../FengWangKac/SharpLowerExhaust.lean) justify testing the weak equation. The [particle increment](../FengWangKac/SharpLowerKacMoment.lean) has coefficient $(N-1)/N$. The [continuum increment](../FengWangKac/SharpLowerIncrement.lean) follows by taking the large-particle limit.
+2. For each $\varepsilon>0$, [Control.short_time](../FengWangKac/SharpLowerShortTime.lean) proves that for every sufficiently large $N$ and all sufficiently small $t\ge 0$,
+   $$
+   |N(m_N(t)-m(t))+m(t)-m(0)|\le\varepsilon t.
+   $$
+   The thresholds are independent of each other. A [two-label Hardy inequality](../FengWangKac/SharpLowerHardy.lean), [likelihood comparison](../FengWangKac/SharpLowerLikelihood.lean) and the two-particle entropy bound control the singular part of the kernel. For the bounded part, [centering](../FengWangKac/SharpLowerCentered.lean) and the [initial entropy estimate](../FengWangKac/SharpWeakEntropy.lean) control the term with zero mean in each variable. Smooth tests of one velocity handle the remaining terms.
+3. At time zero $q$ differs from the log density by a constant. [Integration by parts](../FengWangKac/SharpLowerCancellation.lean) and the [strict sign identity](../FengWangKac/SharpLowerSign.lean) give
+   $$
+   2\iint B_q(v,w) f_0(v)f_0(w)\,dv\,dw
+   =-\iint |v-w|\,|a(v-w)(\nabla q(v)-\nabla q(w))|^2 f_0(v)f_0(w)\,dv\,dw<0.
+   $$
+   A [non-scalar form](../FengWangKac/SharpLowerQuadratic.lean) has a nonzero tangential gradient on an open set. [Separation](../FengWangKac/SharpLowerSeparation.lean) now gives one positive time with $m(t_*)\ne m(0)$ and $|m_N(t_*)-m(t_*)|\ge a_*/N$ for a fixed $a_*>0$.
+
+### From two labels to every block
+
+For $k\ge 2$, use $q(\sum_{i=1}^k v_i)/k-q(v_1)$. By [exchangeability](../FengWangKac/SharpLowerBlockMean.lean) and [conservation of the total momentum law](../FengWangKac/SharpLowerConservation.lean), its expectation differs from the product expectation by $(k-1)(m(0)-m_N(t_*))/(N-1)$. The [diagonal estimate](../FengWangKac/SharpLowerDiagonal.lean) gives $m_N(t_*)\to m(t_*)$. For $k=1$, the test is $q(v_1)$ itself. A [fourth moment bound](../FengWangKac/SharpLowerBlock.lean) and [two applications of Cauchy–Schwarz](../FengWangKac/SharpLowerTest.lean) convert the expectation gaps and entropy upper bounds into the stated distance lower bound. Pinsker's inequality then gives the entropy lower bound.
