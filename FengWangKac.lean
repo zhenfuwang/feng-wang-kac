@@ -849,6 +849,10 @@ import FengWangKac.BoltzmannTiltGrowth
 import FengWangKac.BoltzmannTiltKernel
 import FengWangKac.BoltzmannTiltLogMotion
 import FengWangKac.BoltzmannTiltMotion
+import FengWangKac.BoltzmannTiltMovingBalance
+import FengWangKac.BoltzmannTiltMovingDerivative
+import FengWangKac.BoltzmannTiltMovingPairing
+import FengWangKac.BoltzmannTiltMovingTest
 import FengWangKac.BoltzmannTiltOccupation
 import FengWangKac.BoltzmannTiltPairTail
 import FengWangKac.BoltzmannTiltPairTest
@@ -861,6 +865,7 @@ import FengWangKac.BoltzmannTiltTouch
 import FengWangKac.BoltzmannTiltTwoLabels
 import FengWangKac.BoltzmannTiltUpdate
 import FengWangKac.BoltzmannTiltVariation
+import FengWangKac.BoltzmannTiltWindow
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
