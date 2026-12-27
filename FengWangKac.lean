@@ -154,6 +154,7 @@ import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearLaw
@@ -176,6 +177,7 @@ import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMeasureGibbs
