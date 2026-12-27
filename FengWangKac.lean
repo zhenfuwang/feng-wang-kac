@@ -131,6 +131,7 @@ import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFourier
 import FengWangKac.BoltzmannFourierBarrier
+import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
@@ -399,6 +400,7 @@ import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWaveTests
 import FengWangKac.BoltzmannWeakAngular
+import FengWangKac.BoltzmannWeakBobylev
 import FengWangKac.BoltzmannWeakCurvature
 import FengWangKac.BoltzmannWeakGain
 import FengWangKac.BoltzmannWeakLimit
