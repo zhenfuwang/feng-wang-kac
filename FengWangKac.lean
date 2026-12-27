@@ -104,6 +104,7 @@ import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
 import FengWangKac.BoltzmannEntropyLinear
 import FengWangKac.BoltzmannEntropyLipschitz
+import FengWangKac.BoltzmannEntropyRemoval
 import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
@@ -233,6 +234,7 @@ import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellProduction
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMaxwellSolution
+import FengWangKac.BoltzmannMaxwellTheorem
 import FengWangKac.BoltzmannMaxwellUniqueness
 import FengWangKac.BoltzmannMaxwellWeak
 import FengWangKac.BoltzmannMaxwellWeakLaw
