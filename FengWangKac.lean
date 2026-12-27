@@ -38,7 +38,9 @@ import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAngularTensor
 import FengWangKac.BoltzmannAngularTilt
+import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
+import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannBKWAngular
