@@ -397,6 +397,7 @@ import FengWangKac.BoltzmannMotionLinear
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNearCollision
+import FengWangKac.BoltzmannNearGain
 import FengWangKac.BoltzmannNearTurn
 import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannNormalizedGibbs
@@ -405,6 +406,7 @@ import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannOuterBand
 import FengWangKac.BoltzmannOuterGain
 import FengWangKac.BoltzmannOuterPower
+import FengWangKac.BoltzmannOutwardBall
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairDeparture
 import FengWangKac.BoltzmannPairEntropy
@@ -613,6 +615,7 @@ import FengWangKac.BoltzmannTinyProduction
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
+import FengWangKac.BoltzmannTransportCut
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrilinear
 import FengWangKac.BoltzmannTrilinearDerivative
