@@ -230,6 +230,7 @@ import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMarginal
 import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainOrder
+import FengWangKac.BoltzmannGainPenalty
 import FengWangKac.BoltzmannGainQuotient
 import FengWangKac.BoltzmannGainSplit
 import FengWangKac.BoltzmannGainTest
@@ -429,6 +430,7 @@ import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPeakMoment
 import FengWangKac.BoltzmannPenalty
+import FengWangKac.BoltzmannPenaltyIncrement
 import FengWangKac.BoltzmannPhaseScaling
 import FengWangKac.BoltzmannPhaseTaylor
 import FengWangKac.BoltzmannPolar
@@ -494,6 +496,8 @@ import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
+import FengWangKac.BoltzmannRevealIntegral
+import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannRootProduction
