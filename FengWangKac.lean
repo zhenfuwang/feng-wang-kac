@@ -276,6 +276,8 @@ import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannProductEnvelope
+import FengWangKac.BoltzmannProductProduction
+import FengWangKac.BoltzmannProductStatistic
 import FengWangKac.BoltzmannProductTaylor
 import FengWangKac.BoltzmannProductTilt
 import FengWangKac.BoltzmannProfile
