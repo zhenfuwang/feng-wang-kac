@@ -851,12 +851,14 @@ import FengWangKac.BoltzmannTiltFluxSplit
 import FengWangKac.BoltzmannTiltGibbs
 import FengWangKac.BoltzmannTiltGrowth
 import FengWangKac.BoltzmannTiltHighFlux
+import FengWangKac.BoltzmannTiltInitialBudget
 import FengWangKac.BoltzmannTiltIntegration
 import FengWangKac.BoltzmannTiltKernel
 import FengWangKac.BoltzmannTiltLogMotion
 import FengWangKac.BoltzmannTiltLowFlux
 import FengWangKac.BoltzmannTiltLowMoment
 import FengWangKac.BoltzmannTiltMarginal
+import FengWangKac.BoltzmannTiltMixSector
 import FengWangKac.BoltzmannTiltMotion
 import FengWangKac.BoltzmannTiltMovingBalance
 import FengWangKac.BoltzmannTiltMovingDerivative
@@ -869,6 +871,7 @@ import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
 import FengWangKac.BoltzmannTiltSecondMoment
+import FengWangKac.BoltzmannTiltSectorPrice
 import FengWangKac.BoltzmannTiltSmallFlux
 import FengWangKac.BoltzmannTiltSum
 import FengWangKac.BoltzmannTiltTail
