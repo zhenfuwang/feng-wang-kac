@@ -421,6 +421,7 @@ import FengWangKac.BoltzmannMatchingDeletion
 import FengWangKac.BoltzmannMatchingDimer
 import FengWangKac.BoltzmannMatchingEndpoint
 import FengWangKac.BoltzmannMatchingEntropy
+import FengWangKac.BoltzmannMatchingExpense
 import FengWangKac.BoltzmannMatchingExponential
 import FengWangKac.BoltzmannMatchingIncidence
 import FengWangKac.BoltzmannMatchingInputs
@@ -443,6 +444,7 @@ import FengWangKac.BoltzmannMatchingSmooth
 import FengWangKac.BoltzmannMatchingSplit
 import FengWangKac.BoltzmannMatchingStep
 import FengWangKac.BoltzmannMatchingSum
+import FengWangKac.BoltzmannMatchingTaken
 import FengWangKac.BoltzmannMatchingTilt
 import FengWangKac.BoltzmannMatchingTrade
 import FengWangKac.BoltzmannMatchingUpdate
@@ -828,6 +830,7 @@ import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTiltComparison
 import FengWangKac.BoltzmannTiltEntropy
 import FengWangKac.BoltzmannTiltKernel
+import FengWangKac.BoltzmannTiltOccupation
 import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltedKernel
