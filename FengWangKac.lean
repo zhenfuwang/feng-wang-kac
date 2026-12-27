@@ -71,6 +71,7 @@ import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainTest
 import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
+import FengWangKac.BoltzmannGaussianGain
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannHalfChain
@@ -140,6 +141,7 @@ import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
+import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoundedEntropyCore
