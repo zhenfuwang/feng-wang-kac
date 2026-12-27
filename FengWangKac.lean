@@ -203,6 +203,8 @@ import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
+import FengWangKac.BoltzmannRowExponential
+import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannSector
