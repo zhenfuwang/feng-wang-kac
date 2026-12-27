@@ -104,6 +104,7 @@ import FengWangKac.BoltzmannCubic
 import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
 import FengWangKac.BoltzmannCubicGrid
+import FengWangKac.BoltzmannCubicLimit
 import FengWangKac.BoltzmannCubicRelaxation
 import FengWangKac.BoltzmannCubicScale
 import FengWangKac.BoltzmannCurveAE
@@ -236,6 +237,7 @@ import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
 import FengWangKac.BoltzmannInverseShift
 import FengWangKac.BoltzmannInverseTest
+import FengWangKac.BoltzmannJetLimit
 import FengWangKac.BoltzmannJetMotion
 import FengWangKac.BoltzmannJetRate
 import FengWangKac.BoltzmannJointLaplace
