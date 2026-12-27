@@ -274,6 +274,7 @@ import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLinearSwap
 import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalData
+import FengWangKac.BoltzmannLocalEvolution
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalMoments
@@ -394,6 +395,7 @@ import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileEquation
 import FengWangKac.BoltzmannProfileLimit
 import FengWangKac.BoltzmannProfileMap
+import FengWangKac.BoltzmannProfileOperator
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannProjectionBound
 import FengWangKac.BoltzmannQuadraticComparison
@@ -477,6 +479,7 @@ import FengWangKac.BoltzmannSoftBalance
 import FengWangKac.BoltzmannSoftCancellation
 import FengWangKac.BoltzmannSoftError
 import FengWangKac.BoltzmannSoftMoments
+import FengWangKac.BoltzmannSoftOperatorLimit
 import FengWangKac.BoltzmannSoftProduction
 import FengWangKac.BoltzmannSoftProjection
 import FengWangKac.BoltzmannSoftRadial
