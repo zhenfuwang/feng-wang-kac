@@ -61,6 +61,7 @@ import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
+import FengWangKac.BoltzmannExtendedProduction
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
