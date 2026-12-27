@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -31,8 +30,8 @@ variable {β : Fin n → Fin n → Configuration n → ℝ}
 variable {B₀ : ℝ}
 open Sums
 
-theorem SoftPart.inner_induction (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
-    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+theorem SoftPart.inner_induction_of_input (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 2 ≤ n) (hS : Sector S R) (hx : SectorLaw S x) (k : Fin n)
     (d : ℕ) (hd : (n:ℝ)*(r*shellRatio^d)^16 ≤ 1) :
     production W x f k ≤ innerCost a m L b.betaTwo r * entropyScale x f := by
@@ -40,27 +39,40 @@ theorem SoftPart.inner_induction (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4
   induction d generalizing W r with
   | zero =>
     rw [pow_zero,mul_one] at hd
-    exact h.inner_base hs hf hr hn hd hF hx.symmetric (h.finite hf hS hx k)
+    exact h.inner_base_of_input hs hf hr hn hd hF hx.symmetric (hf.finite h hS hx k)
   | succ d ih =>
     rcases le_total ((n:ℝ)*r^16) 1 with he|he
-    · exact h.inner_base hs hf hr hn he hF hx.symmetric (h.finite hf hS hx k)
+    · exact h.inner_base_of_input hs hf hr hn he hF hx.symmetric (hf.finite h hS hx k)
     have hr' := hr.mono (crowdFactor_pos hf.temperature hf.bound_pos).le
       (mul_pos hr.pos shellRatio_pos) (mul_le_of_le_one_right hr.pos.le shellRatio_lt.le)
     have hs' : BelowSpeed (W.near (r^4/2)) ((r*shellRatio)^4) := by
       rw [shell_half]; exact near_speed _ _
     rw [pow_succ' shellRatio d,← mul_assoc r] at hd
-    have hu := ih (h.near (r^4/2)) hs' hr' hd
-    have hv := (h.far (r^4/2)).shell_production hs.shell hf hr hn he hF hx.symmetric
-      ((h.far (r^4/2)).finite hf hS hx k)
-    rw [h.partition hf hS hx k (r^4/2)]
+    have hu := ih (h.near (r^4/2)) hs' (hf.mono (W.near_le _)) hr' hd
+    have hv := (h.far (r^4/2)).shell_production_of_input hs.shell (hf.mono (W.far_le _)) hr hn he hF hx.symmetric
+      ((hf.mono (W.far_le (r^4/2))).finite (h.far _) hS hx k)
+    rw [hf.partition h hS hx k (r^4/2)]
     exact (add_le_add hu hv).trans_eq (by rw [← add_mul,innerCost_step])
+
+theorem SoftPart.inner_of_input (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 2 ≤ n) (hS : Sector S R) (hx : SectorLaw S x) (k : Fin n) :
+    production W x f k ≤ innerCost a m L b.betaTwo r * entropyScale x f := by
+  obtain ⟨d,hd⟩ := dyadic_depth n r
+  exact h.inner_induction_of_input hs hf hr hn hS hx k d hd
+
+theorem SoftPart.inner_induction (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 2 ≤ n) (hS : Sector S R) (hx : SectorLaw S x) (k : Fin n)
+    (d : ℕ) (hd : (n:ℝ)*(r*shellRatio^d)^16 ≤ 1) :
+    production W x f k ≤ innerCost a m L b.betaTwo r * entropyScale x f :=
+  SoftPart.inner_induction_of_input h hs (hf.shellInput h) hr hn hS hx k d hd
 
 theorem SoftPart.inner (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
     (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 2 ≤ n) (hS : Sector S R) (hx : SectorLaw S x) (k : Fin n) :
-    production W x f k ≤ innerCost a m L b.betaTwo r * entropyScale x f := by
-  obtain ⟨d,hd⟩ := dyadic_depth n r
-  exact h.inner_induction hs hf hr hn hS hx k d hd
+    production W x f k ≤ innerCost a m L b.betaTwo r * entropyScale x f :=
+  SoftPart.inner_of_input h hs (hf.shellInput h) hr hn hS hx k
 
 def softCost (a m L B : ℝ) :=
   let r := clusterRoot (crowdFactor a L)

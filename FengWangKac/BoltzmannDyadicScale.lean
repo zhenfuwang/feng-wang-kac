@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -70,8 +69,8 @@ theorem innerCost_step (a m L B r : ℝ) :
   field_simp
   ring
 
-theorem SoftPart.inner_base (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
-    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+theorem SoftPart.inner_base_of_input (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 2 ≤ n) (he : (n:ℝ)*r^16 ≤ 1) (hF : EntropyPair F (tensorDensity f))
     (hx : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
     production W F f k ≤ innerCost a m L b.betaTwo r * entropyScale F f := by
@@ -80,10 +79,17 @@ theorem SoftPart.inner_base (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
   have hs' : (r^4)^4 ≤ (n:ℝ)⁻¹ := by
     rw [← one_div,le_div_iff₀ hn',mul_comm,← pow_mul]
     exact he
-  refine (h.tiny_production hs hf (by positivity) (pow_le_one₀ hp.le hr.small) hn
+  refine (h.tiny_production_of_input hs hf (by positivity) (pow_le_one₀ hp.le hr.small) hn
     hs' hF hx hi).trans ?_
   exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (mul_nonneg
     (div_nonneg (shellCost_pos hf.temperature hf.bound_pos m b.second_pos).le
       (sub_pos.mpr shellRatio_lt).le) hp.le)) (entropyScale_nonneg hF)
+
+theorem SoftPart.inner_base (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 2 ≤ n) (he : (n:ℝ)*r^16 ≤ 1) (hF : EntropyPair F (tensorDensity f))
+    (hx : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
+    production W F f k ≤ innerCost a m L b.betaTwo r * entropyScale F f :=
+  SoftPart.inner_base_of_input h hs (hf.shellInput h) hr hn he hF hx hi
 
 end FengWangKac.Boltzmann

@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -55,11 +54,11 @@ theorem localizedFactor_nonneg (ha : 0 < a) (hL : 0 < L) (m B : ℝ) :
   add_nonneg (shellVariance_nonneg ha hL _ _)
     (mul_nonneg (by norm_num) (sparseFactor_nonneg _ _ _ _))
 
-theorem SoftPart.scaled_variance (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (v : Velocity) :
+theorem SoftPart.scaled_variance_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : 0 < r) (hu : r ≤ 1) (v : Velocity) :
     Expected (hf.density.law : Measure Velocity)
       (fun w => (r⁻¹ * centered W f (v,w))^2) (localizedFactor a m L b.betaTwo) := by
-  have ht := (h.shell_row hs hf (by positivity) (pow_le_one₀ hr.le hu) v).scale
+  have ht := (h.shell_row_of_input hs hf (by positivity) (pow_le_one₀ hr.le hu) v).scale
     (sq_nonneg r⁻¹)
   simp only [mul_pow]
   refine ht.trans (le_trans ?_ (le_add_of_nonneg_right
@@ -69,8 +68,8 @@ theorem SoftPart.scaled_variance (h : SoftPart b γ W K) (hs : OnShell W (r^4))
   exact mul_le_of_le_one_right (shellVariance_nonneg hf.temperature hf.bound_pos m _)
     (pow_le_one₀ hr.le hu)
 
-theorem SoftPart.scaled_hypotheses (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n) :
+theorem SoftPart.scaled_hypotheses_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n) :
     let U := fun p => r⁻¹ * centered W f p
     let μ := (hf.density.law : Measure Velocity)
     let A := localizedFactor a m L b.betaTwo
@@ -81,14 +80,31 @@ theorem SoftPart.scaled_hypotheses (h : SoftPart b γ W K) (hs : OnShell W (r^4)
   intro U μ A
   have hc := scaled_center (centered_law (pairIntegrable_of_bounded h.bounded
     hf.density.integrable) hf.density hf.continuous.measurable) r⁻¹
-  have he := h.scaled_variance hs hf hr hu
+  have he := h.scaled_variance_of_input hs hf hr hu
   refine ⟨hc,expected_of_rows (hc.measurable.pow_const 2) (fun _ => sq_nonneg _) he,?_,?_⟩
   · intro V
     refine (Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (he (V i)).le).trans_eq ?_
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_comm,A]
   intro V hV Ξ hΞ
-  exact (h.scaled_pool hs hf hr hu hn hV hΞ).trans
+  exact (h.scaled_pool_of_input hs hf hr hu hn hV hΞ).trans
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left
       (shellVariance_nonneg hf.temperature hf.bound_pos m _)) (sq_nonneg _))
+
+theorem SoftPart.scaled_variance (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (v : Velocity) :
+    Expected (hf.density.law : Measure Velocity)
+      (fun w => (r⁻¹ * centered W f (v,w))^2) (localizedFactor a m L b.betaTwo) :=
+  SoftPart.scaled_variance_of_input h hs (hf.shellInput h) hr hu v
+
+theorem SoftPart.scaled_hypotheses (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n) :
+    let U := fun p => r⁻¹ * centered W f p
+    let μ := (hf.density.law : Measure Velocity)
+    let A := localizedFactor a m L b.betaTwo
+    Centered μ U ∧ Expected (μ.prod μ) (fun z => U z ^ 2) A ∧
+      (∀ V : Configuration n, ∑ i, rowSquare μ U (V i) ≤ A*n) ∧
+      (∀ V ∈ sparse (n := n) (r^4) (r^10), ∀ Ξ ∈ sparse (r^4) (r^10),
+        pool U (V,Ξ) ≤ A*(n:ℝ)^2) :=
+  SoftPart.scaled_hypotheses_of_input h hs (hf.shellInput h) hr hu hn
 
 end FengWangKac.Boltzmann

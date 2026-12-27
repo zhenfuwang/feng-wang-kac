@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -36,7 +35,7 @@ def ballFactor (a L : ℝ) := (π*4/3)*(thermalScale a*L)
 theorem ballFactor_pos (ha : 0 < a) (hL : 0 < L) : 0 < ballFactor a L :=
   mul_pos (by positivity) (mul_pos (thermalScale_pos ha) hL)
 
-theorem RegularSlice.ball (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (v : Velocity) :
+theorem ShellDensity.ball (h : ShellDensity f a m L) (hr : 0 ≤ ρ) (v : Velocity) :
     Expected (h.density.law : Measure Velocity) (fun w => closePair ρ (v,w))
       (ballFactor a L * ρ^3) := by
   let C := thermalScale a*L
@@ -72,7 +71,7 @@ def crowdFactor (a L : ℝ) := exp 2 * ballFactor a L * 8
 theorem crowdFactor_pos (ha : 0 < a) (hL : 0 < L) : 0 < crowdFactor a L :=
   mul_pos (mul_pos (exp_pos _) (ballFactor_pos ha hL)) (by norm_num)
 
-theorem RegularSlice.close_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (v : Velocity) :
+theorem ShellDensity.close_exp (h : ShellDensity f a m L) (hr : 0 ≤ ρ) (v : Velocity) :
     Expected (h.density.law : Measure Velocity) (fun w => exp (2 * closePair (2*ρ) (v,w)))
       (exp (crowdFactor a L * ρ^3)) := by
   have hp := h.ball (mul_nonneg two_pos.le hr) v
@@ -84,5 +83,15 @@ theorem RegularSlice.close_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (v : V
   refine le_trans (le_of_eq ?_) (Real.add_one_le_exp _)
   unfold crowdFactor
   ring
+
+theorem RegularSlice.ball (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (v : Velocity) :
+    Expected (h.density.law : Measure Velocity) (fun w => closePair ρ (v,w))
+      (ballFactor a L * ρ^3) :=
+  ShellDensity.ball h.shellDensity hr v
+
+theorem RegularSlice.close_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (v : Velocity) :
+    Expected (h.density.law : Measure Velocity) (fun w => exp (2 * closePair (2*ρ) (v,w)))
+      (exp (crowdFactor a L * ρ^3)) :=
+  ShellDensity.close_exp h.shellDensity hr v
 
 end FengWangKac.Boltzmann

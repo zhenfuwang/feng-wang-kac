@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -74,7 +73,7 @@ theorem masked_close_nonneg (hn : 2 ≤ n) (ρ τ : ℝ) (V : Configuration n) :
   · exact mul_nonneg (ramp_range _).1 (closePair_range _ _).1
   exact le_rfl
 
-theorem RegularSlice.masked_close (W : Rate) (h : RegularSlice f a m L)
+theorem ShellDensity.masked_close (W : Rate) (h : ShellDensity f a m L)
     (hs : ClusterScale (crowdFactor a L) r) (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16)
     (hF : EntropyPair F (tensorDensity f)) :
     expectation F (maskedMean (crowdMask (r^4) (r^10)) (closePair (r^4))) ≤
@@ -87,5 +86,12 @@ theorem RegularSlice.masked_close (W : Rate) (h : RegularSlice f a m L)
   refine (expected_upper hF ((h.rare hs hn' he hF).scale two_pos.le) hi.1
     (masked_close_le hn (by positivity) _)).trans_eq ?_
   ring
+
+theorem RegularSlice.masked_close (W : Rate) (h : RegularSlice f a m L)
+    (hs : ClusterScale (crowdFactor a L) r) (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16)
+    (hF : EntropyPair F (tensorDensity f)) :
+    expectation F (maskedMean (crowdMask (r^4) (r^10)) (closePair (r^4))) ≤
+      5/2 * entropyScale F f :=
+  ShellDensity.masked_close W h.shellDensity hs hn he hF
 
 end FengWangKac.Boltzmann

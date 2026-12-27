@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannClosePair
+import FengWangKac.BoltzmannShellSplit
 
 /-! # Dissipation gain on a close pair with an invariant configuration weight -/
 
@@ -7,7 +7,6 @@ open MeasureTheory Real Set Filter
 open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
-
 
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
@@ -57,23 +56,31 @@ def weightedCost (W : Rate) (F : Configuration n → ℝ) (f : Velocity → ℝ)
     {i j : Fin n} (hi : i ≠ j) (Z : Configuration n → ℝ) :=
   ∫ z, Z z.1 * (W.particle hi).costFlux F (tensorDensity f) z ∂(W.particle hi).law
 
-theorem SoftPart.mask_pair (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
-    (hf : RegularSlice f a m L) (hr : ρ ≤ 1) (hi : i ≠ j)
+theorem SoftPart.mask_pair_of_input (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
+    (hf : ShellInput W b f a m L) (hr : ρ ≤ 1) (hi : i ≠ j)
     (hp : (W.particle hi).Mask Z) (hF : Integrable F) (hn : ∀ᵐ V ∂volume, 0 ≤ F V)
     (ht : (W.particle hi).FiniteTerms F (tensorDensity f)) :
     (∫ V, Z V * (F V * excess W f (extract i j V))) - weightedCost W F f hi Z ≤
       gainConstant m L b.betaTwo * ρ * ∫ V, Z V * (F V * closePair ρ (extract i j V)) := by
-  have hq := hf.square_finite h.bounded hi hF
+  have hq := hf.active.square_finite hf.density h.bounded hi hF
   have he := hp.dissipation ht hn (tensorDensity_pos hf.density.pos) hq
   rw [hp.pair_integral ht.excess (excessPair_integral hf.density W F hi),
     hp.pair_integral hq (squareGainLog_integral hf.density W F hi)] at he
   refine he.trans ?_
   rw [← integral_const_mul]
-  refine integral_mono_ae (hp.weighted (squareGainLog_integrable hf h.bounded hi hF))
+  refine integral_mono_ae (hp.weighted (hf.active.square_integrable hf.density h.bounded hi hF))
     ((hp.weighted (closePair_integrable hF ρ i j)).const_mul _) ?_
   filter_upwards [hn] with V hv
   rw [mul_left_comm (gainConstant _ _ _ * ρ) (Z V),mul_left_comm (gainConstant _ _ _ * ρ) (F V)]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (h.square_near hW hf hr _) hv) (hp.range _).1
+    (hf.square_near hW hr _) hv) (hp.range _).1
+
+theorem SoftPart.mask_pair (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
+    (hf : RegularSlice f a m L) (hr : ρ ≤ 1) (hi : i ≠ j)
+    (hp : (W.particle hi).Mask Z) (hF : Integrable F) (hn : ∀ᵐ V ∂volume, 0 ≤ F V)
+    (ht : (W.particle hi).FiniteTerms F (tensorDensity f)) :
+    (∫ V, Z V * (F V * excess W f (extract i j V))) - weightedCost W F f hi Z ≤
+      gainConstant m L b.betaTwo * ρ * ∫ V, Z V * (F V * closePair ρ (extract i j V)) :=
+  SoftPart.mask_pair_of_input h hW (hf.shellInput h) hr hi hp hF hn ht
 
 end FengWangKac.Boltzmann

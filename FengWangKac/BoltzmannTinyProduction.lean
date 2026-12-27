@@ -9,7 +9,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -47,7 +46,7 @@ theorem tinyCost_pos (ha : 0 < a) (hL : 0 < L) (m : ℝ) (hB : 0 < B) :
   add_pos_of_pos_of_nonneg (add_pos (meanCost_pos _) one_pos)
     (mul_nonneg (gainConstant_nonneg _ _ hB.le) (closeCost_pos ha hL).le)
 
-theorem RegularSlice.tiny_fraction (hf : RegularSlice f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
+theorem ShellDensity.tiny_fraction (hf : ShellDensity f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
     (hn : 2 ≤ n) (he : ρ^4 ≤ (n:ℝ)⁻¹) (hF : EntropyPair F (tensorDensity f))
     (hx : ExchangeableDensity F) :
     ρ * expectation F (perParticle (closePair ρ)) ≤ closeCost a L * entropyScale F f := by
@@ -63,16 +62,16 @@ theorem remainder_one (hn : 2 ≤ n) (W : Rate) (f : Velocity → ℝ) (V : Conf
   rw [remainderStat,perParticle_centered hn,maskedMean_one,perParticle]
   ring
 
-theorem SoftPart.tiny_production (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
-    (hf : RegularSlice f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
+theorem SoftPart.tiny_production_of_input (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
+    (hf : ShellInput W b f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
     (hn : 2 ≤ n) (he : ρ^4 ≤ (n:ℝ)⁻¹) (hF : EntropyPair F (tensorDensity f))
     (hx : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
     production W F f k ≤ tinyCost a m L b.betaTwo * entropyScale F f := by
   have hn' : 0 < n := by omega
-  obtain ⟨h₁,h₂⟩ := h.masked_production hs hf hu hn (masks_one W n)
+  obtain ⟨h₁,h₂⟩ := h.masked_production_of_input hs hf hu hn (masks_one W n)
     hF.integrable_left hF.nonneg hx hi
   haveI := particle_law_probability hF.integrable_left hF.nonneg hF.mass
-  have ha := (h.projection_square hs hf hr hu hn' hF).add
+  have ha := (h.projection_square_of_input hs hf hr hu hn' hF).add
     (Expected.const (ParticleFisher.law F) (n:ℝ)⁻¹)
   have hj := expected_upper hF ha h₁ (fun V => (remainder_one hn W f V).trans_le
     ((neg_le_abs _).trans (tiny_projection hr he W f V)))
@@ -84,5 +83,18 @@ theorem SoftPart.tiny_production (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
   refine h₂.trans ((add_le_add hj (mul_le_mul_of_nonneg_left hk hg)).trans ?_)
   rw [tinyCost,add_mul,add_mul,one_mul,← mul_assoc (gainConstant _ _ _)]
   exact add_le_add (add_le_add le_rfl (le_add_of_nonneg_left hF.entropy_nonneg)) le_rfl
+
+theorem RegularSlice.tiny_fraction (hf : RegularSlice f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
+    (hn : 2 ≤ n) (he : ρ^4 ≤ (n:ℝ)⁻¹) (hF : EntropyPair F (tensorDensity f))
+    (hx : ExchangeableDensity F) :
+    ρ * expectation F (perParticle (closePair ρ)) ≤ closeCost a L * entropyScale F f :=
+  ShellDensity.tiny_fraction hf.shellDensity hr hu hn he hF hx
+
+theorem SoftPart.tiny_production (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
+    (hf : RegularSlice f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
+    (hn : 2 ≤ n) (he : ρ^4 ≤ (n:ℝ)⁻¹) (hF : EntropyPair F (tensorDensity f))
+    (hx : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
+    production W F f k ≤ tinyCost a m L b.betaTwo * entropyScale F f :=
+  SoftPart.tiny_production_of_input h hs (hf.shellInput h) hr hu hn he hF hx hi
 
 end FengWangKac.Boltzmann

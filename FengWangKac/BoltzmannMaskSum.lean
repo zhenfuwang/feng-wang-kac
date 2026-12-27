@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -46,8 +45,8 @@ theorem perParticle_expectation (F : Configuration n → ℝ) (U : Pair → ℝ)
   simp only [expectation,perParticle,mul_left_comm (F _) (n:ℝ)⁻¹,integral_const_mul]
 
 /-- The masked production lemma with the masked dissipation on its left. -/
-theorem SoftPart.mask (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
-    (hf : RegularSlice f a m L) (hr : ρ ≤ 1) (hn : 2 ≤ n)
+theorem SoftPart.mask_of_input (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
+    (hf : ShellInput W b f a m L) (hr : ρ ≤ 1) (hn : 2 ≤ n)
     (hm : Masks W β) (hF : Integrable F) (hp : ∀ᵐ V ∂volume, 0 ≤ F V)
     (hi : FiniteProduction W F f k) :
     expectation F (maskedMean β (excess W f)) - maskedDissipation W F f β ≤
@@ -59,14 +58,14 @@ theorem SoftPart.mask (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
     pairs_mul _ (gainConstant _ _ _ * ρ),← pairs_sub]
   refine mul_le_mul_of_nonneg_left (pairs_mono fun i j hij => ?_) (normalization_pos hn).le
   rw [dif_pos hij.ne]
-  exact h.mask_pair hW hf hr hij.ne (hm i j hij.ne) hF hp (hi.pair i j hij.ne)
+  exact h.mask_pair_of_input hW hf hr hij.ne (hm i j hij.ne) hF hp (hi.pair i j hij.ne)
 
 def remainderStat (β : Fin n → Fin n → Configuration n → ℝ)
     (W : Rate) (f : Velocity → ℝ) (V : Configuration n) :=
   perParticle (centered W f) V - maskedMean β (excess W f) V
 
-theorem SoftPart.masked_production (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
-    (hf : RegularSlice f a m L) (hr : ρ ≤ 1) (hn : 2 ≤ n)
+theorem SoftPart.masked_production_of_input (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
+    (hf : ShellInput W b f a m L) (hr : ρ ≤ 1) (hn : 2 ≤ n)
     (hm : Masks W β) (hF : Integrable F) (hp : ∀ᵐ V ∂volume, 0 ≤ F V)
     (hs : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
     Integrable (fun V => F V * remainderStat β W f V) ∧
@@ -84,6 +83,23 @@ theorem SoftPart.masked_production (h : SoftPart b γ W K) (hW : BelowSpeed W ρ
   · simp only [remainderStat,mul_sub]
     exact hv.sub hu.1
   rw [he,perParticle_expectation,entropy_identity hn hf.density hs hi]
-  linarith only [h.mask hW hf hr hn hm hF hp hi,hm.dissipation_le hn hf.density hi hp]
+  linarith only [h.mask_of_input hW hf hr hn hm hF hp hi,hm.dissipation_le hn hf.density hi hp]
+
+theorem SoftPart.mask (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
+    (hf : RegularSlice f a m L) (hr : ρ ≤ 1) (hn : 2 ≤ n)
+    (hm : Masks W β) (hF : Integrable F) (hp : ∀ᵐ V ∂volume, 0 ≤ F V)
+    (hi : FiniteProduction W F f k) :
+    expectation F (maskedMean β (excess W f)) - maskedDissipation W F f β ≤
+      gainConstant m L b.betaTwo * ρ * expectation F (maskedMean β (closePair ρ)) :=
+  SoftPart.mask_of_input h hW (hf.shellInput h) hr hn hm hF hp hi
+
+theorem SoftPart.masked_production (h : SoftPart b γ W K) (hW : BelowSpeed W ρ)
+    (hf : RegularSlice f a m L) (hr : ρ ≤ 1) (hn : 2 ≤ n)
+    (hm : Masks W β) (hF : Integrable F) (hp : ∀ᵐ V ∂volume, 0 ≤ F V)
+    (hs : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
+    Integrable (fun V => F V * remainderStat β W f V) ∧
+    production W F f k ≤ expectation F (remainderStat β W f) +
+      gainConstant m L b.betaTwo * ρ * expectation F (maskedMean β (closePair ρ)) :=
+  SoftPart.masked_production_of_input h hW (hf.shellInput h) hr hn hm hF hp hs hi
 
 end FengWangKac.Boltzmann

@@ -9,7 +9,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -39,7 +38,7 @@ theorem measurable_ballCount (ρ : ℝ) (I : Finset (Fin n)) :
   Finset.measurable_sum _ fun i _ => (closePair_measurable ρ).comp
     (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
 
-theorem RegularSlice.count_integral (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
+theorem ShellDensity.count_integral (h : ShellDensity f a m L) (hr : 0 ≤ ρ)
     (n : ℕ) (v : Velocity) :
     (∫ V, exp (2 * ballCount (2*ρ) Finset.univ V v) ∂law (h.density.law : Measure Velocity) n) ≤
       exp (n*(crowdFactor a L*ρ^3)) := by
@@ -52,7 +51,7 @@ theorem RegularSlice.count_integral (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
   exact (integral_fintype_prod_eq_pow (ι := Fin n) (μ := (h.density.law : Measure Velocity))
     (fun w => exp (2*closePair (2*ρ) (v,w)))).trans (by rw [Fintype.card_fin])
 
-theorem RegularSlice.count_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (n : ℕ) :
+theorem ShellDensity.count_exp (h : ShellDensity f a m L) (hr : 0 ≤ ρ) (n : ℕ) :
     let μ := (h.density.law : Measure Velocity)
     Expected (μ.prod (law μ n))
       (fun z => exp (2 * ballCount (2*ρ) Finset.univ z.2 z.1))
@@ -71,7 +70,7 @@ theorem RegularSlice.count_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (n : �
     (h.count_integral hr n)).trans_eq ?_
   simp
 
-theorem RegularSlice.rowCount (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (i : Fin n) :
+theorem ShellDensity.rowCount (h : ShellDensity f a m L) (hr : 0 ≤ ρ) (i : Fin n) :
     Expected (law (h.density.law : Measure Velocity) n)
       (fun V => exp (2 * ballCount (2*ρ) Finset.univ V (V i)))
       (exp (2+n*(crowdFactor a L*ρ^3))) := by
@@ -102,5 +101,24 @@ theorem RegularSlice.rowCount (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (i : Fi
     have hc := crowdFactor_pos h.temperature h.bound_pos
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_right
       (by exact_mod_cast Nat.le_succ n) (by positivity))
+
+theorem RegularSlice.count_integral (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
+    (n : ℕ) (v : Velocity) :
+    (∫ V, exp (2 * ballCount (2*ρ) Finset.univ V v) ∂law (h.density.law : Measure Velocity) n) ≤
+      exp (n*(crowdFactor a L*ρ^3)) :=
+  ShellDensity.count_integral h.shellDensity hr n v
+
+theorem RegularSlice.count_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (n : ℕ) :
+    let μ := (h.density.law : Measure Velocity)
+    Expected (μ.prod (law μ n))
+      (fun z => exp (2 * ballCount (2*ρ) Finset.univ z.2 z.1))
+      (exp (n*(crowdFactor a L*ρ^3))) :=
+  ShellDensity.count_exp h.shellDensity hr n
+
+theorem RegularSlice.rowCount (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (i : Fin n) :
+    Expected (law (h.density.law : Measure Velocity) n)
+      (fun V => exp (2 * ballCount (2*ρ) Finset.univ V (V i)))
+      (exp (2+n*(crowdFactor a L*ρ^3))) :=
+  ShellDensity.rowCount h.shellDensity hr i
 
 end FengWangKac.Boltzmann

@@ -9,7 +9,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -41,19 +40,19 @@ theorem scaledProjection_mean (hr : 0 < ρ) (W : Rate) (f : Velocity → ℝ)
   unfold sampleMean sampleSum scaledProjection
   rw [← Finset.mul_sum,mul_left_comm (ρ^2),mul_inv_cancel_left₀ (by positivity)]
 
-theorem SoftPart.projection_square (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
-    (hf : RegularSlice f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
+theorem SoftPart.projection_square_of_input (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
+    (hf : ShellInput W b f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
     (hn : 0 < n) (hF : EntropyPair F (tensorDensity f)) :
     Expected (ParticleFisher.law F)
       (fun V => sampleMean (scaledProjection W f ρ) V ^ 2)
       (meanCost (projectionFactor a m L b.betaTwo) * entropyScale F f) := by
   refine empirical_square hn hf.density hF
     (measurable_const.mul (measurable_projection hf.density hf.continuous.measurable W)) ?_ ?_
-  · simp only [scaledProjection,integral_const_mul,h.projection_center hf,mul_zero]
+  · simp only [scaledProjection,integral_const_mul,h.projection_center_of_input hf,mul_zero]
   intro v
   rw [scaledProjection,abs_mul,abs_of_pos (by positivity : 0 < (ρ^2)⁻¹),
     inv_mul_le_iff₀ (sq_pos_of_pos hr),mul_comm (ρ^2)]
-  exact h.projection_near hs hf hr hu v
+  exact h.projection_near_of_input hs hf hr hu v
 
 theorem crowd_projection (hr : 0 < r) (W : Rate) (f : Velocity → ℝ)
     (V : Configuration n) :
@@ -84,14 +83,14 @@ theorem tiny_projection (hr : 0 < ρ) (he : ρ^4 ≤ (n:ℝ)⁻¹) (W : Rate) (f
   linarith only [sq_nonneg (ρ^2 - |X|),sq_abs X,he,sq_nonneg X,
     (by positivity : (0:ℝ) ≤ ρ^4)]
 
-theorem SoftPart.crowded_projection (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
-    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+theorem SoftPart.crowded_projection_of_input (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
     Expected (ParticleFisher.law F)
       (fun V => |crowdWeight (r^4) (r^10) V * sampleMean (projection W f) V|)
       ((meanCost (projectionFactor a m L b.betaTwo) + 5/4) * r^3 * entropyScale F f) := by
   have hp := hr.pos
-  have hi := h.projection_square hs hf (by positivity) (pow_le_one₀ hp.le hr.small) hn hF
+  have hi := h.projection_square_of_input hs hf (by positivity) (pow_le_one₀ hp.le hr.small) hn hF
   have hj := (hi.add (hf.rare hr hn he hF)).scale (by positivity : 0 ≤ r^3)
   have hm : Measurable (crowdWeight (n := n) (r^4) (r^10)) :=
     measurable_const.min (measurable_const.max
@@ -100,5 +99,21 @@ theorem SoftPart.crowded_projection (h : SoftPart b γ W K) (hs : BelowSpeed W (
   refine (hj.mono (hm.mul (measurable_sampleMean hu)).abs (fun _ => abs_nonneg _)
     (crowd_projection hp W f)).trans (le_of_eq ?_)
   ring
+
+theorem SoftPart.projection_square (h : SoftPart b γ W K) (hs : BelowSpeed W ρ)
+    (hf : RegularSlice f a m L) (hr : 0 < ρ) (hu : ρ ≤ 1)
+    (hn : 0 < n) (hF : EntropyPair F (tensorDensity f)) :
+    Expected (ParticleFisher.law F)
+      (fun V => sampleMean (scaledProjection W f ρ) V ^ 2)
+      (meanCost (projectionFactor a m L b.betaTwo) * entropyScale F f) :=
+  SoftPart.projection_square_of_input h hs (hf.shellInput h) hr hu hn hF
+
+theorem SoftPart.crowded_projection (h : SoftPart b γ W K) (hs : BelowSpeed W (r^4))
+    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
+    Expected (ParticleFisher.law F)
+      (fun V => |crowdWeight (r^4) (r^10) V * sampleMean (projection W f) V|)
+      ((meanCost (projectionFactor a m L b.betaTwo) + 5/4) * r^3 * entropyScale F f) :=
+  SoftPart.crowded_projection_of_input h hs (hf.shellInput h) hr hn he hF
 
 end FengWangKac.Boltzmann

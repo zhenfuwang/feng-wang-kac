@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -61,8 +60,8 @@ theorem mask_cost_factor (hn : 0 < n) (hr : 0 < r) (he : 1 ≤ (n:ℝ)*r^16)
 def maskError (ρ τ : ℝ) (W : Rate) (f : Velocity → ℝ) (V : Configuration n) :=
   crowdWeight ρ τ V * perParticle (excess W f) V - maskedMean (crowdMask ρ τ) (excess W f) V
 
-theorem SoftPart.mask_error (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1)
+theorem SoftPart.mask_error_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : 0 < r) (hu : r ≤ 1)
     (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (V : Configuration n) :
     |maskError (r^4) (r^10) W f V| ≤ 4*shellFactor m L b.betaTwo*r^2 *
       (crowded (r^4) (r^10)).indicator (ballMass (r^4)) V := by
@@ -70,7 +69,7 @@ theorem SoftPart.mask_error (h : SoftPart b γ W K) (hs : OnShell W (r^4))
   · rw [indicator_of_mem hv]
     have hb (i j : Fin n) := crowd_price (by positivity : 0 < r^10) (r^4) V i j
     simp_rw [indicator_of_mem hv] at hb
-    have hi := h.shell_kernel hs hf (by positivity) (pow_le_one₀ hr.le hu)
+    have hi := h.shell_kernel_of_input hs hf (by positivity) (pow_le_one₀ hr.le hu)
     have ha := shellFactor_nonneg m L b.second_pos.le
     refine (mask_price_stat hn (by positivity) hb hi).trans ?_
     refine (mul_le_mul_of_nonneg_left (perParticle_close hn _ _) (by positivity)).trans ?_
@@ -80,8 +79,8 @@ theorem SoftPart.mask_error (h : SoftPart b γ W K) (hs : OnShell W (r^4))
   have ht : 0 < r^10 := by positivity
   simp [maskError,crowdWeight_zero ht hv,maskedMean,pairs,crowdMask_zero ht hv,hv]
 
-theorem SoftPart.mask_price (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+theorem SoftPart.mask_price_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
     Expected (ParticleFisher.law F) (fun V => |maskError (r^4) (r^10) W f V|)
       (5*shellFactor m L b.betaTwo*r^2 * entropyScale F f) := by
@@ -101,7 +100,21 @@ theorem SoftPart.mask_price (h : SoftPart b γ W K) (hs : OnShell W (r^4))
     exact (hu.mul (measurable_const.mul (Finset.measurable_sum _ fun e _ =>
       hX e.1 e.2))).sub (measurable_const.mul (Finset.measurable_sum _ fun e _ =>
         (hb e.1 e.2).mul (hX e.1 e.2)))
-  exact (hi.mono hm.abs (fun _ => abs_nonneg _) (h.mask_error hs hf hr.pos hr.small hn he)).trans
+  exact (hi.mono hm.abs (fun _ => abs_nonneg _) (h.mask_error_of_input hs hf hr.pos hr.small hn he)).trans
     (le_of_eq (by ring))
+
+theorem SoftPart.mask_error (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1)
+    (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (V : Configuration n) :
+    |maskError (r^4) (r^10) W f V| ≤ 4*shellFactor m L b.betaTwo*r^2 *
+      (crowded (r^4) (r^10)).indicator (ballMass (r^4)) V :=
+  SoftPart.mask_error_of_input h hs (hf.shellInput h) hr hu hn he V
+
+theorem SoftPart.mask_price (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
+    Expected (ParticleFisher.law F) (fun V => |maskError (r^4) (r^10) W f V|)
+      (5*shellFactor m L b.betaTwo*r^2 * entropyScale F f) :=
+  SoftPart.mask_price_of_input h hs (hf.shellInput h) hr hn he hF
 
 end FengWangKac.Boltzmann

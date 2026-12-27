@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -65,7 +64,7 @@ theorem peak_by_sum (hn : 0 < n) (ρ : ℝ) (V : Configuration n) :
   exact Finset.single_le_sum (f := fun j => exp (2 * ballCount (2*ρ) Finset.univ V (V j)))
     (fun _ _ => (exp_pos _).le) (Finset.mem_univ i)
 
-theorem RegularSlice.peak_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (hn : 0 < n) :
+theorem ShellDensity.peak_exp (h : ShellDensity f a m L) (hr : 0 ≤ ρ) (hn : 0 < n) :
     Expected (law (h.density.law : Measure Velocity) n)
       (fun V => exp (2 * peakCount ρ Finset.univ V)) (peakFactor a L ρ n) := by
   have hi := Expected.sum (μ := law (h.density.law : Measure Velocity) n) (u := fun i (V : Configuration n) =>
@@ -75,5 +74,10 @@ theorem RegularSlice.peak_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (hn : 0
     (measurable_const.mul (peakCount_measurable ρ Finset.univ)).exp
   refine (hi.mono hx (fun _ => (exp_pos _).le) (peak_by_sum hn ρ)).trans ?_
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,peakFactor,le_refl]
+
+theorem RegularSlice.peak_exp (h : RegularSlice f a m L) (hr : 0 ≤ ρ) (hn : 0 < n) :
+    Expected (law (h.density.law : Measure Velocity) n)
+      (fun V => exp (2 * peakCount ρ Finset.univ V)) (peakFactor a L ρ n) :=
+  ShellDensity.peak_exp h.shellDensity hr hn
 
 end FengWangKac.Boltzmann

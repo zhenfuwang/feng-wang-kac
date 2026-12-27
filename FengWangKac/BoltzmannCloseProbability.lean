@@ -9,7 +9,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -47,7 +46,7 @@ theorem close_young (hx : 0 ≤ x₁) (ρ : ℝ) (p : Pair) :
   · linarith only [ell_young hx one_pos 1]
   simp [ell_nonneg hx one_pos]
 
-theorem RegularSlice.close_probability (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
+theorem ShellDensity.close_probability (h : ShellDensity f a m L) (hr : 0 ≤ ρ)
     (hn : 2 ≤ n) (hF : EntropyPair F (tensorDensity f)) (hx : ExchangeableDensity F)
     (hi : i ≠ j) :
     (∫ V, F V * closePair ρ (extract i j V)) ≤
@@ -71,7 +70,7 @@ theorem constant_pairs (n : ℕ) (c : ℝ) :
   have hh := pair_projection (fun _ : Fin n => c/2)
   simpa only [add_halves,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using hh
 
-theorem RegularSlice.close_fraction (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
+theorem ShellDensity.close_fraction (h : ShellDensity f a m L) (hr : 0 ≤ ρ)
     (hn : 2 ≤ n) (hF : EntropyPair F (tensorDensity f)) (hx : ExchangeableDensity F) :
     expectation F (perParticle (closePair ρ)) ≤
       normalizedEntropy F (tensorDensity f) + exp 1 * ballFactor a L / 2 * ρ^3 := by
@@ -85,5 +84,18 @@ theorem RegularSlice.close_fraction (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
   have h₁ : (n:ℝ)-1 ≠ 0 := by linarith only [hn']
   rw [constant_pairs,normalization,mul_assoc,inv_mul_cancel_left₀ h₁,inv_mul_cancel_left₀ h₀]
   ring
+
+theorem RegularSlice.close_probability (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
+    (hn : 2 ≤ n) (hF : EntropyPair F (tensorDensity f)) (hx : ExchangeableDensity F)
+    (hi : i ≠ j) :
+    (∫ V, F V * closePair ρ (extract i j V)) ≤
+      2 * normalizedEntropy F (tensorDensity f) + exp 1 * (ballFactor a L * ρ^3) :=
+  ShellDensity.close_probability h.shellDensity hr hn hF hx hi
+
+theorem RegularSlice.close_fraction (h : RegularSlice f a m L) (hr : 0 ≤ ρ)
+    (hn : 2 ≤ n) (hF : EntropyPair F (tensorDensity f)) (hx : ExchangeableDensity F) :
+    expectation F (perParticle (closePair ρ)) ≤
+      normalizedEntropy F (tensorDensity f) + exp 1 * ballFactor a L / 2 * ρ^3 :=
+  ShellDensity.close_fraction h.shellDensity hr hn hF hx
 
 end FengWangKac.Boltzmann

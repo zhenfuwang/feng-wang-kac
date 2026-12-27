@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -33,7 +32,7 @@ open Sums
 
 open Sharp.Rosenthal
 
-theorem RegularSlice.rare_exp (h : RegularSlice f a m L)
+theorem ShellDensity.rare_exp (h : ShellDensity f a m L)
     (hs : ClusterScale (crowdFactor a L) r) (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) :
     Expected (law (h.density.law : Measure Velocity) n)
       ((crowded (r^4) (r^10)).indicator (fun V => exp (n*ballMass (r^4) V))) (1/4) := by
@@ -51,7 +50,7 @@ theorem RegularSlice.rare_exp (h : RegularSlice f a m L)
   rw [indicator_of_notMem hv]
   positivity
 
-theorem RegularSlice.cluster_tail (h : RegularSlice f a m L)
+theorem ShellDensity.cluster_tail (h : ShellDensity f a m L)
     (hs : ClusterScale (crowdFactor a L) r) (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16)
     (ht : r^10 ≤ τ) :
     (law (h.density.law : Measure Velocity) n).real (crowded (r^4) τ) ≤
@@ -71,7 +70,7 @@ theorem RegularSlice.cluster_tail (h : RegularSlice f a m L)
   rw [integral_indicator (crowded_measurable _ _),setIntegral_const,smul_eq_mul] at hq
   rwa [exp_neg,← div_eq_mul_inv,le_div_iff₀ (exp_pos _)]
 
-theorem RegularSlice.sparse_prob (h : RegularSlice f a m L)
+theorem ShellDensity.sparse_prob (h : ShellDensity f a m L)
     (hs : ClusterScale (crowdFactor a L) r) (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) :
     3/4 ≤ (law (h.density.law : Measure Velocity) n).real (sparse (r^4) (r^10)) := by
   let μ := law (h.density.law : Measure Velocity) n
@@ -85,5 +84,23 @@ theorem RegularSlice.sparse_prob (h : RegularSlice f a m L)
   rw [measureReal_compl (sparse_measurable _ _),show μ.real Set.univ = 1 by simp [μ]] at hh
   change 3/4 ≤ μ.real (sparse (r^4) (r^10))
   linarith only [hh]
+
+theorem RegularSlice.rare_exp (h : RegularSlice f a m L)
+    (hs : ClusterScale (crowdFactor a L) r) (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) :
+    Expected (law (h.density.law : Measure Velocity) n)
+      ((crowded (r^4) (r^10)).indicator (fun V => exp (n*ballMass (r^4) V))) (1/4) :=
+  ShellDensity.rare_exp h.shellDensity hs hn he
+
+theorem RegularSlice.cluster_tail (h : RegularSlice f a m L)
+    (hs : ClusterScale (crowdFactor a L) r) (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16)
+    (ht : r^10 ≤ τ) :
+    (law (h.density.law : Measure Velocity) n).real (crowded (r^4) τ) ≤
+      1/4 * exp (-((n:ℝ)*τ)) :=
+  ShellDensity.cluster_tail h.shellDensity hs hn he ht
+
+theorem RegularSlice.sparse_prob (h : RegularSlice f a m L)
+    (hs : ClusterScale (crowdFactor a L) r) (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) :
+    3/4 ≤ (law (h.density.law : Measure Velocity) n).real (sparse (r^4) (r^10)) :=
+  ShellDensity.sparse_prob h.shellDensity hs hn he
 
 end FengWangKac.Boltzmann

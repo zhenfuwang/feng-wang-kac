@@ -9,7 +9,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -56,8 +55,8 @@ def sparseFactor (a m L B : ℝ) :=
 theorem sparseFactor_nonneg (a m L B : ℝ) : 0 ≤ sparseFactor a m L B :=
   add_nonneg (mul_nonneg two_pos.le (shellSquare_nonneg _ _ _)) (projectionSquare_nonneg _ _ _ _)
 
-theorem SoftPart.sample_row (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n)
+theorem SoftPart.sample_row_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n)
     (hV : V ∈ sparse (r^4) (r^10)) (v : Velocity) :
     ∑ i, centered W f (v,V i)^2 ≤ sparseFactor a m L b.betaTwo * r^2 * n := by
   have he : ballCount (r^4) Finset.univ V v ≤ n * (2*r^10) := by
@@ -66,7 +65,7 @@ theorem SoftPart.sample_row (h : SoftPart b γ W K) (hs : OnShell W (r^4))
     exact mul_le_mul_of_nonneg_left hV (Nat.cast_nonneg _)
   have hρ : r^4 ≤ 1 := pow_le_one₀ hr.le hu
   refine (Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) =>
-    h.centered_square hs hf (by positivity) hρ (v,V i))).trans ?_
+    h.centered_square_of_input hs hf (by positivity) hρ (v,V i))).trans ?_
   rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_const,Finset.card_univ,
     Fintype.card_fin,nsmul_eq_mul]
   have hj := pow_le_pow_of_le_one hr.le hu (by norm_num : (2:ℕ) ≤ 16)
@@ -77,16 +76,28 @@ theorem SoftPart.sample_row (h : SoftPart b γ W K) (hs : OnShell W (r^4))
   unfold sparseFactor
   exact le_of_eq (by field_simp)
 
-theorem SoftPart.scaled_pool (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n)
+theorem SoftPart.scaled_pool_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n)
     (hV : V ∈ sparse (r^4) (r^10)) (hΞ : Ξ ∈ sparse (r^4) (r^10)) :
     pool (fun p => r⁻¹ * centered W f p) (V,Ξ) ≤ 4*sparseFactor a m L b.betaTwo*(n:ℝ)^2 := by
   have he (X : Configuration n) (hX : X ∈ sparse (r^4) (r^10)) (v : Velocity) :
       ∑ i, (r⁻¹ * centered W f (v,X i))^2 ≤ sparseFactor a m L b.betaTwo*n := by
     simp only [mul_pow,← Finset.mul_sum]
-    refine (mul_le_mul_of_nonneg_left (h.sample_row hs hf hr hu hn hX v)
+    refine (mul_le_mul_of_nonneg_left (h.sample_row_of_input hs hf hr hu hn hX v)
       (sq_nonneg _)).trans_eq ?_
     field_simp
   exact pool_of_rows (he V hV) (he Ξ hΞ)
+
+theorem SoftPart.sample_row (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n)
+    (hV : V ∈ sparse (r^4) (r^10)) (v : Velocity) :
+    ∑ i, centered W f (v,V i)^2 ≤ sparseFactor a m L b.betaTwo * r^2 * n :=
+  SoftPart.sample_row_of_input h hs (hf.shellInput h) hr hu hn hV v
+
+theorem SoftPart.scaled_pool (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : 0 < r) (hu : r ≤ 1) (hn : 0 < n)
+    (hV : V ∈ sparse (r^4) (r^10)) (hΞ : Ξ ∈ sparse (r^4) (r^10)) :
+    pool (fun p => r⁻¹ * centered W f p) (V,Ξ) ≤ 4*sparseFactor a m L b.betaTwo*(n:ℝ)^2 :=
+  SoftPart.scaled_pool_of_input h hs (hf.shellInput h) hr hu hn hV hΞ
 
 end FengWangKac.Boltzmann

@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -63,19 +62,19 @@ theorem shellCost_pos (ha : 0 < a) (hL : 0 < L) (m : ℝ) (hB : 0 < B) :
   unfold shellCost
   positivity
 
-theorem SoftPart.shell_production (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+theorem SoftPart.shell_production_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f))
     (hx : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
     production W F f k ≤ shellCost a m L b.betaTwo * r * entropyScale F f := by
   have hn' : 0 < n := by omega
   have hp := hr.pos
   have hm := crowd_masks (n := n) (r^4) (r^10) W
-  obtain ⟨h₁,h₂⟩ := h.masked_production hs.1 hf (pow_le_one₀ hp.le hr.small) hn hm
+  obtain ⟨h₁,h₂⟩ := h.masked_production_of_input hs.1 hf (pow_le_one₀ hp.le hr.small) hn hm
     hF.integrable_left hF.nonneg hx hi
-  have hu := h.sparse_statistic hs hf hr hn he hF
-  have hv := h.crowded_projection hs.1 hf hr hn' he hF
-  have hw := h.mask_price hs hf hr hn he hF
+  have hu := h.sparse_statistic_of_input hs hf hr hn he hF
+  have hv := h.crowded_projection_of_input hs.1 hf hr hn' he hF
+  have hw := h.mask_price_of_input hs hf hr hn he hF
   have hj := expected_upper hF ((hu.add hv).add hw) h₁
     (crowd_remainder hn (by positivity : 0 < r^10) (r^4) W f)
   have hk := hf.masked_close W hr hn he hF
@@ -92,5 +91,12 @@ theorem SoftPart.shell_production (h : SoftPart b γ W K) (hs : OnShell W (r^4))
   linarith only [hl (meanCost (projectionFactor a m L b.betaTwo)+5/4) (by positivity) 3
     (by norm_num),hl (5*shellFactor m L b.betaTwo) (by positivity) 2 (by norm_num),
     hl (gainConstant m L b.betaTwo*(5/2)) (by positivity) 4 (by norm_num)]
+
+theorem SoftPart.shell_production (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f))
+    (hx : ExchangeableDensity F) (hi : FiniteProduction W F f k) :
+    production W F f k ≤ shellCost a m L b.betaTwo * r * entropyScale F f :=
+  SoftPart.shell_production_of_input h hs (hf.shellInput h) hr hn he hF hx hi
 
 end FengWangKac.Boltzmann

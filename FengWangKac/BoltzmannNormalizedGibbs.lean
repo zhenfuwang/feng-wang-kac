@@ -10,7 +10,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -75,7 +74,7 @@ theorem normalized_gibbs (hn : 0 < n) (hf : PositiveDensity f)
   field_simp
   linarith only [mul_nonneg hC hd]
 
-theorem RegularSlice.rare (h : RegularSlice f a m L) (hs : ClusterScale (crowdFactor a L) r)
+theorem ShellDensity.rare (h : ShellDensity f a m L) (hs : ClusterScale (crowdFactor a L) r)
     (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
     Expected (ParticleFisher.law F)
       ((crowded (r^4) (r^10)).indicator (ballMass (r^4))) (5/4 * entropyScale F f) := by
@@ -84,5 +83,11 @@ theorem RegularSlice.rare (h : RegularSlice f a m L) (hs : ClusterScale (crowdFa
     (by norm_num : (0:ℝ) ≤ 1/4) (by simpa only [one_mul] using h.rare_exp hs hn he)
   norm_num at hu ⊢
   exact hu
+
+theorem RegularSlice.rare (h : RegularSlice f a m L) (hs : ClusterScale (crowdFactor a L) r)
+    (hn : 0 < n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
+    Expected (ParticleFisher.law F)
+      ((crowded (r^4) (r^10)).indicator (ballMass (r^4))) (5/4 * entropyScale F f) :=
+  ShellDensity.rare h.shellDensity hs hn he hF
 
 end FengWangKac.Boltzmann

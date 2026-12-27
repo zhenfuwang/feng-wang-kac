@@ -8,7 +8,6 @@ open scoped InnerProductSpace Topology
 
 namespace FengWangKac.Boltzmann
 
-
 variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {F G : Configuration n → ℝ}
 variable {b : Angular} {f : Velocity → ℝ} {u : ℝ → Velocity → ℝ}
 variable {γ L M K R D t s c C a A T : ℝ} {B τ r l δ θ : ℝ} {x y : State n}
@@ -43,8 +42,8 @@ theorem perParticle_abs_meas {J : Pair → ℝ} (hJ : Measurable J) :
   simp only [perParticle,abs_mul]
   exact measurable_const.mul (stat_abs_meas hJ n n)
 
-theorem SoftPart.sparse_statistic (h : SoftPart b γ W K) (hs : OnShell W (r^4))
-    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+theorem SoftPart.sparse_statistic_of_input (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : ShellInput W b f a m L) (hr : ClusterScale (crowdFactor a L) r)
     (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
     Expected (ParticleFisher.law F)
       ((sparse (r^4) (r^10)).indicator (fun V => |perParticle (centered W f) V|))
@@ -55,7 +54,7 @@ theorem SoftPart.sparse_statistic (h : SoftPart b γ W K) (hs : OnShell W (r^4))
   let s := pairScale A / 2
   have hp : 0 < s := half_pos (pairScale_pos
     (localizedFactor_nonneg hf.temperature hf.bound_pos _ _))
-  obtain ⟨hc,hb,hv,hw⟩ := h.scaled_hypotheses hs hf hr.pos hr.small hn'
+  obtain ⟨hc,hb,hv,hw⟩ := h.scaled_hypotheses_of_input hs hf hr.pos hr.small hn'
   have hm := sparse_measurable (n := n) (r^4) (r^10)
   have hq := localized_quadratic hc hn le_rfl hm (hf.sparse_prob hr hn' he)
     hb.integrable hb.le (fun V _ => hv V) hw
@@ -72,5 +71,13 @@ theorem SoftPart.sparse_statistic (h : SoftPart b γ W K) (hs : OnShell W (r^4))
     (fun _ => abs_nonneg _) (by unfold quadraticConstant; positivity) ?_
   simp_rw [ht]
   exact ⟨hq.1,hq.2⟩
+
+theorem SoftPart.sparse_statistic (h : SoftPart b γ W K) (hs : OnShell W (r^4))
+    (hf : RegularSlice f a m L) (hr : ClusterScale (crowdFactor a L) r)
+    (hn : 2 ≤ n) (he : 1 ≤ (n:ℝ)*r^16) (hF : EntropyPair F (tensorDensity f)) :
+    Expected (ParticleFisher.law F)
+      ((sparse (r^4) (r^10)).indicator (fun V => |perParticle (centered W f) V|))
+      (sparseCost a m L b.betaTwo * r * entropyScale F f) :=
+  SoftPart.sparse_statistic_of_input h hs (hf.shellInput h) hr hn he hF
 
 end FengWangKac.Boltzmann
