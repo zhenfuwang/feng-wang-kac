@@ -45,6 +45,7 @@ import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
 import FengWangKac.BoltzmannCompareSector
+import FengWangKac.BoltzmannComparisonDefect
 import FengWangKac.BoltzmannCondition
 import FengWangKac.BoltzmannConditionalChain
 import FengWangKac.BoltzmannConditionalEvent
@@ -103,6 +104,7 @@ import FengWangKac.BoltzmannEveryRow
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
+import FengWangKac.BoltzmannExpTangent
 import FengWangKac.BoltzmannExpected
 import FengWangKac.BoltzmannExponentialWeight
 import FengWangKac.BoltzmannExtendedCost
@@ -129,6 +131,7 @@ import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
 import FengWangKac.BoltzmannGaussianMixture
 import FengWangKac.BoltzmannGaussianOperator
+import FengWangKac.BoltzmannGaussianWave
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
@@ -257,6 +260,7 @@ import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannProjectionBound
+import FengWangKac.BoltzmannQuadraticEvolution
 import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
