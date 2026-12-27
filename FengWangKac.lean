@@ -89,6 +89,7 @@ import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
+import FengWangKac.BoltzmannExpected
 import FengWangKac.BoltzmannExponentialWeight
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
@@ -162,6 +163,7 @@ import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellRate
+import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
