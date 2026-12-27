@@ -107,6 +107,7 @@ import FengWangKac.BoltzmannHardPotential
 import FengWangKac.BoltzmannHardProjection
 import FengWangKac.BoltzmannHardRadius
 import FengWangKac.BoltzmannHardReference
+import FengWangKac.BoltzmannHardSphereKernel
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
@@ -186,6 +187,7 @@ import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRelativeChain
+import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannReversal
