@@ -843,6 +843,8 @@ import FengWangKac.BoltzmannTiltClippedError
 import FengWangKac.BoltzmannTiltClockError
 import FengWangKac.BoltzmannTiltCoarse
 import FengWangKac.BoltzmannTiltComparison
+import FengWangKac.BoltzmannTiltCoupled
+import FengWangKac.BoltzmannTiltCoupledIntegral
 import FengWangKac.BoltzmannTiltCriterion
 import FengWangKac.BoltzmannTiltCutControl
 import FengWangKac.BoltzmannTiltDeletion
@@ -881,6 +883,7 @@ import FengWangKac.BoltzmannTiltPartition
 import FengWangKac.BoltzmannTiltPopulation
 import FengWangKac.BoltzmannTiltPowerBound
 import FengWangKac.BoltzmannTiltProfile
+import FengWangKac.BoltzmannTiltProfileGain
 import FengWangKac.BoltzmannTiltProfileGap
 import FengWangKac.BoltzmannTiltProfileRatio
 import FengWangKac.BoltzmannTiltProjection
