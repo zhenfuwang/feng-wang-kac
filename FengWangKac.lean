@@ -227,6 +227,9 @@ import FengWangKac.BoltzmannDoubleStat
 import FengWangKac.BoltzmannDriftIntegral
 import FengWangKac.BoltzmannDyadicScale
 import FengWangKac.BoltzmannDyadicSum
+import FengWangKac.BoltzmannDynamicMarginal
+import FengWangKac.BoltzmannDynamicProduction
+import FengWangKac.BoltzmannDynamicProjection
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyCut
 import FengWangKac.BoltzmannEnergyGibbs
