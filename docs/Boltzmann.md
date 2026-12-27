@@ -257,3 +257,33 @@ The [axis exchange](../FengWangKac/BoltzmannMaxwellPairDual.lean) works for real
 The [normalized restriction](../FengWangKac/BoltzmannPortionLaplace.lean) costs the reciprocal of the retained mass. This factor tends to one. [Fatou's lemma](../FengWangKac/BoltzmannTransformLimit.lean) along a subsequence of the strong limit removes first the energy restriction and then the angular cutoff. [Gaussian averaging](../FengWangKac/BoltzmannJointLaplace.lean) over the coordinates in $I$ gives the second inequality, including integrability.
 
 When $B=a+\tau$ and $0\le\tau<a/2$, the [choice of parameters](../FengWangKac/BoltzmannMaxwellParameters.lean) gives $B'>B$, $\delta>1/(2a)-1/(2B')$ and $p>2$ with $2Bp\delta<1$. The [weight](../FengWangKac/BoltzmannMaxwellWeight.lean) $g(v)=e^{\delta |v|^2}$ then satisfies the joint moment hypothesis of the multiplicative entropy estimate. Its one-site hypothesis holds for any law with the same Laplace bound.
+
+## Maxwell molecules with angular cutoff
+
+[maxwell_continuum](../FengWangKac/BoltzmannWildDensity.lean) constructs a solution for every probability measure $\nu_0$ with Laplace bound $\exp(\tau|\xi|^2/2)$, every $a>0$ and $\tau\ge0$. The input density is $M_a*\nu_0$. The conclusion includes the integral equation in velocity space on every finite interval and identifies the law at every nonnegative time.
+
+### Construction and uniqueness on measures
+
+The [one-collision gain](../FengWangKac/BoltzmannScatteringLaw.lean) takes two independent velocities and samples an outgoing direction from the normalized angular law. Equal inputs stay fixed, even if the common velocity has positive probability. Both [one collision](../FengWangKac/BoltzmannGainLaplace.lean) and [countable probability mixtures](../FengWangKac/BoltzmannMixture.lean) preserve the Laplace bound.
+
+Write $r=1-e^{-b_0t}$ and $\mathcal Q$ for the gain probability. [Wild's series](../FengWangKac/BoltzmannWildSeries.lean) is
+
+$$
+\nu_t=(1-r)\sum_{n\ge0}r^n P_n,\qquad
+P_0=\nu_0,\qquad P_{n+1}=\frac1{n+1}\sum_{i=0}^n\mathcal Q(P_i,P_{n-i}).
+$$
+
+[Termwise differentiation](../FengWangKac/BoltzmannWildDifferential.lean) and [regrouping the double series](../FengWangKac/BoltzmannWildDiagonal.lean) give the [measure equation](../FengWangKac/BoltzmannWildEquation.lean) for every bounded measurable test, including the right derivative at zero. [Total variation stability](../FengWangKac/BoltzmannMeasureStability.lean) gives a factor $e^{b_0t}$ and uniqueness. The [Duhamel formula](../FengWangKac/BoltzmannMeasureDuhamel.lean) holds in the same class.
+
+### Gaussian factor and density estimates
+
+[Bobylev's formula](../FengWangKac/BoltzmannBobylev.lean) follows from the pair duality for complex exponentials. The two outgoing frequencies preserve the sum of squared norms. The [thermal multiplier](../FengWangKac/BoltzmannThermalFourier.lean) therefore factors out, so [Gaussian convolution commutes with the evolution](../FengWangKac/BoltzmannThermalGain.lean).
+
+The [subgaussian bound](../FengWangKac/BoltzmannSubgaussian.lean) forces zero mean and a [second moment at most $3\tau$](../FengWangKac/BoltzmannLaplaceSlope.lean). For $f_t=M_a*\nu_t$, [Jensen's inequality](../FengWangKac/BoltzmannSmearLower.lean) and [exponential tilting](../FengWangKac/BoltzmannSmearBounds.lean) give
+
+$$
+e^{-3\tau/(2a)} M_a(v) \le f_t(v)
+\le (2\pi a)^{-3/2} e^{-|v|^2/(2(a+\tau))}.
+$$
+
+The tilt uses $\xi=v/(a+\tau)$, which keeps the exact upper variance for the density. The initial data now meet the hypotheses of the particle moment theorem. [Testing the strong operator](../FengWangKac/BoltzmannMaxwellWeak.lean) against bounded measurable functions identifies it with the [gain density minus loss](../FengWangKac/BoltzmannSmearOperator.lean) almost everywhere. [Time regularity and joint measurability](../FengWangKac/BoltzmannSmearEvolution.lean) give a common exceptional set of velocities for the integrated equation.
