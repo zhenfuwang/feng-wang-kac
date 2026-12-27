@@ -176,6 +176,7 @@ import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMixedIntegral
@@ -284,6 +285,7 @@ import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
+import FengWangKac.BoltzmannSwapAxes
 import FengWangKac.BoltzmannSwitchTime
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
