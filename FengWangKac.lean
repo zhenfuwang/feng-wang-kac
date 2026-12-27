@@ -25,6 +25,7 @@ import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannSphere
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
 import FengWangKac.BoundedEntropyCoreBranch
