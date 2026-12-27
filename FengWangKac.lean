@@ -902,6 +902,7 @@ import FengWangKac.SharpFirstComparison
 import FengWangKac.SharpFirstCore
 import FengWangKac.SharpFirstCut
 import FengWangKac.SharpFirstDiagonal
+import FengWangKac.SharpFirstDomination
 import FengWangKac.SharpFirstEntropy
 import FengWangKac.SharpFirstEvolution
 import FengWangKac.SharpFirstExhaust
@@ -914,6 +915,7 @@ import FengWangKac.SharpFirstInitial
 import FengWangKac.SharpFirstJoint
 import FengWangKac.SharpFirstLocalized
 import FengWangKac.SharpFirstLogFourth
+import FengWangKac.SharpFirstMajor
 import FengWangKac.SharpFirstMarginal
 import FengWangKac.SharpFirstParticle
 import FengWangKac.SharpFirstRealization
