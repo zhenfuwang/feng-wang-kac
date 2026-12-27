@@ -103,6 +103,7 @@ import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
+import FengWangKac.BoltzmannEnvelopeDifference
 import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannEveryRow
@@ -379,6 +380,7 @@ import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
+import FengWangKac.BoltzmannWeightedRelaxation
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
 import FengWangKac.BoltzmannWildDensity
