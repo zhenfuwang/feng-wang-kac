@@ -1199,6 +1199,7 @@ import FengWangKac.SharpLowerExhaust
 import FengWangKac.SharpLowerGaps
 import FengWangKac.SharpLowerGenerator
 import FengWangKac.SharpLowerHardy
+import FengWangKac.SharpLowerIncrement
 import FengWangKac.SharpLowerKacMoment
 import FengWangKac.SharpLowerKernel
 import FengWangKac.SharpLowerKinetic
