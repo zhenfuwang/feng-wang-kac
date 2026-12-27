@@ -903,11 +903,13 @@ import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
+import FengWangKac.SharpDualPieces
 import FengWangKac.SharpDualScale
 import FengWangKac.SharpDualShortScale
 import FengWangKac.SharpDualSingular
 import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
+import FengWangKac.SharpDualTest
 import FengWangKac.SharpEntropyComparison
 import FengWangKac.SharpFirstAbsorb
 import FengWangKac.SharpFirstAdditive
