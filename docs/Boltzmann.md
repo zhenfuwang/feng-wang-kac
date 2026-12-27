@@ -114,3 +114,36 @@ $$
 The class requires a product Gaussian upper bound and the weak differential equation against all square-integrable tests. The [uniqueness proof](../FengWangKac/BoltzmannCutoffUnique.lean) first proves strong continuity from [scalar derivative bounds](../FengWangKac/BoltzmannWeakLinear.lean). The two solutions may have different Gaussian envelopes. The [reference equation](../FengWangKac/BoltzmannCutoffReference.lean) is the time-integrated Boltzmann equation for almost every velocity with a jointly measurable probability density and uniform two-sided Gaussian bounds. The solution of this continuum equation is an input to the corollary.
 
 The same proof works for every reversible rate of uniformly bounded frequency $L$, with $L$ replacing $\|b\|_1$. The [pointwise estimate on the collision operator](../FengWangKac/BoltzmannGaussianOperator.lean) supplies local derivative bounds for the reference. The [integrated inequality on sectors](../FengWangKac/BoltzmannSectorRate.lean) has a constant independent of the energy level. [Conditioning](../FengWangKac/BoltzmannCondition.lean) costs $-N^{-1}\log p$ in initial entropy when the retained mass is $p$. As the sets [exhaust the space](../FengWangKac/BoltzmannExhaustion.lean), $p\to1$ and the conditioned data converge in $L^2$. The [strong limit theorem](../FengWangKac/BoltzmannStrongEntropy.lean) uses Fatou's lemma for the nonnegative entropy cost. It proves both finiteness and the [claimed upper bound](../FengWangKac/BoltzmannPortionRate.lean) at the limit.
+
+## Cutoff hard potentials
+
+[cutoff_hard_potential](../FengWangKac/BoltzmannHardPotential.lean) constructs the particle law and proves the finite-time estimate of Section 4 for $0<\gamma\le1$. For $N\ge2$, $0\le t\le T$, $0<\lambda\le1/2$ and $\lambda<a/A$, it gives
+
+$$
+H_N(t)\le D N^{-\lambda/(1-\lambda)}
+\exp\!\left(Dt(\log N)^{\gamma/2}\right).
+$$
+
+The explicit [constant](../FengWangKac/BoltzmannHardLow.lean) depends on the angular kernel, $\gamma$, $\lambda$ and the four uniform Gaussian bounds. The angular mass may be any finite positive value. The continuum input is a jointly measurable solution of the time-integrated Boltzmann equation with those bounds. The [operator estimate](../FengWangKac/BoltzmannHardOperator.lean) absorbs the unbounded speed factor by halving the Gaussian decay exponent.
+
+### Particle solution and localization
+
+[LocalSolution](../FengWangKac/BoltzmannLocalSolution.lean) uses square-integrable tests restricted to each energy sublevel. The [construction and uniqueness theorem](../FengWangKac/BoltzmannLocalUnique.lean) gives $L^1$ convergence of the flows with capped pair energy. [Stability](../FengWangKac/BoltzmannSectorEvolution.lean) identifies the restricted solution exactly once the cap exceeds the energy accessible to the sector. The estimate in [LocalSolution.hard_rate](../FengWangKac/BoltzmannHardPotential.lean) applies to every solution in this class, including solutions with a different Gaussian envelope.
+
+The sublevel used for [localization](../FengWangKac/BoltzmannLocalization.lean) is $N+\sum_i|v_i|^2\le KN$, with $K$ fixed by the initial Gaussian upper bound. The [Gaussian envelope and entropy tail](../FengWangKac/BoltzmannEntropyTail.lean) control the error by a constant times $e^{-2N}$. The [conditioned product](../FengWangKac/BoltzmannLowLaw.lean) keeps at least half of the original mass before renormalization.
+
+### The logarithmic correction
+
+For $x_i=|v_i|^2$ the empirical means $B_R,T_R,P_R$ use the functions
+$x\mathbf1_{x>R^2/2}$, $x^{1+\gamma/2}\mathbf1_{x\ge2R^2}$ and $x\log^+(x/R^2)$ respectively.
+The [Gibbs estimate](../FengWangKac/BoltzmannWindowEstimate.lean) controls $\mathbb E B_R$ by $4/a$ times the sum of the entropy and a Gaussian tail. The [initial correction](../FengWangKac/BoltzmannInitialCorrection.lean) also has an exponentially small bound.
+
+The [Povzner inequality](../FengWangKac/BoltzmannPovzner.lean) on the sector holds for every $R\ge1$,
+
+$$
+\mathcal L_N P_R\le -(\beta_2/32)\,T_R+C_K R^\gamma B_R .
+$$
+
+The proof uses [energy splitting](../FengWangKac/BoltzmannPovznerScalar.lean), the [outgoing energy product](../FengWangKac/BoltzmannPovznerGeometry.lean), and the [negative angular drift](../FengWangKac/BoltzmannPovznerAngular.lean) for very unequal energies. For comparable energies a [partner weight](../FengWangKac/BoltzmannPovznerBudget.lean) allows direct summation using the conserved energy.
+
+The [kernel split](../FengWangKac/BoltzmannHardSplit.lean) applies the bounded-frequency estimate below pair energy $2R^2$. Above this level [reversibility](../FengWangKac/BoltzmannParticleLog.lean) removes a nonpositive logarithmic integral and the [particle term](../FengWangKac/BoltzmannHighParticle.lean) costs at most a constant times $\mathbb E(T_R+R^\gamma B_R)$. The [marginal error](../FengWangKac/BoltzmannHighMarginal.lean) uses only the loss term. The [fixed correction weight](../FengWangKac/BoltzmannCorrection.lean) cancels the coefficient of $\mathbb E T_R$. The [integrated balance and Grönwall argument](../FengWangKac/BoltzmannCorrectedBalance.lean) apply to the corrected entropy, including at the initial time. Finally, the [choice of radius](../FengWangKac/BoltzmannHardRadius.lean) $R^2=((\log 2)^{-1}+8/a)\log N$ controls both errors for every $N\ge2$.
