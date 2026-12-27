@@ -945,12 +945,14 @@ import FengWangKac.SharpDifferenceLipschitz
 import FengWangKac.SharpDifferenceLocal
 import FengWangKac.SharpDifferenceMajorant
 import FengWangKac.SharpDifferenceMeanIntegral
+import FengWangKac.SharpDifferenceMetric
 import FengWangKac.SharpDifferenceOrigin
 import FengWangKac.SharpDifferenceOscillation
 import FengWangKac.SharpDifferencePower
 import FengWangKac.SharpDifferenceRadial
 import FengWangKac.SharpDifferenceScale
 import FengWangKac.SharpDifferenceScore
+import FengWangKac.SharpDifferenceScoreEnergy
 import FengWangKac.SharpDifferenceSparse
 import FengWangKac.SharpDifferenceThin
 import FengWangKac.SharpDifferenceThinEnergy
