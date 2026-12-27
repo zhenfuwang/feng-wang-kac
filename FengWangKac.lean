@@ -158,7 +158,10 @@ import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDimerAction
 import FengWangKac.BoltzmannDimerCell
+import FengWangKac.BoltzmannDimerCellMass
 import FengWangKac.BoltzmannDimerCoefficients
+import FengWangKac.BoltzmannDimerContraction
+import FengWangKac.BoltzmannDimerDecay
 import FengWangKac.BoltzmannDimerLogDerivative
 import FengWangKac.BoltzmannDimerMajorant
 import FengWangKac.BoltzmannDimerMarkedBounds
