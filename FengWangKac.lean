@@ -28,6 +28,7 @@ import FengWangKac.BoltzmannAdditiveEnergy
 import FengWangKac.BoltzmannAdditiveProduction
 import FengWangKac.BoltzmannAdditiveRate
 import FengWangKac.BoltzmannAdditiveScale
+import FengWangKac.BoltzmannAdditiveSquare
 import FengWangKac.BoltzmannAdditiveStatistic
 import FengWangKac.BoltzmannAdditiveSwap
 import FengWangKac.BoltzmannAffineAverage
@@ -64,7 +65,9 @@ import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBandBounds
 import FengWangKac.BoltzmannBandFlux
+import FengWangKac.BoltzmannBandProjection
 import FengWangKac.BoltzmannBandSquare
+import FengWangKac.BoltzmannBandWeight
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedExcess
 import FengWangKac.BoltzmannBoundedFrequency
