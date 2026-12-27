@@ -496,6 +496,7 @@ import FengWangKac.BoltzmannPacketFlux
 import FengWangKac.BoltzmannPacketGain
 import FengWangKac.BoltzmannPacketHit
 import FengWangKac.BoltzmannPacketIndex
+import FengWangKac.BoltzmannPacketInputMass
 import FengWangKac.BoltzmannPacketInverse
 import FengWangKac.BoltzmannPacketJets
 import FengWangKac.BoltzmannPacketLatitude
@@ -524,6 +525,7 @@ import FengWangKac.BoltzmannPacketRemote
 import FengWangKac.BoltzmannPacketResponse
 import FengWangKac.BoltzmannPacketRing
 import FengWangKac.BoltzmannPacketRingLaw
+import FengWangKac.BoltzmannPacketRingTail
 import FengWangKac.BoltzmannPacketRoot
 import FengWangKac.BoltzmannPacketRows
 import FengWangKac.BoltzmannPacketScale
@@ -536,6 +538,7 @@ import FengWangKac.BoltzmannPacketSites
 import FengWangKac.BoltzmannPacketSlice
 import FengWangKac.BoltzmannPacketSplit
 import FengWangKac.BoltzmannPacketStrip
+import FengWangKac.BoltzmannPacketSumBound
 import FengWangKac.BoltzmannPacketSuperposition
 import FengWangKac.BoltzmannPacketTailSites
 import FengWangKac.BoltzmannPacketTaylor
