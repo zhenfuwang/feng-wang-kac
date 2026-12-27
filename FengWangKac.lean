@@ -155,8 +155,11 @@ import FengWangKac.BoltzmannDoubleStat
 import FengWangKac.BoltzmannDyadicScale
 import FengWangKac.BoltzmannDyadicSum
 import FengWangKac.BoltzmannEmpirical
+import FengWangKac.BoltzmannEnergyCut
 import FengWangKac.BoltzmannEnergyGibbs
+import FengWangKac.BoltzmannEnergyIteration
 import FengWangKac.BoltzmannEnergyRate
+import FengWangKac.BoltzmannEnergyRemainder
 import FengWangKac.BoltzmannEnergyWindow
 import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyBalance
