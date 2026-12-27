@@ -850,6 +850,7 @@ import FengWangKac.SharpBalancePairs
 import FengWangKac.SharpBalanceResponse
 import FengWangKac.SharpBalanceRows
 import FengWangKac.SharpBalanceShift
+import FengWangKac.SharpBalanceSplit
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
