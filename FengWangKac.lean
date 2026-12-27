@@ -1167,6 +1167,7 @@ import FengWangKac.SharpLocalInterpolation
 import FengWangKac.SharpLocalKernel
 import FengWangKac.SharpLocalLikelihood
 import FengWangKac.SharpLocalLog
+import FengWangKac.SharpLocalLower
 import FengWangKac.SharpLocalMarginal
 import FengWangKac.SharpLocalNested
 import FengWangKac.SharpLocalProfile
