@@ -190,6 +190,7 @@ import FengWangKac.BoltzmannEnvelopeDifference
 import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannEventCut
+import FengWangKac.BoltzmannEventLoss
 import FengWangKac.BoltzmannEveryRow
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
@@ -367,6 +368,7 @@ import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
 import FengWangKac.BoltzmannLogarithmicRate
 import FengWangKac.BoltzmannLossEnvelope
+import FengWangKac.BoltzmannLossLimit
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMarginalRatio
@@ -473,6 +475,7 @@ import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
+import FengWangKac.BoltzmannProductBarriers
 import FengWangKac.BoltzmannProductEnvelope
 import FengWangKac.BoltzmannProductMirror
 import FengWangKac.BoltzmannProductProduction
@@ -560,6 +563,7 @@ import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
 import FengWangKac.BoltzmannShortBalance
 import FengWangKac.BoltzmannShortDrop
+import FengWangKac.BoltzmannShortEntropy
 import FengWangKac.BoltzmannShortGronwall
 import FengWangKac.BoltzmannShortLog
 import FengWangKac.BoltzmannShortRadial
