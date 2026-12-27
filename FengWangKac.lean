@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannHierarchy
+import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
 import FengWangKac.BoltzmannJump
