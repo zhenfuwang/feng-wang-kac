@@ -866,10 +866,13 @@ import FengWangKac.BoltzmannTiltMovingDerivative
 import FengWangKac.BoltzmannTiltMovingPairing
 import FengWangKac.BoltzmannTiltMovingTest
 import FengWangKac.BoltzmannTiltNoncutoff
+import FengWangKac.BoltzmannTiltNumerical
 import FengWangKac.BoltzmannTiltOccupation
 import FengWangKac.BoltzmannTiltPairTail
 import FengWangKac.BoltzmannTiltPairTest
 import FengWangKac.BoltzmannTiltPartition
+import FengWangKac.BoltzmannTiltPopulation
+import FengWangKac.BoltzmannTiltPowerBound
 import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
 import FengWangKac.BoltzmannTiltRenyiError
