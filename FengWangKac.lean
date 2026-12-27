@@ -172,6 +172,7 @@ import FengWangKac.BoltzmannFluxDerivative
 import FengWangKac.BoltzmannFluxDomination
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
+import FengWangKac.BoltzmannForwardStep
 import FengWangKac.BoltzmannFourier
 import FengWangKac.BoltzmannFourierBarrier
 import FengWangKac.BoltzmannFourierComponents
@@ -260,6 +261,7 @@ import FengWangKac.BoltzmannLinearGibbs
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLinearSwap
 import FengWangKac.BoltzmannLinearVariance
+import FengWangKac.BoltzmannLocalData
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalSolution
