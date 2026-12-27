@@ -602,6 +602,7 @@ import FengWangKac.BoltzmannPacketTailSites
 import FengWangKac.BoltzmannPacketTaylor
 import FengWangKac.BoltzmannPacketTaylorProbe
 import FengWangKac.BoltzmannPacketTaylorTest
+import FengWangKac.BoltzmannPacketTaylorWindow
 import FengWangKac.BoltzmannPacketTheorem
 import FengWangKac.BoltzmannPacketThermal
 import FengWangKac.BoltzmannPacketThreshold
