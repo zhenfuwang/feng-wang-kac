@@ -810,8 +810,11 @@ import FengWangKac.BoltzmannUniformHard
 import FengWangKac.BoltzmannUniformProbability
 import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannUniformSeries
+import FengWangKac.BoltzmannUniformStability
 import FengWangKac.BoltzmannUniformStep
+import FengWangKac.BoltzmannUniformTaylor
 import FengWangKac.BoltzmannUniformTrial
+import FengWangKac.BoltzmannUniformVariation
 import FengWangKac.BoltzmannUniformization
 import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocityPolynomial
