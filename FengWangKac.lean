@@ -408,7 +408,9 @@ import FengWangKac.BoltzmannMixedVariation
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannModeratelySoft
+import FengWangKac.BoltzmannMomentDifference
 import FengWangKac.BoltzmannMomentForm
+import FengWangKac.BoltzmannMomentShift
 import FengWangKac.BoltzmannMomentumLimit
 import FengWangKac.BoltzmannMomentumTest
 import FengWangKac.BoltzmannMotionLinear
