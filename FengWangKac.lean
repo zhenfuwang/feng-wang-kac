@@ -237,9 +237,11 @@ import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
+import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
+import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellCovariance
