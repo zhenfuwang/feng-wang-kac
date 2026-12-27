@@ -853,6 +853,7 @@ import FengWangKac.SharpBalanceFiber
 import FengWangKac.SharpBalanceIdentity
 import FengWangKac.SharpBalanceMarginal
 import FengWangKac.SharpBalancePairs
+import FengWangKac.SharpBalanceRate
 import FengWangKac.SharpBalanceReference
 import FengWangKac.SharpBalanceResponse
 import FengWangKac.SharpBalanceRows
