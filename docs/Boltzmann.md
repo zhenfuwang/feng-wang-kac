@@ -482,3 +482,30 @@ It requires no relation between the two Gaussian exponents.
 * The [time estimate](../FengWangKac/BoltzmannTimeGain.lean) bounds the integral of the full large-change gain marginal divided by $f_t(v)$ by $C_T(1+|v|^2)$. The [comparison](../FengWangKac/BoltzmannMarginalRatio.lean) uses the logarithmic derivative of the density and the lower estimate for the complementary collision term.
 * The [outward ball](../FengWangKac/BoltzmannOutwardBall.lean) has radius $1/(2R)$ and lies within distance $1/R$ of $w$. Relative speed never decreases there. [Transporting scattering directions](../FengWangKac/BoltzmannNearCollision.lean) keeps the scattering angle fixed. The comparison $A(v,w)\le C R^3 a(v)$ therefore works with the same angular, speed and large-change cutoffs on both sides.
 * After exchanging the labels, the [common bound](../FengWangKac/BoltzmannInformationBound.lean) uses the full large-change rate on the ball of radius $R$. It controls all particle cutoffs pointwise in time, with $R^3$ from the local comparison and $R^5$ from the ball integral of $1+|w|^2$.
+
+## The fourth-root theorem and the finite-time logarithmic rate
+
+[very_soft_logarithmic](../FengWangKac/BoltzmannLogarithmicRate.lean) proves for every admissible reference solution on $[0,T]$ and every $N\ge2$
+$$
+\sup_{0\le t\le T}H_N(t)\le K_T\frac{(1+\log N)^4}{N}.
+$$
+The particle solution starts from the full product density and satisfies the weak master equation. The same theorem gives the normalized entropy bound for every nonempty marginal and the corresponding $L^1$ bounds. It chooses $K_T$ before the solution and $N$, given the angular law, the Gaussian and logarithmic derivative constants and the time horizon. The regular reference solution is an input. Construction for general data and the shorter-time estimate are separate questions.
+
+The [fourth-root theorem](../FengWangKac/BoltzmannFourthTheorem.lean) combines the time estimate above with the fixed-time bound
+$$
+\mathcal J_W\le 6M H_N+M e^{-a R^2/4}+\frac{2M+256S_R(t)}{N}.
+$$
+The proof retains a full [one-coordinate penalty](../FengWangKac/BoltzmannFourthRoot.lean). For the conditional likelihoods $s(v)$ and $q(v,w)$ relative to $f$ and $f\otimes f$, respectively, set
+$$
+d=\int a_W(v)(\sqrt{s(v)}-1)^2\,dv.
+$$
+The [increment identity](../FengWangKac/BoltzmannPenaltyIncrement.lean) expresses the increase in its conditional mean upon observing $w$ as the integral of
+$$
+a_W(v)f(w)\frac{(\sqrt{q(v,w)}-\sqrt{s(v)s(w)})^2}{\sqrt{s(v)}}.
+$$
+Support of the marginal law resolves the zero denominator. The [identification on sections](../FengWangKac/BoltzmannSectionPenalty.lean) uses the actual conditional densities. The proof integrates an explicit formula for the weighted penalty before choosing representatives on each section.
+
+* The [tail test](../FengWangKac/BoltzmannFourthFlux.lean) uses the energy threshold $1+E\le R^2$ for the fourth root. Above it, a reversal difference cancels after integration and a Gaussian exponential moment pays for the logarithms. The penalty always uses the full gain marginal.
+* [Young's inequality](../FengWangKac/BoltzmannFourthYoung.lean) charges the low-energy gain error to the penalty increment and $S_R$. The [conditional recursion](../FengWangKac/BoltzmannGainDebit.lean) also has a coarse version for the last two labels.
+* The [induction](../FengWangKac/BoltzmannFourthInduction.lean) uses every prefix up to two remaining labels. With $l+1$ labels left, the weight on twice the production is $l(l+1)/2$, and the weight on $d$ is $l^2/4$. The one-coordinate entropy of the conditional law absorbs the mutual information increments. This implements decreasing weights without a separate choice of a random prefix.
+* The [radius](../FengWangKac/BoltzmannLogRadius.lean) satisfies $R^2=(1+4/a)(1+\log N)$. Its exponential tail is at most $1/N$. [log_budget](../FengWangKac/BoltzmannLogBudget.lean) adds the small-change bound and uses the common time-integrable source to remove the cutoffs.
