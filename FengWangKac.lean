@@ -139,7 +139,9 @@ import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPortionRate
 import FengWangKac.BoltzmannPositive
+import FengWangKac.BoltzmannPovznerAngular
 import FengWangKac.BoltzmannPovznerGeometry
+import FengWangKac.BoltzmannPovznerJump
 import FengWangKac.BoltzmannPovznerScalar
 import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
