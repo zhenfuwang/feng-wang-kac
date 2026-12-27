@@ -61,6 +61,7 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
+import FengWangKac.BoltzmannDoubleStat
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEnergyRate
@@ -80,6 +81,7 @@ import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEquilibrium
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExchangeAverage
+import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
@@ -154,6 +156,7 @@ import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
+import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairEntropy
