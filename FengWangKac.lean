@@ -461,9 +461,11 @@ import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
 import FengWangKac.BoltzmannLogarithmicRate
+import FengWangKac.BoltzmannLongComparison
 import FengWangKac.BoltzmannLongContraction
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
+import FengWangKac.BoltzmannLongRenyi
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
 import FengWangKac.BoltzmannLowLaw
