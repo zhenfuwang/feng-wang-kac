@@ -1231,6 +1231,7 @@ import FengWangKac.SharpLowerSign
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWeakKernel
 import FengWangKac.SharpLowerWindow
+import FengWangKac.SharpOptimalLocal
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
 import FengWangKac.SharpPairBand
