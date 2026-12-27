@@ -855,6 +855,7 @@ import FengWangKac.BoltzmannTiltCriterion
 import FengWangKac.BoltzmannTiltCutControl
 import FengWangKac.BoltzmannTiltDeletion
 import FengWangKac.BoltzmannTiltDerivative
+import FengWangKac.BoltzmannTiltDifferences
 import FengWangKac.BoltzmannTiltDifferential
 import FengWangKac.BoltzmannTiltDiscount
 import FengWangKac.BoltzmannTiltDrift
@@ -876,6 +877,7 @@ import FengWangKac.BoltzmannTiltLowFlux
 import FengWangKac.BoltzmannTiltLowMoment
 import FengWangKac.BoltzmannTiltMarginal
 import FengWangKac.BoltzmannTiltMixSector
+import FengWangKac.BoltzmannTiltMixedKernel
 import FengWangKac.BoltzmannTiltMotion
 import FengWangKac.BoltzmannTiltMovingBalance
 import FengWangKac.BoltzmannTiltMovingDerivative
@@ -919,6 +921,7 @@ import FengWangKac.BoltzmannTiltTailCarre
 import FengWangKac.BoltzmannTiltTests
 import FengWangKac.BoltzmannTiltThermalFlux
 import FengWangKac.BoltzmannTiltTouch
+import FengWangKac.BoltzmannTiltTranslateKernel
 import FengWangKac.BoltzmannTiltTwoLabels
 import FengWangKac.BoltzmannTiltUniformMixture
 import FengWangKac.BoltzmannTiltUniformPrice
