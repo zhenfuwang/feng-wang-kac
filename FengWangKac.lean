@@ -214,7 +214,9 @@ import FengWangKac.BoltzmannFourierBarrier
 import FengWangKac.BoltzmannFourierComponents
 import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFourthFlux
+import FengWangKac.BoltzmannFourthReversal
 import FengWangKac.BoltzmannFourthRoot
+import FengWangKac.BoltzmannFourthTrial
 import FengWangKac.BoltzmannFourthYoung
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
@@ -226,6 +228,7 @@ import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainCriterion
+import FengWangKac.BoltzmannGainDebit
 import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMarginal
