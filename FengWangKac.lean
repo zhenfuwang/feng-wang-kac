@@ -104,6 +104,7 @@ import FengWangKac.BoltzmannExponentialWeight
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
 import FengWangKac.BoltzmannExtendedProduction
+import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
@@ -120,6 +121,7 @@ import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
 import FengWangKac.BoltzmannGaussianOperator
 import FengWangKac.BoltzmannGeneratorBound
+import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
@@ -157,6 +159,7 @@ import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
 import FengWangKac.BoltzmannLaplaceInterchange
+import FengWangKac.BoltzmannLaplacePropagation
 import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
