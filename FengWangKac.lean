@@ -64,6 +64,7 @@ import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFrequency
+import FengWangKac.BoltzmannGapIntegral
 import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMeas
@@ -103,6 +104,7 @@ import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannProfile
+import FengWangKac.BoltzmannProfileCost
 import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
