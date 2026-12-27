@@ -154,6 +154,9 @@ import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLaplaceEvolution
+import FengWangKac.BoltzmannLaplaceFlux
+import FengWangKac.BoltzmannLaplaceInterchange
 import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
