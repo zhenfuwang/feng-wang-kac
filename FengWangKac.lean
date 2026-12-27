@@ -134,6 +134,7 @@ import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearLaw
+import FengWangKac.BoltzmannLinearVariance
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalSolution
@@ -198,6 +199,7 @@ import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
+import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
 import FengWangKac.BoltzmannSectorEvolution
