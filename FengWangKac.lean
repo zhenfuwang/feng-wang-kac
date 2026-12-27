@@ -1210,6 +1210,7 @@ import FengWangKac.SharpLowerRadial
 import FengWangKac.SharpLowerRadialCost
 import FengWangKac.SharpLowerRemoval
 import FengWangKac.SharpLowerRowApprox
+import FengWangKac.SharpLowerRowError
 import FengWangKac.SharpLowerRowLimit
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWindow
