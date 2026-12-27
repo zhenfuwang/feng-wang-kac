@@ -848,11 +848,13 @@ import FengWangKac.SharpBalanceCentered
 import FengWangKac.SharpBalanceColumn
 import FengWangKac.SharpBalanceCompact
 import FengWangKac.SharpBalanceDrift
+import FengWangKac.SharpBalanceEighth
 import FengWangKac.SharpBalanceExponential
 import FengWangKac.SharpBalanceFiber
 import FengWangKac.SharpBalanceFrame
 import FengWangKac.SharpBalanceIdentity
 import FengWangKac.SharpBalanceMarginal
+import FengWangKac.SharpBalanceObservable
 import FengWangKac.SharpBalancePairs
 import FengWangKac.SharpBalanceRate
 import FengWangKac.SharpBalanceReference
