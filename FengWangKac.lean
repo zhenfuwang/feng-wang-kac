@@ -552,6 +552,7 @@ import FengWangKac.BoltzmannPacketCapArea
 import FengWangKac.BoltzmannPacketCapAverage
 import FengWangKac.BoltzmannPacketCapped
 import FengWangKac.BoltzmannPacketCenters
+import FengWangKac.BoltzmannPacketCloseGain
 import FengWangKac.BoltzmannPacketComparison
 import FengWangKac.BoltzmannPacketCore
 import FengWangKac.BoltzmannPacketCorollary
@@ -607,6 +608,7 @@ import FengWangKac.BoltzmannPacketRelative
 import FengWangKac.BoltzmannPacketRemote
 import FengWangKac.BoltzmannPacketResponse
 import FengWangKac.BoltzmannPacketRetained
+import FengWangKac.BoltzmannPacketReversal
 import FengWangKac.BoltzmannPacketRing
 import FengWangKac.BoltzmannPacketRingLaw
 import FengWangKac.BoltzmannPacketRingTail
@@ -643,6 +645,7 @@ import FengWangKac.BoltzmannPacketTrade
 import FengWangKac.BoltzmannPacketTransverse
 import FengWangKac.BoltzmannPacketTriple
 import FengWangKac.BoltzmannPacketTruncation
+import FengWangKac.BoltzmannPacketTubeGain
 import FengWangKac.BoltzmannPacketVariation
 import FengWangKac.BoltzmannPacketWeak
 import FengWangKac.BoltzmannPacketWeakExpansion
