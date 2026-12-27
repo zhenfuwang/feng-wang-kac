@@ -304,6 +304,7 @@ import FengWangKac.BoltzmannSmallCorrection
 import FengWangKac.BoltzmannSmallCost
 import FengWangKac.BoltzmannSmallStatistic
 import FengWangKac.BoltzmannSmearBounds
+import FengWangKac.BoltzmannSmearDerivatives
 import FengWangKac.BoltzmannSmearEvolution
 import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSmearOperator
@@ -329,6 +330,7 @@ import FengWangKac.BoltzmannTensorLaplace
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
 import FengWangKac.BoltzmannThermalDerivatives
+import FengWangKac.BoltzmannThermalEnvelope
 import FengWangKac.BoltzmannThermalFourier
 import FengWangKac.BoltzmannThermalGain
 import FengWangKac.BoltzmannThermalLaplace
