@@ -144,6 +144,7 @@ import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLinearSwap
@@ -201,6 +202,7 @@ import FengWangKac.BoltzmannPovznerSpeed
 import FengWangKac.BoltzmannPovznerSum
 import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
+import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannProductTilt
 import FengWangKac.BoltzmannProfile
@@ -271,6 +273,7 @@ import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTruncatedWeight
+import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
 import FengWangKac.BoltzmannUniformHard
