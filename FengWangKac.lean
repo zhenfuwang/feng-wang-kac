@@ -911,6 +911,7 @@ import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
 import FengWangKac.SharpControlFlow
 import FengWangKac.SharpControlGaussian
+import FengWangKac.SharpControlSlices
 import FengWangKac.SharpCrossCoercive
 import FengWangKac.SharpCrossCut
 import FengWangKac.SharpCrossFarColumn
