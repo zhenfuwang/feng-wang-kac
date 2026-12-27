@@ -79,6 +79,8 @@ import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLogDistance
+import FengWangKac.BoltzmannLogProjection
+import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannOperator
@@ -111,6 +113,7 @@ import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
+import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTaylor
