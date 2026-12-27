@@ -1419,6 +1419,7 @@ import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpSquareGaussian
 import FengWangKac.SharpSquareMoment
+import FengWangKac.SharpSquareRelaxation
 import FengWangKac.SharpSquareTilt
 import FengWangKac.SharpSquareVariance
 import FengWangKac.SharpStatic
