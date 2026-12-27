@@ -32,6 +32,7 @@ import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCollision
+import FengWangKac.BoltzmannCompareSector
 import FengWangKac.BoltzmannCondition
 import FengWangKac.BoltzmannConditionalChain
 import FengWangKac.BoltzmannConditionalEvent
@@ -110,11 +111,13 @@ import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalUnique
+import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogSum
+import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellRate
