@@ -287,3 +287,17 @@ e^{-3\tau/(2a)} M_a(v) \le f_t(v)
 $$
 
 The tilt uses $\xi=v/(a+\tau)$, which keeps the exact upper variance for the density. The initial data now meet the hypotheses of the particle moment theorem. [Testing the strong operator](../FengWangKac/BoltzmannMaxwellWeak.lean) against bounded measurable functions identifies it with the [gain density minus loss](../FengWangKac/BoltzmannSmearOperator.lean) almost everywhere. [Time regularity and joint measurability](../FengWangKac/BoltzmannSmearEvolution.lean) give a common exceptional set of velocities for the integrated equation.
+
+### Decay towards the equilibrium Gaussian
+
+[Maxwell relaxation](../FengWangKac/BoltzmannWeightedRelaxation.lean) holds for every $B'>a+\tau$. The constants $C,c>0$ depend only on $a,\tau,B'$ and are chosen before the initial law, the angular kernel and time. If $m=a+\tfrac13\int |y|^2\,d\nu_0(y)$, then
+
+$$
+\|D^j(f_t-M_m)(v)\|\le C e^{-c B_2 t} e^{-|v|^2/(2 B')},\qquad j=0,1,2 .
+$$
+
+Here $D$ is the Fréchet derivative, with operator norm for each derivative. The argument uses no lower bound on the scattering angle. The cutoff mass $b_0$ can be arbitrarily large.
+
+* [Angular averaging](../FengWangKac/BoltzmannQuadraticEvolution.lean) identifies a quadratic profile $q_t$ with anisotropy reduced by $e^{-3B_2t/4}$. For $G_t=e^{-q_t}$ the [Bobylev residual](../FengWangKac/BoltzmannComparisonDefect.lean) is bounded by a multiple of $B_2e^{-3B_2t/2}|\xi|^4 e^{-a|\xi|^2/2}$. The [cubic dissipation](../FengWangKac/BoltzmannCubicScale.lean) lies between $B_2/4$ and $B_2/2$.
+* A [dual comparison principle](../FengWangKac/BoltzmannNormComparison.lean) works for a bounded family of vector-valued errors and a possibly unbounded barrier. It applies directly to the Fourier error, including at $\xi=0$. [Third-order Taylor control](../FengWangKac/BoltzmannFourierTaylor.lean) gives the initial bound. [Propagation](../FengWangKac/BoltzmannCubicRelaxation.lean) gives $|\widehat f_t-G_t|\le C e^{-B_2t/8}|\xi|^3$. This proves finiteness of the cubic distance without assuming covariance matching. [Identification at zero](../FengWangKac/BoltzmannWildCovariance.lean) then gives the full covariance law $\Sigma_t-m I=e^{-3B_2t/4}(\Sigma_0-m I)$ and conservation of energy.
+* For [uniform decay through two derivatives](../FengWangKac/BoltzmannUniformRelaxation.lean), split the temperature $a$ into two equal parts. Apply the Fourier bound to the first smoothed law and use [Gaussian inversion](../FengWangKac/BoltzmannSmearInversion.lean) with the other half. [Two spatial increments](../FengWangKac/BoltzmannInverseShift.lean) cost at most two extra powers of the frequency. This retains $e^{-B_2t/8}$ in the unweighted norm. Finally [Gaussian derivative envelopes](../FengWangKac/BoltzmannSmearDerivatives.lean) at an intermediate variance give the weighted statement by interpolation.
