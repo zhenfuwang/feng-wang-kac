@@ -844,6 +844,7 @@ import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
 import FengWangKac.SharpAdmissible
 import FengWangKac.SharpBalanceCauchy
+import FengWangKac.SharpBalanceColumn
 import FengWangKac.SharpBalanceCompact
 import FengWangKac.SharpBalanceFiber
 import FengWangKac.SharpBalanceMarginal
@@ -852,6 +853,7 @@ import FengWangKac.SharpBalanceResponse
 import FengWangKac.SharpBalanceRows
 import FengWangKac.SharpBalanceShift
 import FengWangKac.SharpBalanceSplit
+import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
