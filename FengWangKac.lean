@@ -186,6 +186,7 @@ import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMaxwellMasterDual
+import FengWangKac.BoltzmannMaxwellMoments
 import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMeasureGibbs
@@ -211,6 +212,7 @@ import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPool
+import FengWangKac.BoltzmannPortionLaplace
 import FengWangKac.BoltzmannPortionRate
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannPovzner
