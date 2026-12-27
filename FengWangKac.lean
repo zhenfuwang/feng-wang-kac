@@ -62,6 +62,8 @@ import FengWangKac.BoltzmannBKWTheorem
 import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
+import FengWangKac.BoltzmannBandBounds
+import FengWangKac.BoltzmannBandFlux
 import FengWangKac.BoltzmannBandSquare
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedExcess
@@ -243,6 +245,7 @@ import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
 import FengWangKac.BoltzmannHighMarginal
+import FengWangKac.BoltzmannHighMark
 import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannImpactChange
 import FengWangKac.BoltzmannImpactFlux
@@ -362,6 +365,7 @@ import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannNormalizedGibbs
 import FengWangKac.BoltzmannOccupancy
 import FengWangKac.BoltzmannOperator
+import FengWangKac.BoltzmannOuterBand
 import FengWangKac.BoltzmannOuterGain
 import FengWangKac.BoltzmannOuterPower
 import FengWangKac.BoltzmannPairCovariance
