@@ -249,6 +249,7 @@ import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaskPair
+import FengWangKac.BoltzmannMaskPrice
 import FengWangKac.BoltzmannMaskSum
 import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMasks
@@ -389,6 +390,7 @@ import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannShellKernel
 import FengWangKac.BoltzmannShellMean
 import FengWangKac.BoltzmannShellPool
+import FengWangKac.BoltzmannShellProduction
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
 import FengWangKac.BoltzmannSignAverage
