@@ -1185,6 +1185,7 @@ import FengWangKac.SharpLowerBlock
 import FengWangKac.SharpLowerBlockMean
 import FengWangKac.SharpLowerComparison
 import FengWangKac.SharpLowerConservation
+import FengWangKac.SharpLowerControl
 import FengWangKac.SharpLowerCovariance
 import FengWangKac.SharpLowerDiagonal
 import FengWangKac.SharpLowerDistance
@@ -1193,6 +1194,7 @@ import FengWangKac.SharpLowerHardy
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerLikelihood
 import FengWangKac.SharpLowerMatching
+import FengWangKac.SharpLowerOrigin
 import FengWangKac.SharpLowerPair
 import FengWangKac.SharpLowerPairControl
 import FengWangKac.SharpLowerPower
