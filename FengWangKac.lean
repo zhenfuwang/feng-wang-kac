@@ -85,6 +85,7 @@ import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannSymmetry
