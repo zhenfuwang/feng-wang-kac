@@ -537,6 +537,8 @@ import FengWangKac.BoltzmannPacketSelected
 import FengWangKac.BoltzmannPacketSelection
 import FengWangKac.BoltzmannPacketSeries
 import FengWangKac.BoltzmannPacketShape
+import FengWangKac.BoltzmannPacketSingleGain
+import FengWangKac.BoltzmannPacketSingleLower
 import FengWangKac.BoltzmannPacketSites
 import FengWangKac.BoltzmannPacketSlice
 import FengWangKac.BoltzmannPacketSplit
@@ -547,6 +549,7 @@ import FengWangKac.BoltzmannPacketTailSites
 import FengWangKac.BoltzmannPacketTaylor
 import FengWangKac.BoltzmannPacketTheorem
 import FengWangKac.BoltzmannPacketThermal
+import FengWangKac.BoltzmannPacketThreshold
 import FengWangKac.BoltzmannPacketTime
 import FengWangKac.BoltzmannPacketTotals
 import FengWangKac.BoltzmannPacketTrade
