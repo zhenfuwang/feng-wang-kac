@@ -903,6 +903,8 @@ import FengWangKac.SharpCrossFisher
 import FengWangKac.SharpCrossMarginal
 import FengWangKac.SharpCrossNear
 import FengWangKac.SharpCrossPotential
+import FengWangKac.SharpCrossProfile
+import FengWangKac.SharpCrossPropagation
 import FengWangKac.SharpCrossTest
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
