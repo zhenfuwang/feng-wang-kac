@@ -469,3 +469,16 @@ It proves the weak master equation and $\sup_{0\le t\le T}H_N(t)\le K/N$. The [f
 * The [frequency bound](../FengWangKac/BoltzmannLargeChanges.lean) uses $r\theta>\tau>0$ and $\gamma+2\le0$. [Gain comparison](../FengWangKac/BoltzmannLargeGain.lean) and the conditional square-root estimate give an integrable coefficient multiplying $H_N+1/N$.
 * The [cutoff error](../FengWangKac/BoltzmannSectorError.lean) uses $e^x-1-x\le x^2(1+e^x)$ to retain Gaussian upper bounds at both endpoints of a collision. [Radial integration](../FengWangKac/BoltzmannWeightedRadial.lean) gives uniform control of the density equation. On a fixed energy sector the lower Gaussian bound then controls the logarithmic error.
 * [ProductionBudget.balance](../FengWangKac/BoltzmannProductionBudget.lean) integrates a production bound with a time-dependent coefficient and an optional source. The [logarithmic chain rule](../FengWangKac/SharpPowerLog.lean) applies directly to an integral primitive. The [exact flow restriction](../FengWangKac/BoltzmannBoundedSector.lean) identifies the conditioned part. [ProductionBudget.entropy](../FengWangKac/BoltzmannBudgetLimit.lean) restores the high-energy part, then uses lower semicontinuity at fixed particle number.
+
+## Time integral of the large-change information
+
+[integrated_information](../FengWangKac/BoltzmannInformationTime.lean) proves the second inequality of the fourth-root theorem for all $R\ge1$. Write $W$ for the part of the cutoff kernel with $r\theta>1$, $A(v,w)$ for its angularly averaged outgoing mass and $a(v)=\int A(v,w)\,dw$. The [quotient](../FengWangKac/BoltzmannGainQuotient.lean) uses the full marginal, including energies above $R^2$, and vanishes at zero denominator. The result is
+$$
+\int_0^T S_R(t)\,dt\le C_T R^8,\qquad
+S_R(t)=\int_{|v|^2+|w|^2\le R^2}\frac{A(v,w)^2}{a(v)f_t(w)}\,dv\,dw .
+$$
+It requires no relation between the two Gaussian exponents.
+
+* The [time estimate](../FengWangKac/BoltzmannTimeGain.lean) bounds the integral of the full large-change gain marginal divided by $f_t(v)$ by $C_T(1+|v|^2)$. The [comparison](../FengWangKac/BoltzmannMarginalRatio.lean) uses the logarithmic derivative of the density and the lower estimate for the complementary collision term.
+* The [outward ball](../FengWangKac/BoltzmannOutwardBall.lean) has radius $1/(2R)$ and lies within distance $1/R$ of $w$. Relative speed never decreases there. [Transporting scattering directions](../FengWangKac/BoltzmannNearCollision.lean) keeps the scattering angle fixed. The comparison $A(v,w)\le C R^3 a(v)$ therefore works with the same angular, speed and large-change cutoffs on both sides.
+* After exchanging the labels, the [common bound](../FengWangKac/BoltzmannInformationBound.lean) uses the full large-change rate on the ball of radius $R$. It controls all particle cutoffs pointwise in time, with $R^3$ from the local comparison and $R^5$ from the ball integral of $1+|w|^2$.
