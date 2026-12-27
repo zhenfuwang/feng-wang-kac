@@ -273,6 +273,7 @@ import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannProjectionBound
 import FengWangKac.BoltzmannQuadraticEvolution
 import FengWangKac.BoltzmannQuadraticGibbs
+import FengWangKac.BoltzmannQuadraticIdentification
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
@@ -372,6 +373,7 @@ import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
+import FengWangKac.BoltzmannWildCovariance
 import FengWangKac.BoltzmannWildDensity
 import FengWangKac.BoltzmannWildDiagonal
 import FengWangKac.BoltzmannWildDifferential
