@@ -224,7 +224,9 @@ import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSignAverage
+import FengWangKac.BoltzmannSignCharacter
 import FengWangKac.BoltzmannSignCut
+import FengWangKac.BoltzmannSignDomination
 import FengWangKac.BoltzmannSignIntegrated
 import FengWangKac.BoltzmannSignLinear
 import FengWangKac.BoltzmannSignMatrix
