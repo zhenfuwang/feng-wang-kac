@@ -21,6 +21,7 @@ import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
+import FengWangKac.BoltzmannActiveLog
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
 import FengWangKac.BoltzmannAdditiveEnergy
@@ -455,10 +456,13 @@ import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSelectedLinear
+import FengWangKac.BoltzmannShellDensity
+import FengWangKac.BoltzmannShellInput
 import FengWangKac.BoltzmannShellKernel
 import FengWangKac.BoltzmannShellMean
 import FengWangKac.BoltzmannShellPool
 import FengWangKac.BoltzmannShellProduction
+import FengWangKac.BoltzmannShellSplit
 import FengWangKac.BoltzmannShellSquare
 import FengWangKac.BoltzmannShellVariance
 import FengWangKac.BoltzmannSignAverage
