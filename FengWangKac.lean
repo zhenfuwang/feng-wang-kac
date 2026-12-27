@@ -99,6 +99,7 @@ import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
+import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
@@ -138,6 +139,7 @@ import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
 import FengWangKac.BoltzmannParticleLimit
+import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPolar
