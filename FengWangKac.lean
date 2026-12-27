@@ -337,6 +337,7 @@ import FengWangKac.BoltzmannRationalDerivative
 import FengWangKac.BoltzmannRecenter
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
+import FengWangKac.BoltzmannReflectedOperator
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRegionTail
 import FengWangKac.BoltzmannRegularSlice
@@ -386,6 +387,7 @@ import FengWangKac.BoltzmannSmearEvolution
 import FengWangKac.BoltzmannSmearInversion
 import FengWangKac.BoltzmannSmearLower
 import FengWangKac.BoltzmannSmearOperator
+import FengWangKac.BoltzmannSoftCancellation
 import FengWangKac.BoltzmannSoftRatio
 import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSphere
