@@ -304,12 +304,14 @@ import FengWangKac.BoltzmannMirrorIntegral
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
+import FengWangKac.BoltzmannMixedVariation
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannModeratelySoft
 import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMomentumLimit
 import FengWangKac.BoltzmannMomentumTest
+import FengWangKac.BoltzmannMotionLinear
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNormComparison
