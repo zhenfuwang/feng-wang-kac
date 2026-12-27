@@ -50,6 +50,7 @@ import FengWangKac.BoltzmannBKWOperator
 import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBKWSolution
 import FengWangKac.BoltzmannBKWTheorem
+import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
 import FengWangKac.BoltzmannBoundedFrequency
@@ -283,6 +284,7 @@ import FengWangKac.BoltzmannMomentumTest
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNormComparison
+import FengWangKac.BoltzmannOccupancy
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairDeparture
