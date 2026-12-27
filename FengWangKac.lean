@@ -27,6 +27,7 @@ import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannBand
+import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCollision
@@ -106,6 +107,7 @@ import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
 import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleReversal
+import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannPowerAverage
