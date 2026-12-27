@@ -83,6 +83,8 @@ import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPositive
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannRate
+import FengWangKac.BoltzmannReference
+import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannResolvent
