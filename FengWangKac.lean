@@ -1184,10 +1184,12 @@ import FengWangKac.SharpLocalWeighted
 import FengWangKac.SharpLowerBlock
 import FengWangKac.SharpLowerBlockMean
 import FengWangKac.SharpLowerComparison
+import FengWangKac.SharpLowerConservation
 import FengWangKac.SharpLowerCovariance
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerPower
+import FengWangKac.SharpLowerProduct
 import FengWangKac.SharpLowerProjection
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpPairAbsorb
