@@ -579,7 +579,9 @@ import FengWangKac.BoltzmannPacketGainDrift
 import FengWangKac.BoltzmannPacketHit
 import FengWangKac.BoltzmannPacketIndex
 import FengWangKac.BoltzmannPacketInformation
+import FengWangKac.BoltzmannPacketInformationAE
 import FengWangKac.BoltzmannPacketInformationReal
+import FengWangKac.BoltzmannPacketInformationWindow
 import FengWangKac.BoltzmannPacketInputMass
 import FengWangKac.BoltzmannPacketInverse
 import FengWangKac.BoltzmannPacketJets
@@ -648,6 +650,7 @@ import FengWangKac.BoltzmannPacketTrade
 import FengWangKac.BoltzmannPacketTransverse
 import FengWangKac.BoltzmannPacketTriple
 import FengWangKac.BoltzmannPacketTruncation
+import FengWangKac.BoltzmannPacketTubeCost
 import FengWangKac.BoltzmannPacketTubeGain
 import FengWangKac.BoltzmannPacketVacuum
 import FengWangKac.BoltzmannPacketVariation
