@@ -82,6 +82,7 @@ import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannBoundedSector
 import FengWangKac.BoltzmannBudgetLimit
 import FengWangKac.BoltzmannCancellation
+import FengWangKac.BoltzmannCarre
 import FengWangKac.BoltzmannCarriedAverage
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCenterTransfer
@@ -156,6 +157,7 @@ import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
+import FengWangKac.BoltzmannDissipationTest
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
 import FengWangKac.BoltzmannDyadicScale
@@ -437,6 +439,7 @@ import FengWangKac.BoltzmannPairMean
 import FengWangKac.BoltzmannPairTrial
 import FengWangKac.BoltzmannPairVariance
 import FengWangKac.BoltzmannPairs
+import FengWangKac.BoltzmannParticleCarre
 import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
 import FengWangKac.BoltzmannParticleLimit
