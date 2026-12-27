@@ -1189,6 +1189,7 @@ import FengWangKac.SharpLowerCovariance
 import FengWangKac.SharpLowerDiagonal
 import FengWangKac.SharpLowerDistance
 import FengWangKac.SharpLowerGaps
+import FengWangKac.SharpLowerHardy
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerMatching
 import FengWangKac.SharpLowerPower
