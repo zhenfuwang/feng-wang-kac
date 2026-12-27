@@ -189,6 +189,7 @@ import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannGoodCut
+import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHardLow
@@ -454,6 +455,7 @@ import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSpherePower
 import FengWangKac.BoltzmannSphereTheorem
 import FengWangKac.BoltzmannSpin
+import FengWangKac.BoltzmannSpinMoment
 import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
