@@ -91,6 +91,7 @@ import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHierarchy
+import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
@@ -138,6 +139,7 @@ import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannProfile
 import FengWangKac.BoltzmannProfileCost
 import FengWangKac.BoltzmannProfileDensity
+import FengWangKac.BoltzmannProfileEntropy
 import FengWangKac.BoltzmannProfileMap
 import FengWangKac.BoltzmannProjection
 import FengWangKac.BoltzmannRate
