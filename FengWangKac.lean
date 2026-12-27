@@ -865,6 +865,8 @@ import FengWangKac.BoltzmannTiltDiscount
 import FengWangKac.BoltzmannTiltDrift
 import FengWangKac.BoltzmannTiltEntropy
 import FengWangKac.BoltzmannTiltFinite
+import FengWangKac.BoltzmannTiltFirstOrder
+import FengWangKac.BoltzmannTiltFirstRate
 import FengWangKac.BoltzmannTiltFixedBalance
 import FengWangKac.BoltzmannTiltFluxSplit
 import FengWangKac.BoltzmannTiltForward
