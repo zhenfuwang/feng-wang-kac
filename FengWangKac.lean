@@ -911,6 +911,7 @@ import FengWangKac.SharpDualEnvelope
 import FengWangKac.SharpDualExpense
 import FengWangKac.SharpDualFarMoment
 import FengWangKac.SharpDualField
+import FengWangKac.SharpDualFourth
 import FengWangKac.SharpDualFrame
 import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualGroupCost
@@ -938,6 +939,7 @@ import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
 import FengWangKac.SharpDualTesting
+import FengWangKac.SharpDualTwoGroups
 import FengWangKac.SharpDualVectorIBP
 import FengWangKac.SharpDualWeak
 import FengWangKac.SharpDualWeighted
