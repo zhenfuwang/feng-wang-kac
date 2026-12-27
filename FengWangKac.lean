@@ -418,6 +418,7 @@ import FengWangKac.BoltzmannMatchingCarre
 import FengWangKac.BoltzmannMatchingCreation
 import FengWangKac.BoltzmannMatchingDeficit
 import FengWangKac.BoltzmannMatchingDeletion
+import FengWangKac.BoltzmannMatchingDerivative
 import FengWangKac.BoltzmannMatchingDimer
 import FengWangKac.BoltzmannMatchingEndpoint
 import FengWangKac.BoltzmannMatchingEntropy
@@ -828,7 +829,9 @@ import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTiltComparison
+import FengWangKac.BoltzmannTiltDerivative
 import FengWangKac.BoltzmannTiltEntropy
+import FengWangKac.BoltzmannTiltGrowth
 import FengWangKac.BoltzmannTiltKernel
 import FengWangKac.BoltzmannTiltOccupation
 import FengWangKac.BoltzmannTiltPartition
