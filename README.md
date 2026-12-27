@@ -14,7 +14,7 @@ Section and result numbers for the original paper refer to arXiv v1.
 
 **Global second moment.** The [same Gaussian example](FengWangKac/SharpSquareContrast.lean) satisfies the optimal entropy bounds and has exponentially growing full likelihood second moment in $N$ at every sufficiently late fixed time. The [variance criterion](docs/SharpLocal.md#why-a-global-square-bound-can-fail) also applies to non-Gaussian data.
 
-**Boltzmann equation.** [particle_limit](FengWangKac/BoltzmannParticleLimit.lean) constructs the weak particle law for $-3<\gamma\le 0$ under a Gaussian upper bound. It proves $L^1$ convergence at each time, exchangeability and preservation of the joint momentum and energy law. The [Boltzmann guide](docs/Boltzmann.md) also covers the first equation of the hierarchy, the two expressions for entropy production and the [integrated balance on invariant regions](FengWangKac/BoltzmannEntropyBalance.lean). The quantitative estimates are in progress.
+**Boltzmann equation.** [particle_limit](FengWangKac/BoltzmannParticleLimit.lean) constructs the weak particle law for $-3<\gamma\le 0$ under a Gaussian upper bound. It proves $L^1$ convergence at each time, exchangeability and preservation of the joint momentum and energy law. The [Boltzmann guide](docs/Boltzmann.md) also covers the first equation of the hierarchy, the two expressions for entropy production and the [integrated balance on invariant regions](FengWangKac/BoltzmannEntropyBalance.lean). The [bounded-frequency estimates](FengWangKac/BoltzmannBoundedFrequency.lean) include negative infinite production and the square-root bound for finite gain norm.
 
 ## Original estimates
 
@@ -73,6 +73,6 @@ To build only the coercivity proof and its dependencies, use `lake build FengWan
 
 1. **Original Landau–Coulomb paper.** The estimates and the mean-field limit are verified with the scope and corrections described above. The [proof guide](docs/ProofGuide.md) covers Sections 1–6.
 2. **Sharper Landau bounds.** The finite-time inverse-particle and local upper bounds are verified, including the weak logarithmic derivatives in the local entropy manuscript. Matching lower bounds for anisotropic Gaussian data and the example of an exponentially growing likelihood second moment are verified.
-3. **Boltzmann.** The particle limit and bounded-region entropy identities are verified for *From Kac's particle system to the Boltzmann equation by relative entropy*.
+3. **Boltzmann.** The particle limit, bounded-region entropy identities and bounded-frequency production estimates are verified for *From Kac's particle system to the Boltzmann equation by relative entropy*.
 
 The later manuscripts are research references. Their source files are kept outside this repository.

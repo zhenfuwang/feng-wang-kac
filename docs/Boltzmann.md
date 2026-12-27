@@ -77,4 +77,28 @@ $$
 * [Rational difference quotients](../FengWangKac/BoltzmannRationalDerivative.lean) and [Fubini](../FengWangKac/BoltzmannTimeFubini.lean) give a common full-measure set of times. The [almost-everywhere identity](../FengWangKac/BoltzmannEntropyAE.lean) uses the strong derivative of the particle flow in $L^2$.
 * [Logarithm estimates](../FengWangKac/BoltzmannLogDistance.lean) give [Lipschitz continuity of entropy](../FengWangKac/BoltzmannEntropyLipschitz.lean). [Integration by translation](../FengWangKac/BoltzmannIntegralAE.lean) yields the [integrated balance](../FengWangKac/BoltzmannEntropyBalance.lean) on every subinterval, including the initial endpoint. For a reference evolving with the same kernel, the correction vanishes.
 
-These time-dependent results concern an invariant region with an initial density bounded above and away from zero there. Passage to the entire velocity space and quantitative bounds on the production require further estimates.
+## Bounded collision frequencies in Section 3
+
+Let $F$ be exchangeable with $H=D(F\mid f^{\otimes N})/N<\infty$, where $c e^{-A|v|^2}\le f(v)\le C e^{-a|v|^2}$. Assume that the angular integral of $W$ is at most $L$ and the integral of $F_1(v)f(w)P'/P$ against the collision law is finite. For $0<\lambda\le 1/2$, $\lambda<a/A$ and $\kappa=\lambda/(1-\lambda)$, [bounded_frequency](../FengWangKac/BoltzmannBoundedFrequency.lean) proves
+
+$$
+\mathcal J_W(F,f)\le C_\lambda L(H+N^{-\kappa}).
+$$
+
+The [constant](../FengWangKac/BoltzmannBoundedProduction.lean) depends only on $\lambda$ and the Gaussian bounds. The [gain condition](../FengWangKac/BoltzmannMixedProjection.lean) is equivalent to integrability of the projected term. It [holds automatically](../FengWangKac/BoltzmannSupportedGain.lean) if the total energy is bounded on the support. With $A_W=\int WP'\,d\sigma$ and $M(W)=\|A_W/\sqrt P\|_2<\infty$, [root_frequency](../FengWangKac/BoltzmannBoundedFrequency.lean) gives the additional bound
+
+$$
+\mathcal J_W(F,f)\le 6LH+(L+M(W))\sqrt{6H/N}
+$$
+
+for arbitrary positive Gaussian exponents.
+
+### Conditional averaging and fractional powers
+
+1. The [conditional chain rule](../FengWangKac/BoltzmannConditionalChain.lean) averages over prefixes of lengths $0\le j<\lfloor N/2\rfloor$. For the next pair with conditional density $q$ and marginal $g$, the averages of $D(q\mid g\otimes g)$, $D(q\mid P)$ and $D(g\mid f)$ are at most $6H/N$, $4H$ and $2H$. The [marginal likelihoods](../FengWangKac/BoltzmannProfile.lean) are constructed from the exchangeable density.
+2. [Log-sum](../FengWangKac/BoltzmannLogProjection.lean) integrates out the unused labels. The [conditional trials](../FengWangKac/BoltzmannConditionalProduction.lean) average to twice the production. For each prefix the [pair inequality](../FengWangKac/BoltzmannPairTrial.lean) tests the projected expression against any integrable majorant. This permits a pointwise choice of the marginal likelihoods for each conditional law.
+3. [Collision reversal](../FengWangKac/BoltzmannPowerReversal.lean) transfers the fractional power to the incoming pair. [Averaging](../FengWangKac/BoltzmannFractionalProduction.lean) gives a bound in terms of an $L^{1/(1-\lambda)}(P)$ norm of $A_W/P$. [Two Gaussian envelopes](../FengWangKac/BoltzmannTwoGaussians.lean) give the required moment for $\lambda<a/A$. [Young's inequality](../FengWangKac/BoltzmannPenalty.lean) produces the exponent $\kappa$.
+
+### The extended logarithmic term
+
+The [Gibbs inequality](../FengWangKac/BoltzmannGibbs.lean) gives [finite kinetic energy](../FengWangKac/BoltzmannEnergyGibbs.lean) and hence [integrability of the positive part](../FengWangKac/BoltzmannLogPositive.lean). The [negative part](../FengWangKac/BoltzmannLogLoss.lean) includes infinite loss when a jump goes from positive density to zero. The [extended production](../FengWangKac/BoltzmannExtendedProduction.lean) sums the signed extended integrals over unordered pairs. It equals the real production on its finite domain and takes value $-\infty$ otherwise, provided the projected term is integrable.
