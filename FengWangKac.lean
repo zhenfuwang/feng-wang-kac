@@ -329,6 +329,7 @@ import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
+import FengWangKac.BoltzmannWildSeries
 import FengWangKac.BoltzmannWindowEstimate
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
