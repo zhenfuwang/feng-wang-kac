@@ -1362,6 +1362,7 @@ import FengWangKac.SharpSobolevExponential
 import FengWangKac.SharpSobolevGradient
 import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
+import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpStatic
