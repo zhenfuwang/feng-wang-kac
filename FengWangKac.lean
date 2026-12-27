@@ -875,6 +875,8 @@ import FengWangKac.BoltzmannTiltPopulation
 import FengWangKac.BoltzmannTiltPowerBound
 import FengWangKac.BoltzmannTiltProjection
 import FengWangKac.BoltzmannTiltRadial
+import FengWangKac.BoltzmannTiltRadius
+import FengWangKac.BoltzmannTiltRegime
 import FengWangKac.BoltzmannTiltRenyiError
 import FengWangKac.BoltzmannTiltRenyiGap
 import FengWangKac.BoltzmannTiltRenyiMoment
@@ -882,6 +884,7 @@ import FengWangKac.BoltzmannTiltRenyiTransfer
 import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltSectorPrice
 import FengWangKac.BoltzmannTiltSmallFlux
+import FengWangKac.BoltzmannTiltSubpower
 import FengWangKac.BoltzmannTiltSum
 import FengWangKac.BoltzmannTiltSwitch
 import FengWangKac.BoltzmannTiltTail
