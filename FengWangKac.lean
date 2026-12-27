@@ -384,6 +384,7 @@ import FengWangKac.BoltzmannRowExponential
 import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleSquares
+import FengWangKac.BoltzmannSampling
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
@@ -450,6 +451,7 @@ import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSpherePower
 import FengWangKac.BoltzmannSphereTheorem
+import FengWangKac.BoltzmannSpin
 import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
