@@ -843,6 +843,7 @@ import FengWangKac.BoltzmannTiltChangeBalance
 import FengWangKac.BoltzmannTiltClippedError
 import FengWangKac.BoltzmannTiltClockError
 import FengWangKac.BoltzmannTiltCoarse
+import FengWangKac.BoltzmannTiltCollisionGap
 import FengWangKac.BoltzmannTiltComparison
 import FengWangKac.BoltzmannTiltConvolution
 import FengWangKac.BoltzmannTiltCore
@@ -917,6 +918,7 @@ import FengWangKac.BoltzmannTiltRenyiGap
 import FengWangKac.BoltzmannTiltRenyiMoment
 import FengWangKac.BoltzmannTiltRenyiTransfer
 import FengWangKac.BoltzmannTiltRetained
+import FengWangKac.BoltzmannTiltRetainedGap
 import FengWangKac.BoltzmannTiltRounded
 import FengWangKac.BoltzmannTiltRoundedBounds
 import FengWangKac.BoltzmannTiltSecondMoment
@@ -932,6 +934,7 @@ import FengWangKac.BoltzmannTiltTail
 import FengWangKac.BoltzmannTiltTailCarre
 import FengWangKac.BoltzmannTiltTests
 import FengWangKac.BoltzmannTiltThermalFlux
+import FengWangKac.BoltzmannTiltTimeWeight
 import FengWangKac.BoltzmannTiltTouch
 import FengWangKac.BoltzmannTiltTranslateKernel
 import FengWangKac.BoltzmannTiltTrialConstruction
