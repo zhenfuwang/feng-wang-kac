@@ -36,8 +36,10 @@ import FengWangKac.BoltzmannAngularTensor
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
+import FengWangKac.BoltzmannBKWAngular
 import FengWangKac.BoltzmannBKWDensity
 import FengWangKac.BoltzmannBKWEnvelope
+import FengWangKac.BoltzmannBKWExcess
 import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBand
 import FengWangKac.BoltzmannBobylev
