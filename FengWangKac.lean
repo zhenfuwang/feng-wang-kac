@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairForm
+import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairs
 import FengWangKac.BoltzmannParticleDuality
 import FengWangKac.BoltzmannParticleLaw
