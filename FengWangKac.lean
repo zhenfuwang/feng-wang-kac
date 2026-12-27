@@ -913,6 +913,7 @@ import FengWangKac.SharpCrossNearIntegral
 import FengWangKac.SharpCrossPotential
 import FengWangKac.SharpCrossProfile
 import FengWangKac.SharpCrossPropagation
+import FengWangKac.SharpCrossResponse
 import FengWangKac.SharpCrossTest
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
