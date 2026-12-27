@@ -147,7 +147,10 @@ import FengWangKac.BoltzmannDecayBudget
 import FengWangKac.BoltzmannDecayCancellation
 import FengWangKac.BoltzmannDecayCollision
 import FengWangKac.BoltzmannDecayCutoff
+import FengWangKac.BoltzmannDecayDraw
 import FengWangKac.BoltzmannDecayFlux
+import FengWangKac.BoltzmannDecayFrame
+import FengWangKac.BoltzmannDecayImpact
 import FengWangKac.BoltzmannDecayJet
 import FengWangKac.BoltzmannDecayJetShift
 import FengWangKac.BoltzmannDecayMass
