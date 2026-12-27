@@ -898,6 +898,7 @@ import FengWangKac.SharpCommonTime
 import FengWangKac.SharpCommonTrial
 import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
+import FengWangKac.SharpCrossCoercive
 import FengWangKac.SharpCrossCut
 import FengWangKac.SharpCrossFarColumn
 import FengWangKac.SharpCrossFarIntegrable
