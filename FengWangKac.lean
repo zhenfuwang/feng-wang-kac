@@ -885,6 +885,7 @@ import FengWangKac.SharpCommonWeight
 import FengWangKac.SharpCrossCut
 import FengWangKac.SharpCrossMarginal
 import FengWangKac.SharpCrossNear
+import FengWangKac.SharpCrossPotential
 import FengWangKac.SharpCrossTest
 import FengWangKac.SharpCrowded
 import FengWangKac.SharpCrowdedEntropy
