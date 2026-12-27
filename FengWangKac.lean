@@ -927,6 +927,7 @@ import FengWangKac.SharpDualMoment
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualObservable
+import FengWangKac.SharpDualPairs
 import FengWangKac.SharpDualPassive
 import FengWangKac.SharpDualPieces
 import FengWangKac.SharpDualPolynomial
