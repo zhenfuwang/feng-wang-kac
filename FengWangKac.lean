@@ -1193,6 +1193,8 @@ import FengWangKac.SharpLowerHardy
 import FengWangKac.SharpLowerKinetic
 import FengWangKac.SharpLowerLikelihood
 import FengWangKac.SharpLowerMatching
+import FengWangKac.SharpLowerPair
+import FengWangKac.SharpLowerPairControl
 import FengWangKac.SharpLowerPower
 import FengWangKac.SharpLowerProduct
 import FengWangKac.SharpLowerProjection
