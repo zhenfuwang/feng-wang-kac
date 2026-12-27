@@ -326,6 +326,7 @@ import FengWangKac.BoltzmannLocalizedQuadratic
 import FengWangKac.BoltzmannLogAngularFlux
 import FengWangKac.BoltzmannLogControl
 import FengWangKac.BoltzmannLogDistance
+import FengWangKac.BoltzmannLogGronwall
 import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
@@ -472,6 +473,7 @@ import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRootGap
+import FengWangKac.BoltzmannRootProduction
 import FengWangKac.BoltzmannRowCount
 import FengWangKac.BoltzmannRowEnvelope
 import FengWangKac.BoltzmannRowExponential
