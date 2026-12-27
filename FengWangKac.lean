@@ -866,11 +866,13 @@ import FengWangKac.BoltzmannStaticCharge
 import FengWangKac.BoltzmannStaticChargeRow
 import FengWangKac.BoltzmannStaticDensity
 import FengWangKac.BoltzmannStaticEntropy
+import FengWangKac.BoltzmannStaticFlux
 import FengWangKac.BoltzmannStaticHits
 import FengWangKac.BoltzmannStaticInputs
 import FengWangKac.BoltzmannStaticMarginal
 import FengWangKac.BoltzmannStaticOtherHit
 import FengWangKac.BoltzmannStaticProduct
+import FengWangKac.BoltzmannStaticProduction
 import FengWangKac.BoltzmannStaticProjection
 import FengWangKac.BoltzmannStaticTilt
 import FengWangKac.BoltzmannStepLimit
