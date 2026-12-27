@@ -54,4 +54,29 @@ $$
 
 The rate is the sum of the particle and reference fluxes tested against the two partial derivatives of the entropy density. [SharpFirstEvolution](../FengWangKac/SharpFirstEvolution.lean) proves that the required instantaneous upper estimate for this rate implies $D_1\le C_T/N^2$ by integration and Grönwall's inequality.
 
-**Remaining step for the upper bound.** Prove the instantaneous estimate uniformly in the particle count. This requires the one-velocity coercive term, the cross derivative, the smoothing error and the centered pair fluxes, including the contribution of the four conserved directions.
+## Centered pair terms
+
+Let $S_i=\nabla_i\log(P/\rho^{\otimes N})$ in the weak sense and let $\mu$ be the one-particle law with density $\rho$. For the Coulomb matrix $a$, define
+
+$$
+T_\phi(v,w)=a(v-w)(\phi(v)-\phi(w)),\qquad
+C_i=\frac1{N-1}\sum_{j\ne i}T_\phi(v_i,v_j)-\int T_\phi(v_i,w)\,d\mu(w).
+$$
+
+Write $b(v,w)=\phi(v)\cdot T_{\nabla\log\rho}(v,w)$. Subtract the mean of $b$ in its second argument, then subtract the mean of the result in its first argument. Denote the resulting function by $b^\circ$. The theorem [Frame.centered_rate](../FengWangKac/SharpDualRate.lean) proves integrability and the estimate
+
+$$
+\left|\mathbb E_P\left[\sum_i S_i\cdot C_i+
+\frac1{N-1}\sum_{i\ne j} b^\circ(v_i,v_j)\right]\right|
+\le C(1+\sqrt{\mathcal D_p})\sqrt D.
+$$
+
+The prefactor $C$ depends only on the reference bounds, the power bound and the chosen integer moment order. The first-marginal equation divides this sum by $N$ and includes the time scaling factor $(N-1)/N$.
+
+* [Frame](../FengWangKac/SharpDualFrame.lean) specifies the score, density and power assumptions. For $1<p\le2$, the integer $r$ satisfies $1/r\le p-1$ and the sample size satisfies $\lfloor N/3\rfloor\ge8(8r+4)$.
+* [Observable](../FengWangKac/SharpDualInput.lean) requires $\int s\,|\phi|_{\mathbb L}^2\le D$. [DifferenceBound](../FengWangKac/SharpDualPrimary.lean) uses a nonnegative measurable function $W$ with $|\phi(v)-\phi(w)|\le |v-w|(W(v)+W(w))$ and $N^{-1-1/(2r)}\int s W^2\le D$. The test is a smooth gradient. The additional finite moments used to justify integration by parts need no uniform bound.
+* [Frame.primary_rate](../FengWangKac/SharpDualPrimaryRate.lean) treats the score pairing with $C$. Two complementary groups cancel the affine modes. [SharpDualVectorIBP](../FengWangKac/SharpDualVectorIBP.lean) tests the score in one group with coefficients depending measurably on the other.
+* [Frame.secondary_rate](../FengWangKac/SharpDualSecondary.lean) handles the doubly centered scalar remainder. [Frame.tertiary_rate](../FengWangKac/SharpDualTertiary.lean) handles the skew score term. Averaging over both groups and using [the ordered-pair identity](../FengWangKac/SharpDualPairs.lean) avoids choosing a pointwise equivariant version of the score.
+* [Skew.centered_bound](../FengWangKac/SharpSkewCancellation.lean) combines the last two estimates. The contraction with the skew matrix has zero integral under both the reference law and the joint particle density.
+
+**Remaining work for the upper bound.** Construct the difference majorant with $D\le C(\lVert\phi\rVert_{s,\mathbb L}+N^{-2})^2$ and verify the instantaneous hypotheses for the smoothed evolution. Identify the two centered terms in its entropy rate. Bound the one-velocity terms, including the cross derivative and the smoothing error, and absorb the small contributions into the coercive term.
