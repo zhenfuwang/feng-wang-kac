@@ -195,6 +195,7 @@ import FengWangKac.BoltzmannMaxwellPairDual
 import FengWangKac.BoltzmannMaxwellParameters
 import FengWangKac.BoltzmannMaxwellRate
 import FengWangKac.BoltzmannMaxwellWeight
+import FengWangKac.BoltzmannMeasureDuhamel
 import FengWangKac.BoltzmannMeasureEquation
 import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMeasureStability
