@@ -927,7 +927,9 @@ import FengWangKac.SharpFirstJoint
 import FengWangKac.SharpFirstLocalized
 import FengWangKac.SharpFirstLogFourth
 import FengWangKac.SharpFirstMajor
+import FengWangKac.SharpFirstMajorMoment
 import FengWangKac.SharpFirstMarginal
+import FengWangKac.SharpFirstPairMoment
 import FengWangKac.SharpFirstParticle
 import FengWangKac.SharpFirstRealization
 import FengWangKac.SharpFirstReference
