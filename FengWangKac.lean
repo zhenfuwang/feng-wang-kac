@@ -479,6 +479,7 @@ import FengWangKac.BoltzmannPacketCapped
 import FengWangKac.BoltzmannPacketCenters
 import FengWangKac.BoltzmannPacketComparison
 import FengWangKac.BoltzmannPacketCore
+import FengWangKac.BoltzmannPacketCorollary
 import FengWangKac.BoltzmannPacketCovers
 import FengWangKac.BoltzmannPacketCreation
 import FengWangKac.BoltzmannPacketCriterion
@@ -525,6 +526,7 @@ import FengWangKac.BoltzmannPacketProfile
 import FengWangKac.BoltzmannPacketRelative
 import FengWangKac.BoltzmannPacketRemote
 import FengWangKac.BoltzmannPacketResponse
+import FengWangKac.BoltzmannPacketRetained
 import FengWangKac.BoltzmannPacketRing
 import FengWangKac.BoltzmannPacketRingLaw
 import FengWangKac.BoltzmannPacketRingTail
@@ -550,6 +552,7 @@ import FengWangKac.BoltzmannPacketTaylor
 import FengWangKac.BoltzmannPacketTheorem
 import FengWangKac.BoltzmannPacketThermal
 import FengWangKac.BoltzmannPacketThreshold
+import FengWangKac.BoltzmannPacketThresholdRate
 import FengWangKac.BoltzmannPacketTime
 import FengWangKac.BoltzmannPacketTotals
 import FengWangKac.BoltzmannPacketTrade
