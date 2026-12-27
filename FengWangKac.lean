@@ -1172,6 +1172,7 @@ import FengWangKac.SharpLocalRows
 import FengWangKac.SharpLocalRowsBound
 import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
+import FengWangKac.SharpLocalUpper
 import FengWangKac.SharpLocalWeighted
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
