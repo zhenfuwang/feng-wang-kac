@@ -394,9 +394,11 @@ import FengWangKac.BoltzmannMatchingInputs
 import FengWangKac.BoltzmannMatchingIsolation
 import FengWangKac.BoltzmannMatchingJump
 import FengWangKac.BoltzmannMatchingKernel
+import FengWangKac.BoltzmannMatchingLimit
 import FengWangKac.BoltzmannMatchingMaster
 import FengWangKac.BoltzmannMatchingNumber
 import FengWangKac.BoltzmannMatchingOffsets
+import FengWangKac.BoltzmannMatchingPattern
 import FengWangKac.BoltzmannMatchingProduct
 import FengWangKac.BoltzmannMatchingRare
 import FengWangKac.BoltzmannMatchingRelabel
@@ -406,6 +408,7 @@ import FengWangKac.BoltzmannMatchingSmooth
 import FengWangKac.BoltzmannMatchingSplit
 import FengWangKac.BoltzmannMatchingStep
 import FengWangKac.BoltzmannMatchingSum
+import FengWangKac.BoltzmannMatchingTrade
 import FengWangKac.BoltzmannMatchingVariation
 import FengWangKac.BoltzmannMaxwellCovariance
 import FengWangKac.BoltzmannMaxwellDensity
