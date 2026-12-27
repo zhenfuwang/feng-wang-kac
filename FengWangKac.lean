@@ -468,6 +468,7 @@ import FengWangKac.BoltzmannPacketAngular
 import FengWangKac.BoltzmannPacketAperture
 import FengWangKac.BoltzmannPacketBelt
 import FengWangKac.BoltzmannPacketBeltMass
+import FengWangKac.BoltzmannPacketBudget
 import FengWangKac.BoltzmannPacketBulk
 import FengWangKac.BoltzmannPacketCapArea
 import FengWangKac.BoltzmannPacketCapAverage
@@ -525,7 +526,9 @@ import FengWangKac.BoltzmannPacketStrip
 import FengWangKac.BoltzmannPacketSuperposition
 import FengWangKac.BoltzmannPacketTailSites
 import FengWangKac.BoltzmannPacketTaylor
+import FengWangKac.BoltzmannPacketThermal
 import FengWangKac.BoltzmannPacketTime
+import FengWangKac.BoltzmannPacketTotals
 import FengWangKac.BoltzmannPacketTrade
 import FengWangKac.BoltzmannPacketTriple
 import FengWangKac.BoltzmannPacketVariation
