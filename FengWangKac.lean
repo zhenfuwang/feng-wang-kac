@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannBoundedFrequency
 import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
+import FengWangKac.BoltzmannCenterTransfer
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
@@ -80,6 +81,7 @@ import FengWangKac.BoltzmannCutoffReference
 import FengWangKac.BoltzmannCutoffUnique
 import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
+import FengWangKac.BoltzmannDecayingExcess
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
