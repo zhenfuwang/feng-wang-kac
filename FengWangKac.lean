@@ -68,6 +68,7 @@ import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
 import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCrossYoung
+import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
 import FengWangKac.BoltzmannCubicScale
 import FengWangKac.BoltzmannCurveAE
@@ -120,6 +121,7 @@ import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFourier
+import FengWangKac.BoltzmannFourierBarrier
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
