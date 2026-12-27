@@ -40,6 +40,7 @@ import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannEntropyAE
+import FengWangKac.BoltzmannEntropyBalance
 import FengWangKac.BoltzmannEntropyChain
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
