@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannConditionalLog
 import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
+import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCutoff
@@ -98,6 +99,7 @@ import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHardOperator
 import FengWangKac.BoltzmannHardProjection
 import FengWangKac.BoltzmannHardReference
+import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighEnergy
