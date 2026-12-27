@@ -906,6 +906,7 @@ import FengWangKac.SharpDualGaussian
 import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualLikelihood
 import FengWangKac.SharpDualLoss
+import FengWangKac.SharpDualModes
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualPieces
