@@ -454,3 +454,18 @@ Set $t=e^{-\delta m}$ with $\delta=a/128$, where $a$ is the upper Gaussian decay
 The [mask](../FengWangKac/BoltzmannHighMask.lean) omits the colliding labels, so it is invariant under the collision. The deletion changes $Z$ by at most $2/N$. The [masked dissipation](../FengWangKac/BoltzmannMaskedSquare.lean) pays for the squared logarithmic increment. The fraction of [doubly marked pairs](../FengWangKac/BoltzmannHighPairs.lean) in the production normalization is at most $Z^2$, and $mZ\le4K$ on the sector. The [one-band result](../FengWangKac/BoltzmannBandProduction.lean) is $C m^{-s}(H_N+1/N)$ in both regimes.
 
 The [finite iteration](../FengWangKac/BoltzmannEnergyIteration.lean) keeps an explicit remainder. Above the last band the particle-pair kernel eventually vanishes on the sector. Its reference projection can still involve an arbitrarily fast partner. The [Gaussian tail estimate](../FengWangKac/BoltzmannEnergyRemainder.lean) sends this contribution to zero at fixed cutoff, so the [sum](../FengWangKac/BoltzmannEnergySum.lean) has a constant independent of that cutoff.
+
+## The integrated gain criterion
+
+[LogSolution](../FengWangKac/BoltzmannLogSolution.lean) is a solution of the reflected Boltzmann equation in pointwise time-integrated form, with probability, two Gaussian bounds and logarithmic derivative bounds uniform on $[0,T]$. [integrated_gain_rate](../FengWangKac/BoltzmannVerySoftInverse.lean) assumes the square gain is integrable in the velocity pair for almost every time and
+$$
+\int_0^T\left(\int\frac{A_{W_*}(v,w)^2}{f_t(v)f_t(w)}\,dv\,dw\right)^{1/2}dt<\infty,
+\qquad W_*=\mathbf1_{\{r\theta>1\}}W_{\rm full}.
+$$
+It proves the weak master equation and $\sup_{0\le t\le T}H_N(t)\le K/N$. The [finite-time bounds](../FengWangKac/BoltzmannFiniteRate.lean) also give $H_j\le K/N$ and $L^1$ distance at most $\sqrt{2jK/N}$ for every $1\le j\le N$.
+
+[very_soft_inverse](../FengWangKac/BoltzmannVerySoftInverse.lean) deduces this conclusion for $A<2a$, with $c e^{-A|v|^2}\le f_t(v)\le C e^{-a|v|^2}$. It chooses the constant before the reference solution and $N$. Both results take a solution on $[0,T]$ as input. The existence theorem for Maxwellian data with a regular profile is separate.
+
+* The [frequency bound](../FengWangKac/BoltzmannLargeChanges.lean) uses $r\theta>\tau>0$ and $\gamma+2\le0$. [Gain comparison](../FengWangKac/BoltzmannLargeGain.lean) and the conditional square-root estimate give an integrable coefficient multiplying $H_N+1/N$.
+* The [cutoff error](../FengWangKac/BoltzmannSectorError.lean) uses $e^x-1-x\le x^2(1+e^x)$ to retain Gaussian upper bounds at both endpoints of a collision. [Radial integration](../FengWangKac/BoltzmannWeightedRadial.lean) gives uniform control of the density equation. On a fixed energy sector the lower Gaussian bound then controls the logarithmic error.
+* [ProductionBudget.balance](../FengWangKac/BoltzmannProductionBudget.lean) integrates a production bound with a time-dependent coefficient and an optional source. The [logarithmic chain rule](../FengWangKac/SharpPowerLog.lean) applies directly to an integral primitive. The [exact flow restriction](../FengWangKac/BoltzmannBoundedSector.lean) identifies the conditioned part. [ProductionBudget.entropy](../FengWangKac/BoltzmannBudgetLimit.lean) restores the high-energy part, then uses lower semicontinuity at fixed particle number.
