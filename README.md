@@ -12,6 +12,8 @@ Section and result numbers for the original paper refer to arXiv v1.
 
 **Optimality.** For every centered non-isotropic Gaussian of energy three and $T>0$, [optimal_local_rates](FengWangKac/SharpOptimalLocal.lean) gives matching lower bounds $d_{N,k}(t_*)\ge b\,k/N$ and $D_k(t_*)\ge (b^2/2)(k/N)^2$. The same $t_*\in(0,T]$ and $b>0$ work for all sufficiently large $N$ and all $1\le k\le N$. The [proof](docs/SharpLocal.md#matching-lower-bounds) treats the first marginal by a short-time expansion and larger blocks by conservation of total momentum.
 
+**Global second moment.** The [same Gaussian example](FengWangKac/SharpSquareContrast.lean) satisfies the optimal entropy bounds and has exponentially growing full likelihood second moment in $N$ at every sufficiently late fixed time. The [variance criterion](docs/SharpLocal.md#why-a-global-square-bound-can-fail) also applies to non-Gaussian data.
+
 ## Original estimates
 
 Let $H_N(t)=N^{-1}H(F_N(t)\mid f_t^{\otimes N})$ be the relative entropy per particle. Write $d_{N,k}(t)=\lVert F_{N,k}(t)-f_t^{\otimes k}\rVert_1$ for the distance of the first $k$ particles from the product. For every $N\ge 1$, $1\le k\le N$ and $t\ge 0$, [`OriginalRates`](FengWangKac/OriginalRates.lean) gives

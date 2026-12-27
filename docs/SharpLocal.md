@@ -168,3 +168,16 @@ Let $m(t)=\int q f_t$ and $m_N(t)=\int q F_{N,1}(t)$. The proof uses the same un
 ### From two labels to every block
 
 For $k\ge 2$, use $q(\sum_{i=1}^k v_i)/k-q(v_1)$. By [exchangeability](../FengWangKac/SharpLowerBlockMean.lean) and [conservation of the total momentum law](../FengWangKac/SharpLowerConservation.lean), its expectation differs from the product expectation by $(k-1)(m(0)-m_N(t_*))/(N-1)$. The [diagonal estimate](../FengWangKac/SharpLowerDiagonal.lean) gives $m_N(t_*)\to m(t_*)$. For $k=1$, the test is $q(v_1)$ itself. A [fourth moment bound](../FengWangKac/SharpLowerBlock.lean) and [two applications of Cauchy–Schwarz](../FengWangKac/SharpLowerTest.lean) convert the expectation gaps and entropy upper bounds into the stated distance lower bound. Pinsker's inequality then gives the entropy lower bound.
+
+## Why a global square bound can fail
+
+[sharpness_and_growth](../FengWangKac/SharpSquareContrast.lean) uses a single [Gaussian datum](../FengWangKac/SharpSquareExample.lean) with variances $5/2,1/4,1/4$. It satisfies the sharp local entropy estimates. Yet there are $B>1$ and $T_0>0$ such that for all $t\ge T_0$ and all $N\ge1$,
+
+$$
+\int \frac{F_N(t)^2}{f_t^{\otimes N}}\,dV\ge B^N,\qquad
+\chi^2(F_N(t)\mid f_t^{\otimes N})\ge B^N-1.
+$$
+
+The [second moment](../FengWangKac/SharpSquareMoment.lean) and [chi-squared divergence](../FengWangKac/SharpSquareDivergence.lean) take values in the extended nonnegative reals. Neither inequality assumes finiteness. [Failure](../FengWangKac/SharpSquareFailure.lean) states that at every such fixed time, both quantities exceed any prescribed constant for all sufficiently large particle counts.
+
+The [growth theorem](../FengWangKac/SharpSquareGrowth.lean) only requires the original initial assumptions and $\int \langle e,v\rangle^2 f_0(v)\,dv>2$ in some unit direction $e$. Put $m_t(x)=\int\exp(\langle x,v\rangle)f_t(v)\,dv$. By [conservation and Cauchy–Schwarz](../FengWangKac/SharpSquareTilt.lean), the second moment is bounded below by $(m_0(x)^2/m_t(2x))^N$. The [two-sided exponential estimate](../FengWangKac/SharpSquareVariance.lean) applied to $x=\pm z e$ gives a choice with $m_0(x)>\exp(|x|^2)$. By [relaxation](../FengWangKac/SharpSquareRelaxation.lean) and uniform Gaussian bounds, $m_t(2x)\to \exp(2|x|^2)$. This proves a uniform gap above one for the base of the power, without differentiating the moment generating function.
