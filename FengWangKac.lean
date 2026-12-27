@@ -32,6 +32,7 @@ import FengWangKac.BoltzmannBoundedProduction
 import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCenter
 import FengWangKac.BoltzmannCollision
+import FengWangKac.BoltzmannCondition
 import FengWangKac.BoltzmannConditionalChain
 import FengWangKac.BoltzmannConditionalEvent
 import FengWangKac.BoltzmannConditionalIntegral
@@ -61,6 +62,7 @@ import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
+import FengWangKac.BoltzmannExhaustion
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
 import FengWangKac.BoltzmannExtendedProduction
