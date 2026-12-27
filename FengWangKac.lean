@@ -219,6 +219,7 @@ import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
 import FengWangKac.BoltzmannRationalDerivative
+import FengWangKac.BoltzmannRecenter
 import FengWangKac.BoltzmannReference
 import FengWangKac.BoltzmannReferenceDerivative
 import FengWangKac.BoltzmannReflection
