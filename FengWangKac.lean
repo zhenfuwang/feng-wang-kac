@@ -388,8 +388,10 @@ import FengWangKac.BoltzmannMatchingCarre
 import FengWangKac.BoltzmannMatchingCreation
 import FengWangKac.BoltzmannMatchingDeficit
 import FengWangKac.BoltzmannMatchingDeletion
+import FengWangKac.BoltzmannMatchingEndpoint
 import FengWangKac.BoltzmannMatchingEntropy
 import FengWangKac.BoltzmannMatchingExponential
+import FengWangKac.BoltzmannMatchingIncidence
 import FengWangKac.BoltzmannMatchingInputs
 import FengWangKac.BoltzmannMatchingIsolation
 import FengWangKac.BoltzmannMatchingJump
@@ -401,6 +403,7 @@ import FengWangKac.BoltzmannMatchingOffsets
 import FengWangKac.BoltzmannMatchingPattern
 import FengWangKac.BoltzmannMatchingProduct
 import FengWangKac.BoltzmannMatchingRare
+import FengWangKac.BoltzmannMatchingRecursion
 import FengWangKac.BoltzmannMatchingRelabel
 import FengWangKac.BoltzmannMatchingShift
 import FengWangKac.BoltzmannMatchingSmall
