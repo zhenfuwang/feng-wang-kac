@@ -122,6 +122,7 @@ import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFourier
 import FengWangKac.BoltzmannFourierBarrier
+import FengWangKac.BoltzmannFourierTaylor
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
@@ -178,6 +179,7 @@ import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
 import FengWangKac.BoltzmannLaplaceInterchange
 import FengWangKac.BoltzmannLaplaceMoment
+import FengWangKac.BoltzmannLaplacePowers
 import FengWangKac.BoltzmannLaplacePropagation
 import FengWangKac.BoltzmannLaplaceSector
 import FengWangKac.BoltzmannLaplaceSlope
@@ -238,6 +240,7 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPenalty
+import FengWangKac.BoltzmannPhaseTaylor
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPool
 import FengWangKac.BoltzmannPortionLaplace
