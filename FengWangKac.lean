@@ -556,6 +556,8 @@ import FengWangKac.BoltzmannPacketCloseGain
 import FengWangKac.BoltzmannPacketComparison
 import FengWangKac.BoltzmannPacketCore
 import FengWangKac.BoltzmannPacketCorollary
+import FengWangKac.BoltzmannPacketCostBound
+import FengWangKac.BoltzmannPacketCostRows
 import FengWangKac.BoltzmannPacketCovers
 import FengWangKac.BoltzmannPacketCreation
 import FengWangKac.BoltzmannPacketCriterion
