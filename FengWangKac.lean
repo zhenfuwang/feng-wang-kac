@@ -71,6 +71,7 @@ import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
+import FengWangKac.BoltzmannCollisionEstimate
 import FengWangKac.BoltzmannCollisionTerm
 import FengWangKac.BoltzmannCompareSector
 import FengWangKac.BoltzmannComparisonDefect
