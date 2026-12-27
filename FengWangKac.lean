@@ -940,6 +940,8 @@ import FengWangKac.SharpDualScoreLimit
 import FengWangKac.SharpDualScoreMajor
 import FengWangKac.SharpDualShortScale
 import FengWangKac.SharpDualSingular
+import FengWangKac.SharpDualSkewMoment
+import FengWangKac.SharpDualSkewRows
 import FengWangKac.SharpDualSplit
 import FengWangKac.SharpDualSum
 import FengWangKac.SharpDualTest
