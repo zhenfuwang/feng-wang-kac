@@ -1138,6 +1138,7 @@ import FengWangKac.SharpSkewDivergence
 import FengWangKac.SharpSkewDual
 import FengWangKac.SharpSkewMoments
 import FengWangKac.SharpSkewRegularity
+import FengWangKac.SharpSkewWeak
 import FengWangKac.SharpSmooth
 import FengWangKac.SharpSmoothAverage
 import FengWangKac.SharpSmoothBounds
