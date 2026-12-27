@@ -83,6 +83,7 @@ import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDecayingExcess
 import FengWangKac.BoltzmannDeflection
+import FengWangKac.BoltzmannDensityKL
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDirection
@@ -215,6 +216,7 @@ import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
+import FengWangKac.BoltzmannMaxwellExcessWeight
 import FengWangKac.BoltzmannMaxwellMasterDual
 import FengWangKac.BoltzmannMaxwellMoments
 import FengWangKac.BoltzmannMaxwellPairDual
