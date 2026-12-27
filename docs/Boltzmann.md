@@ -147,3 +147,24 @@ $$
 The proof uses [energy splitting](../FengWangKac/BoltzmannPovznerScalar.lean), the [outgoing energy product](../FengWangKac/BoltzmannPovznerGeometry.lean), and the [negative angular drift](../FengWangKac/BoltzmannPovznerAngular.lean) for very unequal energies. For comparable energies a [partner weight](../FengWangKac/BoltzmannPovznerBudget.lean) allows direct summation using the conserved energy.
 
 The [kernel split](../FengWangKac/BoltzmannHardSplit.lean) applies the bounded-frequency estimate below pair energy $2R^2$. Above this level [reversibility](../FengWangKac/BoltzmannParticleLog.lean) removes a nonpositive logarithmic integral and the [particle term](../FengWangKac/BoltzmannHighParticle.lean) costs at most a constant times $\mathbb E(T_R+R^\gamma B_R)$. The [marginal error](../FengWangKac/BoltzmannHighMarginal.lean) uses only the loss term. The [fixed correction weight](../FengWangKac/BoltzmannCorrection.lean) cancels the coefficient of $\mathbb E T_R$. The [integrated balance and Grönwall argument](../FengWangKac/BoltzmannCorrectedBalance.lean) apply to the corrected entropy, including at the initial time. Finally, the [choice of radius](../FengWangKac/BoltzmannHardRadius.lean) $R^2=((\log 2)^{-1}+8/a)\log N$ controls both errors for every $N\ge2$.
+
+## Uniform rates for hard spheres
+
+[hard_sphere_rates](../FengWangKac/BoltzmannSphereTheorem.lean) combines the construction, uniqueness, finite-time and uniform estimates with the marginal bounds. The [full-sphere angular density](../FengWangKac/BoltzmannHardSphereKernel.lean) is $1/(4\pi)$ and its second angular moment is $2/3$. For a choice of $\lambda$ as above, the [rate statement](../FengWangKac/BoltzmannUniformHard.lean) gives
+
+$$
+H_N(t)\le K N^{-\kappa}e^{Kt\sqrt{\log N}},
+\qquad \sup_{t\ge0} H_N(t)\le P e^{-r\sqrt{\log N}}.
+$$
+
+The constants precede the quantifier over $N$. [hard_spheres](../FengWangKac/BoltzmannHardSpheres.lean) permits any valid uniform two-sided bounds and the corresponding $\lambda$. [SphereEvolution.rates](../FengWangKac/BoltzmannHardSpheres.lean) proves that some positive power works from the initial and late-time estimates. The [power corollaries](../FengWangKac/BoltzmannSpherePower.lean) give $C_{T,\eta}N^{-\kappa+\eta}$ for every $\eta>0$ and allow $\kappa=1$ when $a/A>1/2$. The [marginal estimates](../FengWangKac/BoltzmannSphereMarginal.lean) hold for every $1\le k\le N$.
+
+### Continuum inputs
+
+The [evolution hypotheses](../FengWangKac/BoltzmannSphereBounds.lean) specify the integrated equation for a nonnegative density, mass one and a uniform energy bound. The result uses the global Gaussian upper and late Gaussian lower estimates cited from Gamba, Panferov and Villani, and the exponential $L^1$ convergence to equilibrium cited from Mouhot. These external continuum results and existence of the conservative mild solution remain inputs. The [Maxwellian](../FengWangKac/BoltzmannThermal.lean) in the convergence hypothesis admits any mean and positive temperature. Its mass, Gaussian bounds and collision invariance are proved.
+
+The [loss bound](../FengWangKac/BoltzmannSphereLoss.lean) is $\|v\|+\sqrt E$ for energy at most $E$. [Backward Grönwall](../FengWangKac/BoltzmannSurvival.lean) propagates the initial lower bound to time one. The Gaussian estimates may hold almost everywhere with a different exceptional set at each time. The [velocity slice argument](../FengWangKac/BoltzmannVelocitySlices.lean) gives continuity in time for almost every velocity. The [pointwise representative](../FengWangKac/BoltzmannCurveAE.lean) satisfies the same [collision equation](../FengWangKac/BoltzmannCollisionCongr.lean) and preserves the [initial law and entropy rates](../FengWangKac/BoltzmannRepresentative.lean).
+
+### Transfer to late times
+
+[Equilibrium balance](../FengWangKac/BoltzmannSectorContraction.lean) for unnormalized restrictions and [exhaustion](../FengWangKac/BoltzmannContraction.lean) give monotonicity of the full particle entropy relative to the equilibrium product. The [change of reference](../FengWangKac/BoltzmannTransfer.lean) uses the Rényi interpolation estimate from the Landau project. Its error is proportional to the square root of the one-particle $L^1$ distance. Applying it twice gives a [comparison for all later times](../FengWangKac/BoltzmannRelaxation.lean). The [switch time](../FengWangKac/BoltzmannSwitchTime.lean) is $\kappa\sqrt{\log N}/(2K)$.
