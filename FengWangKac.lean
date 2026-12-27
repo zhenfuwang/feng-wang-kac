@@ -1197,6 +1197,9 @@ import FengWangKac.SharpSkewDivergence
 import FengWangKac.SharpSkewDual
 import FengWangKac.SharpSkewMean
 import FengWangKac.SharpSkewMoments
+import FengWangKac.SharpSkewParticle
+import FengWangKac.SharpSkewParticleMoment
+import FengWangKac.SharpSkewReference
 import FengWangKac.SharpSkewRegularity
 import FengWangKac.SharpSkewSplit
 import FengWangKac.SharpSkewWeak
