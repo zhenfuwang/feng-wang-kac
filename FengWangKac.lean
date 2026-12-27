@@ -840,13 +840,16 @@ import FengWangKac.BoltzmannTiltCarre
 import FengWangKac.BoltzmannTiltCarreMean
 import FengWangKac.BoltzmannTiltChangeBalance
 import FengWangKac.BoltzmannTiltClockError
+import FengWangKac.BoltzmannTiltCoarse
 import FengWangKac.BoltzmannTiltComparison
+import FengWangKac.BoltzmannTiltCriterion
 import FengWangKac.BoltzmannTiltCutControl
 import FengWangKac.BoltzmannTiltDeletion
 import FengWangKac.BoltzmannTiltDerivative
 import FengWangKac.BoltzmannTiltDifferential
 import FengWangKac.BoltzmannTiltDrift
 import FengWangKac.BoltzmannTiltEntropy
+import FengWangKac.BoltzmannTiltFinite
 import FengWangKac.BoltzmannTiltFixedBalance
 import FengWangKac.BoltzmannTiltFluxSplit
 import FengWangKac.BoltzmannTiltGibbs
