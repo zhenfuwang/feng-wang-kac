@@ -39,6 +39,7 @@ import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannEntropyCost
+import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExtendedCost
