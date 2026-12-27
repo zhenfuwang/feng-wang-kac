@@ -25,6 +25,7 @@ import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannCutoff
+import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannEuler
