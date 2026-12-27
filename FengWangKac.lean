@@ -826,7 +826,10 @@ import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTiltComparison
+import FengWangKac.BoltzmannTiltEntropy
 import FengWangKac.BoltzmannTiltKernel
+import FengWangKac.BoltzmannTiltPartition
+import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
