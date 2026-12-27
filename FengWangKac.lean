@@ -45,6 +45,8 @@ import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannGaussian
+import FengWangKac.BoltzmannGeneratorBound
+import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantTest
