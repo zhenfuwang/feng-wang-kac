@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannTiltAction
+import FengWangKac.BoltzmannTiltDrift
 import FengWangKac.MarginalProbability
 import FengWangKac.NormalizedMarginal
 

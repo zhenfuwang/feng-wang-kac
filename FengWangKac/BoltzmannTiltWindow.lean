@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannTiltDifferential
+import FengWangKac.BoltzmannTiltDrift
 import FengWangKac.BoltzmannEntropyLipschitz
 
 /-! # Time control of the matching statistic up to half occupation -/
@@ -50,7 +50,7 @@ theorem change_zero (Q : Pair → ℝ) (X : Configuration n) : logChange Q 0 X =
     · intro M _ hm
       obtain ⟨e,he⟩ := Finset.nonempty_iff_ne_empty.mpr hm
       exact Finset.prod_eq_zero he (by simp [edgeWeights,weightedPair,factor])
-    · simp
+    · exact fun he => False.elim (he (empty_mem _))
   simp [logChange,he]
 
 namespace Law
@@ -75,10 +75,10 @@ theorem growth_bounded (n : ℕ) :
     have hm : 0 ≤ M := hq.trans hq'
     rw [birth,div_le_iff₀ (by positivity : 0 < (1-τ)^2)]
     exact (mul_le_of_le_one_right hq (h.freePair_bounds ht.1 X i j).2).trans
-      (hq'.trans (by nlinarith only [mul_le_mul_of_nonneg_left
-        (pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) ha 2) hm]))
+      (hq'.trans (by nlinarith only [mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) ha 2) hm]))
   have hs : slope n τ ≤ 3*(n:ℝ)⁻¹ := by
-    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    unfold slope
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     have he : 2*τ/(1-τ) ≤ 2 := (div_le_iff₀ hp).mpr (by linarith only [ht.2])
     linarith only [he]
   have hj : (n:ℝ)/(1-τ) ≤ 2*n := by

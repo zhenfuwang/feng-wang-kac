@@ -55,7 +55,7 @@ theorem master_split (hz : Combination W₀ W W' 1 1)
     have hb := (Rate.bounded_particle hij.ne hw).corrected_move hi hg
     have hc := (Rate.bounded_particle hij.ne hu).corrected_move hi hg
     rw [step_eq _ hij.ne,step_eq _ hij.ne,step_eq _ hij.ne,
-      ← Jump.test_generator ha,← Jump.test_generator hb,← Jump.test_generator hc]
+      Jump.test_generator ha,Jump.test_generator hb,Jump.test_generator hc]
     exact hz.particle_integral hij.ne (fun z => F z.1 * (W₀.particle hij.ne).move G z) hb hc
   unfold expectation
   rw [ht h₀,ht hw,ht hu,linear_pairs he,one_mul,one_mul,mul_add]

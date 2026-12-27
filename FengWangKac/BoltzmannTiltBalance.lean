@@ -1,4 +1,5 @@
 import FengWangKac.BoltzmannTiltChangeBalance
+import FengWangKac.BoltzmannTiltDifferential
 
 /-! # Exact relative entropy evolution against the unnormalized matching density -/
 
@@ -53,8 +54,7 @@ theorem Law.comparison_balance (h : Law f Q)
   rw [hj]
   refine ⟨hi,hf₁.sub (hc₁.const_mul _),?_⟩
   rw [intervalIntegral.integral_sub hf₁ (hc₁.const_mul _),
-    intervalIntegral.integral_const_mul,hf₂,hc₂]
-  change _ = normalizedEntropy (Y t) Z - _
+    hf₂,intervalIntegral.integral_const_mul,hc₂]
   rw [show normalizedEntropy (Y t) Z = _ from he]
   ring
 

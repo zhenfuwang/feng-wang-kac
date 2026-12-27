@@ -31,6 +31,8 @@ variable {a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ d₁ d₂ d₃ : ℝ}
 open scoped InnerProductSpace NNReal
 variable {φ ψ : ℝ → Configuration n → ℝ} {z₀ : State n} {Φ Ψ : Configuration n → ℝ}
 
+open Sharp MomentGrowth
+
 def radialEnvelope (C : ℝ) := C * (∫ z, fluxSingularity z) + 1
 
 theorem radialEnvelope_pos (hC : 0 ≤ C) : 0 < radialEnvelope C :=
