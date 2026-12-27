@@ -1181,6 +1181,7 @@ import FengWangKac.SharpLocalSecond
 import FengWangKac.SharpLocalTests
 import FengWangKac.SharpLocalUpper
 import FengWangKac.SharpLocalWeighted
+import FengWangKac.SharpLowerApproximation
 import FengWangKac.SharpLowerBlock
 import FengWangKac.SharpLowerBlockMean
 import FengWangKac.SharpLowerComparison
