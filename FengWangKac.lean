@@ -155,6 +155,7 @@ import FengWangKac.BoltzmannDecayDraw
 import FengWangKac.BoltzmannDecayFlux
 import FengWangKac.BoltzmannDecayFrame
 import FengWangKac.BoltzmannDecayGain
+import FengWangKac.BoltzmannDecayGaussian
 import FengWangKac.BoltzmannDecayImpact
 import FengWangKac.BoltzmannDecayJet
 import FengWangKac.BoltzmannDecayJetShift
@@ -162,6 +163,7 @@ import FengWangKac.BoltzmannDecayMass
 import FengWangKac.BoltzmannDecayMinimum
 import FengWangKac.BoltzmannDecayMirror
 import FengWangKac.BoltzmannDecayRadial
+import FengWangKac.BoltzmannDecayReference
 import FengWangKac.BoltzmannDecaySecond
 import FengWangKac.BoltzmannDecayTaylor
 import FengWangKac.BoltzmannDecayTime
