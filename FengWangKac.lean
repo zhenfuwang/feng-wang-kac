@@ -41,6 +41,7 @@ import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
 import FengWangKac.BoltzmannEntropySum
+import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannExtendedCost
