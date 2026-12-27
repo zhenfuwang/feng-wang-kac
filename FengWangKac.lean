@@ -27,6 +27,7 @@ import FengWangKac.BoltzmannAdditiveScale
 import FengWangKac.BoltzmannAdditiveSwap
 import FengWangKac.BoltzmannAffineAverage
 import FengWangKac.BoltzmannAllCuts
+import FengWangKac.BoltzmannAngleRestriction
 import FengWangKac.BoltzmannAngular
 import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
@@ -152,6 +153,7 @@ import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
+import FengWangKac.BoltzmannGoodCut
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHardLow
