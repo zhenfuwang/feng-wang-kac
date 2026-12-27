@@ -464,6 +464,7 @@ import FengWangKac.BoltzmannProductTaylor
 import FengWangKac.BoltzmannProductTilt
 import FengWangKac.BoltzmannProductionBudget
 import FengWangKac.BoltzmannProfile
+import FengWangKac.BoltzmannProfileBlocks
 import FengWangKac.BoltzmannProfileCost
 import FengWangKac.BoltzmannProfileDensity
 import FengWangKac.BoltzmannProfileEntropy
@@ -500,6 +501,7 @@ import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
+import FengWangKac.BoltzmannRevealBlock
 import FengWangKac.BoltzmannRevealIntegral
 import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
@@ -515,6 +517,7 @@ import FengWangKac.BoltzmannSampling
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
+import FengWangKac.BoltzmannSectionPenalty
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
 import FengWangKac.BoltzmannSectorError
