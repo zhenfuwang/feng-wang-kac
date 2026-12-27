@@ -43,8 +43,10 @@ import FengWangKac.BoltzmannCondition
 import FengWangKac.BoltzmannConditionalChain
 import FengWangKac.BoltzmannConditionalEvent
 import FengWangKac.BoltzmannConditionalIntegral
+import FengWangKac.BoltzmannConditionalLinear
 import FengWangKac.BoltzmannConditionalLog
 import FengWangKac.BoltzmannConditionalProduction
+import FengWangKac.BoltzmannConditionalRegion
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannContraction
