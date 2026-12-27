@@ -75,6 +75,7 @@ import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
