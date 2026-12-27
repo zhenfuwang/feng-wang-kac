@@ -1209,6 +1209,8 @@ import FengWangKac.SharpLowerProjection
 import FengWangKac.SharpLowerRadial
 import FengWangKac.SharpLowerRadialCost
 import FengWangKac.SharpLowerRemoval
+import FengWangKac.SharpLowerRowApprox
+import FengWangKac.SharpLowerRowLimit
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWindow
 import FengWangKac.SharpPairAbsorb
