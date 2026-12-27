@@ -49,6 +49,7 @@ import FengWangKac.BoltzmannCorrectedRate
 import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
+import FengWangKac.BoltzmannCurveAE
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannCutoffMaxwell
@@ -221,6 +222,7 @@ import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannUniformHard
+import FengWangKac.BoltzmannVelocitySlices
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
