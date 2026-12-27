@@ -26,6 +26,7 @@ import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannJump
 import FengWangKac.BoltzmannJumpIntegral
+import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPolar
