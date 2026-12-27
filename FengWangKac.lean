@@ -45,6 +45,7 @@ import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
 import FengWangKac.BoltzmannCutoffMaxwell
 import FengWangKac.BoltzmannCutoffReference
+import FengWangKac.BoltzmannCutoffUnique
 import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDeflection
@@ -162,6 +163,7 @@ import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannWeakLimit
+import FengWangKac.BoltzmannWeakLinear
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
