@@ -422,11 +422,13 @@ import FengWangKac.BoltzmannLocalEvolution
 import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
+import FengWangKac.BoltzmannLocalMixture
 import FengWangKac.BoltzmannLocalMoments
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalStep
 import FengWangKac.BoltzmannLocalTaylor
 import FengWangKac.BoltzmannLocalTheorem
+import FengWangKac.BoltzmannLocalTree
 import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalUpdate
 import FengWangKac.BoltzmannLocalization
