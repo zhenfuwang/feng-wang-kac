@@ -141,8 +141,11 @@ import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannCutoffWeakIdentity
 import FengWangKac.BoltzmannCutoffWeakTests
 import FengWangKac.BoltzmannData
+import FengWangKac.BoltzmannDecayAngular
 import FengWangKac.BoltzmannDecayJet
 import FengWangKac.BoltzmannDecayJetShift
+import FengWangKac.BoltzmannDecayMirror
+import FengWangKac.BoltzmannDecaySecond
 import FengWangKac.BoltzmannDecayWeight
 import FengWangKac.BoltzmannDecayingBalance
 import FengWangKac.BoltzmannDecayingExcess
