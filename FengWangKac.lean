@@ -911,6 +911,7 @@ import FengWangKac.BoltzmannTiltRadius
 import FengWangKac.BoltzmannTiltRateSplit
 import FengWangKac.BoltzmannTiltRawDrift
 import FengWangKac.BoltzmannTiltRegime
+import FengWangKac.BoltzmannTiltRemainder
 import FengWangKac.BoltzmannTiltRenyiError
 import FengWangKac.BoltzmannTiltRenyiGap
 import FengWangKac.BoltzmannTiltRenyiMoment
@@ -920,6 +921,8 @@ import FengWangKac.BoltzmannTiltRounded
 import FengWangKac.BoltzmannTiltRoundedBounds
 import FengWangKac.BoltzmannTiltSecondMoment
 import FengWangKac.BoltzmannTiltSectorPrice
+import FengWangKac.BoltzmannTiltSliceDecay
+import FengWangKac.BoltzmannTiltSmallDecay
 import FengWangKac.BoltzmannTiltSmallFlux
 import FengWangKac.BoltzmannTiltSubpower
 import FengWangKac.BoltzmannTiltSum
