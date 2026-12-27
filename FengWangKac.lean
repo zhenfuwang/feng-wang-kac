@@ -206,6 +206,8 @@ import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSignAverage
 import FengWangKac.BoltzmannSignLinear
+import FengWangKac.BoltzmannSignMatrix
+import FengWangKac.BoltzmannSignSquare
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSlope
 import FengWangKac.BoltzmannSphere
