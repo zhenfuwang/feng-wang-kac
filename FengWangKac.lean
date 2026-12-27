@@ -37,6 +37,7 @@ import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAngularTensor
+import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
@@ -192,6 +193,7 @@ import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannGoodCut
+import FengWangKac.BoltzmannGrazingTail
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardFrequency
