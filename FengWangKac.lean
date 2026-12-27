@@ -348,6 +348,7 @@ import FengWangKac.BoltzmannLocalizedComparison
 import FengWangKac.BoltzmannLocalizedLinear
 import FengWangKac.BoltzmannLocalizedQuadratic
 import FengWangKac.BoltzmannLogAngularFlux
+import FengWangKac.BoltzmannLogBudget
 import FengWangKac.BoltzmannLogControl
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogGronwall
@@ -355,10 +356,12 @@ import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
+import FengWangKac.BoltzmannLogRadius
 import FengWangKac.BoltzmannLogSolution
 import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
+import FengWangKac.BoltzmannLogarithmicRate
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
