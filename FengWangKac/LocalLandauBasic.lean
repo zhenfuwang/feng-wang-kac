@@ -16,8 +16,13 @@ open scoped ContDiff
 
 namespace FengWangKac
 
-structure LocalLandauInputs (a : InitialBounds) (u : ℝ → Velocity → ℝ) : Prop where
-  initial : InitialDensity a (u 0)
+/-- The default initial condition is the classical data from the original
+paper. Local flux and invariant identities use only the positive-time
+estimates and continuity at zero, so a different initial predicate can
+be retained when applying these identities to weakly differentiable data. -/
+structure LocalLandauInputs (a : InitialBounds) (u : ℝ → Velocity → ℝ)
+    (D : Prop := InitialDensity a (u 0)) : Prop where
+  initial : D
   classical : ∃ σ, IsClassicalLandauSolution u σ
   smooth : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ)
   profile : ∀ T, 0 < T → ∃ l > (0 : ℝ), ∃ L > (0 : ℝ), ∃ G H : ℝ,
@@ -26,36 +31,35 @@ structure LocalLandauInputs (a : InitialBounds) (u : ℝ → Velocity → ℝ) :
 
 namespace LocalLandauInputs
 
-variable {u : ℝ → Velocity → ℝ} {a : InitialBounds}
+variable {D : Prop} {u : ℝ → Velocity → ℝ} {a : InitialBounds}
 
-theorem space (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 < t) :
+theorem space (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 < t) :
     ContDiff ℝ (1 + 1) (u t) := h.classical.choose_spec.space t ht
 
-theorem continuous (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) : Continuous (u t) := by
-  rcases ht.eq_or_lt with rfl | ht
-  · exact h.initial.continuous
-  · exact (h.space t ht).continuous
+theorem continuous (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 ≤ t) : Continuous (u t) := by
+  exact h.classical.choose_spec.continuous.comp_continuous
+    (continuous_const.prodMk continuous_id) (fun _ => ⟨ht,Set.mem_univ _⟩)
 
-theorem time_continuous (h : LocalLandauInputs a u) (v : Velocity) :
+theorem time_continuous (h : LocalLandauInputs a u D) (v : Velocity) :
     ContinuousOn (fun t => u t v) (Ici 0) :=
   h.classical.choose_spec.continuous.comp
     (continuous_id.prodMk (continuous_const (y := v))).continuousOn
     fun _ ht => ⟨ht, mem_univ _⟩
 
-theorem positiveDensity (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
+theorem positiveDensity (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 ≤ t) :
     PositiveDensity (u t) := by
   obtain ⟨_,_,_,_,_,_,hp,_⟩ := h.profile (t+1) (by linarith)
   exact (hp t ht (by linarith)).toPositiveDensity
 
-theorem pos (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) (v : Velocity) :
+theorem pos (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 ≤ t) (v : Velocity) :
     0 < u t v := (h.positiveDensity t ht).pos v
 
-theorem mass (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
+theorem mass (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 ≤ t) :
     (∫ v, u t v) = 1 := (h.positiveDensity t ht).mass
 
 /-- On the open interval from zero to twice the observation time there
 is a common set of constants for all the spatial bounds. -/
-theorem nearby (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 < t) :
+theorem nearby (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 < t) :
     ∃ l > (0 : ℝ), ∃ L > (0 : ℝ), ∃ G H : ℝ, ∀ s ∈ ball t t,
       GaussianProfile l L (u s) ∧ FluxBounds (u s) G H ∧ Differentiable ℝ (u s) := by
   obtain ⟨l,hl,L,hL,G,H,hp,hb⟩ := h.profile (2*t) (by positivity)
@@ -65,7 +69,7 @@ theorem nearby (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 < t) :
   have hs₁ : s ≤ 2*t := by linarith
   exact ⟨hp s hs₀.le hs₁, hb s hs₀ hs₁, (h.space s hs₀).differentiable (by simp)⟩
 
-theorem divergence (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 < t) :
+theorem divergence (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 < t) :
     LandauFluxEquationAt u t := by
   obtain ⟨l,hl,L,hL,_,H,hb⟩ := h.nearby t ht
   obtain ⟨hp,hf,hd⟩ := hb t (mem_ball_self ht)

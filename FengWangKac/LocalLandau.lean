@@ -15,7 +15,7 @@ open scoped Topology InnerProductSpace
 
 namespace FengWangKac.LocalLandauInputs
 
-variable {a : InitialBounds} {u : ℝ → Velocity → ℝ} {ψ : Velocity → ℝ} {B : ℝ}
+variable {D : Prop} {a : InitialBounds} {u : ℝ → Velocity → ℝ} {ψ : Velocity → ℝ} {B : ℝ}
 
 private theorem moment_bound {f : Velocity → ℝ} {l L : ℝ} (hψ : LandauMoment ψ B)
     (hg : GaussianProfile l L f) :
@@ -24,14 +24,14 @@ private theorem moment_bound {f : Velocity → ℝ} {l L : ℝ} (hψ : LandauMom
   rw [norm_mul, Real.norm_of_nonneg (hg.pos v).le]
   exact mul_le_mul (hψ.growth v) hv (hg.pos v).le (mul_nonneg hψ.nonneg (sq_nonneg _))
 
-theorem moment_integrable (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
+theorem moment_integrable (h : LocalLandauInputs a u D) (hψ : LandauMoment ψ B)
     (t : ℝ) (ht : 0 ≤ t) : Integrable (fun v => ψ v * u t v) := by
   obtain ⟨l,hl,L,_,_,_,hp,_⟩ := h.profile (t+1) (by linarith)
   exact (integrable_entropyEnvelope hl B L).mono'
     (hψ.diff.continuous.mul (h.continuous t ht)).aestronglyMeasurable
     (moment_bound hψ (hp t ht (by linarith)))
 
-theorem moment_continuous (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
+theorem moment_continuous (h : LocalLandauInputs a u D) (hψ : LandauMoment ψ B)
     (T : ℝ) (hT : 0 < T) : ContinuousOn (fun t => ∫ v, ψ v * u t v) (Icc 0 T) := by
   obtain ⟨l,hl,L,_,_,_,hp,_⟩ := h.profile T hT
   refine continuousOn_of_dominated (F := fun t v => ψ v * u t v)
@@ -40,7 +40,7 @@ theorem moment_continuous (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
   filter_upwards with v
   exact continuousOn_const.mul ((h.time_continuous v).mono fun _ ht => ht.1)
 
-theorem moment_derivative (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
+theorem moment_derivative (h : LocalLandauInputs a u D) (hψ : LandauMoment ψ B)
     (t : ℝ) (ht : 0 < t) : HasDerivAt (fun s => ∫ v, ψ v * u s v) 0 t := by
   obtain ⟨l,hl,L,hL,G,H,hb⟩ := h.nearby t ht
   obtain ⟨hp,hf,hd⟩ := hb t (mem_ball_self ht)
@@ -65,7 +65,7 @@ theorem moment_derivative (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
   exact hz ▸ he.2
 
 /-- A scalar invariant is conserved from the initial time. -/
-theorem moment_eq_initial (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
+theorem moment_eq_initial (h : LocalLandauInputs a u D) (hψ : LandauMoment ψ B)
     (t : ℝ) (ht : 0 ≤ t) : (∫ v, ψ v * u t v) = ∫ v, ψ v * u 0 v := by
   rcases ht.eq_or_lt with rfl | ht
   · rfl
@@ -78,7 +78,7 @@ theorem moment_eq_initial (h : LocalLandauInputs a u) (hψ : LandauMoment ψ B)
   rw [hz,sub_zero,eq_div_iff ht.ne',zero_mul] at he
   exact sub_eq_zero.mp he.symm
 
-theorem momentum_int (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
+theorem momentum_int (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 ≤ t) :
     Integrable (fun v => u t v • v) := by
   obtain ⟨l,hl,L,_,_,_,hp,_⟩ := h.profile (t+1) (by linarith)
   refine (integrable_entropyEnvelope hl 1 L).mono'
@@ -90,7 +90,8 @@ theorem momentum_int (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
   exact mul_le_mul hnorm hv (h.pos t ht v).le (sq_nonneg _)
 
 /-- The zero-mean normalization propagates as a vector identity. -/
-theorem momentum (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
+theorem momentum_of_initial (h : LocalLandauInputs a u D)
+    (hm : (∫ v, u 0 v • v) = 0) (t : ℝ) (ht : 0 ≤ t) :
     (∫ v, u t v • v) = 0 := by
   have he (p : Velocity) (s : ℝ) (hs : 0 ≤ s) :
       ⟪p,∫ v, u s v • v⟫_ℝ = ∫ v, ⟪p,v⟫_ℝ * u s v := by
@@ -101,9 +102,12 @@ theorem momentum (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
   apply ext_inner_left ℝ
   intro p
   rw [he p t ht,h.moment_eq_initial (LandauMoment.linear p) t ht,
-    ← he p 0 le_rfl,h.initial.momentum]
+    ← he p 0 le_rfl,hm]
 
-theorem energy_int (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
+theorem momentum (h : LocalLandauInputs a u) (t : ℝ) (ht : 0 ≤ t) :
+    (∫ v, u t v • v) = 0 := h.momentum_of_initial h.initial.momentum t ht
+
+theorem energy_int (h : LocalLandauInputs a u D) (t : ℝ) (ht : 0 ≤ t) :
     Integrable (fun v => ‖v‖ ^ 2 * u t v) := h.moment_integrable LandauMoment.kinetic t ht
 
 /-- Conservation of the full second moment in dimension three. -/
