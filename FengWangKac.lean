@@ -22,6 +22,7 @@ import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannAngular
+import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
