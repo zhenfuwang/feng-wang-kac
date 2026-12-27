@@ -29,6 +29,7 @@ import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
+import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannHierarchy
