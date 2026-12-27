@@ -637,6 +637,8 @@ import FengWangKac.BoltzmannPacketSumBound
 import FengWangKac.BoltzmannPacketSuperposition
 import FengWangKac.BoltzmannPacketTailSites
 import FengWangKac.BoltzmannPacketTaylor
+import FengWangKac.BoltzmannPacketTaylorCost
+import FengWangKac.BoltzmannPacketTaylorDistance
 import FengWangKac.BoltzmannPacketTaylorProbe
 import FengWangKac.BoltzmannPacketTaylorTest
 import FengWangKac.BoltzmannPacketTaylorWindow
