@@ -151,6 +151,8 @@ import FengWangKac.BoltzmannExponentialWeight
 import FengWangKac.BoltzmannExtendedCost
 import FengWangKac.BoltzmannExtendedLog
 import FengWangKac.BoltzmannExtendedProduction
+import FengWangKac.BoltzmannFactorBounds
+import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFlow
