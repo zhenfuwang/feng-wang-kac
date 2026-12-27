@@ -115,6 +115,7 @@ import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannFractionalProduction
 import FengWangKac.BoltzmannFractionalTrial
 import FengWangKac.BoltzmannFrequency
+import FengWangKac.BoltzmannGainLaplace
 import FengWangKac.BoltzmannGainLaw
 import FengWangKac.BoltzmannGainMoment
 import FengWangKac.BoltzmannGainTest
@@ -197,6 +198,7 @@ import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedVariance
+import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannOperator
