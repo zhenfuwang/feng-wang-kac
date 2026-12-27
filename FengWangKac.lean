@@ -127,6 +127,7 @@ import FengWangKac.BoltzmannJumpTest
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalMaster
@@ -210,6 +211,7 @@ import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
+import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
