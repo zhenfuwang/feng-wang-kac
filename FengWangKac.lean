@@ -46,6 +46,7 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
 import FengWangKac.BoltzmannDominated
+import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyBalance
 import FengWangKac.BoltzmannEntropyChain
@@ -75,6 +76,7 @@ import FengWangKac.BoltzmannGaussian
 import FengWangKac.BoltzmannGaussianGain
 import FengWangKac.BoltzmannGeneratorBound
 import FengWangKac.BoltzmannGeneratorMeas
+import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannIntegralAE
