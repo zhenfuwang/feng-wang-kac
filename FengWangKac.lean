@@ -144,6 +144,7 @@ import FengWangKac.BoltzmannPovznerAngular
 import FengWangKac.BoltzmannPovznerBudget
 import FengWangKac.BoltzmannPovznerGeometry
 import FengWangKac.BoltzmannPovznerJump
+import FengWangKac.BoltzmannPovznerMean
 import FengWangKac.BoltzmannPovznerPair
 import FengWangKac.BoltzmannPovznerScalar
 import FengWangKac.BoltzmannPovznerSpeed
@@ -170,6 +171,7 @@ import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorEvolution
 import FengWangKac.BoltzmannSectorMass
+import FengWangKac.BoltzmannSectorMoments
 import FengWangKac.BoltzmannSectorProduction
 import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
