@@ -68,6 +68,7 @@ import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannSymmetry
+import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
