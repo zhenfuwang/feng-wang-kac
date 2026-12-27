@@ -21,6 +21,7 @@ import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
+import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
 import FengWangKac.BoltzmannAdditiveScale
 import FengWangKac.BoltzmannAdditiveSwap
@@ -169,6 +170,7 @@ import FengWangKac.BoltzmannPairCovariance
 import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairMajorant
+import FengWangKac.BoltzmannPairMean
 import FengWangKac.BoltzmannPairTrial
 import FengWangKac.BoltzmannPairVariance
 import FengWangKac.BoltzmannPairs
