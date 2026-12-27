@@ -23,6 +23,7 @@ import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannDirection
+import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannReversal
