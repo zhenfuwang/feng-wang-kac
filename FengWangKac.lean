@@ -150,7 +150,9 @@ import FengWangKac.BoltzmannDecayJetShift
 import FengWangKac.BoltzmannDecayMirror
 import FengWangKac.BoltzmannDecayRadial
 import FengWangKac.BoltzmannDecaySecond
+import FengWangKac.BoltzmannDecayTime
 import FengWangKac.BoltzmannDecayTranslate
+import FengWangKac.BoltzmannDecayTranslationGap
 import FengWangKac.BoltzmannDecayWeight
 import FengWangKac.BoltzmannDecayingBalance
 import FengWangKac.BoltzmannDecayingExcess
