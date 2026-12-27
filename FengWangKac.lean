@@ -933,6 +933,7 @@ import FengWangKac.SharpCrowdedTilt
 import FengWangKac.SharpCubicMoment
 import FengWangKac.SharpDefect
 import FengWangKac.SharpDifferenceAverage
+import FengWangKac.SharpDifferenceComparison
 import FengWangKac.SharpDifferenceControl
 import FengWangKac.SharpDifferenceEnergy
 import FengWangKac.SharpDifferenceFourth
@@ -941,6 +942,7 @@ import FengWangKac.SharpDifferenceInterpolation
 import FengWangKac.SharpDifferenceJet
 import FengWangKac.SharpDifferenceLipschitz
 import FengWangKac.SharpDifferenceLocal
+import FengWangKac.SharpDifferenceMeanIntegral
 import FengWangKac.SharpDifferenceOrigin
 import FengWangKac.SharpDifferenceOscillation
 import FengWangKac.SharpDifferencePower
