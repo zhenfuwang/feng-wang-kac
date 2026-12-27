@@ -897,6 +897,7 @@ import FengWangKac.SharpDualCutoff
 import FengWangKac.SharpDualEnvelope
 import FengWangKac.SharpDualFarMoment
 import FengWangKac.SharpDualGaussian
+import FengWangKac.SharpDualLift
 import FengWangKac.SharpDualNear
 import FengWangKac.SharpDualNearMoment
 import FengWangKac.SharpDualScale
