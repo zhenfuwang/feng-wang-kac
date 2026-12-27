@@ -422,3 +422,15 @@ $$
 +\tfrac12\Gamma \le \Lambda_\varepsilon (R-Z)+C.
 $$
 Only the frequency bound $\Lambda_\varepsilon$ depends on the angular regularization. No maximum needs to be attained.
+
+### A conservative solution and the local entropy estimate
+
+[local_existence](../FengWangKac/BoltzmannLocalExistence.lean) takes $-3<\gamma\le-2$, the power assumption above and a probability density $f_0=M_a h_0$ with $a>0$. The profile has a positive lower bound and bounded continuous derivatives through order three, including order zero. Uniform continuity of the third derivatives is unnecessary for this construction. The result supplies a positive time $T$, two uniform bounds $m,L$ and a solution on $[0,T]$ with $h_t=f_t/M_a\ge m$ and bounded $C^2$ norm. It conserves mass, momentum and energy.
+
+The proof uses [explicit Euler steps](../FengWangKac/BoltzmannForwardStep.lean). The step size depends on the regularization and tends to zero. The [common time interval](../FengWangKac/BoltzmannLocalData.lean) depends only on the initial bounds and the kernel. [Induction on the grid](../FengWangKac/BoltzmannCubicGrid.lean) controls the square of the Euler increment and preserves the lower bound. The [time integral](../FengWangKac/BoltzmannDiscreteIntegral.lean) is exact at grid points and has error at most $C\varepsilon$ between them.
+
+A [single subsequence](../FengWangKac/BoltzmannGridLimit.lean) converges at every space-time point. [Taylor remainders](../FengWangKac/BoltzmannJetLimit.lean) identify derivative limits along a finer ultrafilter at each time. The [bounded second derivatives](../FengWangKac/BoltzmannCubicLimit.lean) are continuous in velocity. The integration steps use the original sequence. Dominated convergence applies first to the [fixed-angle increment](../FengWangKac/BoltzmannIncrementLimit.lean), then to the [angular integral](../FengWangKac/BoltzmannProfileLimit.lean) with the second sine moment, and finally to the [time integral](../FengWangKac/BoltzmannProfileEquation.lean).
+
+The [regularized angular kernel](../FengWangKac/BoltzmannTiltedKernel.lean) has finite angular mass. [Absolute flux control](../FengWangKac/BoltzmannImpactFlux.lean) justifies testing the unbounded collision frequency against every collision invariant integrable under $M_a$. [Reversal and exchange](../FengWangKac/BoltzmannInvariantFlux.lean) give [exact conservation](../FengWangKac/BoltzmannGridInvariant.lean) on the grid. Gaussian domination gives [the same moments](../FengWangKac/BoltzmannLocalMoments.lean) in the limit. The [operator identity](../FengWangKac/BoltzmannProfileOperator.lean) identifies the limit with the reflected formulation of the original Boltzmann equation pointwise.
+
+[local_entropy](../FengWangKac/BoltzmannLocalTheorem.lean) constructs the continuum solution before quantifying over $N$. For every $N\ge2$ it supplies a weak master solution, the estimate $H_N(t)\le(e^{Kt}-1)/N$ and the entropy and $L^1$ bounds for every marginal up to time $T$. The same file proves uniqueness on the common interval with any other regular solution having the same data almost everywhere.
