@@ -231,6 +231,8 @@ import FengWangKac.BoltzmannHighEnergy
 import FengWangKac.BoltzmannHighFrequency
 import FengWangKac.BoltzmannHighMarginal
 import FengWangKac.BoltzmannHighParticle
+import FengWangKac.BoltzmannImpactChange
+import FengWangKac.BoltzmannImpactFlux
 import FengWangKac.BoltzmannIncrementLimit
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
@@ -525,6 +527,7 @@ import FengWangKac.BoltzmannThermalMoments
 import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
+import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTimeGrid
