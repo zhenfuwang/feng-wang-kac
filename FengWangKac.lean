@@ -36,6 +36,7 @@ import FengWangKac.BoltzmannAngularTensor
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
+import FengWangKac.BoltzmannBKWDensity
 import FengWangKac.BoltzmannBKWEnvelope
 import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBand
@@ -393,6 +394,7 @@ import FengWangKac.BoltzmannThermalEnvelope
 import FengWangKac.BoltzmannThermalFourier
 import FengWangKac.BoltzmannThermalGain
 import FengWangKac.BoltzmannThermalLaplace
+import FengWangKac.BoltzmannThermalMoments
 import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
