@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDirection
+import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
 import FengWangKac.BoltzmannEmpirical
@@ -145,6 +146,7 @@ import FengWangKac.BoltzmannLocalUnique
 import FengWangKac.BoltzmannLocalization
 import FengWangKac.BoltzmannLocalizedComparison
 import FengWangKac.BoltzmannLocalizedLinear
+import FengWangKac.BoltzmannLocalizedQuadratic
 import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPositive
@@ -212,6 +214,7 @@ import FengWangKac.BoltzmannRowExponential
 import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleSquares
+import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
 import FengWangKac.BoltzmannSectorEvolution
