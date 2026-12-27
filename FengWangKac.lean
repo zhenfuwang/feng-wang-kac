@@ -238,7 +238,10 @@ import FengWangKac.BoltzmannDynamicMatched
 import FengWangKac.BoltzmannDynamicMaximum
 import FengWangKac.BoltzmannDynamicProduction
 import FengWangKac.BoltzmannDynamicProjection
+import FengWangKac.BoltzmannDynamicRepresentative
+import FengWangKac.BoltzmannDynamicRetained
 import FengWangKac.BoltzmannDynamicScale
+import FengWangKac.BoltzmannDynamicTransfer
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEnergyCut
 import FengWangKac.BoltzmannEnergyGibbs
