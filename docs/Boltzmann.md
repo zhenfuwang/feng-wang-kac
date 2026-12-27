@@ -405,3 +405,20 @@ $$
 \le C \sin^2\theta.
 $$
 The [linear term cancels](../FengWangKac/BoltzmannSpinLinear.lean) by reversing the transverse direction at fixed $y$. In particular no derivative of $B$ enters. For bounded continuous $A$, the same estimate holds after subtracting the motion term with integrand $r^\gamma P(w)B(w')[A(v')-A(v)]$.
+
+### The mixed derivative and the energy inequality
+
+[PowerAngles](../FengWangKac/BoltzmannAngularTilt.lean) specifies the angular density on $(0,\theta_0]$ and assumes the two-sided power bound there. On this interval the density is multiplied by $(\theta/(\theta+\varepsilon))^{1+\nu}$. The kernel is unchanged outside the interval. The [regularized measure](../FengWangKac/BoltzmannGrazingMass.lean) is finite. Its [tail](../FengWangKac/BoltzmannGrazingTail.lean) satisfies
+$$
+J_\varepsilon(s)\le \frac{C_1}{\nu c_1}(s+\varepsilon)\beta_\varepsilon(s).
+$$
+The [integrated square](../FengWangKac/BoltzmannGrazingBudget.lean) of this ratio against the density is bounded by a constant times $\int_0^{\theta_0+1} s^{1-\nu}\,ds$. [Changing the order of integration](../FengWangKac/BoltzmannAngularTriangle.lean) and [Young's inequality](../FengWangKac/BoltzmannAngularYoung.lean) turn the angular path integral into a quadratic increment with an arbitrarily small positive coefficient.
+
+[Ordered derivatives](../FengWangKac/BoltzmannCubic.lean) through order three define the energy $Z$. For the term involving a second derivative of $h$ on the first particle and a first derivative on the second, the [arc derivative](../FengWangKac/BoltzmannArcDerivative.lean) uses only the third derivatives already present in $Z$. The [two first differences](../FengWangKac/BoltzmannMixedVariation.lean) and radial displacement cost a second angular moment. The [transverse contribution](../FengWangKac/BoltzmannMotionLinear.lean) integrates to zero. [Integrating in both variables](../FengWangKac/BoltzmannMixedTrilinear.lean) gives $C_\delta+\delta\Gamma(v)$ for every $\delta>0$. Here $\Gamma$ uses the fixed lower bound $m$ in place of $h(w')$.
+
+[Translation of all four velocities](../FengWangKac/BoltzmannFluxDerivative.lean) leaves the singular kernel fixed. [Local domination](../FengWangKac/BoltzmannFluxDomination.lean) justifies [differentiation under the integral](../FengWangKac/BoltzmannTrilinearDerivative.lean). The [ordered product rule](../FengWangKac/BoltzmannTermRule.lean) retains the principal motion and bounds all remaining terms. For any pointwise upper bound $R$ on $Z$, [PowerAngles.jet_estimate](../FengWangKac/BoltzmannJetRate.lean) proves
+$$
+2\sum_{|I|\le3}\partial_I h\,\partial_I Q_\varepsilon(h)
++\tfrac12\Gamma \le \Lambda_\varepsilon (R-Z)+C.
+$$
+Only the frequency bound $\Lambda_\varepsilon$ depends on the angular regularization. No maximum needs to be attained.
