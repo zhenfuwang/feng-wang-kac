@@ -126,6 +126,7 @@ import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
+import FengWangKac.BoltzmannEntropyUniqueness
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEnvelopeDifference
 import FengWangKac.BoltzmannEquilibrium
@@ -404,6 +405,7 @@ import FengWangKac.BoltzmannSoftReference
 import FengWangKac.BoltzmannSoftRemoval
 import FengWangKac.BoltzmannSoftSolution
 import FengWangKac.BoltzmannSoftTaylor
+import FengWangKac.BoltzmannSoftUniqueness
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereLoss
