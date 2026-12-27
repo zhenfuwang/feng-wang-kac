@@ -89,6 +89,7 @@ import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
 import FengWangKac.BoltzmannCrossLinear
 import FengWangKac.BoltzmannCrossYoung
+import FengWangKac.BoltzmannCrowdedPairs
 import FengWangKac.BoltzmannCrowding
 import FengWangKac.BoltzmannCubicEvolution
 import FengWangKac.BoltzmannCubicGeometry
@@ -288,6 +289,7 @@ import FengWangKac.BoltzmannMomentumTest
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
 import FengWangKac.BoltzmannNormComparison
+import FengWangKac.BoltzmannNormalizedGibbs
 import FengWangKac.BoltzmannOccupancy
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannPairCovariance
