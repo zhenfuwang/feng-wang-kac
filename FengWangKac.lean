@@ -3284,6 +3284,7 @@ import FengWangKac.SharpGroupRows
 import FengWangKac.SharpGroupTest
 import FengWangKac.SharpIMS
 import FengWangKac.SharpInitialData
+import FengWangKac.SharpInitialProfile
 import FengWangKac.SharpIntegrated
 import FengWangKac.SharpInverseCdf
 import FengWangKac.SharpInverseFromInitial
@@ -3396,6 +3397,7 @@ import FengWangKac.SharpPairTailFactor
 import FengWangKac.SharpPairTailOrdered
 import FengWangKac.SharpPairTailSquare
 import FengWangKac.SharpPairTailSum
+import FengWangKac.SharpPositiveReference
 import FengWangKac.SharpPowerAlgebra
 import FengWangKac.SharpPowerArea
 import FengWangKac.SharpPowerBalance
@@ -3462,6 +3464,7 @@ import FengWangKac.SharpScalarPivot
 import FengWangKac.SharpSelected
 import FengWangKac.SharpSelectedDual
 import FengWangKac.SharpSelectedPairing
+import FengWangKac.SharpShiftReference
 import FengWangKac.SharpSkew
 import FengWangKac.SharpSkewApproximation
 import FengWangKac.SharpSkewCancellation
