@@ -1122,6 +1122,7 @@ import FengWangKac.BoltzmannRegionTail
 import FengWangKac.BoltzmannRegularSlice
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
+import FengWangKac.BoltzmannRelaxationAdditive
 import FengWangKac.BoltzmannRelaxationAngular
 import FengWangKac.BoltzmannRelaxationAverage
 import FengWangKac.BoltzmannRelaxationBalance
@@ -1129,6 +1130,7 @@ import FengWangKac.BoltzmannRelaxationBlur
 import FengWangKac.BoltzmannRelaxationBoth
 import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationChange
+import FengWangKac.BoltzmannRelaxationClassification
 import FengWangKac.BoltzmannRelaxationCompact
 import FengWangKac.BoltzmannRelaxationDefect
 import FengWangKac.BoltzmannRelaxationDerivative
