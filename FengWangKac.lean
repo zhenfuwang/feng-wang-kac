@@ -344,6 +344,7 @@ import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConditionalRegion
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
+import FengWangKac.BoltzmannContinuationAbsorption
 import FengWangKac.BoltzmannContinuationAngular
 import FengWangKac.BoltzmannContinuationAverages
 import FengWangKac.BoltzmannContinuationBand
@@ -361,6 +362,7 @@ import FengWangKac.BoltzmannContinuationLoss
 import FengWangKac.BoltzmannContinuationMirror
 import FengWangKac.BoltzmannContinuationMoments
 import FengWangKac.BoltzmannContinuationPair
+import FengWangKac.BoltzmannContinuationPeaks
 import FengWangKac.BoltzmannContinuationPowers
 import FengWangKac.BoltzmannContinuationProduction
 import FengWangKac.BoltzmannContinuationSide
