@@ -2110,6 +2110,8 @@ import FengWangKac.LandauCutFirst
 import FengWangKac.LandauCutFloor
 import FengWangKac.LandauCutFlow
 import FengWangKac.LandauCutFrame
+import FengWangKac.LandauCutGain
+import FengWangKac.LandauCutGainStep
 import FengWangKac.LandauCutGaussian
 import FengWangKac.LandauCutGrowth
 import FengWangKac.LandauCutGrowthWindow
@@ -2148,6 +2150,7 @@ import FengWangKac.LandauCutPropagation
 import FengWangKac.LandauCutRemainder
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutSecond
+import FengWangKac.LandauCutSmoothing
 import FengWangKac.LandauCutSpatial
 import FengWangKac.LandauCutSpatialProducts
 import FengWangKac.LandauCutSpatialRhs
