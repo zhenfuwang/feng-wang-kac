@@ -2079,6 +2079,7 @@ import FengWangKac.KacTestTime
 import FengWangKac.KacWeakUniqueness
 import FengWangKac.KacWeightedEntropy
 import FengWangKac.Kernel
+import FengWangKac.LandauAdmissible
 import FengWangKac.LandauBilinear
 import FengWangKac.LandauBootstrapAlgebra
 import FengWangKac.LandauBootstrapCoulomb
@@ -2096,6 +2097,7 @@ import FengWangKac.LandauBootstrapSmooth
 import FengWangKac.LandauBootstrapTranslate
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
+import FengWangKac.LandauControlBounds
 import FengWangKac.LandauCutAvailable
 import FengWangKac.LandauCutBalance
 import FengWangKac.LandauCutBarrier
