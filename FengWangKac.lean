@@ -3256,6 +3256,8 @@ import FengWangKac.SharpSobolevFlow
 import FengWangKac.SharpSobolevGradient
 import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
+import FengWangKac.SharpSobolevLaw
+import FengWangKac.SharpSobolevLawRate
 import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevRepresentative
 import FengWangKac.SharpSobolevTaylor
