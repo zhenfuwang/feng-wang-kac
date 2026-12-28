@@ -667,6 +667,8 @@ import FengWangKac.BoltzmannGrazingBudget
 import FengWangKac.BoltzmannGrazingMass
 import FengWangKac.BoltzmannGrazingTail
 import FengWangKac.BoltzmannGreatCircleDerivative
+import FengWangKac.BoltzmannGreatCircleParseval
+import FengWangKac.BoltzmannGreatCirclePeriodic
 import FengWangKac.BoltzmannGreatCirclePhase
 import FengWangKac.BoltzmannGreatCircleShift
 import FengWangKac.BoltzmannGridCompact
