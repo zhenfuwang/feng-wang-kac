@@ -1132,6 +1132,7 @@ import FengWangKac.BoltzmannRelaxationDerivative
 import FengWangKac.BoltzmannRelaxationDrift
 import FengWangKac.BoltzmannRelaxationEntropy
 import FengWangKac.BoltzmannRelaxationEstimate
+import FengWangKac.BoltzmannRelaxationInvariance
 import FengWangKac.BoltzmannRelaxationKick
 import FengWangKac.BoltzmannRelaxationMask
 import FengWangKac.BoltzmannRelaxationMixed
@@ -1145,6 +1146,7 @@ import FengWangKac.BoltzmannRelaxationPortion
 import FengWangKac.BoltzmannRelaxationPower
 import FengWangKac.BoltzmannRelaxationProduction
 import FengWangKac.BoltzmannRelaxationReflection
+import FengWangKac.BoltzmannRelaxationRotation
 import FengWangKac.BoltzmannRelaxationSamples
 import FengWangKac.BoltzmannRelaxationScalar
 import FengWangKac.BoltzmannRelaxationSingular
