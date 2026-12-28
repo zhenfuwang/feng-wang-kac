@@ -30,7 +30,7 @@ pdflatex -no-shell-escape -halt-on-error Kac-Landau.tex
 pdflatex -no-shell-escape -halt-on-error Kac-Landau.tex
 ```
 
-The optional command `make pdf` builds in `.build/` and checks for LaTeX warnings and overfull boxes. The tracked PDF uses the fixed build timestamp from [Makefile](Makefile).
+The optional command `make pdf` builds in `.build/` and checks for LaTeX warnings and overfull boxes. The tracked PDF uses the fixed build timestamp from [Makefile](Makefile). The TeX source omits the path-dependent pdfTeX identifier. For a byte comparison with the same toolchain and fonts, use `TZ=UTC` and `SOURCE_DATE_EPOCH=1798416000` on each run. Plain builds without the timestamp will still typeset the same article.
 
 The links below point to the mathematical source at revision [11b48b5](https://github.com/zhenfuwang/feng-wang-kac/commit/11b48b5da8a3d8418d5e9650860d2732603ef3c9). In a checkout containing the paper, use the repository root for the following commands. The toolchain and mathlib are pinned to Lean 4.24.0. The source archive for this manuscript contains the index. Running it needs the parent Lean project and its dependencies.
 

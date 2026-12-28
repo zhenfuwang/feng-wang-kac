@@ -3,6 +3,8 @@
 % Lean 4.24.0. The main development is pinned at 11b48b5.
 % The accompanying ReviewChecks.lean contains supplementary proofs.
 % This is an AI-assisted research draft for review by the authors.
+% Omit the path-dependent pdfTeX identifier in reproducible builds.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
