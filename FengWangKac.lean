@@ -47,7 +47,9 @@ import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixApproximation
+import FengWangKac.BoltzmannAppendixClassical
 import FengWangKac.BoltzmannAppendixComparison
+import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
