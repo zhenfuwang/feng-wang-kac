@@ -872,6 +872,7 @@ import FengWangKac.BoltzmannPacketCapped
 import FengWangKac.BoltzmannPacketCenters
 import FengWangKac.BoltzmannPacketCloseGain
 import FengWangKac.BoltzmannPacketComparison
+import FengWangKac.BoltzmannPacketConstructed
 import FengWangKac.BoltzmannPacketCore
 import FengWangKac.BoltzmannPacketCorollary
 import FengWangKac.BoltzmannPacketCostBound
@@ -948,6 +949,7 @@ import FengWangKac.BoltzmannPacketSelected
 import FengWangKac.BoltzmannPacketSelection
 import FengWangKac.BoltzmannPacketSeries
 import FengWangKac.BoltzmannPacketShape
+import FengWangKac.BoltzmannPacketSharpLocal
 import FengWangKac.BoltzmannPacketSingleGain
 import FengWangKac.BoltzmannPacketSingleLower
 import FengWangKac.BoltzmannPacketSites
