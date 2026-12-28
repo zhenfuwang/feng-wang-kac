@@ -150,6 +150,8 @@ import FengWangKac.BoltzmannAppendixLiftEnvelope
 import FengWangKac.BoltzmannAppendixLiftPrincipal
 import FengWangKac.BoltzmannAppendixLiftReduction
 import FengWangKac.BoltzmannAppendixLiftReflection
+import FengWangKac.BoltzmannAppendixLiftTaylor
+import FengWangKac.BoltzmannAppendixLiftVariation
 import FengWangKac.BoltzmannAppendixLinearSites
 import FengWangKac.BoltzmannAppendixLocalJet
 import FengWangKac.BoltzmannAppendixLogLimit
@@ -208,6 +210,7 @@ import FengWangKac.BoltzmannAppendixSaving
 import FengWangKac.BoltzmannAppendixScatteringFamily
 import FengWangKac.BoltzmannAppendixScatteringMotion
 import FengWangKac.BoltzmannAppendixScoreDamping
+import FengWangKac.BoltzmannAppendixScorePrimitive
 import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSecondMajorant
