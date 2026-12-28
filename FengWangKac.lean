@@ -2034,9 +2034,12 @@ import FengWangKac.KacProcessBits
 import FengWangKac.KacProcessCode
 import FengWangKac.KacProcessCurve
 import FengWangKac.KacProcessDensity
+import FengWangKac.KacProcessEvent
+import FengWangKac.KacProcessEvolution
 import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessFit
 import FengWangKac.KacProcessHistory
+import FengWangKac.KacProcessIntegral
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessPacket
