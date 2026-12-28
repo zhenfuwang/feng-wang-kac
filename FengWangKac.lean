@@ -468,6 +468,8 @@ import FengWangKac.BoltzmannLongDominated
 import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRenyi
+import FengWangKac.BoltzmannLongSigned
+import FengWangKac.BoltzmannLongSquareRoot
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
 import FengWangKac.BoltzmannLowLaw
