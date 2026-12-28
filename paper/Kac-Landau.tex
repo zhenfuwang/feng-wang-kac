@@ -2254,20 +2254,23 @@ of integral one, set $\zeta_h=h^{-3}\zeta(\cdot/h)$ and put
 The particle equation has been changed only at its initial time.
 The continuum density is convolved at every time. In particular
 $P_t$ is generally different from the convolution of $F_N(t)$ by
-the product mollifier. We also use $h=0$ to denote the original pair.
-Write $\ell=\nabla\log\rho$ for the score in \eqref{eq:referenceflux}
-and $A=A_\rho$. The letter $T$ with velocity arguments continues to
-denote the pair flux.
+the product mollifier. Evenness preserves the mean but
+$\int |v|^2\rho_0=3+h^2\int |z|^2\zeta(z)\dd z$.
+Proposition~\ref{prop:master} allows this energy. We also use $h=0$
+to denote the original pair. Write $\ell=\nabla\log\rho$ for the
+score in \eqref{eq:referenceflux} and $A=A_\rho$. The letter $T$
+with velocity arguments continues to denote the pair flux. All
+constants may use our one fixed choice of mollifier.
 
 \begin{lemma}\label{lem:smoothing}
 The bounds \eqref{eq:profile}, \eqref{eq:timebound} hold for $\rho$,
-independently of $h$. For some fixed integer $b$ the errors $E$ and
-$e$ defined below satisfy, at positive times,
+independently of $h$. The errors $E$ and $e$ defined below satisfy,
+at positive times,
 \begin{align}
  \partial_t\rho&=\Div(\rho(J+E)),\qquad
  e=\rho^{-1}\Div(\rho E),\qquad \int \rho e=0,\label{eq:smerr}\\
- |E(v)|&\le Ch^2 x^b e^{Chx},\qquad
- |e(v)|\le C\min(x,h x^b e^{Chx}).\label{eq:smerrbound}
+ |E(v)|&\le Ch^2 x^2 e^{Chx},\qquad
+ |e(v)|\le C\min(x,h x^2 e^{Chx}).\label{eq:smerrbound}
 \end{align}
 For $1\le a_1<\infty$, including at the initial time,
 \begin{equation}\label{eq:smrat}
@@ -2277,15 +2280,19 @@ For $1\le a_1<\infty$, including at the initial time,
 \end{lemma}
 
 \begin{proof}
-For $|z|\le h$, the score bound gives
-$e^{-Chx}\le f(v-z)/f(v)\le e^{Chx}$. Averaging the bounds
-on $\nabla f/f$, $\nabla^2 f/f$ and $\partial_t f/f$ proves the
-profile estimates. Taylor's formula with the even mollifier gives
+For $|z|\le h$ we have $x(v-z)\le2x(v)$ and the score bound gives
+$e^{-Chx}\le f(v-z)/f(v)\le e^{Chx}$. The Gaussian bounds are
+preserved after changing constants. Each of $\nabla\rho/\rho$,
+$\nabla^2\rho/\rho$ and $\partial_t\rho/\rho$ is the average of
+the corresponding ratio at $v-z$ with probability density
+$\zeta_h(z)f(v-z)/\rho(v)$. This proves the profile and time bounds
+after subtracting the score square for the logarithmic Hessian.
+Taylor's formula and $\int z\zeta_h(z)\dd z=0$ give
 $|\rho-f|\le Ch^2 x^2 e^{Chx} f$, and the same inequality with $\rho$
 on the right after changing $C$. Integration proves \eqref{eq:smrat}.
-At zero use the locally Lipschitz gradient and the almost everywhere
-bound on $\nabla^2 f_0$, or pass to zero by convergence under Gaussian
-domination.
+For the ratio bounds at zero, one may simply let $t\downarrow0$
+in the pointwise estimates using continuity. For $h>0$ the spatial
+bounds also pass to zero by differentiating the fixed kernel.
 
 Write $[u]=\zeta_h*u$, $A_f=a*f$ and $b_f=b*f$. Since convolution
 commutes with these linear operators, the exact flux difference is
@@ -2295,16 +2302,22 @@ commutes with these linear operators, the exact flux difference is
 A covariance of two functions under the mollifier equals half the
 mean of the product of their differences at two independent translates.
 The oscillations of $A_f$ and $b_f$ are at most $Ch$ by
-\eqref{eq:Aupper} and $\nabla b_f=b*\nabla f$. Those of $\nabla f$
-and $f$ are at most $Ch x^2 e^{Chx}\rho$.
-This gives the vector estimate. In the scalar equation,
+\eqref{eq:Aupper} and $\nabla b_f=b*\nabla f$. Indeed the latter is
+bounded by splitting the convolution at unit distance and using
+$\nabla f\in L^1\cap L^\infty$ uniformly. The oscillations of
+$\nabla f$ and $f$ are at most $Ch x^2 e^{Chx}\rho$ and
+$Ch x e^{Chx}\rho$ respectively. This proves the vector bound.
+In the scalar equation,
 \[
  \rho e=[A_f:\nabla^2 f]-[A_f]:[\nabla^2 f]
                        +8\pi([f^2]-[f]^2).
 \]
-Here use one oscillation of $A_f$ and the size of the Hessian, losing
-one power of $h$. Both scalar evolution terms separately are bounded by
-$Cx\rho$. Integrate the divergence in \eqref{eq:smerr} to obtain
+The first covariance uses one oscillation of $A_f$ and the bound
+$C x^2 e^{Chx}\rho$ on the translated Hessians. The second is
+at most $Ch^2 x^2 e^{Chx}\rho^2$. This gives the estimate with one
+power of $h$. Independently, $|\partial_t\rho|+|\rho\psi|\le Cx\rho$
+by the time bound and \eqref{eq:jbound}. Since $\rho E\in L^1$,
+integrating \eqref{eq:smerr} with cutoffs tending to one gives
 centering. For $h=0$ both errors vanish. We record also that
 $I(\rho_0)\le I_0$ by averaging the score of $f_0$ conditional on
 its translated argument. Thus \eqref{eq:hardyparticle} is uniform in
@@ -2313,10 +2326,12 @@ the smoothing length.
 
 The difference between the two powers of $h$ is useful. The scalar
 error appears once per particle in the full equation, but has mean
-zero. Independence and Taylor's inequality imply
+zero. Use $|e|\le Cx$ in the exponential and the other bound of
+\eqref{eq:smerrbound} in the square. Independence and Taylor's
+inequality imply
 \begin{equation}\label{eq:smerrmgf}
  \log\int G\exp\left(\pm\sum_i e(v_i)\right)
-      \le CN\int e^2 e^{|e|}\rho\le C N h^2\le C .
+       \le CN\int e^2 \exp(|e|)\rho\le C N h^2\le C .
 \end{equation}
 In the first marginal we shall need the vector bound, which gives an
 error of order $h^4$ after one application of Young's inequality.
@@ -2331,7 +2346,10 @@ $C_T<\infty$ such that for all $N$ and all $h\ge0$ with $Nh^2\le1$,
        \int_0^T\cD_p(t)\dd t\le C_T,\qquad
  \cD_p(t)=\int G_t\,\Gamma_N(R_t^{p/2})\dd V .
 \end{equation}
-The exponent is chosen before the smoothing length.
+The exponent is chosen before the smoothing length and the particle
+count. In \eqref{eq:power} the gradient is weak. Equivalently,
+$\cD_p=(p^2/4)\int G R^p\Gamma_N(\log R)$, since $P,G$ have local
+positive upper and lower bounds and the particle score is weak.
 \end{proposition}
 
 The proof lets the exponent decrease with time. The entropy of a
@@ -2355,29 +2373,37 @@ Indeed a quarter of the Gaussian absorbs the polynomial, another
 quarter supplies an exponential in $KN$, and the integral of the
 remaining factor is a fixed constant to the power $N$.
 
-Use an outer smooth squared cutoff $\omega$ equal to one for
-$\cE_N\le BN$, zero beyond $2BN$, $B>2K$, and $0\le\omega\le1$.
-Set
+For $B>2K$ use an outer cutoff $\omega=\omega_0(\cE_N/(BN))$,
+where $\omega_0$ is a nonincreasing smooth square, equal to one
+up to one and zero from two onwards. For $1\le q\le p_0$ set
 \[
  Z(t,q)=\int\omega G R^q,\qquad
  \Psi(t,q)=\log Z(t,q),\qquad Q=Z^{-1}\omega G R^q.
 \]
-All bounds below are independent of $B$. H\"older on the inner energy
-set gives $Z\ge 2^{-p_0}$. We claim that
+All bounds below are independent of $B$. On $\{\cE_N\le KN\}$
+H\"older gives $1/2\le Z^{1/q}$ since $G$ has mass one.
+In particular $\Psi\ge-p_0\log 2$. We claim that
 \begin{equation}\label{eq:tilt}
  \cI_G(Q)-\int Q\sum_i e(v_i)
         \le\tfrac14\cJ_G(Q)+C\big(D(Q\mid G)+1\big)
 \end{equation}
 for almost every time. The error $e$ is covered by \eqref{eq:smerrmgf}
 and \eqref{eq:var}. To handle the defect take a second squared energy
-cutoff $\chi$, one up to $KN$ and zero above $2KN$, and
-$m=\int\chi Q$. The law $\chi Q/m$ has finite Fisher information for
-fixed $N,B$ by the compact positive bounds on $P,G$ and
-\eqref{eq:particlefi}. Its angular relative score is that of $q\log R$,
-with finite dissipation for almost every time by \eqref{eq:absdrop}.
+cutoff $0\le\chi\le1$, one up to $KN$ and zero above $2KN$, and
+$m=\int\chi Q>0$. The law $\chi Q/m$ has finite Fisher information for
+fixed $N,B$ by the local bounds on $P,G$ and \eqref{eq:particlefi}.
+Indeed its square root is a product of smooth factors and a power of
+$\sqrt P$ with bounded derivative on the relevant range. Its angular
+relative score is that of $q\log R$ wherever the law is positive.
+By \eqref{eq:absdrop} the angular cost is finite for almost every
+time, with the exceptional set independent of $q\in[1,p_0]$ since the
+ratios on the compact support are bounded uniformly over those powers.
 Apply Theorem~\ref{th:defect} with $\epsilon=1/4$ and multiply by
-$m$, using $m D(\chi Q/m\mid G)\le D(Q\mid G)+\log2$.
-On the complement weighted by $1-\chi$, directly estimate the mixed
+$m$. The binary entropy bound in \eqref{eq:ims} gives
+$mD(\chi Q/m\mid G)\le D(Q\mid G)+\log2$. Neither energy cutoff
+contributes to the angular derivatives, so the localized cost times
+$m$ is exactly the $\chi$-weighted part of $\cJ_G(Q)$.
+On the complement weighted by $1-\chi$, estimate the mixed
 term of \eqref{eq:defect} by one quarter of the corresponding
 dissipation and
 \[
@@ -2392,9 +2418,12 @@ At fixed time $\Psi$ is convex in $q$, and
  D(Q\mid G)=q\partial_q\Psi-\Psi+\int Q\log\omega
         \le q\partial_q\Psi-\Psi .
 \end{equation}
-The logarithm of the cutoff is understood on its positive set.
-Use \eqref{eq:pchain} with moving exponent $q=q(t)$.
-Equations \eqref{eq:tilt} and \eqref{eq:derivtilt} give
+Here the cutoff logarithm is integrable under $Q$ because
+$\omega|\log\omega|$ is bounded on its positive set. Differentiation
+in $q$ is valid since $\log R$ is bounded on the support for fixed
+$N,B$. Use \eqref{eq:pchain} with a moving exponent $q=q(t)>1$.
+Since $1/q-1/4\ge1/4$, \eqref{eq:tilt} and
+\eqref{eq:derivtilt} give
 \[
  \frac{\dd}{\dd t}\Psi(t,q(t))+\tfrac14(q-1)\cJ_G(Q)
  \le \big[q'+Cq(q-1)\big]\partial_q\Psi+C(q-1)(1-\Psi).
@@ -2404,20 +2433,36 @@ $1-1/q(t)=(1-1/p_0)e^{-Ct}$, so $q(T)>1$.
 At time zero $R=1$. Thus $\Psi(0,p_0)\le0$, and comparison bounds
 $\Psi(t,q(t))$ from above by one.
 
-Choose $p=(1+q(T))/2$. By convexity, $\Psi(t,1)\le0$ and the uniform
-lower bound on $\Psi$,
+Choose $p=(1+q(T))/2$. Since $\Psi(t,1)=\log\int\omega P\le0$,
+convexity and the uniform lower bound give
 \[
  \Psi(t,p)\le1,\qquad
  \partial_q\Psi(t,p)\le
  \frac{\Psi(t,q(t))-\Psi(t,p)}{q(t)-p}\le C_T .
 \]
-In particular the entropy of the law tilted at $p$ is bounded by
-\eqref{eq:derivtilt}. Return to \eqref{eq:pchain} at this fixed
-exponent and integrate \eqref{eq:tilt}. We obtain
-$\int_0^T\cJ_{G_t}(Q)\dd t\le C_T$.
-Multiplying by $Z(t,p)\le\exp(1)$ and using \eqref{eq:pangular}
-gives the truncated version of \eqref{eq:power}. Exhausting the
-energy axis proves the assertion, including for $h=0$.
+Indeed $q(t)-p\ge(q(T)-1)/2$. By \eqref{eq:derivtilt} the entropy
+of the law tilted at $p$ is bounded. Returning to \eqref{eq:pchain}
+at this fixed exponent and using \eqref{eq:tilt}, we obtain
+\[
+ \frac{p-1}{4}\int_0^T\cJ_{G_t}(Q)\dd t
+ \le \Psi(0,p)-\Psi(T,p)+C_T(p-1)T\le C_T' .
+\]
+Multiplying the cost by $Z(t,p)\le\exp(1)$ and using
+\eqref{eq:pangular} gives the truncated version of \eqref{eq:power}.
+Both the moment at each time and the space-time integral increase
+to their full values as $B\to\infty$, by monotone convergence
+with the same weak score. The supremum is taken after this limit.
+The argument includes $h=0$, for which the error term vanishes.
+
+The sharp energy indicator used in the formal balance law also
+follows at fixed $B$ by squeezing the outer transition into
+$BN<\cE_N<(B+\epsilon)N$. There is no derivative of the cutoff
+in \eqref{eq:pchain}. On the resulting fixed compact set the time
+integrands are dominated after spatial integration by a constant
+times $1+\int P_t\Gamma_N(\log P_t)$, integrable by
+\eqref{eq:absdrop}. Thus the integrated identity passes to the
+indicator with the angular score interpreted inside the energy set.
+All uses of \eqref{eq:weakscore} above precede this limit.
 \end{proof}
 
 For the rest of the proof fix the exponent of
@@ -3798,9 +3843,9 @@ Substituting $A_{ij}=2B_{ij}-2(X_i u)(X_j u)/u$ gives
 \]
 After summation the last term is
 $(\tr A)^2-(2\tr B-\tr A)^2\le3\sum A_{ij}^2$. The divergence integrates
-to zero. Each $X_j u$ is even and has mean zero.
-eigenvalue of $-\Delta_{\ang}$ is six, by the spherical harmonic
-expansion. Hence
+to zero. Each $X_j u$ is even and has mean zero. On this subspace
+the smallest eigenvalue of $-\Delta_{\ang}$ is $2(2+1)=6$, by the
+spherical harmonic expansion. Hence
 \[
  5\int\sum A_{ij}^2\ge8\int\sum B_{ij}^2
        \ge48\int\sum_j(X_j u)^2 ,
