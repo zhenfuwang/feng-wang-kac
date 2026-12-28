@@ -461,10 +461,13 @@ import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
 import FengWangKac.BoltzmannLogarithmicRate
+import FengWangKac.BoltzmannLongCompact
 import FengWangKac.BoltzmannLongComparison
 import FengWangKac.BoltzmannLongContraction
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
+import FengWangKac.BoltzmannLongFixed
+import FengWangKac.BoltzmannLongMonotone
 import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRenyi
