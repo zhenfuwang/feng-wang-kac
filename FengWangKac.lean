@@ -3247,6 +3247,7 @@ import FengWangKac.SharpSmoothTransportOrder
 import FengWangKac.SharpSmoothTransportPower
 import FengWangKac.SharpSmoothTransportProduct
 import FengWangKac.SharpSmoothedRate
+import FengWangKac.SharpSobolevApproximation
 import FengWangKac.SharpSobolevBounds
 import FengWangKac.SharpSobolevData
 import FengWangKac.SharpSobolevDensity
@@ -3256,6 +3257,7 @@ import FengWangKac.SharpSobolevGradient
 import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevRate
+import FengWangKac.SharpSobolevRepresentative
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevUniqueness
 import FengWangKac.SharpSobolevWeak
