@@ -2116,6 +2116,8 @@ import FengWangKac.LandauPieceContact
 import FengWangKac.LandauPieceDifference
 import FengWangKac.LandauPieceKernel
 import FengWangKac.LandauPieceMatrix
+import FengWangKac.LandauPieceMaximum
+import FengWangKac.LandauPieceUnique
 import FengWangKac.LandauPieceWeight
 import FengWangKac.LandauSecond
 import FengWangKac.LandauSecondCancellation
