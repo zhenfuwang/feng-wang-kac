@@ -1975,6 +1975,9 @@ import FengWangKac.ItoFastSequence
 import FengWangKac.ItoField
 import FengWangKac.ItoFieldLimit
 import FengWangKac.ItoFourthContinuous
+import FengWangKac.ItoFourthInequality
+import FengWangKac.ItoFourthLimit
+import FengWangKac.ItoFourthPeak
 import FengWangKac.ItoFourthYoung
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
