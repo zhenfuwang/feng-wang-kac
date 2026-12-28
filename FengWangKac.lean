@@ -1945,6 +1945,7 @@ import FengWangKac.ItoCompensation
 import FengWangKac.ItoCompleteField
 import FengWangKac.ItoCompletion
 import FengWangKac.ItoConditionalPhase
+import FengWangKac.ItoContinuousIntegral
 import FengWangKac.ItoCosine
 import FengWangKac.ItoCosineRate
 import FengWangKac.ItoCut
@@ -1975,8 +1976,10 @@ import FengWangKac.ItoFastSequence
 import FengWangKac.ItoField
 import FengWangKac.ItoFieldLimit
 import FengWangKac.ItoFourthContinuous
+import FengWangKac.ItoFourthIncrement
 import FengWangKac.ItoFourthInequality
 import FengWangKac.ItoFourthLimit
+import FengWangKac.ItoFourthModulus
 import FengWangKac.ItoFourthPeak
 import FengWangKac.ItoFourthYoung
 import FengWangKac.ItoFrequency
