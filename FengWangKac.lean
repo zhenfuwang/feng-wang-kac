@@ -2092,6 +2092,9 @@ import FengWangKac.LandauCutDamping
 import FengWangKac.LandauCutDecay
 import FengWangKac.LandauCutDilation
 import FengWangKac.LandauCutEllipticity
+import FengWangKac.LandauCutEnergy
+import FengWangKac.LandauCutEnergyIdentity
+import FengWangKac.LandauCutEnergySum
 import FengWangKac.LandauCutEntry
 import FengWangKac.LandauCutEvolution
 import FengWangKac.LandauCutFar
