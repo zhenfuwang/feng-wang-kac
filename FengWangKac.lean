@@ -2074,6 +2074,9 @@ import FengWangKac.KacPathForward
 import FengWangKac.KacPathProduct
 import FengWangKac.KacPerturbation
 import FengWangKac.KacPerturbationWeight
+import FengWangKac.KacPhaseChain
+import FengWangKac.KacPhaseComplex
+import FengWangKac.KacPhaseGenerator
 import FengWangKac.KacProbability
 import FengWangKac.KacProcessAnswerContent
 import FengWangKac.KacProcessAnswerLaw
