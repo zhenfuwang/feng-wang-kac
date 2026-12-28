@@ -1124,6 +1124,7 @@ import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannRelaxationAdditive
 import FengWangKac.BoltzmannRelaxationAngular
+import FengWangKac.BoltzmannRelaxationApproximation
 import FengWangKac.BoltzmannRelaxationAverage
 import FengWangKac.BoltzmannRelaxationBalance
 import FengWangKac.BoltzmannRelaxationBlur
@@ -1146,6 +1147,7 @@ import FengWangKac.BoltzmannRelaxationKick
 import FengWangKac.BoltzmannRelaxationLimit
 import FengWangKac.BoltzmannRelaxationMask
 import FengWangKac.BoltzmannRelaxationMixed
+import FengWangKac.BoltzmannRelaxationNoise
 import FengWangKac.BoltzmannRelaxationOdd
 import FengWangKac.BoltzmannRelaxationOffset
 import FengWangKac.BoltzmannRelaxationOmitted
