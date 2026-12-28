@@ -1122,6 +1122,9 @@ import FengWangKac.BoltzmannRegionTail
 import FengWangKac.BoltzmannRegularSlice
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
+import FengWangKac.BoltzmannRelaxationKick
+import FengWangKac.BoltzmannRelaxationOffset
+import FengWangKac.BoltzmannRelaxationSixth
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
