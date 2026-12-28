@@ -461,6 +461,8 @@ import FengWangKac.BoltzmannLogSquare
 import FengWangKac.BoltzmannLogSum
 import FengWangKac.BoltzmannLogTaylor
 import FengWangKac.BoltzmannLogarithmicRate
+import FengWangKac.BoltzmannLongAffine
+import FengWangKac.BoltzmannLongAffineSlice
 import FengWangKac.BoltzmannLongAverage
 import FengWangKac.BoltzmannLongBalance
 import FengWangKac.BoltzmannLongChain
