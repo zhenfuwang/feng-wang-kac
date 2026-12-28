@@ -3739,27 +3739,40 @@ that the interaction error is smaller than the bias at short times.
 An $O(1/N)$ estimate alone would not decide this.
 
 \subsection{A short-time expansion with a uniform remainder}
-Here all laws have the original initial data. For a smooth compact
-test or a quadratic form $\psi$ put $m_\psi(t)=\int\psi f_t$ and
+Here the particle evolution starts at $f_0^{\otimes N}$ and the
+reference at $f_0$. The short-time argument only uses (W).
+For $\psi\in C_c^\infty(\R^3)$ or a quadratic form $\psi$ put
+$m_\psi(t)=\int\psi f_t$ and
 $m_{N,\psi}(t)=\int\psi F_{N,1}(t)$. The test determines a kernel
 \[
  B_\psi(v,w)=\tfrac12(\nabla_v-\nabla_w)\cdot
              \big[a(v-w)(\nabla\psi(v)-\nabla\psi(w))\big].
 \]
-This symmetric kernel is continuous off the diagonal and
-$|B_\psi|\le C_\psi/|v-w|$. The drift singularity loses one power
-by the gradient difference. Tangency removes any boundary term from
-a radial cutoff. The weak equations imply
+Give it value zero on the diagonal. Off the diagonal it equals
+\[
+ b(v-w)\cdot(\nabla\psi(v)-\nabla\psi(w))
+ +\tfrac12 a(v-w):(\nabla^2\psi(v)+\nabla^2\psi(w)).
+\]
+Indeed $(\partial_{v_i}-\partial_{w_i})a(v-w)=2(\partial_i a)(v-w)$.
+The kernel is symmetric, continuous off the
+diagonal and bounded by $C_\psi/|v-w|$, since $\nabla\psi$ is
+Lipschitz. Tangency removes any contribution from a radial cutoff at
+the diagonal. Consequently
 \begin{equation}\label{eq:lowerincrement}
  m_\psi'=\iint B_\psi f_t^{\otimes2},\qquad
  m_{N,\psi}'=c_N\iint B_\psi F_{N,2},\qquad N\ge2 ,
 \end{equation}
-in integrated form. For quadratic tests use a cutoff of the total
-energy in the particle equation, so no derivative hits the cutoff.
-Use conservation and \eqref{eq:hardyparticle} to exhaust it.
-The continuum identity follows from \eqref{eq:landauweak} by
-integration by parts. Its right side is continuous at zero by joint
-continuity and Gaussian domination.
+in integrated form. To verify the count, test the particle equation
+with $N^{-1}\sum_i\psi(v_i)$ times a compact cutoff of total energy.
+Each unordered pair contributes $2B_\psi/N^2$ times that cutoff.
+Its angular derivatives vanish. Conservation of the energy law
+controls the endpoint tests, and \eqref{eq:hardyparticle} dominates
+the source in time. This proves the particle formula by exhaustion.
+For the continuum, integrate by parts in \eqref{eq:landauweak}.
+The differences of gradients have at most linear growth. The
+Gaussian bounds on $f_t$ and the linear score bound justify removal
+of the outer cutoff. The source is continuous at zero by joint
+continuity and domination by $C e^{-c(|v|^2+|w|^2)}/|v-w|$.
 
 \begin{lemma}\label{lem:shorttime}
 For each such $\psi$ and every $\epsilon>0$ there exist $N_\epsilon$
@@ -3772,39 +3785,48 @@ $0\le t\le\tau_\epsilon$,
 \end{lemma}
 
 \begin{proof}
-Fix the interval $[0,1]$. We will show for every continuous
-off-diagonal kernel $B$ with $|B|\le C/|v-w|$ that
+Fix the interval $[0,1]$. We show that for every kernel $B$
+continuous off the diagonal with $|B|\le C/|v-w|$,
 \begin{equation}\label{eq:joint}
  N\iint B(v,w)\big(F_{N,2}(t)-f_t^{\otimes2}\big)\longrightarrow0
                   \quad\text{as } N\to\infty,\ t\downarrow0
 \end{equation}
-with no coupling of the two limits.
+with no relation between the two limits. Equivalently one may
+replace $N$ by $N-1$, since $1\le N/(N-1)\le2$. By symmetry of
+both pair laws we may replace $B$ by its symmetrization.
 
-First, for any probability densities $P,Q$ and test $Y$,
+For probability densities $P,Q$ with $D(P\mid Q)<\infty$ and a
+test $Y\in L^2(P+Q)$ we have
 \begin{equation}\label{eq:Htest}
  \int |P-Q|\,|Y|\le
  \left(2D(P\mid Q)\int(P+Q)|Y|^2\right)^{1/2}.
 \end{equation}
 Factor the difference of the square roots and use
 $\int(\sqrt P-\sqrt Q)^2\le D(P\mid Q)$. By
-\eqref{eq:hardyparticle} and the upper bound in Theorem~\ref{th:local}
-for $k=2$, the left side of \eqref{eq:joint} is bounded in absolute
-value by a constant. Consequently for every fixed smooth compact test
-$\xi$, \eqref{eq:lowerincrement} gives
+\eqref{eq:hardyparticle}, its continuum analogue for $f_t$, and
+the upper bound in Theorem~\ref{th:local} for $k=2$,
+the left side of \eqref{eq:joint} is uniformly bounded in absolute
+value. Consequently every fixed $\xi\in C_c^\infty(\R^3)$ satisfies
 \begin{equation}\label{eq:smallrow}
  N\left|\int \xi\,(F_{N,1}(t)-f_t)\right|\le C_\xi t .
 \end{equation}
-Indeed the derivative of this scaled difference is the bounded
-two-particle error times $c_N$ minus $m_\xi'$. By the uniform bound on
-$N d_{N,1}$, approximation extends the convergence to zero in
-\eqref{eq:smallrow} to every fixed continuous compact test.
+Indeed by \eqref{eq:lowerincrement} the derivative of the signed
+scaled difference is the bounded two-particle error for $B_\xi$
+times $c_N$, minus the bounded $m_\xi'$. The initial value is zero.
+For any continuous compactly supported test a uniform approximation
+with error $\delta$ costs at most $\delta N d_{N,1}\le C\delta$.
+Thus the scaled difference still tends to zero, without an assertion
+of a linear rate for such tests.
 
 Suppose now that $B$ is bounded, continuous and compactly supported.
 Subtract both of its conditional means under $f_t^{\otimes2}$ and
-add the total mean, obtaining $B_t^\circ$. The subtracted one-variable
-functions converge uniformly to the corresponding functions at zero
-by $L^1$ continuity of $f_t$. Their contributions in \eqref{eq:joint}
-therefore vanish by \eqref{eq:smallrow}. For the centered part, set
+add the total mean, obtaining $B_t^\circ$. Each subtracted row or
+column is continuous with compact support. Its distance in the
+uniform norm from its value at zero is at most
+$\|B\|_\infty\|f_t-f_0\|_1$. By the bound on $Nd_{N,1}$ and
+\eqref{eq:smallrow} with the approximation just proved, its
+contribution in \eqref{eq:joint} vanishes. Constants cancel by mass.
+For the centered part, set
 \[
  U_N(t)=\frac1{N-1}\sum_{i\ne j} B_t^\circ(v_i,v_j).
 \]
@@ -3812,19 +3834,32 @@ Under $f_t^{\otimes N}$ its mean is zero and all fixed moments are
 bounded uniformly in $N,t$. In the expansion of the $2l$th moment
 any label appearing once has zero integral. Thus at most $2l$ labels
 remain among the $4l$ places, and the number of surviving terms is
-at most $C_l N^{2l}$. By symmetry the desired centered contribution is
-$\int (R_N-1)U_N f_t^{\otimes N}$.
+at most $C_l N^{2l}$. Each integral is bounded by
+$(4\|B\|_\infty)^{2l}$. By symmetry and the $N(N-1)$ ordered pairs,
+\[
+ N\iint B_t^\circ(F_{N,2}-f_t^{\otimes2})
+    =\int (R_N-1)U_N f_t^{\otimes N}.
+\]
 
-Retaining the initial term in the argument for \eqref{eq:finite} gives
+The argument for \eqref{eq:finite}, retaining the initial term, gives
 \begin{equation}\label{eq:initialdrop}
  D_{N,N}(t)\le C t+C N e^{-cN},\qquad 0\le t\le1 .
 \end{equation}
 Indeed the low-energy entropy plus one is at most
 $e^{Ct}(1+C e^{-2N})$, while the weighted high-energy entropy
-is at most $CN e^{-cN}$. Thus $R_N-1\to0$ in $L^1(f_t^{\otimes N})$
-in the joint limit. Interpolation with \eqref{eq:power} at $h=0$
-gives convergence in some $L^q$, $q>1$. H\"older with the moment
-bound for $U_N$ proves \eqref{eq:joint} for this class of kernels.
+is at most $CN e^{-2N}$. These estimates apply under (W) as well.
+For clarity, apply the calculation to the shifts in the last remark
+of Section~\ref{sec:transfer}. The two-sided Gaussian and score
+bounds on the initial slices, the flux bounds on the shifted
+intervals and the initial Fisher upper bound are common to the
+shifts. These suffice in the two energy estimates of
+Section~\ref{sec:global}, with a common threshold. For fixed $N,t$
+pass to the limit by lower semicontinuity.
+Pinsker now gives $\|R_N-1\|_{L^1(f_t^{\otimes N})}\to0$ in the
+joint limit. By \eqref{eq:power} at $h=0$ the $L^p$ norm is
+uniformly bounded. Interpolation gives convergence in $L^q$ for
+$1<q<p$. H\"older with an even moment of $U_N$ of order at least
+$q/(q-1)$ proves \eqref{eq:joint} for this class of kernels.
 
 It remains to make the singular truncation uniform after multiplication
 by $N$. For any $\alpha>0$ there is $C_\alpha$ such that
@@ -3832,17 +3867,24 @@ by $N$. For any $\alpha>0$ there is $C_\alpha$ such that
  \left|\int Y(P-Q)\right|^2\le D(P\mid Q)
                   \int |Y|^2(\alpha P+C_\alpha Q).
 \end{equation}
-Indeed $(r-1)^2/\Lambda(r,1)$, extended at one, is bounded on compact
-sets and is $o(r)$ at infinity. Apply the resulting scalar inequality
-and Cauchy--Schwarz. Approximate $B$ by compact continuous cutoffs
+For the same densities and tests as in \eqref{eq:Htest}, use
+$r=P/Q$ on $\{Q>0\}$. The quotient $(r-1)^2/\Lambda(r,1)$
+extends at one with value two, is bounded on compact sets, and
+is $o(r)$ at infinity. Thus $(r-1)^2\le\Lambda(r,1)(\alpha r+C_\alpha)$,
+which proves \eqref{eq:asymtest} by Cauchy--Schwarz against $Q$.
+Approximate $B$ by compact continuous cutoffs
 $B_l$ vanishing near the diagonal and equal to $B$ on expanding
 compact subsets of its complement, with $|B_l|\le|B|$. In
 \eqref{eq:asymtest} use $P=F_{N,2}$, $Q=f_t^{\otimes2}$ and
 $Y=B-B_l$. The scaled entropy $N^2 D(P\mid Q)$ is bounded.
-The integral of $|Y|^2P$ is uniformly bounded by Hardy, while
-$\int |Y|^2 Q\to0$ uniformly in $t$ by Gaussian domination. Choose
-$\alpha$ small first and then $l$ large. This proves \eqref{eq:joint}
-also for the singular kernel.
+The integral of $|Y|^2P$ is uniformly bounded by Hardy. On the
+reference side $|Y|^2 Q$ is dominated by
+$C e^{-c(|v|^2+|w|^2)}|v-w|^{-2}$, integrable in dimension three.
+The sets on which $B_l\ne B$ shrink to the diagonal or escape to
+infinity, independently of $t$. Hence $\sup_t\int |Y|^2Q\to0$.
+Choose $\alpha$ small first and then $l$ large. The resulting
+approximation is uniform in $N,t$ even after multiplication by $N$.
+This proves \eqref{eq:joint} for the singular kernel.
 
 Finally, integrate \eqref{eq:lowerincrement} and use the common
 initial value. The expression inside the absolute value in
@@ -3858,16 +3900,20 @@ large enough. This proves the lemma.
 \subsection{The quadratic observable}
 Let $f_0$ be the Gaussian in Theorem~\ref{th:local} with covariance
 $\Sigma$. Take $q(v)=-v\cdot\Sigma^{-1}v/2$, so $\log f_0$ differs
-from $q$ by a constant. Write $m=m_q$ and $m_N=m_{N,q}$. By
-\eqref{eq:landauweak},
+from $q$ by a constant. Write $m=m_q$ and $m_N=m_{N,q}$. By the
+continuity just established the right derivative at zero is the
+initial source. Reversing the integration by parts and using
+$\nabla q=\nabla\log f_0$ in \eqref{eq:landauweak} gives
 \begin{equation}\label{eq:strictsign}
  2m'(0)=-\iint f_0(v)f_0(w)
        |\sigma(v-w)(\nabla q(v)-\nabla q(w))|^2\dd v\dd w<0 .
 \end{equation}
-The integral is finite. A nonscalar symmetric matrix takes some vector
-to a nonparallel vector. The same is true on an open set of vectors,
-so the integrand there is strictly positive. This proves the strict
-inequality. It also explains why the isotropic case has to be excluded.
+The integrand after division by $f_0(v)f_0(w)$ is at most
+$C|v-w|$. Take a sum of two eigenvectors of $\Sigma^{-1}$ with
+different eigenvalues. Its image is nonparallel to it, and this
+remains true on an open set. The projected square is therefore
+strictly positive on a set of positive Gaussian measure. For a
+scalar covariance it vanishes identically.
 
 By continuity of the source at zero choose $\epsilon>0$ and a small
 interval on which $|m(t)-m(0)|\ge2\epsilon t$. Apply
@@ -3885,23 +3931,34 @@ Set $Y_1=q(v_1)$ and for $2\le k\le N$ put
 \[
  Y_k=\frac1k q\left(\sum_{i=1}^k v_i\right)-q(v_1).
 \]
-Under $f_{t_*}^{\otimes k}$ the latter observables are centered.
-For the particle law, the diagonal terms cancel in expectation by
-exchangeability. Every ordered off-diagonal term has the same
-expectation, and conservation of the total momentum law determines
-this expectation by taking $k=N$. Precisely,
+Under $f_{t_*}^{\otimes k}$ the latter observables are centered by
+independence and zero mean. Put
+$A=-\Sigma^{-1}/2$ and $c=\int v_1\cdot A v_2\,F_{N,2}(t_*)$.
+Expanding the square and using exchangeability gives
+\[
+ k^{-1}\E_{F_N(t_*)} q\left(\sum_{i=1}^k v_i\right)
+                  = m_N(t_*)+(k-1)c .
+\]
+At $k=N$ the left side equals $m(0)$, since the total momentum has
+its initial law and the initial velocities are independent and centered.
+Consequently for $2\le k\le N$,
 \begin{equation}\label{eq:blocktest}
  \int Y_k F_{N,k}(t_*)=\frac{k-1}{N-1}\big(m(0)-m_N(t_*)\big).
 \end{equation}
-Equations \eqref{eq:onetest} and \eqref{eq:blocktest} give a gap
-of at least $a_* k/N$ for every $k$, with the same positive $a_*$.
+Use $(k-1)/(N-1)\ge k/(2N)$ and \eqref{eq:onetest}, treating $k=1$
+by its first inequality. The absolute expectation gap is at least
+$a_*k/N$ simultaneously for all $k$, where
+$a_*=\min\{\epsilon t_*,|m(0)-m(t_*)|/4\}>0$.
 
 All fixed moments of $Y_k$ are bounded uniformly in $k$ under the
-product law. This follows from \eqref{eq:ros} for
-$k^{-1/2}\sum_{i=1}^k v_i$ and the Gaussian moments. The bound
-\eqref{eq:power} at $h=0$ and H\"older therefore bound the fourth
-moments under $F_{N,k}$ uniformly in both indices. For any two
-densities $P,Q$ and test $Y$, Cauchy--Schwarz against $|P-Q|$ and
+product law. Apply \eqref{eq:ros} at sufficiently large even orders
+to the centered sum $k^{-1/2}\sum_{i=1}^k v_i$ and use the Gaussian
+upper bound on $f_{t_*}$. Conditional Jensen bounds the $p$-moment
+of the block likelihood by \eqref{eq:power} at $h=0$. H\"older with
+the $4p/(p-1)$ moment of $Y_k$ therefore controls its fourth moment
+under $F_{N,k}$ uniformly in both indices. For probability densities
+with $D(P\mid Q)<\infty$ and $Y\in L^4(P+Q)$,
+Cauchy--Schwarz against $|P-Q|$ and
 \eqref{eq:Htest} with $Y^2$ give
 \[
  \left|\int (P-Q)Y\right|^2
