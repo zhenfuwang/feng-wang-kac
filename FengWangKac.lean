@@ -468,9 +468,12 @@ import FengWangKac.BoltzmannLongComparison
 import FengWangKac.BoltzmannLongContinuum
 import FengWangKac.BoltzmannLongContraction
 import FengWangKac.BoltzmannLongCubic
+import FengWangKac.BoltzmannLongCutCover
 import FengWangKac.BoltzmannLongCutWeak
 import FengWangKac.BoltzmannLongCutoff
+import FengWangKac.BoltzmannLongDissipation
 import FengWangKac.BoltzmannLongDominated
+import FengWangKac.BoltzmannLongEntropyTest
 import FengWangKac.BoltzmannLongEnvelope
 import FengWangKac.BoltzmannLongEquilibrium
 import FengWangKac.BoltzmannLongExhaust
