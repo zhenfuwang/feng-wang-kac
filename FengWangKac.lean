@@ -346,6 +346,7 @@ import FengWangKac.BoltzmannCoerciveLarge
 import FengWangKac.BoltzmannCoerciveLocal
 import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveMajorant
+import FengWangKac.BoltzmannCoerciveMass
 import FengWangKac.BoltzmannCoerciveMean
 import FengWangKac.BoltzmannCoerciveMeasurable
 import FengWangKac.BoltzmannCoerciveOffsets
@@ -361,6 +362,7 @@ import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSectionCost
 import FengWangKac.BoltzmannCoerciveSections
+import FengWangKac.BoltzmannCoerciveShift
 import FengWangKac.BoltzmannCoerciveSignals
 import FengWangKac.BoltzmannCoerciveSigned
 import FengWangKac.BoltzmannCoerciveSmall
@@ -369,6 +371,7 @@ import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCoerciveSquares
 import FengWangKac.BoltzmannCoerciveTail
 import FengWangKac.BoltzmannCoerciveTent
+import FengWangKac.BoltzmannCoerciveTranslate
 import FengWangKac.BoltzmannCoerciveViolation
 import FengWangKac.BoltzmannCoerciveWeight
 import FengWangKac.BoltzmannCoerciveWindow
