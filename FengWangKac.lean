@@ -2994,6 +2994,7 @@ import FengWangKac.SharpLocalCurvature
 import FengWangKac.SharpLocalData
 import FengWangKac.SharpLocalExponent
 import FengWangKac.SharpLocalFiber
+import FengWangKac.SharpLocalFromInitial
 import FengWangKac.SharpLocalHolder
 import FengWangKac.SharpLocalInfo
 import FengWangKac.SharpLocalInterpolation
@@ -3064,6 +3065,7 @@ import FengWangKac.SharpLowerSign
 import FengWangKac.SharpLowerTest
 import FengWangKac.SharpLowerWeakKernel
 import FengWangKac.SharpLowerWindow
+import FengWangKac.SharpOptimalFromInitial
 import FengWangKac.SharpOptimalLocal
 import FengWangKac.SharpPairAbsorb
 import FengWangKac.SharpPairBad
