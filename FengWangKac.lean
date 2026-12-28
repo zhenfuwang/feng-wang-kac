@@ -2016,6 +2016,7 @@ import FengWangKac.ItoReplace
 import FengWangKac.ItoResidual
 import FengWangKac.ItoRowProjection
 import FengWangKac.ItoSampling
+import FengWangKac.ItoScalarEvolution
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoScalarSteps
 import FengWangKac.ItoSimpleProduct
@@ -2036,6 +2037,8 @@ import FengWangKac.ItoTestSpace
 import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
 import FengWangKac.ItoUnitField
+import FengWangKac.ItoVolterra
+import FengWangKac.ItoVolterraSolution
 import FengWangKac.ItoWeight
 import FengWangKac.ItoWindow
 import FengWangKac.KacAngularBasic
