@@ -1972,6 +1972,7 @@ import FengWangKac.ItoField
 import FengWangKac.ItoFieldLimit
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
+import FengWangKac.ItoGaussianVector
 import FengWangKac.ItoGramProjection
 import FengWangKac.ItoGramSchmidt
 import FengWangKac.ItoIndependent
@@ -1983,6 +1984,7 @@ import FengWangKac.ItoIndicatorApprox
 import FengWangKac.ItoIndicatorUnion
 import FengWangKac.ItoIntegrates
 import FengWangKac.ItoIsometry
+import FengWangKac.ItoJointGaussian
 import FengWangKac.ItoJointPhase
 import FengWangKac.ItoLimitBalance
 import FengWangKac.ItoLinearNoise
@@ -2040,6 +2042,7 @@ import FengWangKac.ItoTestSpace
 import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
 import FengWangKac.ItoUnitField
+import FengWangKac.ItoVectorLaw
 import FengWangKac.ItoVolterra
 import FengWangKac.ItoVolterraSolution
 import FengWangKac.ItoWeight
