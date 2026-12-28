@@ -2097,13 +2097,17 @@ import FengWangKac.LandauCutFloor
 import FengWangKac.LandauCutFlow
 import FengWangKac.LandauCutFrame
 import FengWangKac.LandauCutGaussian
+import FengWangKac.LandauCutHomogeneous
 import FengWangKac.LandauCutKernel
 import FengWangKac.LandauCutLaw
 import FengWangKac.LandauCutLower
 import FengWangKac.LandauCutMatrix
 import FengWangKac.LandauCutMaximum
 import FengWangKac.LandauCutModel
+import FengWangKac.LandauCutOrder
+import FengWangKac.LandauCutOrderBound
 import FengWangKac.LandauCutResolution
+import FengWangKac.LandauCutSphere
 import FengWangKac.LandauCutTrace
 import FengWangKac.LandauCutTransfer
 import FengWangKac.LandauCutTranslate
