@@ -479,6 +479,7 @@ import FengWangKac.BoltzmannLongRelaxation
 import FengWangKac.BoltzmannLongRenyi
 import FengWangKac.BoltzmannLongSigned
 import FengWangKac.BoltzmannLongSplit
+import FengWangKac.BoltzmannLongSpreading
 import FengWangKac.BoltzmannLongSquareRoot
 import FengWangKac.BoltzmannLongTruncation
 import FengWangKac.BoltzmannLongWeights
@@ -918,6 +919,7 @@ import FengWangKac.BoltzmannSpreadContinuity
 import FengWangKac.BoltzmannSpreadCover
 import FengWangKac.BoltzmannSpreadDilation
 import FengWangKac.BoltzmannSpreadExpansion
+import FengWangKac.BoltzmannSpreadFloor
 import FengWangKac.BoltzmannSpreadFrame
 import FengWangKac.BoltzmannSpreadHeight
 import FengWangKac.BoltzmannSpreadIteration
