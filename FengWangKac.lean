@@ -2082,8 +2082,11 @@ import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
+import FengWangKac.LandauCutContraction
+import FengWangKac.LandauCutFlow
 import FengWangKac.LandauCutKernel
 import FengWangKac.LandauCutLaw
+import FengWangKac.LandauCutMatrix
 import FengWangKac.LandauCutModel
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauDerivative
