@@ -2143,8 +2143,11 @@ import FengWangKac.LandauWalkCompact
 import FengWangKac.LandauWalkExpansion
 import FengWangKac.LandauWalkJet
 import FengWangKac.LandauWalkLinearity
+import FengWangKac.LandauWalkProducts
 import FengWangKac.LandauWalkPullback
+import FengWangKac.LandauWalkReaction
 import FengWangKac.LandauWalkStability
+import FengWangKac.LandauWalkSupport
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
 import FengWangKac.LargeNumbersFlux
