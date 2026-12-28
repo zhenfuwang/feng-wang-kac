@@ -133,8 +133,10 @@ import FengWangKac.BoltzmannAppendixMajorant
 import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMinimum
 import FengWangKac.BoltzmannAppendixMixed
+import FengWangKac.BoltzmannAppendixMixedMotion
 import FengWangKac.BoltzmannAppendixMixedSeries
 import FengWangKac.BoltzmannAppendixMixture
+import FengWangKac.BoltzmannAppendixMovingField
 import FengWangKac.BoltzmannAppendixOrbit
 import FengWangKac.BoltzmannAppendixOrbitExistence
 import FengWangKac.BoltzmannAppendixOrbitTime
@@ -185,6 +187,7 @@ import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTransportFactors
 import FengWangKac.BoltzmannAppendixTranspose
+import FengWangKac.BoltzmannAppendixTwoTransfers
 import FengWangKac.BoltzmannAppendixUniform
 import FengWangKac.BoltzmannAppendixUniformGaussian
 import FengWangKac.BoltzmannAppendixUpperAngle
