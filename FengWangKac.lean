@@ -2045,6 +2045,7 @@ import FengWangKac.KacProcessBalance
 import FengWangKac.KacProcessBits
 import FengWangKac.KacProcessCentered
 import FengWangKac.KacProcessCode
+import FengWangKac.KacProcessContinuous
 import FengWangKac.KacProcessCurve
 import FengWangKac.KacProcessDensity
 import FengWangKac.KacProcessDiffusion
@@ -2056,6 +2057,7 @@ import FengWangKac.KacProcessFourthDerivative
 import FengWangKac.KacProcessFourthMoment
 import FengWangKac.KacProcessGeneratorSplit
 import FengWangKac.KacProcessGridEnergy
+import FengWangKac.KacProcessGridRegular
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessIdentity
 import FengWangKac.KacProcessIncrement
@@ -2064,6 +2066,7 @@ import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessMartingale
 import FengWangKac.KacProcessMeanSquare
+import FengWangKac.KacProcessModification
 import FengWangKac.KacProcessMomentControl
 import FengWangKac.KacProcessNoise
 import FengWangKac.KacProcessPacket
@@ -2094,6 +2097,7 @@ import FengWangKac.KacProcessTable
 import FengWangKac.KacProcessTransport
 import FengWangKac.KacProcessUnique
 import FengWangKac.KacProcessUpdate
+import FengWangKac.KacProcessVersion
 import FengWangKac.KacProcessWeighted
 import FengWangKac.KacProcessWeightedLimit
 import FengWangKac.KacProductComparison
