@@ -2192,9 +2192,13 @@ import FengWangKac.KacRoundScale
 import FengWangKac.KacRoundTime
 import FengWangKac.KacRoundTimeRate
 import FengWangKac.KacSampleCoefficient
+import FengWangKac.KacSampleCompensated
+import FengWangKac.KacSampleComplex
+import FengWangKac.KacSampleEvolution
 import FengWangKac.KacSampleFiltration
 import FengWangKac.KacSampleGenerator
 import FengWangKac.KacSamplePath
+import FengWangKac.KacSamplePhase
 import FengWangKac.KacSampleRate
 import FengWangKac.KacSampleSelection
 import FengWangKac.KacScoreLocalization
