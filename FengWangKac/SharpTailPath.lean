@@ -15,7 +15,7 @@ namespace FengWangKac.Sharp
 
 variable {N : ℕ} {l L U H h : ℝ} {u : ℝ → Velocity → ℝ}
 
-theorem Reference.smooth_continuous_time (d : Reference l L U H u)
+theorem PowerData.smooth_continuous_time (d : PowerData l L U H u)
     (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0)) (h : ℝ) (v : Velocity) :
     ContinuousOn (fun t => smooth h (u t) v) (Ici 0) := by
   refine continuousOn_of_dominated (F := fun t y => kernel y • u t (v - h • y))
@@ -37,32 +37,32 @@ theorem Slice.mean_continuous {f : Velocity → ℝ} (d : Slice l L U H f) :
   have hc := d.profile.meanFlux_regular d.lower d.upper d.regular d.flux
   exact (divergence_cont hc).add (hc.continuous.inner d.flux.diff.continuous)
 
-theorem Reference.smooth_power_reference (d : Reference l L U H u)
+theorem PowerData.smooth_power_reference (d : PowerData l L U H u)
     (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0)) (hh : 0 < h) (hh' : h ≤ 1) (T : ℝ) :
     PowerReference (N := N) (fun t => tensorDensity (smooth h (u t)))
       (fun t => productScore (smooth h (u t))) (fun t => smoothRate h (u t)) T := by
   have g := d.smoothed hh hh'
   have e := d.equations hh hh'
   let w := fun t v => meanDefect (smooth h (u t)) v + scalarError h (u t) v
-  refine product_power_reference (w := w) (M := 2 * linearScale l L U H)
-    (g 0 le_rfl).lower (g 0 le_rfl).upper
-    (fun t h₁ => (g t h₁).profile) (fun t h₁ => (g t h₁).diff.continuous)
+  refine product_power_reference_positive (w := w) (M := 2 * linearScale l L U H)
+    (g 1 one_pos).lower (g 1 one_pos).upper
+    (d.averaged_profile hh hh') (fun t h₁ => (smooth_contDiff (d.diff t h₁).continuous hh).continuous)
     (fun t h₁ => (g t h₁).flux) (d.smooth_continuous_time ht h)
     (fun t h₁ => smooth_contDiff (d.diff t h₁.le).continuous hh)
     (fun t h₁ v => ((e t h₁).logarithm v).1) ?_ ?_ T
   · intro t h₁
-    exact (g t h₁.le).mean_continuous.add ((d.slice t h₁).scalar_continuous hh hh')
+    exact (g t h₁).mean_continuous.add ((d.slice t h₁).scalar_continuous hh hh')
   intro t h₁ v
   exact ((e t h₁).logarithm v).2.trans (mul_le_mul_of_nonneg_left
     (le_self_pow₀ (bracket_ge_one _) (by decide : 2 ≠ (0:ℕ)))
     (mul_nonneg zero_le_two (linearScale_nonneg _ _ _ _)))
 
-theorem Reference.power_reference (d : Reference l L U H u)
+theorem PowerData.power_reference (d : PowerData l L U H u)
     (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0))
     (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ)) (T : ℝ) :
     PowerReference (N := N) (fun t => tensorDensity (u t))
       (fun t => productScore (u t)) (fun t => meanRate (u t)) T := by
-  refine product_power_reference (w := fun t => meanDefect (u t)) (M := linearScale l L U H)
+  refine product_power_reference_positive (w := fun t => meanDefect (u t)) (M := linearScale l L U H)
     d.lower d.upper d.profile (fun t h₁ => (d.diff t h₁).continuous) d.flux ht
     (fun _ h₁ => smooth_density_slice hs h₁) ?_
     (fun t h₁ => (d.slice t h₁).mean_continuous) ?_ T
@@ -71,6 +71,24 @@ theorem Reference.power_reference (d : Reference l L U H u)
     exact (d.equation t h₁).log_derivative r.diff r.profile.pos
       ((r.profile.meanFlux_regular d.lower d.upper r.regular r.flux).differentiable le_rfl)
   intro t h₁ v
-  exact (d.flux t h₁.le).meanDefect_bound ((d.profile t h₁.le).fluxWeight d.lower d.upper) v
+  exact (d.flux t h₁).meanDefect_bound ((d.profile t h₁.le).fluxWeight d.lower d.upper) v
+
+theorem Reference.smooth_continuous_time (d : Reference l L U H u)
+    (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0)) (h : ℝ) (v : Velocity) :
+    ContinuousOn (fun t => smooth h (u t) v) (Ici 0) :=
+  d.powerData.smooth_continuous_time ht h v
+
+theorem Reference.smooth_power_reference (d : Reference l L U H u)
+    (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0)) (hh : 0 < h) (hh' : h ≤ 1) (T : ℝ) :
+    PowerReference (N := N) (fun t => tensorDensity (smooth h (u t)))
+      (fun t => productScore (smooth h (u t))) (fun t => smoothRate h (u t)) T :=
+  d.powerData.smooth_power_reference ht hh hh' T
+
+theorem Reference.power_reference (d : Reference l L U H u)
+    (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0))
+    (hs : ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ)) (T : ℝ) :
+    PowerReference (N := N) (fun t => tensorDensity (u t))
+      (fun t => productScore (u t)) (fun t => meanRate (u t)) T :=
+  d.powerData.power_reference ht hs T
 
 end FengWangKac.Sharp

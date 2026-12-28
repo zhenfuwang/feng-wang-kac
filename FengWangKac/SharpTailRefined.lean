@@ -30,12 +30,12 @@ def AllPowers (u : ℝ → Velocity → ℝ) (T p M : ℝ) : Prop :=
         GlobalPowerEstimate F (fun t => tensorDensity (smooth h (u t)))
           (fun t => shiftScore (smooth h (u t)) (A t)) T p M)
 
-theorem all_powers (hl : 0 < l) (hL : 0 < L) (hU : 0 ≤ U) (hH : 0 ≤ H) (hT : 0 ≤ T) :
-    ∃ p ∈ Ioo (1:ℝ) 2, ∃ M > (0 : ℝ), ∀ u, Reference l L U H u →
+theorem all_powers_positive (hl : 0 < l) (hL : 0 < L) (hU : 0 ≤ U) (hH : 0 ≤ H) (hT : 0 ≤ T) :
+    ∃ p ∈ Ioo (1:ℝ) 2, ∃ M > (0 : ℝ), ∀ u, PowerData l L U H u →
     (∀ v, ContinuousOn (fun t => u t v) (Ici 0)) →
     ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) → AllPowers u T p M := by
-  obtain ⟨C,hC,hc⟩ := original_power_comparison hl hL hU hH
-  obtain ⟨D,hD,hd⟩ := smooth_power_comparison hl hL hU hH
+  obtain ⟨C,hC,hc⟩ := original_power_comparison_positive hl hL hU hH
+  obtain ⟨D,hD,hd⟩ := smooth_power_comparison_positive hl hL hU hH
   have h₁ := lt_min hl zero_lt_one
   have h₂ := zero_lt_one.trans (envelopeCost_gt_one l hL)
   have h₃ := smoothPowerLower_pos hl L
@@ -69,5 +69,12 @@ theorem all_powers (hl : 0 < l) (hL : 0 < L) (hU : 0 ≤ U) (hH : 0 ≤ H) (hT :
   exact (hd u d hn h hh hh' hN F A h₀ hA T hT (fun B _ => hbal B)).estimate hf h₃ h₄ hn
     (by change smoothThreshold l L ≤ 2 * smoothThreshold l L; linarith)
     (min_le_right _ _) (le_max_right _ _) (le_max_right _ _) ha hb hE hT
+
+theorem all_powers (hl : 0 < l) (hL : 0 < L) (hU : 0 ≤ U) (hH : 0 ≤ H) (hT : 0 ≤ T) :
+    ∃ p ∈ Ioo (1:ℝ) 2, ∃ M > (0 : ℝ), ∀ u, Reference l L U H u →
+    (∀ v, ContinuousOn (fun t => u t v) (Ici 0)) →
+    ContDiffOn ℝ ∞ (Function.uncurry u) (Ioi 0 ×ˢ univ) → AllPowers u T p M := by
+  obtain ⟨p,hp,M,hM,h⟩ := all_powers_positive hl hL hU hH hT
+  exact ⟨p,hp,M,hM,fun u d => h u d.powerData⟩
 
 end FengWangKac.Sharp

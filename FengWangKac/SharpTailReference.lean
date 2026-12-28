@@ -18,7 +18,7 @@ variable {N : ℕ} {l L U H h T M : ℝ} {u w : ℝ → Velocity → ℝ}
 
 private theorem product_bounds (hl : 0 < l) (hL : 0 < L)
     (hg : ∀ t, 0 ≤ t → GaussianProfile l L (u t))
-    (hc : ∀ t, 0 ≤ t → Continuous (u t)) (hb : ∀ t, 0 ≤ t → FluxBounds (u t) U H)
+    (hc : ∀ t, 0 ≤ t → Continuous (u t)) (hb : ∀ t, 0 < t → FluxBounds (u t) U H)
     (hw : ∀ t, 0 < t → ∀ v, |w t v| ≤ M * bracket v ^ 2)
     (K : Set (Configuration N)) (hK : IsCompact K) :
     ∃ b > (0 : ℝ), ∃ B > (0 : ℝ),
@@ -51,17 +51,17 @@ private theorem product_bounds (hl : 0 < l) (hL : 0 < L)
     linarith only [exp_pos (D * N),abs_nonneg (U * R),show |M| * R ≤ |M*R| by
       rw [abs_mul]; exact mul_le_mul_of_nonneg_left (le_abs_self _) (abs_nonneg _)]
   intro i
-  have hu := (hb t ht.1.le).gradient_nonneg
+  have hu := (hb t ht.1).gradient_nonneg
   have hi : bracket (V i) ≤ R := (le_self_pow₀ (bracket_ge_one _) (by decide : 2 ≠ (0:ℕ))).trans
     ((Finset.single_le_sum (f := fun j => bracket (V j)^2) (fun _ _ => sq_nonneg _)
       (Finset.mem_univ i)).trans (hr V h))
-  refine ((hb t ht.1.le).gradient (V i)).trans
+  refine ((hb t ht.1).gradient (V i)).trans
     ((mul_le_mul_of_nonneg_left hi hu).trans ((le_abs_self _).trans ?_))
   exact le_add_of_nonneg_left (by positivity)
 
-theorem product_power_reference (hl : 0 < l) (hL : 0 < L)
+theorem product_power_reference_positive (hl : 0 < l) (hL : 0 < L)
     (hg : ∀ t, 0 ≤ t → GaussianProfile l L (u t))
-    (hc : ∀ t, 0 ≤ t → Continuous (u t)) (hb : ∀ t, 0 ≤ t → FluxBounds (u t) U H)
+    (hc : ∀ t, 0 ≤ t → Continuous (u t)) (hb : ∀ t, 0 < t → FluxBounds (u t) U H)
     (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0))
     (hs : ∀ t, 0 < t → ContDiff ℝ ∞ (u t))
     (hd : ∀ t, 0 < t → ∀ v, HasDerivAt (fun s => log (u s v)) (w t v) t)
@@ -95,5 +95,17 @@ theorem product_power_reference (hl : 0 < l) (hL : 0 < L)
     exact (he s h₁).symm
   · intro t h
     exact continuous_finset_sum _ fun i _ => (hr t h.1).comp (continuous_apply i)
+
+theorem product_power_reference (hl : 0 < l) (hL : 0 < L)
+    (hg : ∀ t, 0 ≤ t → GaussianProfile l L (u t))
+    (hc : ∀ t, 0 ≤ t → Continuous (u t)) (hb : ∀ t, 0 ≤ t → FluxBounds (u t) U H)
+    (ht : ∀ v, ContinuousOn (fun t => u t v) (Ici 0))
+    (hs : ∀ t, 0 < t → ContDiff ℝ ∞ (u t))
+    (hd : ∀ t, 0 < t → ∀ v, HasDerivAt (fun s => log (u s v)) (w t v) t)
+    (hr : ∀ t, 0 < t → Continuous (w t))
+    (hw : ∀ t, 0 < t → ∀ v, |w t v| ≤ M * bracket v ^ 2) (T : ℝ) :
+    PowerReference (N := N) (fun t => tensorDensity (u t)) (fun t => productScore (u t))
+      (fun t V => ∑ i, w t (V i)) T :=
+  product_power_reference_positive hl hL hg hc (fun _ ht' => hb _ ht'.le) ht hs hd hr hw T
 
 end FengWangKac.Sharp
