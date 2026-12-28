@@ -465,6 +465,8 @@ import FengWangKac.BoltzmannLongComparison
 import FengWangKac.BoltzmannLongContraction
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
+import FengWangKac.BoltzmannLongOrder
+import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRenyi
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
