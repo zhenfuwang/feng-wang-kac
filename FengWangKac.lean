@@ -73,6 +73,7 @@ import FengWangKac.BoltzmannAppendixJetWeight
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLogLimit
 import FengWangKac.BoltzmannAppendixLoss
+import FengWangKac.BoltzmannAppendixMajorant
 import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMixed
 import FengWangKac.BoltzmannAppendixMixture
@@ -92,6 +93,7 @@ import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixTailSquare
 import FengWangKac.BoltzmannAppendixTilt
 import FengWangKac.BoltzmannAppendixTimeLimit
+import FengWangKac.BoltzmannAppendixTimeSeries
 import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTranspose
