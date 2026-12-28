@@ -55,6 +55,8 @@ import FengWangKac.BoltzmannAppendixBootstrap
 import FengWangKac.BoltzmannAppendixCauchy
 import FengWangKac.BoltzmannAppendixCeiling
 import FengWangKac.BoltzmannAppendixClassical
+import FengWangKac.BoltzmannAppendixCloseErrors
+import FengWangKac.BoltzmannAppendixCloseVelocity
 import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
 import FengWangKac.BoltzmannAppendixColumns
@@ -78,6 +80,7 @@ import FengWangKac.BoltzmannAppendixExtract
 import FengWangKac.BoltzmannAppendixFaint
 import FengWangKac.BoltzmannAppendixFaintBudget
 import FengWangKac.BoltzmannAppendixFaintRegions
+import FengWangKac.BoltzmannAppendixFarForms
 import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
