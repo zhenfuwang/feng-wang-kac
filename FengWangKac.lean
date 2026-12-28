@@ -61,6 +61,7 @@ import FengWangKac.BoltzmannAppendixColumns
 import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
 import FengWangKac.BoltzmannAppendixCompression
+import FengWangKac.BoltzmannAppendixContactForms
 import FengWangKac.BoltzmannAppendixContactReduction
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixContinue
@@ -128,6 +129,7 @@ import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixPhysicalStop
 import FengWangKac.BoltzmannAppendixPositive
 import FengWangKac.BoltzmannAppendixPrincipalBudget
+import FengWangKac.BoltzmannAppendixRadialFactors
 import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRatioChange
 import FengWangKac.BoltzmannAppendixRatioTaylor
@@ -159,6 +161,7 @@ import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTimeSeries
 import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
+import FengWangKac.BoltzmannAppendixTransportFactors
 import FengWangKac.BoltzmannAppendixTranspose
 import FengWangKac.BoltzmannAppendixUniform
 import FengWangKac.BoltzmannAppendixUniformGaussian
