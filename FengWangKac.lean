@@ -346,10 +346,13 @@ import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannContinuationAngular
 import FengWangKac.BoltzmannContinuationAverages
+import FengWangKac.BoltzmannContinuationChange
 import FengWangKac.BoltzmannContinuationMirror
 import FengWangKac.BoltzmannContinuationPair
 import FengWangKac.BoltzmannContinuationPowers
 import FengWangKac.BoltzmannContinuationSide
+import FengWangKac.BoltzmannContinuationTest
+import FengWangKac.BoltzmannContinuationWeak
 import FengWangKac.BoltzmannContraction
 import FengWangKac.BoltzmannCorrectedBalance
 import FengWangKac.BoltzmannCorrectedInitial
