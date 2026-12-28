@@ -2040,6 +2040,7 @@ import FengWangKac.KacProcessEvent
 import FengWangKac.KacProcessEvolution
 import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessFit
+import FengWangKac.KacProcessGeneratorSplit
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessIdentity
 import FengWangKac.KacProcessIntegral
@@ -2048,6 +2049,7 @@ import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessMartingale
 import FengWangKac.KacProcessNoise
 import FengWangKac.KacProcessPacket
+import FengWangKac.KacProcessPairGenerator
 import FengWangKac.KacProcessPast
 import FengWangKac.KacProcessPropagator
 import FengWangKac.KacProcessRead
@@ -2060,6 +2062,7 @@ import FengWangKac.KacProcessSemigroup
 import FengWangKac.KacProcessSeparation
 import FengWangKac.KacProcessSimple
 import FengWangKac.KacProcessSingular
+import FengWangKac.KacProcessSplit
 import FengWangKac.KacProcessSums
 import FengWangKac.KacProcessTable
 import FengWangKac.KacProcessTransport
