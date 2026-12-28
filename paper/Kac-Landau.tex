@@ -940,16 +940,20 @@ onto its orthogonal complement, with $P_0=0$. Write
 \end{equation}
 
 \subsection{A priori assumptions and an angular identity}
-Appendix~\ref{app:landau} constructs a positive solution up to a first
-passage of an arbitrary level $B>\max(1,L_0)$ or the end of any prescribed
-interval. On such an interval one initially has two Gaussian bounds and
-bounds on $|p|/x$ and $|\nabla p|/x^2$ with constants allowed to depend
-on $B$ and the interval. The proof there uses only the \emph{local}
-versions of the differential estimates in
-Sections~\ref{sub:bernstein} and \ref{sub:higher}, which require no
-conservation or monotonicity. The bounds justify integration by parts
-and the first variations below. The objective now is to remove $B$ and
-the length of the interval from the estimates.
+Fix a horizon $T$ and a level $B>\max(1,L_0)$. Appendix~\ref{app:landau}
+constructs a positive solution until a possible first passage of $B$
+or the end of this interval. We work up to an arbitrary $S$ strictly
+below its stopping time. Initially we have two Gaussian bounds and
+bounds on $|p|/x$ and $|\nabla p|/x^2$ at positive times with constants
+allowed to depend on $B,T$ and the data. These use just the local
+versions of Sections~\ref{sub:bernstein} and \ref{sub:higher} with
+the initial traces of Appendix~\ref{app:trace}. They require no
+conservation or monotonicity. Indeed the estimates for the coefficients
+in those arguments follow directly from the two Gaussian bounds.
+The preliminary bounds justify integrations by parts and the first
+variations below. We shall obtain a bound on the density independent
+of $S,B,T$, then repeat the derivative estimates with uniform
+constants.
 
 For $h(t)=D(f_t\mid M)$ write
 \begin{equation}\label{eq:landaudis}
@@ -961,38 +965,62 @@ Symmetrization of the weak equation gives
  \int Q(f)\phi=-\frac12\iint f(v)f(w)
    (\nabla\phi(v)-\nabla\phi(w))\cdot T(v,w)\dd v\dd w
 \end{equation}
-with $T$ from \eqref{eq:referenceflux} for $\rho=f$. This proves
-conservation of the three moments and $h'=-\cD(f)$.
+with $T(v,w)$ from \eqref{eq:referenceflux} for $\rho=f$.
+For the tests $1,v,|v|^2$ the differences of gradients are zero
+or parallel to $v-w$. Thus mass, momentum and energy are conserved.
+For the entropy derivative take $1+\log(f/M)$, whose gradient adds
+just $v$ to $p$, and obtain $h'=-\cD(f)$. These calculations may be
+made first with spatial cutoffs. The preliminary bounds give
+$|\log f|\le Cx^2$, $|\partial_t f|\le Cx^2 f$ and polynomial bounds
+on $T(v,w)$ by the mean value theorem. Thus the cutoff errors vanish
+by Gaussian domination, which also gives continuity of the moments
+and entropy at zero.
 
 The derivative of $I(f)$ is nonpositive by the angular calculation
 of Guillen and Silvestre \cite{GS}. Here is the connection with
 Appendix~\ref{app:angular}. Put $U(v,w)=f(v)f(w)$,
 $D=\nabla_v-\nabla_w$ and $\mathscr L=D\cdot a(v-w)D$.
-Then $\int\mathscr L U(v,w)\dd w=Q(f)(v)$, and
+Integration in $w$ gives $\int\mathscr L U(v,w)\dd w=Q(f)(v)$
+in distributions, since the $w$ divergence drops out and the remaining
+flux is $f(Ap-b_f)$. For a variation $b$ define the pairing
 \[
- 2 I'(f)[Q(f)]=I'(U)[\mathscr L U],\qquad
- I'(u)[b]=\int (2\nabla\log u\cdot\nabla b-|\nabla\log u|^2 b).
+ \mathscr V(u,b)=\int (-2\Delta\log u-|\nabla\log u|^2)b .
 \]
-After one integration by parts the multiplier of the variation is
-$-2\Delta\log u-|\nabla\log u|^2$. For $U$ it is the sum of the
-two single-variable multipliers, which explains the first identity. The right side is
-nonpositive by \eqref{eq:angularfisher} at rate $4/|v-w|^3$.
-For a direct justification first insert a cutoff in the total pair
-energy and in $|v-w|$ in the integral of the first variation. They are
-constant under rotations. In passing between the two expressions for
-the variation, the derivative of a radial cutoff near $|v-w|=\eta$
-is paired with $p(v)-p(w)=O(\eta(x(v)+x(w))^2)$, while
-$|\mathscr L U|\le C U(1+x(v)+x(w))^m/|v-w|$ near the diagonal for a
-fixed $m$. The resulting error is $O(\eta^2)$. The outer error tends
-to zero by Gaussian decay. For the time derivative, first differentiate
+The multiplier at $U$ is the sum of the two one-variable multipliers.
+By symmetry and the marginal identity,
+\[
+ 2\mathscr V(f,Q(f))=\mathscr V(U,\mathscr L U)\le0 .
+\]
+We justify both the integration and the sign. For $|v-w|\le1$ the
+bound on $\nabla p$ gives
+\[
+ |p(v)-p(w)|\le C|v-w|(x(v)+x(w))^2,\qquad
+ |\mathscr L U|\le C U (x(v)+x(w))^m/|v-w|
+\]
+for some fixed $m$. Indeed the drift of size $O(|v-w|^{-2})$ acts
+on the difference of the scores. Away from the diagonal there is
+a polynomial bound times $U$. Thus the multiplier integrals converge
+absolutely. To see the sign, restrict first to compact pair energy
+and away from $|v-w|=0$ by smooth nonnegative cutoffs. Integrate
+the angular variation
+$2\nabla\log U\cdot\nabla(\mathscr L U)-|\nabla\log U|^2\mathscr L U$
+with these weights. They are constant on each sphere, so the integral
+is nonpositive by \eqref{eq:angularfisher} at rate $4/|v-w|^3$,
+including the midpoint derivatives. Integration by parts to recover
+$\mathscr V$ costs $O(\eta^2)$ on $\eta<|v-w|<2\eta$ because the
+cutoff derivative is contracted with $p(v)-p(w)$. The outer error
+vanishes by Gaussian decay. This proves the sign in the limit.
+
+For the time derivative, first differentiate
 the integral defining $I(f)$ with a compact cutoff in $v$, integrate
 the derivative on $\partial_t f$ by parts in space, then integrate in
 time. The bounds for $p,\nabla p$ and
-$|\partial_t f|\le C x^2 f$ on the stopped interval give an integrable
-majorant independent of the cutoff. This proves the sign on positive
-times without requiring a bound on third derivatives at time zero.
-Convergence of the score on compact sets at time zero and the preliminary
-bounds give $I(f_t)\le I_0$.
+$|\partial_t f|\le C x^2 f$ give an integrable majorant independent
+of the cutoff. We obtain $I(f_t)-I(f_s)=
+\int_s^t\mathscr V(f_r,Q(f_r))\dd r\le0$ for $0<s<t\le S$.
+Convergence of the score on compact sets at time zero and the
+preliminary bounds give $I(f_t)\le I_0$. No bound on third derivatives
+at time zero has entered the argument.
 
 Consequently $\sup_v\int|v-w|^{-2}f(w)\dd w\le I_0$ by Hardy's
 inequality, hence $|A|+|\nabla A|\le C(I_0)$. Entropy and energy give
@@ -1001,12 +1029,16 @@ inequality, hence $|A|+|\nabla A|\le C(I_0)$. Entropy and energy give
 \end{equation}
 Indeed a fixed large ball carries mass at least $3/4$. Every sufficiently
 thin slab has mass at most $1/4$ inside this ball, uniformly over its
-normal and position. This follows from
-$f(E)\log(1/M(E))\le h(0)+\log2$.
-Thus on the ball the second moment about any affine plane is bounded
-below. Integrating $|q\times(v-w)|^2$ on the ball gives a lower bound
-$c|q|^2$ and also $c|q\times v|^2-C|q|^2$. A convex combination, and
-$|v-w|\le Cx(v)$ there, prove \eqref{eq:lowerA}.
+normal and position. Apply the entropy inequality to the indicator
+of the intersection $E$ to get $f(E)\log(1/M(E))\le h(0)+\log2$,
+where $f(E)=\int_E f$. The Gaussian measure of the slab tends to
+zero uniformly with its width. Thus the second moment on the ball
+about any affine plane is bounded below. For $q\ne0$ use a plane
+through $v$ with normal perpendicular to $q$. Integrating
+$|q\times(v-w)|^2$ on the ball gives a lower bound $c|q|^2$.
+By $|a-b|^2\ge |a|^2/2-|b|^2$ and the energy bound it also gives
+$c|q\times v|^2-C|q|^2$. A convex combination and
+$|v-w|\le Cx(v)$ there prove \eqref{eq:lowerA}.
 
 \subsection{Two estimates for moments}\label{sub:moments}
 We show the steps from dissipation to uniform bounds on all moments.
@@ -1021,40 +1053,58 @@ part integrate \eqref{eq:landauweak} by parts. No derivative of the
 cutoff remains, since $a(z)z=0$. With $x=x(v)$, $y=x(w)$, $r=|v-w|$,
 the directed integrand, apart from $f(v)f(w)$ and the cutoff, is
 \[
- \frac{2 x^{j-2}(|w|^2-|v|^2)+(j-2)x^{j-4}|v\times w|^2}{r^3}.
+ a(v-w):\nabla^2(x^j/j)+2 b(v-w)\cdot\nabla(x^j/j)
+  =\frac{2 x^{j-2}(y^2-x^2)+(j-2)x^{j-4}|v\times w|^2}{r^3}.
 \]
-After averaging this expression with its transpose, the first term
-has nonpositive sign. On $x\gg1$, $y\le\delta_j x$ the sum is at
-most $-c_j x^{j-3}$ for small fixed $\delta_j$, since
-$|v\times w|\le xy$. The integral there controls
-$-c_j M_{j-3}+C_j$ by the energy bound. On the remaining comparable
-region $x\ge y\ge\delta_j x$, $r\ge1$, the positive part is at most
-$C_j x^{j-2}$, using $|v\times w|\le yr$. Integrating first in $w$
-costs $C_j M_{j-4}$, which is absorbed up to a constant. The region
-$y\ge x$ gives the same estimates.
+In the average with the transpose, the numerator becomes
+\[
+ -(x^{j-2}-y^{j-2})(x^2-y^2)
+   +\tfrac{j-2}{2}(x^{j-4}+y^{j-4})|v\times w|^2 .
+\]
+For $y\le\delta_j x$ and $\delta_j$ sufficiently small the first
+term is at most $-x^j/2$ and the second is at most
+$(j-2)\delta_j^2 x^j$. Take $x$ so large that $r\ge2$ here and
+$\int_{\{y\le\delta_j x\}}f(w)\dd w\ge1/2$, using $M_2=4$.
+Since $r\le 2x$, this region contributes at most
+$-c_j M_{j-3}+C_j$. For $x\ge y\ge\delta_j x$, $r\ge1$, the
+positive part is at most $C_j x^{j-2}$ by $|v\times w|\le yr$.
+The mass of these $w$ is at most $4/(\delta_j x)^2$. This region
+therefore costs $C_j M_{j-4}$, absorbed by an arbitrarily small
+multiple of $M_{j-3}$ plus a constant. Bounded $x\ge y$ costs a
+constant. The other ordering has the same estimates.
 
-In the near part use the difference of test gradients in
-\eqref{eq:landauweak}. Its square divided by $r$ is at most
-$C_j r x^{2j-4}\le C_j x^j y^{j-3}$ on $r\le2$. The absolute value
-of this contribution is at most $C_j(\cD M_j M_{j-3})^{1/2}$.
-Young's inequality leaves
-$M_j'\le C_j+C_j\cD M_j$. Since $\int_0^t\cD\le h(0)$, we obtain
-\eqref{eq:limgrowth}.
+For the near part,
+$|\nabla(x^j/j)-\nabla(y^j/j)|\le C_j r x^{j-2}$ for $r\le2$ since
+$x$ and $y$ are comparable there. Its square divided by $r$ is at
+most $C_j x^j y^{j-3}$. Cauchy--Schwarz in \eqref{eq:landauweak}
+therefore gives $C_j(\cD M_j M_{j-3})^{1/2}$. Combining the two parts,
+\[
+ M_j'\le C_j-c_j M_{j-3}+C_j(\cD M_j M_{j-3})^{1/2}
+       \le C_j'+C_j'\cD M_j .
+\]
+Use $\int_0^t\cD\le h(0)$ and Gronwall to obtain \eqref{eq:limgrowth}.
 
 For the second step we use the same elementary covariance calculation
 that will control the particle form. Let $(X,U)$ be a random pair of
-vectors, $(X',U')$ an independent copy, and suppose
-$\E X=\E U=0$ and $\E X\cdot U=0$. With $C_X=\E X\otimes X$ and
-$B=\E X\otimes U$, expansion gives
+vectors with finite fourth moments, $(X',U')$ an independent copy,
+and suppose $\E X=\E U=0$ and $\E(X\cdot U)=0$. With
+$C_X=\E(X\otimes X)$ and $B=\E(X\otimes U)$, expansion gives
 \begin{align}
  \tfrac12\E|(X-X')\times(U-U')|^2
   ={}&\E|X\times U|^2+\E\big[(\tr C_X)|U|^2-U\cdot C_X U\big]\notag\\
      &+2\|B\|_{\HS}^2-\tr(B^2).\label{eq:crossid}
 \end{align}
-The last line is nonnegative. For the probability proportional to
-$x^{-3} f$, the covariance has a uniform lower bound by the slab
-argument used for \eqref{eq:lowerA}. Its mean is bounded and its
-normalizing mass is bounded away from zero. Take $X$ to be the centered
+To verify the matrix terms, expand the product of squared lengths
+minus the square of the scalar product. Half the expectation of
+$4(X\cdot X')(U\cdot U')$ gives $2\|B\|_{\HS}^2$. The mixed term
+from $(X\cdot U'+X'\cdot U)^2$ contributes $-\tr(B^2)$. The term
+$-\E(X\cdot U)\E(X'\cdot U')$ vanishes. In particular the last
+line is nonnegative since $|\tr(B^2)|\le\|B\|_{\HS}^2$.
+
+For the probability proportional to $x^{-3} f$, the covariance
+has a uniform lower bound by the slab argument used for
+\eqref{eq:lowerA}. Its mean is bounded and its normalizing mass
+is bounded away from zero. Take $X$ to be the centered
 velocity for this measure. Subtract from $p+v$ its orthogonal projection
 $b+\lambda v$ onto translations and scalar dilations in the same
 weighted space, calling the residual $U$. The cross product in
@@ -1064,7 +1114,9 @@ weighted space, calling the residual $U$. The cross product in
 \]
 In the original law $f$, $\int(p+v)f=0$ and
 $\int v\cdot(p+v)f=0$. Thus $b=-\int U f$ and
-$3\lambda=-\int v\cdot U f$. By Cauchy--Schwarz,
+$3\lambda=-\int v\cdot U f$. Consequently
+$|b|^2+|\lambda|^2\le C M_5\int x^{-3}|U|^2f$ by Cauchy--Schwarz.
+Adding back the affine term gives
 \begin{equation}\label{eq:weightedI}
  \int x^{-3}|p+v|^2 f\le C M_5\cD(f).
 \end{equation}
@@ -1073,33 +1125,42 @@ Here is a short truncation argument to conclude the uniform moment
 estimate. Use the Gaussian logarithmic Sobolev inequality \cite{Gross}
 on $u=\chi_R\sqrt{f/M}$, where $\chi_R=1$ for $x\le R$, vanishes for
 $x\ge2R$, $0\le\chi_R\le1$, and $|\nabla\chi_R|\le C/R$, $R\ge2$.
-With $m=\int u^2M$, it gives
+With $m=\int u^2M\le1$, it gives, after dropping $m\log m\le0$,
 \[
  \int \Lambda(u^2,1)M
  \le 2\int|\nabla u|^2 M+1-m
  \le C R^3 M_5\cD(f)+C\int_{x>R} f.
 \]
-On $x>R$ the entropy density $\Lambda(f,M)$ is bounded above by
-$C(f^{3/2}+x^2 f+M)$. By Sobolev applied to $\sqrt f$,
-$\int f^3\le C I_0^3$. The integral of $f^{3/2}$ on this tail
-is at most $C(\int_{x>R}f)^{3/4}$. We have proved
+On $x\le R$ the integrand on the left is exactly $\Lambda(f,M)$
+and it is nonnegative elsewhere. On $x>R$ we use
+$\Lambda(f,M)\le C(f^{3/2}+x^2 f+M)$. By Sobolev applied to $\sqrt f$,
+$\int f^3\le C I_0^3$. Interpolating the first and third moments
+of the density on the tail gives
+$\int_{x>R} f^{3/2}\le(\int_{x>R} f)^{3/4}(\int f^3)^{1/4}$.
+We have proved
 \[
  h(t)\le C R^3 M_5\cD(f)
        +C\left[\left(\frac{M_{100}}{R^{100}}\right)^{3/4}
               +\frac{M_{100}}{R^{98}}+e^{-cR^2}\right].
 \]
-Take $R=2(1+t)^{1/12}$ and use $M_5\le M_{100}^{1/20}$.
-By \eqref{eq:limgrowth} and $h'=-\cD$ this implies
-$h'+c(1+t)^{-3/10}h\le C(1+t)^{-3/10-4}$. Comparison for large times
-with $C'(1+t)^{-2}$, increasing $C'$ on a fixed initial interval,
-yields $h(t)\le C(1+t)^{-2}$. Finally
+Take $R=2(1+t)^{1/12}$ and use $M_5\le M_{100}^{1/20}$. By
+\eqref{eq:limgrowth}, $R^3 M_5\le C(1+t)^{3/10}$ and the three tail
+terms are $O((1+t)^{-4})$. Since $h'=-\cD$,
+\[
+ h'+c(1+t)^{-3/10}h\le C(1+t)^{-3/10-4}.
+\]
+For large times $2/(1+t)\le(c/2)(1+t)^{-3/10}$. Hence
+$C'(1+t)^{-2}$ is a supersolution there for sufficiently large $C'$.
+On the remaining fixed initial interval use $h\le h(0)$. Thus
+$h(t)\le C(1+t)^{-2}$. Finally
 \[
  \int x^j |f-M|\le\|f-M\|_1^{1/2}
               \left(\int x^{2j}(f+M)\right)^{1/2}\le C_j
 \]
-by Pinsker and \eqref{eq:limgrowth}. This proves uniform moment
-bounds of every real order, with constants independent of the stopping
-level and horizon.
+by Pinsker and \eqref{eq:limgrowth} for integer $j\ge2$. Domination
+by a larger integer power gives uniform moment bounds of every real
+order. The constants are independent of the stopping level and the
+horizon. In particular $\|f_t-M\|_1\le C/(1+t)$ at this stage.
 
 \subsection{Excluding first passage and obtaining Gaussian bounds}
 Set $\mathcal P=\partial_t-A:\nabla^2$ and
@@ -1112,12 +1173,17 @@ and applying \eqref{eq:lowerA} gives
 In the first inequality, $|\nabla A|\le C$ and
 $2|\nabla f||\nabla A||\nabla^2 f|$ costs $Cx^3|\nabla f|^2$
 after using half of the Hessian dissipation. Derivatives on $x^{-6}$
-are absorbed with the remaining half. Take $\theta(t)=1-e^{-t}$ and
-apply the maximum principle to $\theta Y+D B f^2$, with $D$ large.
-At an interior positive-time maximum,
-$cB x^3Y\le C B^4$. The initial value is at most $D B^3$.
-These comparisons are legitimate on the whole space by the preliminary
-decay on the stopped interval. Thus
+are absorbed with the remaining half, using
+$A[\nabla x^{-6}]/x^{-6}\le Cx^{-8}$. For $\theta(t)=1-e^{-t}$,
+\[
+ \mathcal P(\theta Y+D B f^2)
+ \le [1+C(x^3+B)-cDBx^3]Y+16\pi D B^4 .
+\]
+Choose $D$ large, using $B,x\ge1$. At a positive-time maximum
+$c' B x^3Y\le C B^4$ and thus the maximum is at most $C' B^3$.
+The initial value is at most $D B^3$. The preliminary decay and the
+local gradient trace justify this maximum argument on the whole space.
+Thus
 \begin{equation}\label{eq:ceilinggrad}
  \theta(t)|\nabla f_t(v)|^2\le C B^3 x(v)^6 .
 \end{equation}
@@ -1132,14 +1198,17 @@ yield
 \]
 Thus $B^{1/2}\le C x(v)^3$ and $x(v)^5\le C B^{1/2}$.
 Together these bound $B$ by a constant depending only on $H_0,I_0,L_0$.
-Taking $B$ larger prevents first passage, even by a limit from the left.
-This proves global existence by Appendix~\ref{app:landau} and the uniform
-density bound.
+Choose $B$ larger than this constant and $4L_0$. A passage at the
+limiting endpoint would imply values above $B/2$ strictly before it,
+contrary to the estimates on $[0,S]$ for arbitrary $S$ below the stop.
+This proves global existence by Appendix~\ref{app:landau} and the
+uniform density bound.
 
 At times beyond the short initial interval, \eqref{eq:ceilinggrad}
 and the uniform moments give $f_t(v)\le C_j x(v)^{-j}$ for every $j$.
-Indeed, a value $a_0$ persists at height $a_0/2$ in a ball of radius
-$c a_0 x^{-3}$. On the short interval a Gaussian with decreasing
+Indeed a value $a_0$ persists at height $a_0/2$ in a ball of radius
+$c a_0 x^{-3}\le1/2$. The moment of order $4j+9$ then bounds
+$c_j a_0^4 x^{4j}$. On the short interval a Gaussian with decreasing
 exponent gives the same conclusion. More precisely,
 $L_0\exp(Ct-\alpha(t)|v|^2)$ is a supersolution for
 $\mathcal P-8\pi f$ with $\alpha(0)=1/L_0$,
@@ -1157,27 +1226,33 @@ Now a stationary Gaussian $a_0 e^{-b|v|^2}$, divided out of
 $(\mathcal P-8\pi f)(a_0 e^{-b|v|^2})$, gives
 $2b\tr A-4b^2 A[v]-8\pi f$. By \eqref{eq:lowerA},
 \eqref{eq:Aupper} and the polynomial bound this is positive outside
-a fixed ball for small $b>0$. Increasing $a_0$ covers the boundary
-and the datum. This proves the uniform upper Gaussian.
+a fixed ball for sufficiently small $0<b<1/L_0$. Increasing $a_0$
+covers the boundary and the datum. This proves the uniform upper
+Gaussian.
 
 For the lower bound, on any fixed time interval one can compare from
 below with $c_0 e^{-b_0|v|^2-Ct}$ by taking $C$ large.
 On $|v|\le1$ and at large times there is a positive lower bound
-by $L^1$ convergence to $M$ and the uniform local Lipschitz bound
-\eqref{eq:ceilinggrad}. Indeed a fixed deficit at a point would persist
-on a ball of fixed radius. On $|v|\ge1$ we have $A[v]\ge c x^{-1}$.
-The stationary Gaussian test now has the opposite sign for sufficiently
-large $b$. Decreasing its prefactor covers the initial and lateral
-boundaries. All whole-space comparisons can first be made on balls
-with a positive error tending to zero on compact sets, using uniform
-decay on each finite interval.
+by $\|f_t-M\|_1\le C/(1+t)$ and the uniform local Lipschitz bound
+\eqref{eq:ceilinggrad}. Indeed a fixed deficit at a point would
+persist on a ball of fixed radius. On $|v|\ge1$,
+$A[v]\ge c x^{-3}|v|^2\ge c' x^{-1}$. Since $\tr A\le C x^{-1}$,
+the stationary Gaussian test now has the opposite sign for $b$
+sufficiently large, also chosen larger than the initial lower
+Gaussian exponent. Decreasing its prefactor covers the initial and
+lateral boundaries. For all these comparisons one may work on an
+arbitrary finite time interval. Add $\epsilon e^{Dt}$ to the upper
+barrier or subtract it from the lower one, with $D>8\pi\sup f$,
+and compare on a sufficiently large ball using uniform decay there.
+Letting $\epsilon\downarrow0$ leaves the claimed global estimates.
 
 \subsection{The logarithmic gradient}\label{sub:bernstein}
-The rest of the argument uses only a two-sided Gaussian bound, the
-equation, and initial traces on compact sets. In particular it also
-works on a short interval prior to any of the uniform estimates.
-There \eqref{eq:lowerA} follows by integrating against the lower Gaussian
-on a ball. Besides \eqref{eq:Aupper} we use
+The next two subsections use only a two-sided Gaussian bound, the
+equation, and initial traces on compact sets. For the local argument
+before the stopping time, \eqref{eq:lowerA} follows by integration
+against the lower Gaussian on a ball, and \eqref{eq:Aupper} follows
+by the same convolution split using the preliminary upper Gaussian.
+We also need
 \begin{equation}\label{eq:anider}
  \begin{split}
  c L(v)&\le A(v)\le C L(v),\qquad
@@ -1188,23 +1263,28 @@ on a ball. Besides \eqref{eq:Aupper} we use
 \end{equation}
 For $v$ in a bounded set the claims follow by ellipticity and
 $|\nabla A|\le C$. For large $|v|$ put $e=v/|v|$. In the integral
-for $A[e]$ use $|e\times z|\le\min(|z|,|w|)$, $z=v-w$.
-Differentiating $|e\times z|^2/|z|^3$ with $e$ frozen gives the
-second estimate after the same split as in \eqref{eq:Aupper}.
-The matrix upper bound follows by positivity. In the derivative along
-$q$ of $|q\times z|^2/|z|^3$ the numerator has zero derivative.
+for $A[e]$ use $|e\times z|\le\min(|z|,|w|)$, $z=v-w$. The first
+derivative, with $e$ frozen, of $|e\times z|^2/|z|^3$ is bounded by
+$C(|w||z|^{-3}+|w|^2|z|^{-4})$ for $|z|\ge |v|/2$ and by
+$C|z|^{-2}$ elsewhere. Gaussian decay gives the second estimate
+in \eqref{eq:anider}. From \eqref{eq:Aupper} one has $A[e]\le Cx^{-3}$.
+Positivity controls the mixed entries by the geometric mean of the
+diagonal entries, giving the matrix upper bound. In the derivative
+along $q$ of $|q\times z|^2/|z|^3$ the numerator has zero derivative.
 For $|z|\ge|v|/2$ the remaining derivative is bounded by $C|q|/x$
 times the integrand itself. The other region costs at most
-$C|q|^3e^{-c|v|^2}$ by local integrability of $|z|^{-2}$.
-This proves \eqref{eq:anider}.
+$C|q|^3e^{-c|v|^2}$ by local integrability of $|z|^{-2}$ and Gaussian
+decay. This is absorbed by $C|q|x^{-1}A[q]$ using \eqref{eq:lowerA}.
 
 We use a quotient as in Hamilton's gradient estimate \cite{Hamilton}.
 For applications to Landau-type equations see \cite{DL,FW}.
 Let $H=\nabla^2\log f$, $Y=U-\log f$ with $U$ sufficiently large that
 $Y\ge1$ and $Y\asymp x^2$. Set
 $\Psi=|p|^2/Y$ and
-$\mathcal P_p=\partial_t-A:\nabla^2-2Ap\cdot\nabla$. Differentiating
-$\partial_t\log f=A:H+A[p]+8\pi f$ yields
+$\mathcal P_p=\partial_t-A:\nabla^2-2Ap\cdot\nabla$. The equation
+$\partial_t\log f=A:H+A[p]+8\pi f$ implies
+$\mathcal P_pY=A[p]-8\pi f$. Applying the product rule to
+$|p|^2=Y\Psi$, using $\nabla Y=-p$, gives
 \begin{align}
  Y\mathcal P_p\Psi+2Ap\cdot\nabla\Psi
  ={}&-2\tr(HAH)+2\partial_p A:(H+p\otimes p)\notag\\
@@ -1216,29 +1296,40 @@ To pair the Hessians, observe that
                      x^{-1}|H-P_v H P_v|^2\big).
 \]
 Here $H$ is symmetric and matrix norms in quadratic sums are Frobenius
-norms. Equations \eqref{eq:Aupper} and \eqref{eq:anider} imply
-$|\nabla A:H|\le C x^{-3/2}\tr(HAH)^{1/2}$. Absorb this term. The
-cubic term is bounded by $C\sqrt\Psi\,A[p]$ and the reaction terms by
-$CA[p]$. Thus
+norms. The radial-radial entry of a unit directional derivative
+of $A$ costs $Cx^{-3}$, all other entries $Cx^{-2}$.
+Hence $|\nabla A:H|\le C x^{-3/2}\tr(HAH)^{1/2}$. The pairing
+with $p$ can be absorbed at cost $C x^{-3}|p|^2\le C'A[p]$.
+In $\partial_p A$ the direction $p$ is frozen at the point. By
+\eqref{eq:anider} the cubic term costs $C\sqrt\Psi\,A[p]$.
+The reaction terms cost $CA[p]$ by the upper Gaussian and $Y\ge1$.
+Thus
 \[
  \left(\mathcal P_p+2Y^{-1}Ap\cdot\nabla\right)\Psi
  \le Y^{-1}A[p]\big(C+C\sqrt\Psi-\Psi\big).
 \]
 
-Let $\chi=\xi_R^2$ with a radial cutoff equal to one on $|v|\le R$
-and zero for $|v|\ge2R$, $R\ge1$, whose first two derivatives are
-bounded by $C/R$ and $C/R^2$. At a positive-time maximum of $\chi\Psi$
-where $\Psi$ exceeds a fixed constant, substitute
-$\nabla\Psi=-\Psi\nabla\chi/\chi$ and absorb the drift by Young's
-inequality. This gives
+Let $\chi=\xi_R^2$ with $0\le\xi_R\le1$ radial, equal to one on
+$|v|\le R$ and zero for $|v|\ge2R$, $R\ge1$, with first and second
+derivatives bounded by $C/R$ and $C/R^2$. At a positive maximum of
+$\chi\Psi$ at positive time we have $\nabla\Psi=-\Psi\nabla\chi/\chi$.
+If $\Psi$ is large enough that $C+C\sqrt\Psi\le\Psi/2$,
+the product rule, after division by $\Psi$, gives
+\[
+ \frac{\chi A[p]}{2Y}
+ \le |A:\nabla^2\chi|+2|Ap\cdot\nabla\chi|+2 A[\nabla\chi]/\chi .
+\]
+The middle term is at most $\chi A[p]/(4Y)+4Y A[\nabla\chi]/\chi$.
+Thus
 \[
  \frac{\chi A[p]}{4Y}
  \le |A:\nabla^2\chi|+(2+4Y)A[\nabla\chi]/\chi\le C x^{-3}.
 \]
-In the last inequality the radial eigenvalue estimate is essential.
-Since $A[p]/Y\ge c x^{-3}\Psi$, we have a bound independent of $R$.
-The initial trace is bounded by \eqref{eq:data} and $Y\asymp x^2$.
-Letting $R\to\infty$ proves $|p|\le Cx$.
+Indeed on the annulus $A[\nabla\chi]/\chi=4A[\nabla\xi_R]\le Cx^{-5}$
+by radiality, and $Y\le Cx^2$. Since $A[p]/Y\ge c x^{-3}\Psi$,
+we obtain a bound on $\chi\Psi$ independent of $R$. For maxima at
+time zero the same holds by \eqref{eq:data}, the local gradient
+trace and $Y\asymp x^2$. Letting $R\to\infty$ proves $|p|\le Cx$.
 
 \subsection{Coupling consecutive derivatives}\label{sub:higher}
 We give the higher order step, including the Hessian. For ordered
@@ -1256,7 +1347,11 @@ the remaining $l-1$ to $f$. The resulting integrals are bounded by
 a polynomial times $e^{-c x^2}$ for $|v|$ large, since the singularity
 is at most $C|z|^{-2}$. Bounded velocities use the same argument.
 This proof also applies at time zero with weak derivatives of the
-density through order $l-1$.
+density through order $l-1$. It gives the derivative first in
+distributions. The near convolution is continuous by translation
+continuity of the integrable differentiated cutoff kernel against a
+bounded density derivative, and the far convolution is continuous
+by dominated convergence. The resulting derivatives are classical.
 
 We claim, for $l=j-1,j$,
 \begin{equation}\label{eq:upperorder}
@@ -1265,11 +1360,14 @@ We claim, for $l=j-1,j$,
 \end{equation}
 Indeed $\mathcal P_p u_I$ is $1/f$ times
 \[
- \sum_{\emptyset\ne S\subset I}
+ \sum_{\emptyset\ne S\subseteq I}
      \big[\partial_S A:\nabla^2\partial_{I\setminus S} f
            +8\pi\,\partial_S f\,\partial_{I\setminus S} f\big],
 \]
-where subsets are taken among the positions of $I$.
+where the sum is over subsets of positions, including the full
+set. Indeed applying $\mathcal P$ to $f u_I=\partial_I f$ produces
+the drift in $\mathcal P_p$ and cancels the empty subset in the
+reaction.
 For $|S|=1$ the derivative of order $l+1$ divided by $f$ is a
 component of $\nabla u_J+p u_J$, $|J|=l$. The corresponding sum
 in $\mathcal P_p U_l$ is bounded by
@@ -1286,10 +1384,13 @@ and expression in terms of the $u_J$. Their bounds follow by the
 induction hypothesis and Gaussian decay. This proves
 \eqref{eq:upperorder}, including $l=1$.
 
-With $\omega=x^{-2l}$ or $\xi_R^2 x^{-2l}$,
+For $\omega=x^{-2l}$ or $\xi_R^2 x^{-2l}$, the bounds on $A,p$ and
+the support of the cutoff derivatives give
 $|\mathcal P_p\omega|\le C x^{-2l-1}$ and
 $A[\nabla\omega]/\omega\le C x^{-2l-3}$ where $\omega>0$.
-Absorbing the cross derivative in \eqref{eq:upperorder} therefore gives
+The cross derivative costs at most half the weighted dissipation
+in \eqref{eq:upperorder} plus $C U_l A[\nabla\omega]/\omega$.
+Thus, also at zeros of the squared cutoff by the product rule,
 \[
  \mathcal P_p(\omega U_l)\le
  -\tfrac12\omega\sum_{|I|=l}A[\nabla u_I]+C_l x^{-1}(1+W_l).
@@ -1304,12 +1405,14 @@ Thus for a fixed large $D_j$,
 \begin{equation}\label{eq:coupled}
  \mathcal P_p(\xi_R^2 W_j+D_j W_{j-1})\le x^{-1}(C_j-W_j).
 \end{equation}
-The lower order term is already bounded. A larger maximum must occur
-inside the support of $\xi_R$, where \eqref{eq:coupled} precludes it
-at positive times. At zero it suffices to have, on each fixed ball,
-$\limsup_{t\downarrow0}\sup W_j(t,\cdot)\le C_j$ with $C_j$
-independent of that ball. This is proved in
-Appendix~\ref{app:trace}. Let $R\to\infty$ and use induction. The
+On the lateral boundary of the ball of radius $2R$ this combination
+is at most $D_j\sup W_{j-1}$. An interior maximum above
+$D_j\sup W_{j-1}+C_j$ would have $W_j>C_j$, contrary to
+\eqref{eq:coupled}. To justify the initial face, start the comparison
+at $\delta>0$ on this fixed ball and then let $\delta\downarrow0$.
+Appendix~\ref{app:trace} bounds the limsup of the spatial supremum of
+$W_j(\delta,\cdot)$ by a constant independent of the ball.
+Let $R\to\infty$ and use induction. The
 ordinary derivative ratios and logarithmic derivatives are polynomials
 in one another whose products preserve the total order. This proves
 \eqref{eq:profile} and \eqref{eq:higher}. The equation now also gives
@@ -1324,11 +1427,14 @@ Since $M_5$ is now uniformly bounded, the truncation argument following
 \[
  h(t)\le C R^3\cD(f_t)+C e^{-cR^2}.
 \]
-Equivalently, the Gaussian logarithmic Sobolev inequality can be applied
-without a cutoff and $\int_{x>R}|p+v|^2 f$ estimated by Gaussian decay.
-For fixed $R$ integration of $h'=-\cD$ yields
-$h(t)\le h(0)e^{-ct/R^3}+C e^{-cR^2}$. Balancing the two exponents
-at $R=\max(2,t^{1/5})$ proves
+Here the tail of $\Lambda(f,M)$ is exponentially small by the
+upper Gaussian alone. Alternatively one can apply the Gaussian
+logarithmic Sobolev inequality without a cutoff and use the bound on
+$p$ to control $\int_{x>R}|p+v|^2 f$. Keeping $R$ fixed in the
+differential inequality $h'+c R^{-3}h\le C R^{-3}e^{-c'R^2}$
+and only then optimizing, we obtain
+$h(t)\le h(0)e^{-ct/R^3}+C e^{-c'R^2}$. Taking $R=\max(2,t^{1/5})$
+and applying Pinsker's inequality proves
 \begin{equation}\label{eq:relax}
  D(f_t\mid M)\le C e^{-ct^{2/5}},\qquad
  \|f_t-M\|_1\le C e^{-c' t^{2/5}} .
@@ -3713,19 +3819,20 @@ is that the stopping level is removed only after passing to the exact
 Coulomb equation.
 
 \subsection{A stopped regularization}
-Choose a smooth cutoff $0\le\chi_R\le1$ on $|v|\le2R$, equal to one
-on $|v|\le R$, obtained by dilation of a fixed function. Set
+Choose $\chi_R\in C_c^\infty(B(0,2R))$ with $0\le\chi_R\le1$,
+equal to one on $|v|\le R$, by dilation of a fixed function. Set
 \[
  a_\eps(z)=\frac{|z|^2\Id-z\otimes z}{(\eps^2+|z|^2)^{3/2}},\qquad
  A_\eps=a_\eps*u,\qquad \mathcal A=\chi_R^2 A_\eps.
 \]
-For $T<\infty$, $B>\max(1,L_0)$ solve, up to reaching $B$,
+For $0<T<\infty$, $B>\max(1,L_0)$ solve, up to reaching $B$,
 \begin{equation}\label{eq:stopped}
  \partial_t u=\mathcal A:\nabla^2 u+8\pi\chi_R^2 u^2,\qquad
  u_0=\chi_R(j_\eps*f_0)
 \end{equation}
-with a smooth compact probability mollifier. Use $0<\eps\le1$ and
-$R\ge2$. The scalar reaction is retained exactly. No moment conservation
+where $j_\eps$ is a smooth probability mollifier supported in the ball
+of radius $\eps$. Use $0<\eps\le1$ and $R$ sufficiently large.
+The scalar reaction is retained exactly. No moment conservation
 is assumed for \eqref{eq:stopped}.
 
 We first explain existence for fixed regularization parameters.
@@ -3741,8 +3848,9 @@ make steps of size $\tau$ by replacing $U(v)$ by
   U(v-\sqrt{\tau U(w)}\,W_i(v,w))\big]\dd\nu(w)
       +8\pi\tau\chi_R(v)^2 U(v)^2 .
 \end{equation}
-The iterates are smooth in $v$, nonnegative and supported in the same
-ball. Stop on the first crossing of $B$ or at $T$.
+These iterates are smooth in $v$, nonnegative and supported in the
+same ball. Derivatives in $v$ never act on the square root of $U(w)$.
+Take $\tau=T/n$ and stop on the first crossing of $B$ or at $T$.
 
 We detail the stability of spatial derivatives in this construction.
 For fixed $w,i$ and $r=\sqrt{\tau U(w)}$, the vector of derivatives
@@ -3754,20 +3862,35 @@ expansion in $r$. For vectors $a,b$ of norm at most $M$,
  \left|\tfrac12(a+b)+\tfrac r2 C(a-b)\right|^2
  \le (1+C_l r^2)M^2 .
 \]
-Indeed $|\tfrac12(a+b)|^2\le M^2-\tfrac14|a-b|^2$, which absorbs the
-linear cross term. The same bound, with a larger constant, holds for
-the two full matrices. Averaging costs a factor at most $1+C_l\tau$
-as long as $U\le B$. In the reaction the highest derivatives occur
-linearly, with coefficient bounded by $C_l B$. Induction and the
-discrete Gronwall inequality bound every fixed derivative through the
-last step independently of $\tau$. Taylor expansion of \eqref{eq:walk}
-now gives the right side of \eqref{eq:stopped} as difference quotient
-up to $O(\sqrt\tau)$, also in each fixed spatial derivative norm using
-three more derivatives. Piecewise linear interpolation and compactness
-therefore give a smooth spatial solution through a positive stopping
-time. If it is less than $T$, the maximum at that time is $B$, since
-the overshoot tends to zero. The constants so far may depend on
-$\eps,R$.
+Indeed $|\tfrac12(a+b)|^2\le M^2-\tfrac14|a-b|^2$, which absorbs
+the linear cross term. The $O_l(r^2)$ remainders in the matrices
+add at most $C_l r^2M$ to the norm. It is the \emph{average of the
+two pullbacks} that costs a factor at most $1+C_l\tau$ while
+$U\le B$. If the derivatives below order $l$ are bounded and $M_l$
+is the supremum of the Euclidean norm of the vector through order
+$l$, the reaction increases the bound by at most
+$C_l\tau(1+M_l)$, since the derivatives of order $l$ occur linearly.
+Induction and discrete Gronwall give bounds independent of the mesh
+through the last step at every fixed order. The constants here may
+depend on $\eps,R,B,T$.
+
+In the symmetric Taylor expansion the second-order coefficient is
+\[
+ \frac16\sum_{i=1}^3\int U(w)\, W_i(v,w)\otimes W_i(v,w)\dd\nu(w)
+       =\mathcal A(v)
+\]
+with $u=U$. The error in the difference quotient is $O(\sqrt\tau)$
+also in each fixed spatial derivative norm, by Taylor expansion in
+the displacement parameter using three further derivatives.
+Consequently the linearly interpolated iterates, frozen after
+stopping, are equi-Lipschitz in time in each such norm. The initial
+gap $B-L_0$ gives a positive lower bound on the stopping times for
+fixed $\eps,R$. Extract a subsequence on which the stopping times
+and all spatial derivatives converge, the latter uniformly. Summing
+the difference quotients up to a time strictly below the limiting
+stop gives the integral equation and its spatial derivatives. By
+continuity they hold through that stop. If it precedes $T$ the
+maximum there is $B$, since the overshoot is $O(\tau)$.
 
 \subsection{Estimates independent of the regularization}
 For every integer $l\ge4$ on the stopped interval,
@@ -3781,18 +3904,25 @@ give
 \[
  u(w)\le B\min\{1,(x(v)/x(w))^l\}.
 \]
-Rescaling $w$ by $x(v)$ bounds $\tr A_\eps(v)$ by $C_l B x(v)^2$,
-since $|z|^{-1}$ is locally integrable. As
-$|\nabla^2 x^{-l}|\le C_l x^{-l-2}$, choosing $D>C_l' B$ prevents
-contact. Applying the proved estimate with $l=4$ bounds the trace
-uniformly. The initial Gaussian lower bound holds on $|v|\le R$
-with constants independent of the parameters. Comparison from below
-with
-$d e^{-Ct-A_0|v|^2}-d e^{-A_0 R^2}$, using the trace bound, yields
-a fixed positive lower bound on a unit ball for all sufficiently
-large $R$. Integrating the kernel on that ball gives the ellipticity
-in \eqref{eq:prebound}. In particular the constants here use only
-$B,T$ and the initial bounds.
+Rescaling $w=x(v)y$ bounds $\tr A_\eps(v)$ by $C_l B x(v)^2$.
+The rescaled center has norm at most one and the integral of
+$\min(1,|y|^{-l})/|v/x(v)-y|$ is uniformly bounded. Since
+$|\nabla^2 x^{-l}|\le C_l x^{-l-2}$ and the reaction is at most
+$8\pi B u$, choosing $D>C_l' B$ prevents contact. The initial
+envelopes allow $K$ independent of $\eps,R$. Applying the proved
+bound with $l=4$ and splitting the convolution at distance one
+gives the trace bound in \eqref{eq:prebound}.
+
+The initial lower bound $d e^{-A_0|v|^2}$ on $|v|\le R$ follows
+from that of $f_0$ and the support of the mollifier. On this ball
+$d e^{-Ct-A_0|v|^2}-d e^{-A_0 R^2}$ is nonpositive on the lateral
+boundary and is a subsolution for the homogeneous linear operator
+if $C\ge 2A_0\sup\tr A_\eps$. Comparison gives a fixed positive lower
+bound on the unit ball for sufficiently large $R$. For a unit vector $e$
+the denominator of the kernel on that ball is at most $C x(v)^3$,
+while $\int_{|w|\le1}|e\times(v-w)|^2\dd w\ge c$. This proves the
+last estimate in \eqref{eq:prebound}. The constants use only $B,T$
+and the initial bounds, and $l$ for the polynomial estimate.
 
 Write $Y_j=\sum_{|I|=j}|\partial_I u|^2$ and
 $E_j=\sum_{|I|=j} A_\eps[\nabla\partial_I u]$. Suppose the derivatives
@@ -3801,9 +3931,12 @@ below order $j$ are bounded by $C_l x^{-l}$ for every $l$. Then
  (\partial_t-\mathcal A:\nabla^2)Y_j
        \le -\chi_R^2 E_j+C_{j,l}(Y_j+x^{-2l}) .
 \end{equation}
-To verify it, $|\nabla a_\eps(z)|\le C|z|^{-2}$ uniformly in $\eps$,
-so $|\nabla\mathcal A|\le C\chi_R x^{-2}$ by splitting at
-$|v-w|=|v|/2$ for $|v|\ge2$. For derivatives of $\mathcal A$ of
+Indeed $|a_\eps(z)|\le C|z|^{-1}$ and
+$|\nabla a_\eps(z)|\le C|z|^{-2}$ uniformly in $\eps$. Splitting
+at $|v-w|=|v|/2$ for $|v|\ge2$ and using \eqref{eq:prebound} gives
+$|A_\eps|\le C x^{-1}$, $|\nabla A_\eps|\le Cx^{-2}$. On the
+transition annulus $|\nabla\chi_R|\le C/x$, whence
+$|\nabla\mathcal A|\le C\chi_R x^{-2}$. For coefficient derivatives of
 orders two through $j$ leave one derivative on the kernel and put
 the rest on the density, differentiating the cutoff separately.
 This gives bounded coefficients by the induction hypothesis.
@@ -3818,53 +3951,88 @@ hold through order two, uniformly in the approximations. In (W) this
 uses $\nabla^2f_0=f_0(\nabla^2\log f_0+\nabla\log f_0\otimes\nabla\log f_0)$
 almost everywhere before convolution.
 
-For use in taking the limit we spell out how to gain derivatives.
-On a ball of radius $2r$ well inside $R$ the same estimates hold if
-the lower order bounds are known on the ball of radius $4r$, $r\ge1$.
-In the complement one differentiates a separated kernel, using only
-the zeroth order global decay. Let $\xi_r$ be a squared cutoff
-supported in $|v|\le2r$ and one on $|v|\le r$. On a time interval
-starting at $s$ apply \eqref{eq:stoppedder} to
+Here are details of the gain of one derivative. Assume the bounds
+through order $j$ on the ball of radius $4r$, $r\ge1$, $4r<R$, on
+an interval starting at $s$. For $|v|\le2r$ the coefficient bounds
+needed at order $j+1$ still hold uniformly. Insert a smooth cutoff in
+$w$, one to radius $3r$ and zero past $4r$. On its support transfer
+all but one derivative to the cut-off density. In the complementary
+integral $|v-w|\ge r$ and the differentiated kernel of order $k$
+is bounded by $C_k|v-w|^{-1-k}$. There we use only the global mass
+bound from \eqref{eq:prebound}. Let $\xi_r$ be a squared cutoff
+supported in $|v|\le2r$ and one on $|v|\le r$. Apply
+\eqref{eq:stoppedder} at both orders to
 \[
  (t-s)\xi_r^2 x^{-4}Y_{j+1}+D\xi_r Y_j .
 \]
-The cutoff derivative terms are bounded by half of the corresponding
-negative gradient terms and
-$C(t-s)\xi_r x^{-4}Y_{j+1}+C Y_j$. This follows from
-$|\nabla\xi_r|^2\le C r^{-2}\xi_r$, $|\nabla^2\xi_r|\le C r^{-2}$
-and $|A_\eps|\le C$. Terms from $x^{-4}$ satisfy the same bound.
-Since $E_j\ge c x^{-3}Y_{j+1}$, a fixed $D=D(j,l,T)$ absorbs the
-new derivative, including the derivative of $t-s$. When $Y_j\le
-C_l x^{-2l}$ the remaining source is bounded by $C_l' x^{-2l}$.
-Comparison yields $Y_{j+1}\le C_{\delta,l} x^{4-2l}$ for $t\ge s+\delta$
-on the inner ball. This is uniform in $r$ and both regularizations.
-Starting with arbitrary polynomial decay and iterating on nested
-balls gives bounds of every spatial order at positive times.
+For either of the weights $w=\xi_r^2 x^{-4},\xi_r$, apply
+Cauchy--Schwarz in $A_\eps$ to the cross derivative. With
+$k=j+1,j$ respectively, this costs at most
+$\tfrac12 w E_k+C A_\eps[\nabla w]Y_k/w$ on $\{w>0\}$. Since
+$|\nabla\xi_r|^2\le C r^{-2}\xi_r$ and $|\nabla^2\xi_r|\le C r^{-2}$,
+\[
+ |A_\eps:\nabla^2 w|+A_\eps[\nabla w]/w
+ \le\begin{cases}
+ C\xi_r x^{-4}&\text{for }w=\xi_r^2 x^{-4},\\
+ C&\text{for }w=\xi_r .
+ \end{cases}
+\]
+The terms with $Y_{j+1}$, including that from differentiating $t-s$,
+are bounded above by
+$(C(1+T)\xi_r x^{-4}-c D\xi_r x^{-3})Y_{j+1}$
+because $E_j\ge c x^{-3}Y_{j+1}$. Choose $D$ large independently of
+$r,R,\eps$. By the lower order bounds the remaining source and
+initial value are at most $C_l x^{-2l}$. The expression vanishes on
+the lateral boundary. Comparison with $C_l' e^{D'(t-s)}x^{-2l}$ gives
+$Y_{j+1}\le C_{\delta,l} x^{4-2l}$ for $t\ge s+\delta$ on the inner
+ball. To gain $n$ derivatives on a strip starting at a positive time
+$\delta_0$, take $n$ increments of length $\delta_0/n$ and start on
+a ball of radius $4^n r$ with the polynomial exponent increased by
+$2n$. Each fixed number of steps is available as $R\to\infty$.
 
 \subsection{The limiting solution and its initial traces}\label{app:trace}
-Take $\eps\downarrow0$, $R\uparrow\infty$. Freeze each solution at its
-stopping time. The bounds through order two give a common local
-space-time Lipschitz estimate for $u$ itself. A subsequence and the
-stopping times converge, locally uniformly for the functions.
-By the uniform decay, a first-passage point stays in a fixed compact
-set, so the limiting time is positive and the level $B$ is attained
-there if this time is smaller than $T$. The higher estimates give
-convergence of all spatial derivatives on positive-time compact sets
-in the interior, by applying the differentiated equation to obtain
-time continuity. For the coefficient integral first remove a small
-ball about the singularity at cost $O(\delta^2 B)$ and then use
-polynomial decay. This proves the limiting equation and the time
-integral identity through zero. Successively differentiating the
-equation and the convolution proves joint smoothness in the interior.
-The limiting lower barrier is Gaussian. An upper Gaussian follows
-from the widening supersolution in Section~\ref{sec:reference} using
-$\tr A\le C$ and $f\le B$ on this interval.
+Take $\eps\downarrow0$, $R\uparrow\infty$ and freeze each solution
+at its stopping time. The uniform bounds through order two give a
+common space-time Lipschitz estimate for $u$ since the equation
+bounds $\partial_t u$ before stopping. Extract a subsequence with
+locally uniform limit $f$ and convergence of the stopping times to
+$\tau_*$. The uniform polynomial decay confines all possible exit
+points to a fixed compact set. Thus $\tau_*>0$ by the strict initial
+gap and, if $\tau_*<T$, the value $B$ is attained at $\tau_*$. The
+limit satisfies the initial condition by local convergence of the
+convolutions. On positive-time compact subsets before $\tau_*$ the
+spatial estimates at any two further orders and the differentiated
+equation give equicontinuity of each spatial derivative. Extracting
+diagonally gives convergence there in all spatial orders.
 
-There is no need for continuity of the top initial derivative.
-Suppose derivatives are prescribed through order $m$ as in
-Theorem~\ref{th:flow}, or $m=2$ in (W). The preceding argument gives
-bounds through $m$ for the approximations, since the last weak derivative
-of the initial density has all polynomial bounds. Fix $v_0$. On a
+In the coefficient integral remove $|v-w|\le\delta$ at cost
+$O(B\delta^2)$, then use polynomial decay at infinity and local uniform
+convergence on the remaining annulus. This yields \eqref{eq:landau}
+by integration in time. The bounds through order two allow passage
+also to the endpoints in the time integral. The limiting spatial
+derivatives have arbitrary polynomial decay on each interior time
+strip because the estimates on balls were independent of their radii.
+The equation then gives the same decay for one time derivative with
+arbitrarily many spatial derivatives, using
+$\partial_v^I A_f=a*\partial_v^I f$. This justifies differentiation
+under the convolution in time. Iteration gives joint smoothness.
+
+The subsolution used to prove \eqref{eq:prebound} gives a Gaussian
+lower bound in the limit. The upper Gaussian follows from the widening
+supersolution in Section~\ref{sec:reference}, using just $\tr A\le C$
+and $f\le B$ on this interval. These arguments precede all conservation
+and monotonicity identities for the limiting flow.
+
+Continuity of the highest derivative at the initial face is not
+required. Work through order $m=2$ under (W), or through the largest
+prescribed order $m\ge2$ in Theorem~\ref{th:flow}. The cases of
+orders zero and one are included in the former argument. The
+approximations have uniform polynomial bounds through order $m$.
+Indeed the derivatives of order $m-1$ of the initial logarithm are
+locally Lipschitz, by (W) or by the mean value theorem. Their weak
+derivatives agree almost everywhere with the prescribed ones.
+The weak chain rule gives
+$|\nabla^m f_0|\le C_m f_0 x^m$ almost everywhere. Fix $v_0$. On a
 sufficiently small ball about $v_0$, for all sufficiently fine
 approximations,
 \[
@@ -3882,14 +4050,18 @@ both independently of the approximation. Pass to the limit. We get
  \limsup_{(t,v)\to(0,v_0),\ t>0}
  \frac{|\nabla^m f_t(v)|^2}{f_t(v)^2 x(v)^{2m}}\le C_m .
 \]
-Compactness gives the required bound on each fixed ball. Lower
-derivatives converge locally uniformly through zero by interpolation,
-or by compactness using the bound on the next derivative. This includes
-the gradient of the logarithm. Thus the local arguments in
-Sections~\ref{sub:bernstein} and \ref{sub:higher} apply before first
-passage. Inserting the resulting estimates in the information
-identities of Section~\ref{sec:reference} and then using
-\eqref{eq:ceilinggrad} rules out early passage for large $B$.
+On any fixed closed ball a violating sequence would have a subsequence
+with velocity tending to a point of the ball. This gives the compact
+upper trace with the same constant. All lower derivatives converge
+locally uniformly through zero by spatial interpolation with the
+uniform bounds on the next order. In particular the score converges
+there. Hence on each closed subinterval $[0,S]$ with $0<S<\tau_*$
+the local versions of Sections~\ref{sub:bernstein} and
+\ref{sub:higher} give bounds on the first two logarithmic derivatives.
+They justify the information identities in
+Section~\ref{sec:reference}, whose conclusions no longer depend on
+those local constants. Equation~\eqref{eq:ceilinggrad} and the moment
+bounds there rule out early passage for sufficiently large $B$.
 
 \subsection{Uniqueness in the stated classes}\label{app:uniqueness}
 First let $u$ be another solution with locally bounded mass and
@@ -3903,14 +4075,20 @@ $w=u-f$,
  (\partial_t-A_u:\nabla^2)w
      =(a*w):\nabla^2 f+8\pi(u+f)w .
 \]
-With $m(t)=\sup x^4|w(t)|$ the right side is bounded by
+With $m(t)=\sup_v x(v)^4|w(t,v)|$ the right side is bounded by
 $C_T x^{-4}m(t)$ using $\sup_v\int |v-z|^{-1}x(z)^{-4}\dd z<\infty$
 and \eqref{eq:profile} for $f$. The Gaussian bounds make $m$
-continuous. Comparing both signs of $w$ with $b(t)x^{-4}$ where
-$b'=C_T(b+m)$ and $b(0)=0$ gives $m\le b$ and hence $m=0$.
-This also proves that the solutions constructed on different finite
-intervals agree. Joint continuity and Gaussian domination give
-continuity into $C_0(\R^3)$ and $L^1(\R^3)$.
+continuous. Since $|A_u:\nabla^2 x^{-4}|\le C_T x^{-4}$, comparing
+both signs with $b(t)x^{-4}$ where $b'=C_T(b+m)$ and $b(0)=0$
+gives $m\le b$ and hence $m=0$. One may add a positive
+$\epsilon(1+t)$ in this comparison and use the uniform decay of $w$
+before letting $\epsilon\downarrow0$. Thus the solutions constructed
+on different intervals agree on overlapping interiors and at the
+endpoints by continuity. For smoothness at any finite $T>0$ use
+the construction to time $T+1$. Joint continuity and Gaussian
+domination give continuity into $C_0(\R^3)$ and $L^1(\R^3)$.
+Conversely, continuity into these two spaces on compact intervals
+supplies joint continuity and both local norm bounds.
 
 We finish by giving the local density estimate for the alternative
 class in Theorem~\ref{th:flow}. Suppose $u$ has mass one and bounded
@@ -3918,34 +4096,51 @@ Fisher information on $0<t\le T$, with the classical datum (C).
 By Hardy, $A_u,\nabla A_u,b_u$ are bounded. Joint continuity, mass
 one and compactness of $[0,T]$ supply a finite family of balls,
 on one of which $u$ has a fixed positive lower bound at each time.
-Thus $A_u\ge c_T x^{-3}\Id$ by integrating over that ball. Testing
-against compact cutoffs of $x^j$ and using the adjoint expression
-$A_u:\nabla^2\phi+2 b_u\cdot\nabla\phi$ gives finite moments through
-order sixteen uniformly on this interval. Indeed the differentiated
-cutoffs are bounded by $C_j x^{j-1}$ and $C_j x^{j-2}$, independently
-of the cutoff radius. Proceed by induction from mass, using the
-equation first with compact tests and then Fatou's lemma.
+Thus $A_u\ge c_T x^{-3}\Id$ by integrating over that ball.
+The compact-test equation is
+\[
+ \frac{\dd}{\dd t}\int\varphi u=
+ \int u\big(A_u:\nabla^2\varphi+2 b_u\cdot\nabla\varphi\big).
+\]
+Indeed $\Div A_u=b_u$ and $\Div b_u=-8\pi u$ in distributions, so
+the undifferentiated term from differentiating $A_u$ twice cancels
+the reaction exactly. All tests here have compact support, so local
+smoothness of $u$ at positive times suffices. Take
+$\varphi=x^j\chi_R$ for $1\le j\le16$. Its first and second derivatives
+are bounded by $C_j x^{j-1}$ and $C_j x^{j-2}$ uniformly in $R$.
+If the moment of order $j-1$ is bounded on the interval, the right
+side is uniformly bounded. Integrate from positive time, pass to
+zero for the fixed cutoff by continuity and then let $R\to\infty$
+by Fatou's lemma. Induction from mass gives all the required moments.
 
 We justify differentiating up to the initial face in the local estimate.
 On a fixed compact cylinder the solution is bounded by continuity.
 For the affine Taylor polynomial $l_v$ of $u_0$ at $v$, comparison
 on a unit ball gives
 \[
- |u(s,y)-l_v(y)|\le C_T(|y-v|^2+s)
+ |u(s,y)-l_v(y)|\le C_1|y-v|^2+C_2s
 \]
-locally uniformly in $v$, with a constant here allowed to depend on
-the compact set. The quadratic covers the initial and lateral faces
-and the time term covers the bounded reaction and trace. Rescale
-$y=v+\sqrt t\,z$, $s=t\theta$ and divide this difference by $t$.
-The resulting function $U$ is bounded on $|z|\le1$, $1/2\le\theta\le1$.
-The rescaled equation is locally uniformly parabolic with bounded first
-spatial coefficient derivatives. Its source is $8\pi u^2$ with
-$z$-gradient bounded by $C(1+|\nabla_z U|)$. Applying the product rule
-to $(\theta-1/2)\xi^2|\nabla_z U|^2+D U^2$, for an interior spatial
-cutoff $\xi$, bounds $|\nabla_z U(1,0)|$. Indeed the Hessian errors
-cost half the Hessian square and $C(1+|\nabla_z U|^2)$ and the last
-gradient term is absorbed by $-2D A_u[\nabla_z U]$ for large $D$.
-This gives $\nabla u(t,v)-\nabla u_0(v)=O(\sqrt t)$ on each compact set.
+locally uniformly in $v$. The constants here may depend on the compact
+set. Choose $C_1$ to cover the initial Taylor remainder and the lateral
+boundary, then $C_2$ to dominate $2C_1\tr A_u+8\pi u^2$.
+For $0<t\le\min(1,T)$ set $y=v+\sqrt t\,z$, $s=t\theta$ and
+$U(\theta,z)=(u(s,y)-l_v(y))/t$. On $|z|\le1$, $1/2\le\theta\le1$
+this is bounded. Moreover
+\[
+ (\partial_\theta-A_u(s,y):\nabla_z^2)U=8\pi u(s,y)^2,\qquad
+ \nabla_z u(s,y)=\sqrt t\,\nabla u_0(v)+t\nabla_z U .
+\]
+Thus the rescaled equation is uniformly parabolic on this compact
+set with bounded first spatial coefficient derivatives and source
+gradient at most $C(1+|\nabla_z U|)$. For a smooth cutoff $\xi$ supported
+in the unit ball and one near zero apply the product rule to
+$(\theta-1/2)\xi^2|\nabla_z U|^2+D U^2$.
+The Hessian errors cost half the negative Hessian square and
+$C(1+|\nabla_z U|^2)$. The gradient term is absorbed by
+$-2D A_u[\nabla_z U]$ for large $D$. The remaining source is bounded,
+as are the initial and lateral values of this expression. Comparison
+with a function affine in $\theta$ bounds $|\nabla_z U(1,0)|$.
+Thus $\nabla u(t,v)-\nabla u_0(v)=O(\sqrt t)$ on each compact set.
 
 Fix now any velocity $v_0$ and maximize
 $(1-|v-v_0|^2)^2 u(t,v)$ on the closed unit cylinder over $[0,T]$.
@@ -3957,13 +4152,23 @@ on the ball of radius $d/4$ is
 \[
  |\nabla u|\le C_T b^{3/2}x^3 .
 \]
-To see it use $\xi^2 x^{-6}|\nabla u|^2+D b u^2$, where $\xi$ cuts
-off between the two balls. The errors from differentiating $\xi$
-are bounded after absorption by $C_T d^{-2}x^{-6}|\nabla u|^2$,
-hence by $C_T b x^{-6}|\nabla u|^2$. The term $D b u^2$ covers the
-lateral boundary and supplies the negative gradient square as before.
-At time zero use the just proved trace and \eqref{eq:data}. All
-constants in this last estimate are independent of $v_0$.
+For the proof set $Y=x^{-6}|\nabla u|^2$ and
+$W=\xi^2Y+D b u^2$, where $\xi$ cuts off between the two balls
+with $|\nabla^j\xi|\le C_j d^{-j}$ for $j=1,2$.
+The same differentiated inequality as in Section~\ref{sec:reference}
+gives
+\[
+ (\partial_t-A_u:\nabla^2)W
+ \le C_T(x^3+b+d^{-2})Y-c_T D b x^3Y+C_T D b^4 .
+\]
+For the cross derivative of $\xi^2$ use Cauchy--Schwarz in the metric
+$A_u$, retaining part of the negative Hessian square for absorption.
+This costs at most $C_T d^{-2}Y$. Since $b\ge\max(1,d^{-2})$,
+a fixed $D$ makes the right side negative if $Y>C_T' b^3$.
+On the lateral boundary $W\le C_T' b^3$, and the same holds on the
+initial face by the gradient trace and \eqref{eq:data}. The
+trace was local, but the bound on the trace is uniform in $v_0$.
+An interior maximum therefore also gives $W\le C_T'' b^3$.
 At time $t_1$ the value $b$ now persists at height $b/2$ on a ball
 of radius $c_T b^{-1/2}x(v_1)^{-3}\le d/4$. The inverse-square and
 fourteenth moment argument after \eqref{eq:ceilinggrad} bounds $b$
