@@ -2118,6 +2118,8 @@ import FengWangKac.LandauCutGrowthWindow
 import FengWangKac.LandauCutHomogeneous
 import FengWangKac.LandauCutInitialAverage
 import FengWangKac.LandauCutInitialControl
+import FengWangKac.LandauCutInitialData
+import FengWangKac.LandauCutInitialFloor
 import FengWangKac.LandauCutInitialWeight
 import FengWangKac.LandauCutInterior
 import FengWangKac.LandauCutInteriorPair
@@ -2146,6 +2148,7 @@ import FengWangKac.LandauCutMultiplier
 import FengWangKac.LandauCutOrder
 import FengWangKac.LandauCutOrderBound
 import FengWangKac.LandauCutPotential
+import FengWangKac.LandauCutPrepared
 import FengWangKac.LandauCutPrimitive
 import FengWangKac.LandauCutPrimitiveJet
 import FengWangKac.LandauCutPropagate
