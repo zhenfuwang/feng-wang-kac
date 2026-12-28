@@ -330,6 +330,7 @@ import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCoerciveApproximation
 import FengWangKac.BoltzmannCoerciveAxis
+import FengWangKac.BoltzmannCoerciveBall
 import FengWangKac.BoltzmannCoerciveBudget
 import FengWangKac.BoltzmannCoerciveCancellation
 import FengWangKac.BoltzmannCoerciveChange
@@ -358,6 +359,7 @@ import FengWangKac.BoltzmannCoerciveRadius
 import FengWangKac.BoltzmannCoerciveRatios
 import FengWangKac.BoltzmannCoerciveRectangle
 import FengWangKac.BoltzmannCoerciveReduction
+import FengWangKac.BoltzmannCoerciveRegular
 import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSectionCost
@@ -366,6 +368,7 @@ import FengWangKac.BoltzmannCoerciveShift
 import FengWangKac.BoltzmannCoerciveSignals
 import FengWangKac.BoltzmannCoerciveSigned
 import FengWangKac.BoltzmannCoerciveSmall
+import FengWangKac.BoltzmannCoerciveSmoothing
 import FengWangKac.BoltzmannCoerciveSpeed
 import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCoerciveSquares
