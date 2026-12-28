@@ -2004,13 +2004,17 @@ import FengWangKac.KacFisherPropagationTotal
 import FengWangKac.KacFisherPropagationWeak
 import FengWangKac.KacFisherPropagationWeakLimit
 import FengWangKac.KacFisherPropagationWindow
+import FengWangKac.KacGridChain
+import FengWangKac.KacGridContinuity
 import FengWangKac.KacGridEdges
 import FengWangKac.KacGridExceptional
 import FengWangKac.KacGridFixed
+import FengWangKac.KacGridLimit
 import FengWangKac.KacGridProjection
 import FengWangKac.KacGridRefine
 import FengWangKac.KacGridScale
 import FengWangKac.KacGridTail
+import FengWangKac.KacGridTelescope
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
