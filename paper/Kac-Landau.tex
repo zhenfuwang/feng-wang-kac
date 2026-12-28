@@ -1483,26 +1483,44 @@ scalar defect
  V_G=\frac{\cL_N G}{G}-\sum_i\psi(v_i)
      =\frac1N\sum_{i<j}\Phi(v_i,v_j)-\sum_i\psi(v_i),
 \end{equation}
-where $\Phi=(\nabla_v-\nabla_w)\cdot T+(g(v)-g(w))\cdot T$.
-In fact $V_G\in L^1(Q)$ and $\int Q V_G=\cI_G(Q)$.
+where off the pair diagonals
+$\Phi=(\nabla_v-\nabla_w)\cdot T+(g(v)-g(w))\cdot T$.
+In fact $V_G\in L^1(Q)$ and $\int Q V_G=\cI_G(Q)$. Values assigned
+on the diagonals do not affect these statements.
 \end{theorem}
 
-We first justify the last assertion. On an energy ball
-$Q\in W^{1,1}$ by \eqref{eq:weakscore}. For $i\ne j$,
-$\int |z_{ij}|^{-1} Q<\infty$. Indeed, test the $i$th derivative by
-$z_{ij}/\sqrt{|z_{ij}|^2+\eta^2}$ with an outer cutoff and use Fatou
-on its divergence. The bounds on the logarithmic derivatives imply
-$|\Phi(v,w)|\le C_{N,K}(1+|v-w|^{-1})$ on this ball.
-Integrate by parts after cutting off $|v-w|\le\eta$. The cutoff
-derivative pairs to zero with $T$. Letting $\eta\downarrow0$ proves the
-claim by dominated convergence. Integration by parts in the one-particle
-term likewise gives
+First, \eqref{eq:weakscore} and the support condition imply
+$Q\in W^{1,1}(\R^{3N})$. For $i\ne j$, test the $i$th derivative
+by $z_{ij}/\sqrt{|z_{ij}|^2+\eta^2}$ times a smooth cutoff equal to
+one on a neighborhood of the energy ball. The divergence there is
+\[
+ \frac{2|z_{ij}|^2+3\eta^2}{(|z_{ij}|^2+\eta^2)^{3/2}}\ge0 .
+\]
+Fatou gives $2\int |z_{ij}|^{-1}Q\le\int|\nabla_i Q|$. Meanwhile
+$|T|\le C_{N,K}$ and $|\Phi|\le C_{N,K}(1+|v-w|^{-1})$ on this
+ball off the diagonal. Indeed the difference of scores compensates
+one power of the singularity even when the derivative acts on $a$.
+This proves the asserted absolute integrability. Integration by parts
+after cutting off $|v-w|\le\eta$ gives, for each pair,
+\[
+ \int Q\Phi(v_i,v_j)=-\int Q(u_i-u_j)\cdot T(v_i,v_j).
+\]
+The derivative of the radial cutoff pairs to zero with $T$, and the
+other terms pass by dominated convergence using the bounds just
+proved and \eqref{eq:weakscore}. Since
+$\int Q\psi(v_i)=-\int Q u_i\cdot J(v_i)$, we obtain both the
+identity in the theorem and
 \begin{equation}\label{eq:fluxform}
  \cI_G(Q)=-\int Q\sum_i u_i\cdot C_i,\qquad
  C_i=\frac1N\sum_{j=1}^N T(v_i,v_j)-J(v_i) .
 \end{equation}
-Set $T(v,v)=0$ throughout. Integrating $\Phi(v,w)$ against $\rho(w)$
-gives $\psi(v)$.
+Set $T(v,v)=0$ throughout. The identity
+$\int\Phi(v,w)\rho(w)\dd w=\psi(v)$ follows by integrating the
+$w$ divergence against $\rho$ and differentiating the $v$ integral.
+The same radial cutoff justifies this computation in distributions
+in $v$, and Gaussian decay removes the cutoff at infinity.
+Both sides are continuous, by local integrability of the singular
+derivatives and continuity of $\nabla g$.
 
 This proof also identifies the natural extended formulation. Put
 $\cJ_G(Q)=+\infty$ in the absence of a weak score with integrable
@@ -1517,27 +1535,34 @@ integrals.
 \begin{remark}[A two-particle obstruction]\label{rem:weak}
 The distributional requirement in \eqref{eq:weakscore} matters in
 interpreting Proposition~3.5 of \cite{FW}. Take a centered Gaussian
-$\rho$ with precision matrix $\diag(2,4/5,4/5)$, so the energy is three.
-For $N=2$ put
+$\rho$ with precision matrix $D=\diag(2,4/5,4/5)$, so the energy is
+$\tr D^{-1}=3$. For $N=2$ put
 \[
  Q(v,w)=c\,\one_{\{x(v)^2+x(w)^2\le10\}} |v-w|^{-2}
 \]
-off the diagonal, with $c$ the normalizing constant. Entropy is finite.
-The classical logarithmic derivative of $Q$ in the interior is radial
-in $z=v-w$, so the collision cost computed from the pointwise derivatives
-of $\log(Q/G)$ is finite. On the other hand for $e=z/|z|$,
+off the diagonal, with $c$ the normalizing constant. The support
+lies in the energy set of Proposition~\ref{prop:high} for any
+sufficiently large admissible $L_0$. Entropy is finite since
+$\int_0^1(1+|\log r|)\dd r<\infty$ and $G$ is bounded below on the
+ball. In the interior $D_{12}\log Q=-4z/|z|^2$, $z=v-w$. The
+collision projection kills this term. The remaining pointwise cost
+is bounded by $C|z|$ since $D_{12}\log G=-Dz$. For the scalar defect, with
+$e=z/|z|$,
 \[
  \tfrac12 V_G(v,w)=\frac{3}{5|z|}(3e_1^2-1)+O(1).
 \]
-Indeed for the precision matrix $D$ the differentiated pair flux is
-$2(3e\cdot De-\tr D)/|z|$. The other terms are bounded on the support.
+Indeed $T=-a(z)Dz$ gives
+$D_{12}\cdot T=-2(b(z)\cdot Dz+a(z):D)=2(3e\cdot De-\tr D)/|z|$.
+The coefficient includes both the $1/N$ in $V_G$ and the further
+$1/N$ for normalization. The other terms are bounded on the support.
 Each sign persists in a cone of positive solid angle for small $|z|$
 and bounded midpoints near zero. Both parts of $Q V_G$ have divergent
 radial integral $\int_0^\delta\dd r/r$. Thus the signed integral is
-undefined. The distributional gradient of $Q$ is not integrable, as
-one can see already near the diagonal. This example concerns the
-static domain. The localized laws of Section~\ref{sec:master} have
-the required weak scores.
+undefined. Already on the punctured interior the absolute gradient
+of $Q$ is a constant times $|z|^{-3}$, which is not locally integrable
+across the diagonal. This example concerns the static domain. The
+localized laws of Section~\ref{sec:master} have the required weak
+scores by the Sobolev chain rule and the smooth squared cutoff.
 \end{remark}
 
 For later use we collect elementary bounds, with $x=x(v)$ and
@@ -1552,13 +1577,16 @@ $y=x(w)$,
  |\nabla J|+|\psi|\le Cx,\qquad
  |\nabla(v\cdot J)|\le Cx^2.\label{eq:jbound}
 \end{align}
-On comparable velocities use the Hessian bound along the line segment
-for $T$ and \eqref{eq:tangentpoint} for the quadratic cost. At separated
-scales use $|v-w|\ge\max(x,y)/2$ and $|g|\le Cx$.
-Tangency moves the factor $v$ in \eqref{eq:radbound} to $w$.
+On $x/2\le y\le 2x$ use the Hessian bound along the line segment
+for $T$ and \eqref{eq:tangentpoint} for the quadratic cost. Otherwise
+$|v-w|\ge |x-y|\ge\max(x,y)/2$ since the bracket is $1$-Lipschitz.
+The score bound gives $|T|\le C$ and quadratic cost at most
+$C\max(x,y)$. Tangency moves the factor $v$ in \eqref{eq:radbound}
+to $w$. In particular if $y<x/2$ this costs only $Cy$.
 Integrating gives the first bounds for $J$. For its derivative use
-$J=A_\rho g-b_\rho$, $|\nabla A_\rho|\le Cx^{-2}$ and
-$\nabla b_\rho=b*\nabla\rho$, and for $\psi$ use
+$J=A_\rho g-b_\rho$, \eqref{eq:Aupper} for a Gaussian upper bound,
+and $\nabla b_\rho=b*\nabla\rho$. The last convolution is uniformly
+bounded by splitting at distance one. For $\psi$ use
 \eqref{eq:referenceflux}.
 
 \subsection{Weighted projection and the dual norm}
@@ -1567,12 +1595,15 @@ For any configuration put $\eta_i=x_i^{-3}$ and minimize
  \sum_i\eta_i|u_i-b-\lambda v_i|^2
  \quad\text{over }(b,\lambda)\in\R^3\times\R.
 \]
-Denote the residual by $u_i^\perp$. It is unique. If all velocities are
-equal to $v$, the coefficients $(b-dv,\lambda+d)$ give the same
-projection for every $d$. In this case use slope zero. Otherwise the
-coefficients are unique. This is the qualification needed in
+The residual $u_i^\perp$ is unique by orthogonal projection onto
+a finite-dimensional subspace. If all velocities equal $v$, the
+coefficients $(b-dv,\lambda+d)$ give the same projection for every
+$d$. In this case choose the slope zero. Otherwise subtracting the
+identities at two distinct velocities determines the slope uniquely,
+and then the intercept. This is the qualification needed in
 Definition~5.7 of \cite{FW}. The normal equations are
-$\sum\eta_i u_i^\perp=0$ and $\sum\eta_i v_i\cdot u_i^\perp=0$.
+$\sum_i\eta_i u_i^\perp=0$ and
+$\sum_i\eta_i v_i\cdot u_i^\perp=0$.
 
 Write $\overline X=N^{-1}\sum_i X_i$ for empirical averages. Define
 \[
@@ -1590,21 +1621,33 @@ $X_i=v_i-\bar v_\eta$, $U_i=u_i^\perp$, we get
 Indeed the cross products in the differences are invariant under
 subtraction of the affine field, and $|v_i-v_j|\le x_i x_j$ since
 $x_i^2 x_j^2-|v_i-v_j|^2=1+2v_i\cdot v_j+|v_i|^2|v_j|^2\ge0$.
-The inequality for a coincident pair is read as $0\ge0$.
-The covariance term in \eqref{eq:crossid} uses the minimum eigenvalue
-of $(\tr C_V)\Id-C_V$.
+For coincident velocities the inequality between the two pair
+costs is $0\ge0$ without division by the separation. In detail,
+with $(X,U)$ distributed as $(X_i,U_i)$ under the weights above,
+\[
+ \mathfrak q_V(u)\ge\frac{1}{2N}\sum_{i,j}\eta_i\eta_j
+       |(X_i-X_j)\times(U_i-U_j)|^2
+ =\frac{Nm^2}{2}\E|(X-X')\times(U-U')|^2 .
+\]
+The probability covariance is $C_V/m$, and the smallest eigenvalue
+of $(\tr C_V)\Id-C_V$ is $\kappa_V$. This accounts for both factors
+in \eqref{eq:projection}.
 
 Let $\zeta(v)=(\eta,\eta v,\eta v\otimes v)$,
-$\zeta_\rho=\int\zeta\rho$. The components and the first two
-derivatives are bounded. The lower Gaussian on the unit ball gives
-a positive lower bound for $m_\rho$ and the smallest eigenvalue of
-$C_\rho$ by minimizing $\int\eta(e\cdot v-a)^2\rho$ over $a$.
+$\zeta_\rho=\int\zeta\rho$. Its first, second and matrix components
+define $m_\rho,n_\rho,S_\rho$ and $C_\rho=S_\rho-n_\rho\otimes n_\rho/m_\rho$.
+The map $\zeta$ and its first two derivatives are bounded. The lower
+Gaussian on the unit ball gives a positive lower bound for $m_\rho$
+and for the least eigenvalue of $C_\rho$ by minimizing
+$\int\eta(e\cdot v-a)^2\rho$ over $a$ at fixed unit $e$.
 Thus there is $\delta>0$ such that on
 \[
  \cG=\{|\overline\zeta-\zeta_\rho|\le2\delta\}
 \]
-we have $m,\kappa_V\ge c>0$ and $|\bar v_\eta|\le C$. Reducing the
-constant in \eqref{eq:projection} gives
+we have $m,\kappa_V\ge c>0$ and $|\bar v_\eta|\le C$. Use
+$|v_i\times u_i^\perp|^2\le
+2|(v_i-\bar v_\eta)\times u_i^\perp|^2+2|\bar v_\eta|^2|u_i^\perp|^2$
+in \eqref{eq:projection} to get
 \begin{equation}\label{eq:goodnorm}
  \mathfrak q_V(u)\ge c\sum_i L(v_i)[u_i^\perp],\qquad
  L(v)^{-1}[z]=x(v)\big(|z|^2+|v\cdot z|^2\big).
@@ -1619,31 +1662,40 @@ on $\cG$ or on $\cB=\{|\overline\zeta-\zeta_\rho|\ge\delta\}$.
 Indeed choose smooth $\chi_1,\chi_2$ of the empirical vector with those
 supports and $\chi_1^2+\chi_2^2=1$, using the sine and cosine of a
 smooth transition. Put $m_l=\int\chi_l^2 Q$, $Q_l=\chi_l^2 Q/m_l$,
-omitting zero masses. The product rule in \eqref{eq:weakscore} gives
+omitting zero masses. The relative score for $Q_l$ on its positive
+set is $u_i+2\nabla_i\chi_l/\chi_l$ by \eqref{eq:weakscore}.
+Multiplication by $\chi_l^2 Q$ makes the added term integrable.
+Using the scalar representation for the first identity, we have
 \begin{align}
  \sum_l m_l\cI_G(Q_l)&=\cI_G(Q),\nonumber\\
  \sum_l m_l D(Q_l\mid G)&\le D(Q\mid G)+\log2,\nonumber\\
  \sum_l m_l\cJ_G(Q_l)&=\cJ_G(Q)+4\int Q\sum_l\Gamma_N(\chi_l)
                          \le \cJ_G(Q)+C/N.\label{eq:ims}
 \end{align}
-In the last equality the mixed term vanishes by
-$\sum_l\chi_l\nabla\chi_l=0$. On a zero set the cutoff derivatives
-vanish almost everywhere. The last inequality follows from
-$|D_{ij}\chi_l|\le C N^{-1}\min(|z_{ij}|,1)$.
-For the entropy inequality use
-$-\sum_l m_l\log m_l\le\log2$ and $\chi_l^2\log\chi_l^2\le0$.
+In the last line the mixed term vanishes by
+$\sum_l\chi_l\nabla\chi_l=0$. We choose nonnegative cutoffs so their
+derivatives vanish at their zeros. Since
+$D_{ij}\overline\zeta=N^{-1}(\nabla\zeta(v_i)-\nabla\zeta(v_j))$,
+one has $|D_{ij}\chi_l|\le C N^{-1}\min(|z_{ij}|,1)$. Thus every
+pair costs at most $C/N^2$ before the prefactor $1/N$. This also proves
+finiteness of the localized dissipations. The entropy bound follows
+from $-\sum_l m_l\log m_l\le\log2$ and $\chi_l^2\log\chi_l^2\le0$.
 
-On $\cB$, use \eqref{eq:defect} without a projection.
-Equations \eqref{eq:tenergy} and \eqref{eq:jbound} and the energy
-constraint give
+On $\cB$, use \eqref{eq:defect} without a projection. On the energy
+set, \eqref{eq:tenergy} gives $\Gamma_N(\log G)\le C\cE_N^2/N$,
+while \eqref{eq:jbound} bounds $\sum_i|\psi(v_i)|$ by $C\cE_N$.
+Young's inequality therefore gives
 \[
  \cI_G(Q)\le\epsilon\cJ_G(Q)+C_{\epsilon,K}N .
 \]
-Since $\zeta$ is bounded, the product law satisfies
-$G(\cB)\le C e^{-cN}$ by the exponential Markov inequality applied
-componentwise. A law supported on $\cB$ has entropy at least
-$-\log G(\cB)$, which pays for $N$ up to a constant. This proves the
-estimate on that set.
+For a bounded centered scalar $Y(v)$,
+$\log\int e^{\theta Y}\rho\le C\theta^2$ for $|\theta|\le1$
+by Taylor's inequality. Apply the exponential Markov inequality
+componentwise to $\overline\zeta-\zeta_\rho$ with fixed small positive
+and negative parameters. This gives $G(\cB)\le C e^{-cN}$. A law
+supported on $\cB$ has entropy at least $-\log G(\cB)$ by conditioning
+$G$ on $\cB$, so $N\le C'(D(Q\mid G)+1)$. This also covers $N=1$
+when the good set can be empty.
 
 \subsection{The affine part}
 On $\cG$ we shall use a modified array
@@ -1665,51 +1717,72 @@ Define $B_i:\R^4\to\R^3$ by $B_i(b,\lambda)=b+\lambda v_i$ and let
  \qquad C_i^\parallel=\eta_i B_i d .
 \]
 The Schur complement is $\tr C_V$, so the inverse is uniformly bounded
-on a neighborhood of $\cG$. We have the exact decomposition
+on a neighborhood of $\cG$. By construction,
+$\sum_i B_i\T(C_i^*-C_i^\parallel)=0$ and
+$\sum_i u_i^\perp\cdot C_i^\parallel=0$ by the normal equations.
+Since $u-u^\perp$ is an affine field we have
 \begin{equation}\label{eq:orthodecomp}
  \sum_i u_i\cdot C_i^*=\sum_i u_i^\perp\cdot C_i^*
                              +\sum_i u_i\cdot C_i^\parallel .
 \end{equation}
 The entire term to be differentiated is independent of the selectors.
 
-For any $Q$ supported on $\cG$ and the energy set,
+For any $Q$ as in Theorem~\ref{th:defect} supported on $\cG$,
 \begin{equation}\label{eq:affine}
  \left|\int Q\sum_i u_i\cdot C_i^\parallel\right|
                       \le C(D(Q\mid G)+1).
 \end{equation}
-Indeed extend the coefficients smoothly in the empirical variables
-off the good region using a cutoff before inversion. The required
-regularity in velocities is $C^1$. We have
+Indeed extend the inverse smoothly as a function of the empirical
+variables by cutting off inside its domain of invertibility, without
+changing it in a neighborhood of $\cG$. In \eqref{eq:weakscore}
+multiply the test by an outer cutoff equal to one near the energy
+ball. The required regularity in velocities is $C^1$. We have
 $|d|\le C(|\overline J|+|\overline{v\cdot J}|)$ and
-$|\nabla_i d|\le Cx_i^2/N$ by \eqref{eq:jbound}. In the integration by
-parts against the score, derivatives of $d$ therefore cost at most $C$,
-since $\eta_i|B_i|\le C x_i^{-2}$. The remaining sum is $N d\cdot
-\overline\phi$, up to sign, where
+$|\nabla_i d|\le Cx_i^2/N$ by \eqref{eq:jbound}.
+Consequently
+\[
+ -\int Q\sum_i u_i\cdot C_i^\parallel
+  =\int Q\left(N d\cdot\overline\phi+
+              \sum_i\eta_i\sum_{k=1}^4 (B_i e_k)\cdot\nabla_i d_k\right).
+\]
+Here $(e_k)$ is the standard basis of $\R^4$, the second term in
+parentheses is bounded by $C$ since $\eta_i\|B_i\|\le C x_i^{-2}$,
+and
 \[
  \phi(v)=\big(\nabla\eta+\eta g,\ \Div(\eta v)+\eta v\cdot g\big).
 \]
 Each entry of $\phi,J,v\cdot J$ is bounded and has zero $\rho$-mean,
 by integration by parts or by the two symmetries of $T$.
-For any such scalar $Y$, $\int G\exp(cN|\overline Y|^2)\le C$
-by the bounded-variable concentration inequality and integration of
-the tail. Using $2ab\le a^2+b^2$ and the entropy inequality
+For any such scalar $Y$, the preceding exponential Markov estimate
+with parameter proportional to $r$ yields
+$G(|\overline Y|\ge r)\le2 e^{-cNr^2}$ for $0<r\le\|Y\|_\infty$.
+Above this range the probability is zero. Hence
+$\int G\exp(c'N|\overline Y|^2)\le C$ for $0<c'<c$ by integration
+of the tail. Applying $2ab\le a^2+b^2$ to the product
+$N d\cdot\overline\phi$ and using the entropy inequality on each square,
 \begin{equation}\label{eq:var}
  \int Q Z\le\lambda^{-1}\left(D(Q\mid G)+\log\int G e^{\lambda Z}\right)
                     \qquad(\lambda>0)
 \end{equation}
-proves \eqref{eq:affine}. It remains to estimate the first sum in
-\eqref{eq:orthodecomp} and the pairs discarded in \eqref{eq:selected}.
+gives \eqref{eq:affine}. In \eqref{eq:var} one may first take bounded
+$Z$ and use nonnegativity of relative entropy with respect to the
+normalized exponential tilt. If the entropy and exponential moment are
+finite, upper truncation first gives $\int Q Z^+<\infty$ by applying
+this to $Z^+$. Two-sided truncation then gives the inequality also
+for signed $Z$, allowing the value $-\infty$ on the left. It remains to bound
+the first sum in \eqref{eq:orthodecomp} and the pairs discarded in
+\eqref{eq:selected}.
 
 \section{Selecting pairs by the empirical tail energy}\label{sec:selection}
 
-A fixed row of the collision flux has a Gaussian-type fluctuation
-bound for its ordinary components on an energy ball. In the radial
-component $v_i\cdot T(v_i,v_j)$ the largest possible size grows like
-$x_j^3$. Thus its exponential moment cannot be estimated by a uniform
-Gaussian tail argument in $v_j$. We use two facts together. The
-range of useful exponential parameters is of order $1/x_i$ and only a
-bounded range of the empirical mean needs to be tested. We enforce the
-second property by a symmetric selection of pairs.
+For a fixed row the ordinary components of $T(v_i,v_j)$ are bounded
+by $C x_j^2$, whereas the bound for $v_i\cdot T(v_i,v_j)$ is
+$C x_j^3$. The cubic bound on its own gives no exponential moment
+under a Gaussian tail. We shall use two facts together. The admissible
+exponential parameters can be taken of order $1/x_i$, and on each
+row where concentration is needed the empirical mean can be capped
+at a constant independent of $N$. We enforce the latter property
+by a symmetric selection of pairs.
 
 \subsection{The cost of the exceptional labels}
 For $r>0$ define
@@ -1727,13 +1800,16 @@ $\int Q U_V\le C(D(Q\mid G)+1)$.
 \end{lemma}
 
 \begin{proof}
-Choose $b>0$ sufficiently small. The Gaussian upper bound and independence
-give, for integers $m\ge1$,
+Choose $b>0$ so that $\int e^{6b x^2}\rho<\infty$ uniformly.
+For integers $m\ge1$, the excess above one in a single factor
+$\int\exp(3b x^2\one_{\{x\ge m/2\}})\rho$ is at most
+$C e^{-3b m^2/4}$. Independence gives
 \[
  \int G e^{3b T_V(m/2)}\le\exp(C N e^{-c m^2}).
 \]
-If the smallest marked bracket is in $[m,m+1)$, then $T_V(m/2)$
-dominates each of $U_V$, $m^2$ and $DN/(m+1)$. Therefore
+If the minimum of $x_i$ among marked labels is in $[m,m+1)$, then
+$T_V(m/2)$ dominates each of $U_V$, $m^2$ and $DN/(m+1)$.
+In particular $U_V+m^2+DN/(m+1)\le3T_V(m/2)$. Therefore
 \[
  \int G e^{b U_V}
  \le 1+\sum_{m\ge1}
@@ -1743,16 +1819,22 @@ Choose $D$ so that the last two terms of the exponent have nonpositive
 sum. Apply \eqref{eq:var} to obtain the second assertion.
 \end{proof}
 
-In \eqref{eq:selected} take $s_{ij}=0$ only when both $i,j\in\mathcal C$,
-and one otherwise. We have pointwise on $\cE_N\le KN$
+In \eqref{eq:selected} take $s_{ij}=0$ if both $i,j\in\mathcal C$,
+and one otherwise. By antisymmetry,
+\[
+ \sum_i u_i\cdot(C_i-C_i^*)
+ =\frac1N\sum_{i<j:\ i,j\in\mathcal C}
+ \sigma(z_{ij})(u_i-u_j)\cdot\sigma(z_{ij})(g(v_i)-g(v_j)).
+\]
+Use Young's inequality, \eqref{eq:tenergy} and $U_V\le\cE_N\le KN$.
+Pointwise on this set,
 \begin{align}
  \left|\sum_i u_i\cdot(C_i-C_i^*)\right|
  &\le\epsilon\,\mathfrak q_V(u)
        +\frac{C_\epsilon}{N}\sum_{i<j:\ i,j\in\mathcal C} x_i^2 x_j^2
  \le\epsilon\,\mathfrak q_V(u)+C_{\epsilon,K}U_V.\label{eq:removed}
 \end{align}
-Here we paired the two orientations before applying Cauchy--Schwarz
-and \eqref{eq:tenergy}. Every unmarked row is unchanged.
+Every unmarked row is unchanged.
 
 For marked $i$ the retained entries satisfy
 \begin{equation}\label{eq:marked}
@@ -1761,7 +1843,7 @@ For marked $i$ the retained entries satisfy
 For the first term use $|T(v_i,v_j)|\le Cx_j^2$. For the second,
 indices with $x_j<x_i/2$ cost $C\sum_j x_j/N$ by
 \eqref{eq:radbound}. Among unmarked partners with $x_j\ge x_i/2$,
-if any exist, let $l$ minimize $x_j$. Then
+if any exist, choose $l$ with the smallest $x_l$ among them. Then
 \[
  x_i\sum_{j\notin\mathcal C:\,x_j\ge x_i/2} x_j^2
  \le 2 x_l T_V(x_l/2)\le 2DN .
@@ -1777,8 +1859,9 @@ We claim that for small $b>0$, uniformly in the fixed velocity $v_i=v$,
         \,\middle|\,v_i=v\right]\le C,
  \quad E_i=\{\cE_N\le KN,\ i\notin\mathcal C\}.
 \end{equation}
-All coordinates are left random except the pivot $v$. The event $E_i$
-can involve every other coordinate.
+The conditional expectation here integrates the other $N-1$
+velocities with their product law. We do not condition that law on
+$E_i$, which can involve every coordinate.
 
 Consider a component of $T(v,w)-J(v)$ or its scalar product with $v$,
 denoted by $Y(w)$. With $x=x(v)$ and $y=x(w)$, the three estimates
@@ -1788,31 +1871,43 @@ denoted by $Y(w)$. With $x=x(v)$ and $y=x(w)$, the three estimates
  |Y|\le C y^3,\qquad \int Y^2 e^{a|Y|/x}\rho\le C
 \]
 for some $a>0$. In the last estimate use the quadratic bound in the
-exponent and the cubic one outside. Thus for $|\theta|\le a/x$,
-$\log\int e^{\theta Y}\rho\le C\theta^2$. For
-$S=\sum_{j\ne i}Y(v_j)$ the exponential Markov inequality gives
+exponent and the cubic one outside. The inequality
+$e^u\le1+u+\tfrac12u^2 e^{|u|}$ gives
+$\log\int e^{\theta Y}\rho\le C\theta^2$ for $|\theta|\le a/x$.
+For $S=\sum_{j\ne i}Y(v_j)$ the exponential Markov inequality gives
 \begin{equation}\label{eq:fluctail}
  \Prob_G(|S|\ge s\mid v_i=v)
  \le2\exp\big[-c\min(s^2/N,s/x)\big].
 \end{equation}
-This uses $\theta$ of size $\min(s/N,1/x)$ with the sign of the tail.
+For the upper tail take $\theta=\min\{s/(2CN),a/x\}$, so that
+$-\theta s+(N-1)C\theta^2\le-\theta s/2$. Use $-Y$ for the lower
+tail.
 
 On $E_i$ the deterministic estimate
 \[
  |S|\le C\sum_j x_j^2+C x_i T_V(x_i/2)\le C_{K,D}N
 \]
-follows from \eqref{eq:radbound}. Up to this cap the minimum in
-\eqref{eq:fluctail} is at least $c_{K,D}s^2/(Nx)$.
-Above it the truncated tail is empty. Hence
-$\E_G[\exp(b S^2\one_{E_i}/(Nx))\mid v_i=v]\le C$.
-The missing diagonal contributes $-J(v)$, or $-v\cdot J(v)$, to
-the corresponding sum $N C_i$ or $N v_i\cdot C_i$. Both corrections
-are bounded. Applying H\"older to the four scalar estimates proves
-\eqref{eq:condrow}.
+follows from \eqref{eq:radbound} and \eqref{eq:jbound}, also for
+the ordinary components by \eqref{eq:tbound}. Up to this cap the
+minimum in \eqref{eq:fluctail} is at least $c_{K,D}s^2/(Nx)$.
+Above it the event $E_i\cap\{|S|\ge s\}$ is empty. Thus, writing
+$W=S^2\one_{E_i}/(Nx)$, for $y>0$ we have
+$\Prob_G(W>y\mid v_i=v)\le 2 e^{-c' y}$, with $c'>0$ independent of
+$v,N$. Integrating this tail gives
+\[
+ \E_G[e^{bW}\mid v_i=v]\le 1+2b/(c'-b),\qquad 0<b<c'.
+\]
+The diagonal contributes $-J(v)$ or $-v\cdot J(v)$ when passing
+from $S$ to the corresponding component of $NC_i$ or to $Nv_i\cdot C_i$.
+Each correction is bounded. Use $(s+d)^2\le2s^2+2d^2$ and H\"older
+for the four components, decreasing $b$ if necessary. This proves
+\eqref{eq:condrow}, including the empty sum for $N=1$.
 
 \subsection{Averaging with the actual energy}
-For the random exponents $Z_i$ inside \eqref{eq:condrow} we have
-$\int G x_i^2 e^{Z_i}\le C$. Jensen's inequality gives
+Let $Z_i$ denote the exponent in \eqref{eq:condrow}, including
+the indicator. Integrating that conditional bound against
+$x(v)^2\rho(v)\dd v$ gives $\int G x_i^2 e^{Z_i}\le C$.
+Jensen's inequality and $\cE_N\ge N$ give
 \[
  \int G\exp\left(\frac{\sum_i x_i^2 Z_i}{\cE_N}\right)
  \le\int G\frac{\sum_i x_i^2 e^{Z_i}}{\cE_N}
@@ -1835,10 +1930,35 @@ On $\cG$ apply \eqref{eq:goodnorm} to the first term of
       +C_\epsilon\sum_i L(v_i)^{-1}[C_i^*].
 \]
 Integrate, and add \eqref{eq:affine}, \eqref{eq:dualest} and
-\eqref{eq:removed} with parameter $\epsilon/2$.
-This proves \eqref{eq:sharper} on $\cG$. The localization
-\eqref{eq:ims} and the exceptional-set estimate complete the proof.
+\eqref{eq:removed} with parameter $\epsilon/2$ in the last estimate.
+This proves \eqref{eq:sharper} on $\cG$ by \eqref{eq:fluxform}.
+Use the exceptional-set estimate with parameter $\epsilon$ on
+$\cB$. After multiplication by the two masses and summation,
+\eqref{eq:ims} adds at most $C_\epsilon(1+N^{-1})$ to the error.
 \end{proof}
+
+\smallskip
+\noindent\emph{Relation to velocity truncation.}
+The estimate on $\cG$ can equivalently be obtained by passage to the
+limit in truncated pairings. Take
+$T_R(v,w)=\xi(x(v)/R)\xi(x(w)/R)T(v,w)$, $R\ge1$, where
+$0\le\xi\le1$ is smooth, one up to one and zero past two. Subtract
+$J_R=\int T_R(\cdot,w)\rho(w)\dd w$ in the empirical fluctuation
+$C_{R,i}$. Both affine moment identities are unchanged with $J_R$
+in place of $J$. All bounds on $T$ and its radial component used
+in this section are uniform in $R$. For \eqref{eq:affine} the bound
+$|\nabla J_R|\le C x$ is uniform as well. Indeed the derivative of
+the outer cutoff costs $C/R$ times a bounded integral. In the
+remaining terms integrate $|\nabla a(v-w)|(x+y)$ against $\rho(w)$,
+and $|a(v-w)|$ against $\rho(w)$ times $C x^2$, using the convolution
+bounds of Section~\ref{sec:reference}. In particular no derivative
+of a selector is involved. We therefore have the same bound on
+$-\int Q\sum_i u_i\cdot C_{R,i}$, with constants independent of $R$.
+For each fixed $N$ the empirical summands already agree with the full
+ones when $R>\sqrt{KN}$. Moreover on this energy set
+$|J_R(v_i)-J(v_i)|\le C\int_{x(w)>R}x(w)^2\rho(w)\dd w$.
+Thus $\int Q\sum_i|u_i|<\infty$ suffices to pass to the full pairing.
+The limit is at fixed $N$, with a resulting bound independent of $N$.
 
 One may also recover the radius-dependent form of Proposition~3.5
 of \cite{FW} on its finite domain. With the normalization of this
@@ -1855,16 +1975,24 @@ normalization, hence at most $C'e^{-cR^2}$. The pair selection has
 removed the need to optimize such a radius.
 
 For a classical initial profile in (C) the same spatial conclusion
-holds even if the initial Hessian is discontinuous. Indeed the score
-is locally Lipschitz and all integrations by parts above hold for weak
-derivatives. Equivalently, convolve the logarithm, exponentiate and
-renormalize. The bounds are uniform. On compact sets the scores converge
-uniformly and their derivatives converge almost everywhere, with common
-bounds. In \eqref{eq:scalardef} the dominating singularity is
-$C_{N,K}(1+\sum_{i<j}|z_{ij}|^{-1})$, integrable by
-\eqref{eq:weakscore}. For the change in dissipation keep the absolute
-score fixed and use \eqref{eq:tangentpoint} and Cauchy--Schwarz.
-This passes all the terms to the limit.
+holds even if its Hessian is discontinuous. Indeed mollify
+$\log\rho$ at radius $\delta\le1$, exponentiate and normalize.
+The new densities $\rho_\delta$ have common two-sided Gaussian bounds
+by averaging the quadratic bounds for $\log\rho$. Their scores
+$g_\delta$ converge locally uniformly and their Hessians of the
+logarithm converge almost everywhere, with the same polynomial
+envelopes up to constants. The normalizing integrals tend to one.
+Use $u_i+g(v_i)-g_\delta(v_i)$ in \eqref{eq:weakscore}. For the correction field
+$h_i=g(v_i)-g_\delta(v_i)$, we have
+$\int Q\,\mathfrak q_V(h)\to0$ by \eqref{eq:tangentpoint} on
+the energy ball. Cauchy--Schwarz gives
+convergence of the dissipations. The entropy comparison follows
+by uniform convergence of the logarithms there. Finally
+$C_{N,K}(1+\sum_{i<j}|z_{ij}|^{-1})$ dominates the scalar defects
+in \eqref{eq:scalardef}, and is $Q$-integrable by
+\eqref{eq:weakscore}. Their pointwise convergence off a null set
+follows from that of the scores and Hessians and dominated convergence
+in the coefficient integral. This proves the assertion at time zero.
 
 \section{Full entropy on finite and infinite time intervals}\label{sec:global}
 
