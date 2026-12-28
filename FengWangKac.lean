@@ -2082,6 +2082,7 @@ import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
+import FengWangKac.LandauCutAvailable
 import FengWangKac.LandauCutBarrier
 import FengWangKac.LandauCutCoefficients
 import FengWangKac.LandauCutCoercivity
@@ -2130,6 +2131,8 @@ import FengWangKac.LandauCutOrderBound
 import FengWangKac.LandauCutPotential
 import FengWangKac.LandauCutPrimitive
 import FengWangKac.LandauCutPrimitiveJet
+import FengWangKac.LandauCutPropagate
+import FengWangKac.LandauCutPropagation
 import FengWangKac.LandauCutRemainder
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutSecond
@@ -2137,6 +2140,7 @@ import FengWangKac.LandauCutSpatial
 import FengWangKac.LandauCutSpatialProducts
 import FengWangKac.LandauCutSpatialRhs
 import FengWangKac.LandauCutSphere
+import FengWangKac.LandauCutSquareWeight
 import FengWangKac.LandauCutTimeJet
 import FengWangKac.LandauCutTrace
 import FengWangKac.LandauCutTransfer
