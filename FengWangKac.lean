@@ -68,6 +68,7 @@ import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
 import FengWangKac.BoltzmannAppendixCompression
 import FengWangKac.BoltzmannAppendixContactForms
+import FengWangKac.BoltzmannAppendixContactIntegral
 import FengWangKac.BoltzmannAppendixContactReduction
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixContinue
@@ -108,6 +109,7 @@ import FengWangKac.BoltzmannAppendixHeight
 import FengWangKac.BoltzmannAppendixImpactSite
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
+import FengWangKac.BoltzmannAppendixIntegratedFar
 import FengWangKac.BoltzmannAppendixInterpolation
 import FengWangKac.BoltzmannAppendixInvariant
 import FengWangKac.BoltzmannAppendixJetBarrier
@@ -174,6 +176,7 @@ import FengWangKac.BoltzmannAppendixRotationPaths
 import FengWangKac.BoltzmannAppendixRoughDatum
 import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
+import FengWangKac.BoltzmannAppendixScatteringFamily
 import FengWangKac.BoltzmannAppendixScatteringMotion
 import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
