@@ -1918,9 +1918,12 @@ import FengWangKac.ItoBalance
 import FengWangKac.ItoCell
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
+import FengWangKac.ItoFactor
+import FengWangKac.ItoFactorEndpoints
 import FengWangKac.ItoLocal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
+import FengWangKac.ItoPrimitive
 import FengWangKac.ItoSampling
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUnit
