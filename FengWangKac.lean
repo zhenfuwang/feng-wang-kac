@@ -348,6 +348,7 @@ import FengWangKac.BoltzmannContinuationAbsorption
 import FengWangKac.BoltzmannContinuationAngular
 import FengWangKac.BoltzmannContinuationAverages
 import FengWangKac.BoltzmannContinuationBand
+import FengWangKac.BoltzmannContinuationBarrier
 import FengWangKac.BoltzmannContinuationChange
 import FengWangKac.BoltzmannContinuationClip
 import FengWangKac.BoltzmannContinuationCollision
@@ -357,6 +358,7 @@ import FengWangKac.BoltzmannContinuationCuts
 import FengWangKac.BoltzmannContinuationDerivative
 import FengWangKac.BoltzmannContinuationDrift
 import FengWangKac.BoltzmannContinuationExponents
+import FengWangKac.BoltzmannContinuationInterval
 import FengWangKac.BoltzmannContinuationLocal
 import FengWangKac.BoltzmannContinuationLoss
 import FengWangKac.BoltzmannContinuationMirror
@@ -367,6 +369,7 @@ import FengWangKac.BoltzmannContinuationPowers
 import FengWangKac.BoltzmannContinuationProduction
 import FengWangKac.BoltzmannContinuationSide
 import FengWangKac.BoltzmannContinuationTest
+import FengWangKac.BoltzmannContinuationTime
 import FengWangKac.BoltzmannContinuationVolume
 import FengWangKac.BoltzmannContinuationWeak
 import FengWangKac.BoltzmannContinuationWeights
