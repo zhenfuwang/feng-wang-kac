@@ -1946,6 +1946,7 @@ import FengWangKac.ItoCompleteField
 import FengWangKac.ItoCompletion
 import FengWangKac.ItoConditionalPhase
 import FengWangKac.ItoCosine
+import FengWangKac.ItoCosineRate
 import FengWangKac.ItoCut
 import FengWangKac.ItoCutEnergy
 import FengWangKac.ItoCutFamily
@@ -1980,6 +1981,7 @@ import FengWangKac.ItoGaussianVector
 import FengWangKac.ItoGramProjection
 import FengWangKac.ItoGramSchmidt
 import FengWangKac.ItoGridDriver
+import FengWangKac.ItoIncrementSine
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
@@ -2031,6 +2033,7 @@ import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoScalarSteps
 import FengWangKac.ItoSimpleProduct
 import FengWangKac.ItoSimpleScalar
+import FengWangKac.ItoSineFourth
 import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoSpacetimeLimit
 import FengWangKac.ItoStateField
