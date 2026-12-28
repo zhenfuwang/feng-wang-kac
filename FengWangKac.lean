@@ -329,10 +329,13 @@ import FengWangKac.BoltzmannCloseProbability
 import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCoerciveAxis
+import FengWangKac.BoltzmannCoerciveGaussians
 import FengWangKac.BoltzmannCoerciveLarge
+import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveOutgoing
 import FengWangKac.BoltzmannCoerciveRatios
 import FengWangKac.BoltzmannCoerciveScalar
+import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSmall
 import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCoerciveWeight
