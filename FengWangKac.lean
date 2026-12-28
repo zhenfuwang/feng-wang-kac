@@ -132,6 +132,9 @@ import FengWangKac.BoltzmannAppendixUpperAngle
 import FengWangKac.BoltzmannAppendixUpperContact
 import FengWangKac.BoltzmannAppendixUpperShift
 import FengWangKac.BoltzmannAppendixWeight
+import FengWangKac.BoltzmannAppendixWeightAverage
+import FengWangKac.BoltzmannAppendixWeightKick
+import FengWangKac.BoltzmannAppendixWeightMass
 import FengWangKac.BoltzmannAppendixWeightReversal
 import FengWangKac.BoltzmannAppendixWindow
 import FengWangKac.BoltzmannAppendixWindowLimit
