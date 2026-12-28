@@ -334,6 +334,7 @@ import FengWangKac.BoltzmannCoerciveCancellation
 import FengWangKac.BoltzmannCoerciveChange
 import FengWangKac.BoltzmannCoerciveError
 import FengWangKac.BoltzmannCoerciveEvent
+import FengWangKac.BoltzmannCoerciveFactor
 import FengWangKac.BoltzmannCoerciveFive
 import FengWangKac.BoltzmannCoerciveGaussians
 import FengWangKac.BoltzmannCoerciveIntegrable
@@ -354,10 +355,12 @@ import FengWangKac.BoltzmannCoerciveRectangle
 import FengWangKac.BoltzmannCoerciveReduction
 import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
+import FengWangKac.BoltzmannCoerciveSectionCost
 import FengWangKac.BoltzmannCoerciveSections
 import FengWangKac.BoltzmannCoerciveSignals
 import FengWangKac.BoltzmannCoerciveSigned
 import FengWangKac.BoltzmannCoerciveSmall
+import FengWangKac.BoltzmannCoerciveSpeed
 import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCoerciveSquares
 import FengWangKac.BoltzmannCoerciveTail
