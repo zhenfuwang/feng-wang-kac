@@ -443,11 +443,24 @@ In particular \cite{CG} obtains compactness from monotonicity of the
 particle Fisher information. Two approaches led to qualitative
 propagation of chaos. Feng and Wang \cite{FWqual} used the duality
 method of Bresch, Duerinckx and Jabin \cite{BDJ}. Tabary \cite{Tabary}
-used tightness and uniqueness, exploiting dissipation of the Fisher
-information. Du \cite{Du} also studied the joint grazing and mean
-field limit of a binary jump process and the grazing limit at fixed
-particle number. The estimates of \cite{FW} give the quantitative
-bounds \eqref{eq:original} for the diffusion itself.
+used tightness and uniqueness for a regularized system, exploiting
+dissipation of the Fisher information. Du \cite{Du} studied the joint
+grazing and mean field limit of a binary jump process and the grazing
+limit at fixed particle number. The estimates of \cite{FW} give the
+quantitative bounds \eqref{eq:original} for the diffusion itself.
+
+A related quantitative result is due to Du \cite{DuQ}. Under his
+initial assumptions, Theorem~1.1 there bounds the entropy per particle
+of the binary jump process by $C_T(N^{-1}+h)$, with $h$ the grazing
+parameter. Remarks~1.3 and~1.4 give the fixed-$N$ grazing comparison
+and the Coulomb uniform exponent $2/5$. The normalizations matter for
+the bias. With the conventions of \cite{DuQ} the limiting equation
+has a factor $1/2$ in front of $Q$. Each unordered pair is chosen at
+rate $2/((N-1)h)$ and evolves for angular time $h|z|^{-3}$. Its
+infinitesimal angular coefficient in the grazing limit is consequently
+$2/((N-1)|z|^3)$, compared with $4/(N|z|^3)$ in \eqref{eq:kac}.
+Even after matching the continuum clocks a finite-$N$ factor remains.
+We work directly with \eqref{eq:kac} throughout.
 
 On the continuum side, Villani \cite{Villani} introduced $H$-solutions.
 Desvillettes \cite{Desvillettes} related entropy dissipation to
@@ -1899,7 +1912,11 @@ under a Gaussian tail. We shall use two facts together. The admissible
 exponential parameters can be taken of order $1/x_i$, and on each
 row where concentration is needed the empirical mean can be capped
 at a constant independent of $N$. We enforce the latter property
-by a symmetric selection of pairs.
+by a symmetric selection of pairs. For related uses of the tangential
+term in the coercivity bound and of a selection by the occupation of
+high-speed bands, see Lemmas~2.10 and~2.12 of \cite{DuQ}. Here the
+criterion for each label uses the entire empirical energy above a
+threshold and we discard a pair only if both labels are marked.
 
 \subsection{The cost of the exceptional labels}
 For $r>0$ define
@@ -5131,7 +5148,11 @@ The accompanying Lean~4 development \texttt{feng-wang-kac}
 (revision \texttt{11b48b5}) contains the results of \cite{FW}, the
 improved full entropy estimate, the marginal bounds and the examples
 of sharpness and growth. The companion index records the relevant
-declarations. This discussion draft was prepared with the assistance
+declarations. The accompanying \texttt{ReviewChecks.lean} proves
+additional statements, including the exact entropy increment in
+Section~\ref{sec:first}, the time integral in
+Proposition~\ref{prop:first} and the direct argument in
+Section~\ref{sec:transfer}. This discussion draft was prepared with the assistance
 of OpenAI Codex from the formalization, \cite{FW} and subsequent
 research notes. The presentation uses some alternative arguments, in
 particular for the analytic constructions in the appendices. The
@@ -5170,7 +5191,7 @@ molecules}}, J. Math. Pures Appl. (9) \textbf{206} (2026), Paper No.~103838.
 J.~A.~Carrillo and S.~Guo,
 \href{https://doi.org/10.1016/j.aim.2026.111462}{\emph{From Fisher information
 decay for the Kac model to the Landau--Coulomb hierarchy}},
-Adv. Math., in press, Paper No.~111462, \arxiv{2502.18606}.
+Adv. Math. \textbf{510} (2027), Paper No.~111462, \arxiv{2502.18606}.
 
 \bibitem{Desvillettes}
 L.~Desvillettes,
@@ -5181,6 +5202,10 @@ J. Funct. Anal. \textbf{269} (2015), 1359--1403.
 \bibitem{Du}
 K.~Du, \emph{Propagation of chaos for the Landau equation via microcanonical
 binary collisions}, \arxiv{2511.09035}.
+
+\bibitem{DuQ}
+K.~Du, \emph{Quantitative propagation of chaos for the Landau equation via
+microcanonical binary collisions}, \arxiv{2612.19521v1}.
 
 \bibitem{DL}
 K.~Du and L.~Li, \emph{A collision-oriented interacting particle system
