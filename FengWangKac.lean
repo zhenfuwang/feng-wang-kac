@@ -2065,6 +2065,9 @@ import FengWangKac.KacMollifiedFlux
 import FengWangKac.KacMollifiedFluxDivergence
 import FengWangKac.KacMollifiedFluxLocal
 import FengWangKac.KacMomentumEnergy
+import FengWangKac.KacNoiseEnergy
+import FengWangKac.KacNoiseLinear
+import FengWangKac.KacNoiseSpace
 import FengWangKac.KacPairLimit
 import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
