@@ -704,6 +704,8 @@ import FengWangKac.BoltzmannLongAverage
 import FengWangKac.BoltzmannLongBalance
 import FengWangKac.BoltzmannLongChain
 import FengWangKac.BoltzmannLongChanges
+import FengWangKac.BoltzmannLongClassical
+import FengWangKac.BoltzmannLongClassicalRates
 import FengWangKac.BoltzmannLongCoefficient
 import FengWangKac.BoltzmannLongCompact
 import FengWangKac.BoltzmannLongComparison
