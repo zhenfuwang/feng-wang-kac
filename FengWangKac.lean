@@ -1139,6 +1139,7 @@ import FengWangKac.BoltzmannRelaxationDrift
 import FengWangKac.BoltzmannRelaxationEntropy
 import FengWangKac.BoltzmannRelaxationEstimate
 import FengWangKac.BoltzmannRelaxationEven
+import FengWangKac.BoltzmannRelaxationIdentify
 import FengWangKac.BoltzmannRelaxationInvariance
 import FengWangKac.BoltzmannRelaxationKick
 import FengWangKac.BoltzmannRelaxationLimit
@@ -1165,6 +1166,7 @@ import FengWangKac.BoltzmannRelaxationShell
 import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
 import FengWangKac.BoltzmannRelaxationSlope
+import FengWangKac.BoltzmannRelaxationSmoothed
 import FengWangKac.BoltzmannRelaxationSpeed
 import FengWangKac.BoltzmannRelaxationSpending
 import FengWangKac.BoltzmannRelaxationTail
