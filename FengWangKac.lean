@@ -91,6 +91,7 @@ import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixDualGap
 import FengWangKac.BoltzmannAppendixEntropyPayment
 import FengWangKac.BoltzmannAppendixEventSections
+import FengWangKac.BoltzmannAppendixExistence
 import FengWangKac.BoltzmannAppendixExponential
 import FengWangKac.BoltzmannAppendixExtract
 import FengWangKac.BoltzmannAppendixFaint
@@ -271,6 +272,7 @@ import FengWangKac.BoltzmannAppendixWeightMass
 import FengWangKac.BoltzmannAppendixWeightReversal
 import FengWangKac.BoltzmannAppendixWindow
 import FengWangKac.BoltzmannAppendixWindowLimit
+import FengWangKac.BoltzmannAppendixWindows
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
