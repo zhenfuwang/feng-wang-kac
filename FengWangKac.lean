@@ -1974,6 +1974,8 @@ import FengWangKac.ItoFastLimit
 import FengWangKac.ItoFastSequence
 import FengWangKac.ItoField
 import FengWangKac.ItoFieldLimit
+import FengWangKac.ItoFourthContinuous
+import FengWangKac.ItoFourthYoung
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
 import FengWangKac.ItoGaussianFourth
@@ -2055,6 +2057,7 @@ import FengWangKac.ItoVolterra
 import FengWangKac.ItoVolterraSolution
 import FengWangKac.ItoWeight
 import FengWangKac.ItoWindow
+import FengWangKac.ItoWindowBound
 import FengWangKac.KacAngularBasic
 import FengWangKac.KacAngularDivergence
 import FengWangKac.KacAngularEstimate
