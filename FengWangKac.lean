@@ -1939,6 +1939,8 @@ import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
+import FengWangKac.ItoFastBound
+import FengWangKac.ItoFastLimit
 import FengWangKac.ItoField
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
@@ -1970,6 +1972,7 @@ import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoStep
 import FengWangKac.ItoStepJoin
 import FengWangKac.ItoStepSum
+import FengWangKac.ItoSummable
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
