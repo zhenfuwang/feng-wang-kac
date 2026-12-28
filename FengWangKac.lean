@@ -139,6 +139,7 @@ import FengWangKac.BoltzmannAppendixMixedMotion
 import FengWangKac.BoltzmannAppendixMixedSeries
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixMovingField
+import FengWangKac.BoltzmannAppendixNodeContact
 import FengWangKac.BoltzmannAppendixOrbit
 import FengWangKac.BoltzmannAppendixOrbitExistence
 import FengWangKac.BoltzmannAppendixOrbitTime
@@ -147,6 +148,7 @@ import FengWangKac.BoltzmannAppendixPhysicalStop
 import FengWangKac.BoltzmannAppendixPositive
 import FengWangKac.BoltzmannAppendixPrincipalBudget
 import FengWangKac.BoltzmannAppendixProductDecay
+import FengWangKac.BoltzmannAppendixProjectedMotion
 import FengWangKac.BoltzmannAppendixProjectedSites
 import FengWangKac.BoltzmannAppendixRadialFactors
 import FengWangKac.BoltzmannAppendixRatio
@@ -169,6 +171,7 @@ import FengWangKac.BoltzmannAppendixRotationPaths
 import FengWangKac.BoltzmannAppendixRoughDatum
 import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
+import FengWangKac.BoltzmannAppendixScatteringMotion
 import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSecondMajorant
