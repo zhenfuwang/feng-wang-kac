@@ -544,8 +544,10 @@ import FengWangKac.BoltzmannFisherRotation
 import FengWangKac.BoltzmannFisherSample
 import FengWangKac.BoltzmannFisherScoreBound
 import FengWangKac.BoltzmannFisherShell
+import FengWangKac.BoltzmannFisherSlices
 import FengWangKac.BoltzmannFisherSpeedBound
 import FengWangKac.BoltzmannFisherSphere
+import FengWangKac.BoltzmannFisherSupport
 import FengWangKac.BoltzmannFisherSymmetrization
 import FengWangKac.BoltzmannFisherTest
 import FengWangKac.BoltzmannFisherTransfer
