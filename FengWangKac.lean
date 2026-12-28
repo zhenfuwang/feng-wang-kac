@@ -2989,6 +2989,9 @@ import FengWangKac.SharpBalanceSplit
 import FengWangKac.SharpBalanceTrajectory
 import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpBalanceWeak
+import FengWangKac.SharpBorelBlocks
+import FengWangKac.SharpBorelEntropy
+import FengWangKac.SharpBorelMarginal
 import FengWangKac.SharpBorelTransport
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
