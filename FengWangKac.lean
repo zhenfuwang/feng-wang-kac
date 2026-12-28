@@ -2033,6 +2033,9 @@ import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPropagator
+import FengWangKac.KacProcessRecord
+import FengWangKac.KacProcessRecordErase
+import FengWangKac.KacProcessRecordTime
 import FengWangKac.KacProcessSemigroup
 import FengWangKac.KacProcessTransport
 import FengWangKac.KacProcessUnique
