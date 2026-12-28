@@ -357,6 +357,7 @@ import FengWangKac.BoltzmannCoerciveOffsets
 import FengWangKac.BoltzmannCoerciveOutgoing
 import FengWangKac.BoltzmannCoercivePairs
 import FengWangKac.BoltzmannCoercivePoint
+import FengWangKac.BoltzmannCoercivePointwise
 import FengWangKac.BoltzmannCoercivePolynomial
 import FengWangKac.BoltzmannCoerciveRadius
 import FengWangKac.BoltzmannCoerciveRatios
@@ -368,6 +369,7 @@ import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSectionCost
 import FengWangKac.BoltzmannCoerciveSections
+import FengWangKac.BoltzmannCoerciveSequence
 import FengWangKac.BoltzmannCoerciveShift
 import FengWangKac.BoltzmannCoerciveSignals
 import FengWangKac.BoltzmannCoerciveSigned
@@ -376,6 +378,7 @@ import FengWangKac.BoltzmannCoerciveSmoothing
 import FengWangKac.BoltzmannCoerciveSpeed
 import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCoerciveSquares
+import FengWangKac.BoltzmannCoerciveSummable
 import FengWangKac.BoltzmannCoerciveTail
 import FengWangKac.BoltzmannCoerciveTent
 import FengWangKac.BoltzmannCoerciveTranslate
