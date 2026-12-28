@@ -46,6 +46,7 @@ import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
+import FengWangKac.BoltzmannAppendixAbsorptionRules
 import FengWangKac.BoltzmannAppendixAlong
 import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngleAverage
@@ -171,6 +172,7 @@ import FengWangKac.BoltzmannAppendixRayProduct
 import FengWangKac.BoltzmannAppendixRayTransfer
 import FengWangKac.BoltzmannAppendixRayZero
 import FengWangKac.BoltzmannAppendixRecoil
+import FengWangKac.BoltzmannAppendixReflectedBudget
 import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixReserve
@@ -196,6 +198,7 @@ import FengWangKac.BoltzmannAppendixSkew
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSlopeContact
+import FengWangKac.BoltzmannAppendixSmallAngles
 import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
 import FengWangKac.BoltzmannAppendixSpinForms
