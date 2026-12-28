@@ -1926,6 +1926,9 @@ import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
 import FengWangKac.ItoCompensation
 import FengWangKac.ItoCosine
+import FengWangKac.ItoCut
+import FengWangKac.ItoCutEnergy
+import FengWangKac.ItoCutProcess
 import FengWangKac.ItoDamping
 import FengWangKac.ItoDrift
 import FengWangKac.ItoDriftPaths
