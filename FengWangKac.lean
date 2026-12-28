@@ -526,6 +526,7 @@ import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFiniteRate
+import FengWangKac.BoltzmannFisherApproximation
 import FengWangKac.BoltzmannFisherCarrier
 import FengWangKac.BoltzmannFisherComparison
 import FengWangKac.BoltzmannFisherContinuity
@@ -550,6 +551,7 @@ import FengWangKac.BoltzmannFisherResponse
 import FengWangKac.BoltzmannFisherReversal
 import FengWangKac.BoltzmannFisherRotation
 import FengWangKac.BoltzmannFisherSample
+import FengWangKac.BoltzmannFisherSandwich
 import FengWangKac.BoltzmannFisherScoreBound
 import FengWangKac.BoltzmannFisherShell
 import FengWangKac.BoltzmannFisherSlices
