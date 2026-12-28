@@ -2252,6 +2252,8 @@ import FengWangKac.LandauStageCoupled
 import FengWangKac.LandauStageCurvature
 import FengWangKac.LandauStageDivergence
 import FengWangKac.LandauStageEnergy
+import FengWangKac.LandauStageFisher
+import FengWangKac.LandauStageFisherContinuity
 import FengWangKac.LandauStageFisherVariation
 import FengWangKac.LandauStageFlux
 import FengWangKac.LandauStageGradient
