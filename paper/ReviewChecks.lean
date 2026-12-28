@@ -2051,6 +2051,34 @@ theorem short_time_of_sobolev (hL : 0 < L) (hJ : 0 < J) (hH : 0 < H)
 
 end FengWangKac.Sharp.Manuscript
 
+namespace FengWangKac.Sharp.Manuscript
+open Finset
+
+/-! ## The ordered angular derivatives in Appendix A -/
+
+/-- Exact trace remainder after summation of the cell identity in
+Rotation.LogComparison. The two squared terms have the same sign.
+No symmetry assumption on the two arrays is needed. -/
+theorem angular_trace_eq (A B : Fin 3 → Fin 3 → ℝ) :
+    let a := ∑ i, A i i
+    let b := ∑ i, B i i
+    (∑ i, ∑ j, -4 * B i i * (2 * B j j - A j j)) =
+      a^2 - (2*b - a)^2 - 4*b^2 ∧
+    a^2 - (2*b - a)^2 - 4*b^2 ≤ 3 * ∑ i, ∑ j, (A i j)^2 := by
+  dsimp only
+  constructor
+  · simp only [sum_sub_distrib,← mul_sum,← sum_mul]
+    ring
+  have h := sum_mul_sq_le_sq_mul_sq univ (fun i => A i i) (fun _ => (1:ℝ))
+  simp only [mul_one,one_pow,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,
+    Nat.cast_ofNat] at h
+  have h' : (∑ i, A i i ^ 2) ≤ ∑ i, ∑ j, A i j ^ 2 :=
+    sum_le_sum fun i _ => single_le_sum (f := fun j => (A i j)^2)
+      (fun j _ => sq_nonneg _) (mem_univ i)
+  linarith only [h,h',sq_nonneg (2*(∑ i, B i i) - ∑ i, A i i),sq_nonneg (∑ i, B i i)]
+
+end FengWangKac.Sharp.Manuscript
+
 open Lean
 
 run_cmd do
@@ -2076,7 +2104,8 @@ run_cmd do
     ``FengWangKac.Sharp.Manuscript.entropy_with_time_factor,
     ``FengWangKac.Sharp.Manuscript.control_of_sobolev,
     ``FengWangKac.Sharp.Manuscript.singular_source_of_sobolev,
-    ``FengWangKac.Sharp.Manuscript.short_time_of_sobolev
+    ``FengWangKac.Sharp.Manuscript.short_time_of_sobolev,
+    ``FengWangKac.Sharp.Manuscript.angular_trace_eq
   ]
   let env ← getEnv
   for name in names do

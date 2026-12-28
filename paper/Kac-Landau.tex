@@ -969,8 +969,8 @@ controls the approach of a pair to the diagonal. The latter controls
 a derivative tangent to the spheres of constant separation.
 
 \subsection{The relative entropy identity}
-Fix for the moment a positive, smooth, rapidly decreasing one-particle
-density $\rho$. Write
+Fix a positive smooth one-particle density $\rho$ with the bounds
+\eqref{eq:profile}. Write
 \begin{equation}\label{eq:referenceflux}
  \begin{split}
  G&=\rho^{\otimes N},\qquad g=\nabla\log\rho,\qquad
@@ -4119,8 +4119,8 @@ by $\theta$ preserves the form domain and
 $\mathfrak a(\theta U,W)=\mathfrak a(U,\theta W)$. This holds first
 on the core and then by the bound in the form norm. The variational
 equation for the resolvent gives commutation with the resolvent,
-hence with $S_t$. Bounded monotone approximation extends commutation
-to Borel multipliers. It follows that these multipliers are fixed by
+hence with $S_t$. The bounded monotone class theorem extends commutation
+to bounded Borel multipliers. It follows that these multipliers are fixed by
 $S_t$. This proves the envelope assertion by positivity, and the
 invariance of the joint law of the two conserved quantities.
 Permutations and common translations act by form isometries and
@@ -4295,9 +4295,15 @@ Substituting $A_{ij}=2B_{ij}-2(X_i u)(X_j u)/u$ gives
   4 X_i\big[(X_i u)(X_j u)X_j\log F\big]
           -4 B_{ii}(2 B_{jj}-A_{jj}).
 \]
-After summation the last term is
-$(\tr A)^2-(2\tr B-\tr A)^2\le3\sum A_{ij}^2$. The divergence integrates
-to zero. Each $X_j u$ is even and has mean zero. On this subspace
+Sum over $i,j$. Writing $\alpha=\tr A$ and $\beta=\tr B$, the last
+term becomes
+\[
+ -4\beta(2\beta-\alpha)
+ =\alpha^2-(2\beta-\alpha)^2-4\beta^2
+ \le\alpha^2\le3\sum_{i,j}A_{ij}^2 .
+\]
+The divergence integrates to zero. Each $X_j u$ is even and has
+mean zero. On this subspace
 the smallest eigenvalue of $-\Delta_{\ang}$ is $2(2+1)=6$, by the
 spherical harmonic expansion. Hence
 \[
