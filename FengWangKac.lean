@@ -2086,6 +2086,7 @@ import FengWangKac.LandauCutBarrier
 import FengWangKac.LandauCutCoercivity
 import FengWangKac.LandauCutContact
 import FengWangKac.LandauCutContactScale
+import FengWangKac.LandauCutContractWord
 import FengWangKac.LandauCutContraction
 import FengWangKac.LandauCutConvolution
 import FengWangKac.LandauCutDamping
@@ -2119,6 +2120,7 @@ import FengWangKac.LandauCutOrderBound
 import FengWangKac.LandauCutPotential
 import FengWangKac.LandauCutPrimitive
 import FengWangKac.LandauCutPrimitiveJet
+import FengWangKac.LandauCutRemainder
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutSecond
 import FengWangKac.LandauCutSpatial
