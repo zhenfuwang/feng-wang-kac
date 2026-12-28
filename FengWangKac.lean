@@ -1936,9 +1936,11 @@ import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
 import FengWangKac.ItoField
 import FengWangKac.ItoFrequency
+import FengWangKac.ItoFrequencyLimit
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
+import FengWangKac.ItoIsometry
 import FengWangKac.ItoLocal
 import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
@@ -1960,6 +1962,7 @@ import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoTelescope
+import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
 import FengWangKac.ItoWeight
 import FengWangKac.ItoWindow
