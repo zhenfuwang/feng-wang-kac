@@ -2994,6 +2994,9 @@ import FengWangKac.SharpBorelEntropy
 import FengWangKac.SharpBorelIdentity
 import FengWangKac.SharpBorelLift
 import FengWangKac.SharpBorelMarginal
+import FengWangKac.SharpBorelPermutation
+import FengWangKac.SharpBorelProjection
+import FengWangKac.SharpBorelRadon
 import FengWangKac.SharpBorelReduction
 import FengWangKac.SharpBorelStatic
 import FengWangKac.SharpBorelTransport
