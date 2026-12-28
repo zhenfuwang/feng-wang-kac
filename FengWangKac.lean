@@ -2097,6 +2097,8 @@ import FengWangKac.LandauBootstrapSmooth
 import FengWangKac.LandauBootstrapTranslate
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
+import FengWangKac.LandauCompleteInformation
+import FengWangKac.LandauCompleteRun
 import FengWangKac.LandauControlBounds
 import FengWangKac.LandauControlTrace
 import FengWangKac.LandauCutAvailable
