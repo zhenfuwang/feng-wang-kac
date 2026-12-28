@@ -521,11 +521,14 @@ import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFiniteRate
+import FengWangKac.BoltzmannFisherCarrier
 import FengWangKac.BoltzmannFisherDissipation
 import FengWangKac.BoltzmannFisherEnvelope
+import FengWangKac.BoltzmannFisherExchange
 import FengWangKac.BoltzmannFisherFolding
 import FengWangKac.BoltzmannFisherIntegratedGap
 import FengWangKac.BoltzmannFisherPair
+import FengWangKac.BoltzmannFisherReaction
 import FengWangKac.BoltzmannFisherRemainder
 import FengWangKac.BoltzmannFisherRotation
 import FengWangKac.BoltzmannFisherShell
