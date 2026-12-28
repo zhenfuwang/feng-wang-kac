@@ -2021,6 +2021,7 @@ import FengWangKac.ItoSimpleProduct
 import FengWangKac.ItoSimpleScalar
 import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoSpacetimeLimit
+import FengWangKac.ItoStateField
 import FengWangKac.ItoStep
 import FengWangKac.ItoStepError
 import FengWangKac.ItoStepJoin
@@ -2068,6 +2069,7 @@ import FengWangKac.KacDiffusionGenerator
 import FengWangKac.KacDiffusionTrace
 import FengWangKac.KacDual
 import FengWangKac.KacDualDense
+import FengWangKac.KacEmbeddedRows
 import FengWangKac.KacEnergyRestriction
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacEntropyYoung
@@ -2290,6 +2292,7 @@ import FengWangKac.KacRoundGradientWeighted
 import FengWangKac.KacRoundScale
 import FengWangKac.KacRoundTime
 import FengWangKac.KacRoundTimeRate
+import FengWangKac.KacRowEnergy
 import FengWangKac.KacSampleCoefficient
 import FengWangKac.KacSampleCompensated
 import FengWangKac.KacSampleComplex
