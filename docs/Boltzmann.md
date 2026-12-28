@@ -921,3 +921,31 @@ r\big(I(f)-I(g)\big)\le
 $$
 
 For the smooth approximations this follows from the supporting functional and nonpositive production, with no derivative of $I$ in time. Set $f=f_t$, $g=f_s$ and $r=1/(t-s)$. The [mean value theorem](../FengWangKac/BoltzmannFisherSecant.lean) and the Gaussian majorant make the right side [tend to zero](../FengWangKac/BoltzmannFisherResidual.lean) as $s$ increases to $t$, even at the final endpoint. A positive maximum of $I(f_t)-I(f_0)-\varepsilon t$ is therefore impossible.
+
+## Global construction in the subcritical range
+
+[Continuation.subcritical](../FengWangKac/BoltzmannContinuationRates.lean) starts from the initial datum and the angular assumptions. Suppose that
+
+$$
+-3<\gamma\le -2,\qquad 0<\nu<2,\qquad \gamma+\nu>-2.
+$$
+
+Assume the two-sided angular power law on the folded hemisphere and the [sphere inequality](../FengWangKac/BoltzmannFisherSphere.lean) for the unfolded kernel with $\gamma^2\le 4\Lambda$. The result supplies a global solution in the integrated logarithmic class, uniqueness against solutions with an interior path and the strong trace, Fisher monotonicity, the finite-time particle estimates and uniform entropic chaos. The same solution converges to equilibrium in relative entropy and in energy-weighted $L^1$. The [lower Gaussian exponent](../FengWangKac/BoltzmannContinuationGlobal.lean) $L+1$ works for all finite intervals. Its prefactor can depend on the interval.
+
+The proof below uses no external global existence, smoothing, moment propagation or relaxation theorem. The logarithmic score is locally Lipschitz. The stronger classical conclusion in the separate ISV corollary still uses its stated input.
+
+### Moment propagation
+
+Reflection of the transverse direction cancels the first-order increment in the [polynomial pair test](../FengWangKac/BoltzmannContinuationPair.lean). For an even power $2n+4$ the angular error has a factor $|v-w|^2\sin^2\theta$ times a polynomial of order $2n+2$ in the larger bracket. The [weak identity](../FengWangKac/BoltzmannContinuationWeak.lean) and the [derivative bound](../FengWangKac/BoltzmannContinuationDerivative.lean) use the cubic integral to control the remaining convolution. Starting with the conserved second moment, [induction](../FengWangKac/BoltzmannContinuationMoments.lean) bounds every even moment uniformly over stopped solutions on a fixed time horizon. [Interpolation](../FengWangKac/BoltzmannContinuationWeights.lean) gives every polynomial weight at each exponent $1\le p<3$.
+
+### Control at a large maximum
+
+Write $M=f(v)=\max f$. Choose $-\gamma-2<\alpha<\min(1,\nu)$. The [interpolation parameters](../FengWangKac/BoltzmannContinuationExponents.lean) control the integral over $|v-w|<1$. The [loss frequency](../FengWangKac/BoltzmannContinuationLoss.lean) satisfies
+
+$$
+\int |v-w|^\gamma f(w)\,dw\le 1+C M^\alpha\langle v\rangle^{-3}.
+$$
+
+The half-angle change of variables leaves a nonnegative deficit $M-f(v+\mathrm{recoil})$ in the loss minus the displaced gain. [Clipping](../FengWangKac/BoltzmannContinuationClip.lean) discards partners with large velocity or high density using the second moment and cubic integral. The [volume identity](../FengWangKac/BoltzmannContinuationVolume.lean) for the displaced velocity costs $\tan(\theta/2)^{-3}$. The cubic integral therefore also controls the region where the displaced density exceeds $M/2$, once $M\theta$ is large enough.
+
+On the [angular band](../FengWangKac/BoltzmannContinuationBand.lean) $U/M<\theta\le 2U/M$, the [remaining deficit](../FengWangKac/BoltzmannContinuationCuts.lean) is at least $c M\langle v\rangle^{-3}$. The band has measure at least $c' M^\nu$. Since $\alpha<\nu$, [absorption](../FengWangKac/BoltzmannContinuationPeaks.lean) gives $Q(f,f)(v)\le 2\beta_2 M$ above a height threshold depending only on the data, kernel and horizon. An [exponential barrier](../FengWangKac/BoltzmannContinuationBarrier.lean) then [excludes early stopping](../FengWangKac/BoltzmannContinuationInterval.lean). Uniqueness identifies the resulting trajectories on overlaps.
