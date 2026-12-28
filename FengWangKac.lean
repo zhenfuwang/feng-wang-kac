@@ -2295,6 +2295,8 @@ import FengWangKac.KacProcessWeightedLimit
 import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
 import FengWangKac.KacProductUniqueness
+import FengWangKac.KacProfileDynamics
+import FengWangKac.KacProfileSample
 import FengWangKac.KacRadialMass
 import FengWangKac.KacRadialSandwich
 import FengWangKac.KacRadialTrajectory
