@@ -906,3 +906,18 @@ This proves [energy-weighted convergence and its time average](../FengWangKac/Bo
 [Finite mixtures](../FengWangKac/BoltzmannExamplesMixture.lean) allow different means and quadratic forms. The weights are nonnegative and sum to one. The proof uses closure of the derivative bounds relative to the density under convex combination. [Examples.Admissible.rates](../FengWangKac/BoltzmannExamplesRates.lean) applies the local existence and entropy estimates to this class.
 
 For $V(v)=|v|^2+\langle v\rangle$, the [pointwise bounds](../FengWangKac/BoltzmannExamplesRadial.lean) give the exponents $a=1$, $A=3/2$ since $\langle v\rangle\le1+|v|^2/2$. [Examples.radial_inverse](../FengWangKac/BoltzmannExamplesRates.lean) constructs the local conservative solution and proves the inverse-particle rate for this non-Gaussian example.
+
+## Fisher monotonicity for the constructed solutions
+
+[Fisher.regular_antitone](../FengWangKac/BoltzmannFisherRegular.lean) works on the entire closed interval of **any** solution in the integrated logarithmic class under the angular and sphere criteria. The score may be only locally Lipschitz. Thus the local solution constructed by the project satisfies both Fisher monotonicity and a bound for $\int f_t^3$ depending only on the initial Fisher information. [Fisher.local_rates and Fisher.regular_uniform](../FengWangKac/BoltzmannFisherRegularRates.lean) give the local results and the conclusions for a global regular trajectory, respectively.
+
+The proof smooths $\log f$ on a compact velocity scale and then normalizes the exponential. [Score increments](../FengWangKac/BoltzmannFisherVariation.lean) control the derivative and its local Lipschitz constant with the common parameter $4L$. The [approximants](../FengWangKac/BoltzmannFisherApproximation.lean) retain two-sided Gaussian bounds. [Fisher information](../FengWangKac/BoltzmannFisherEnergyLimit.lean) and the [weighted equation error](../FengWangKac/BoltzmannFisherConsistency.lean) pass to the limit.
+
+For two slices $f,g$ with the same logarithmic and Gaussian bounds and any $r\ge0$, [the resulting inequality](../FengWangKac/BoltzmannFisherInequality.lean) is
+
+$$
+r\big(I(f)-I(g)\big)\le
+(16L^2+24L)\int(1+|v|^2)\left|r(f-g)-Q(f,f)\right|\,dv.
+$$
+
+For the smooth approximations this follows from the supporting functional and nonpositive production, with no derivative of $I$ in time. Set $f=f_t$, $g=f_s$ and $r=1/(t-s)$. The [mean value theorem](../FengWangKac/BoltzmannFisherSecant.lean) and the Gaussian majorant make the right side [tend to zero](../FengWangKac/BoltzmannFisherResidual.lean) as $s$ increases to $t$, even at the final endpoint. A positive maximum of $I(f_t)-I(f_0)-\varepsilon t$ is therefore impossible.
