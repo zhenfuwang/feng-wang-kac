@@ -2989,6 +2989,7 @@ import FengWangKac.SharpBalanceSplit
 import FengWangKac.SharpBalanceTrajectory
 import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpBalanceWeak
+import FengWangKac.SharpBorelTransport
 import FengWangKac.SharpCoercivity
 import FengWangKac.SharpCommon
 import FengWangKac.SharpCommonBell
@@ -3414,10 +3415,12 @@ import FengWangKac.SharpPowerTime
 import FengWangKac.SharpPowerVarying
 import FengWangKac.SharpPowerWeighted
 import FengWangKac.SharpPrecision
+import FengWangKac.SharpProductTransport
 import FengWangKac.SharpProjectedCost
 import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
+import FengWangKac.SharpRealTransport
 import FengWangKac.SharpRemoved
 import FengWangKac.SharpRetained
 import FengWangKac.SharpRosenthal
