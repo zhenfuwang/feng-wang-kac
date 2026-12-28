@@ -1928,6 +1928,8 @@ import FengWangKac.ItoCompensation
 import FengWangKac.ItoCosine
 import FengWangKac.ItoCut
 import FengWangKac.ItoCutEnergy
+import FengWangKac.ItoCutFamily
+import FengWangKac.ItoCutFormula
 import FengWangKac.ItoCutProcess
 import FengWangKac.ItoDamping
 import FengWangKac.ItoDrift
@@ -1949,6 +1951,7 @@ import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPair
+import FengWangKac.ItoPaste
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPrimitive
 import FengWangKac.ItoProcess
