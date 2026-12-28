@@ -1122,6 +1122,8 @@ import FengWangKac.BoltzmannRegionTail
 import FengWangKac.BoltzmannRegularSlice
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
+import FengWangKac.BoltzmannRelaxationAngular
+import FengWangKac.BoltzmannRelaxationBoth
 import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationDrift
 import FengWangKac.BoltzmannRelaxationEstimate
@@ -1131,6 +1133,7 @@ import FengWangKac.BoltzmannRelaxationOffset
 import FengWangKac.BoltzmannRelaxationOrdering
 import FengWangKac.BoltzmannRelaxationPair
 import FengWangKac.BoltzmannRelaxationPartner
+import FengWangKac.BoltzmannRelaxationPenalty
 import FengWangKac.BoltzmannRelaxationPower
 import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
