@@ -1954,6 +1954,7 @@ import FengWangKac.ItoDampingLimit
 import FengWangKac.ItoDrift
 import FengWangKac.ItoDriftPaths
 import FengWangKac.ItoDriftPhase
+import FengWangKac.ItoDriverModulus
 import FengWangKac.ItoElementary
 import FengWangKac.ItoElementaryFamily
 import FengWangKac.ItoEmbeddedProduct
@@ -1972,9 +1973,11 @@ import FengWangKac.ItoField
 import FengWangKac.ItoFieldLimit
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
+import FengWangKac.ItoGaussianFourth
 import FengWangKac.ItoGaussianVector
 import FengWangKac.ItoGramProjection
 import FengWangKac.ItoGramSchmidt
+import FengWangKac.ItoGridDriver
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
