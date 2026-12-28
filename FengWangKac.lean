@@ -49,6 +49,7 @@ import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
+import FengWangKac.BoltzmannAppendixBendContact
 import FengWangKac.BoltzmannAppendixBootstrap
 import FengWangKac.BoltzmannAppendixCauchy
 import FengWangKac.BoltzmannAppendixCeiling
@@ -86,6 +87,7 @@ import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixInterpolation
 import FengWangKac.BoltzmannAppendixInvariant
+import FengWangKac.BoltzmannAppendixJetBarrier
 import FengWangKac.BoltzmannAppendixJetCap
 import FengWangKac.BoltzmannAppendixJetCollision
 import FengWangKac.BoltzmannAppendixJetExterior
@@ -126,6 +128,7 @@ import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSimultaneous
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
+import FengWangKac.BoltzmannAppendixSlopeContact
 import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
 import FengWangKac.BoltzmannAppendixSplit
