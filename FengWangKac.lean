@@ -2251,9 +2251,11 @@ import FengWangKac.LandauStageCommutator
 import FengWangKac.LandauStageContact
 import FengWangKac.LandauStageCoupled
 import FengWangKac.LandauStageCurvature
+import FengWangKac.LandauStageCylinder
 import FengWangKac.LandauStageDivergence
 import FengWangKac.LandauStageEnergy
 import FengWangKac.LandauStageEntropy
+import FengWangKac.LandauStageEvolution
 import FengWangKac.LandauStageFisher
 import FengWangKac.LandauStageFisherContinuity
 import FengWangKac.LandauStageFisherVariation
@@ -2278,6 +2280,7 @@ import FengWangKac.LandauStageRatio
 import FengWangKac.LandauStageScore
 import FengWangKac.LandauStageSlice
 import FengWangKac.LandauStageSlope
+import FengWangKac.LandauStageSquare
 import FengWangKac.LandauStageStart
 import FengWangKac.LandauStageTest
 import FengWangKac.LandauStageTrace
