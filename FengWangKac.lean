@@ -3679,6 +3679,7 @@ import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevRepresentative
 import FengWangKac.SharpSobolevSmoothing
 import FengWangKac.SharpSobolevTaylor
+import FengWangKac.SharpSobolevTransfer
 import FengWangKac.SharpSobolevUniqueness
 import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpSquareContrast
@@ -3736,6 +3737,7 @@ import FengWangKac.SharpTailWindow
 import FengWangKac.SharpTangent
 import FengWangKac.SharpTraceDeviation
 import FengWangKac.SharpTraceRenyi
+import FengWangKac.SharpTraceTransfer
 import FengWangKac.SharpTraceTransport
 import FengWangKac.SharpUniformCdf
 import FengWangKac.SharpWeakEntropy
