@@ -2252,6 +2252,9 @@ import FengWangKac.LandauStageCurvature
 import FengWangKac.LandauStageEnergy
 import FengWangKac.LandauStageGradient
 import FengWangKac.LandauStageHessian
+import FengWangKac.LandauStageLocalizedHessian
+import FengWangKac.LandauStageLocalizedScore
+import FengWangKac.LandauStageLowerOrder
 import FengWangKac.LandauStageMass
 import FengWangKac.LandauStageMollifier
 import FengWangKac.LandauStageParabola
