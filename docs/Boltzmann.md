@@ -949,3 +949,16 @@ $$
 The half-angle change of variables leaves a nonnegative deficit $M-f(v+\mathrm{recoil})$ in the loss minus the displaced gain. [Clipping](../FengWangKac/BoltzmannContinuationClip.lean) discards partners with large velocity or high density using the second moment and cubic integral. The [volume identity](../FengWangKac/BoltzmannContinuationVolume.lean) for the displaced velocity costs $\tan(\theta/2)^{-3}$. The cubic integral therefore also controls the region where the displaced density exceeds $M/2$, once $M\theta$ is large enough.
 
 On the [angular band](../FengWangKac/BoltzmannContinuationBand.lean) $U/M<\theta\le 2U/M$, the [remaining deficit](../FengWangKac/BoltzmannContinuationCuts.lean) is at least $c M\langle v\rangle^{-3}$. The band has measure at least $c' M^\nu$. Since $\alpha<\nu$, [absorption](../FengWangKac/BoltzmannContinuationPeaks.lean) gives $Q(f,f)(v)\le 2\beta_2 M$ above a height threshold depending only on the data, kernel and horizon. An [exponential barrier](../FengWangKac/BoltzmannContinuationBarrier.lean) then [excludes early stopping](../FengWangKac/BoltzmannContinuationInterval.lean). Uniqueness identifies the resulting trajectories on overlaps.
+
+## A universal sphere bound in three dimensions
+
+[Curvature.sphere_gap](../FengWangKac/BoltzmannCurvatureUniversal.lean) proves the Imbert–Silvestre–Villani inequality with $\Lambda=1$ for every angular kernel in the project. At $\gamma=-2$, [Curvature.endpoint](../FengWangKac/BoltzmannCurvatureEndpoint.lean) therefore gives the global construction and uniform entropic chaos from the initial datum and angular power law alone.
+
+The proof uses the evenness of the spherical test to obtain a one-dimensional Fourier estimate. For an orthogonal frame $U$, set $e(t)=U(\cos t,\sin t,0)$ and $H(t)=\exp(g(e(t))/2)$. Then $H$ has period $\pi$. The [translation multiplier](../FengWangKac/BoltzmannGreatCirclePhase.lean) at frequency $2n$ has modulus $2|\sin(ns)|\le 2|n||\sin s|$. [Parseval's identity](../FengWangKac/BoltzmannGreatCirclePeriodic.lean) gives
+
+$$
+\int_0^\pi (H(t+s)-H(t))^2\,dt\le
+\sin^2s\int_0^\pi |H'(t)|^2\,dt.
+$$
+
+[Frame averaging](../FengWangKac/BoltzmannCurvatureDifference.lean) removes the base point. For $x=e(0)$ and $y=e(s)$, the projection of $x\times\nabla g(x)-y\times\nabla g(y)$ onto $y$ selects the derivative at $x$ in the direction normal to the great circle, multiplied by $\sin s$ up to sign. The [squared projection](../FengWangKac/BoltzmannCurvatureProjection.lean) averages to the same energy as the great-circle derivative with this sine factor. The elementary inequality $(a-b)^2/(a+b)\le 2(\sqrt a-\sqrt b)^2$ and exchange of the two directions yield the [comparison at fixed separation](../FengWangKac/BoltzmannCurvatureFixed.lean). Integration uses nonnegative integrals, so the argument requires no finite angular mass.
