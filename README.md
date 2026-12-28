@@ -6,6 +6,8 @@ Section and result numbers for the original paper refer to arXiv v1.
 
 **Original Landau results.** [`original_paper_estimates`](FengWangKac/OriginalPaper.lean) proves Theorems 1.3 and 1.5, Corollary 1.4 and Proposition 1.6 for a given Landau solution in the class below. It also proves existence and uniqueness for the weak particle equation at the product datum. The [proof guide](docs/ProofGuide.md) records the hypotheses, the integrability issue in Proposition 3.5 and the precise scope of the probabilistic results.
 
+**Construction of the reference flow.** [Finite-interval comparison and gluing](docs/Landau.md#finite-intervals) reduce the global input to constructing compatible classical pieces. A [positive approximation](docs/Landau.md#regularized-diffusion-through-first-passage) gives existence for smooth, compactly supported regularizations through the first density threshold.
+
 **Improved finite-time result.** [`inverse_particle_rate`](FengWangKac/SharpInverseParticle.lean) proves $\sup_{0\le t\le T} H_N(t)\le A e^{CT}/N$ for the same solution class, with $A,C$ independent of $N$ and $T$. The [proof](docs/InverseParticle.md) controls the radial component of the flux separately and avoids a logarithmic loss.
 
 **Local upper bounds.** [`local_rate_of_sobolev`](FengWangKac/SharpSobolevRate.lean) proves the finite-time bounds $D_k\le K_T(k/N)^2$ and $d_{N,k}\le\sqrt{2K_T}\,k/N$ for weak initial logarithmic derivatives. The constant depends only on $L_0,L_1,L_2,T$. Here $D_k$ is the total relative entropy of the first $k$ particles. The [local entropy guide](docs/SharpLocal.md) traces the proof and the scope of the initial-data assumptions.
