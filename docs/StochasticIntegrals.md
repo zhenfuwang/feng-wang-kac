@@ -1,7 +1,7 @@
 # Stochastic integrals for the Kac process
 
 This proof starts with the [continuous martingale problem](ParticlePaths.md).
-The construction below supplies a common space of stochastic integrals. The remaining step for the SDE in Section 1.2 is the identification of independent Brownian coordinates and the representation of each particle equation in those coordinates.
+The [stochastic equation](#the-stochastic-equation) in Section 1.2 follows by constructing independent Brownian coordinates and writing the compensated particle coordinates as sums of Itô integrals.
 
 ## From the generator to a phase identity
 
@@ -51,3 +51,44 @@ $$
 $$
 
 The definition requires the squared errors to be integrable. The supremum is outside the expectation.
+
+## The stochastic equation
+
+[`sde_from_initial`](../FengWangKac/KacStochasticSolution.lean) constructs a weak stochastic solution for every positive particle number and every datum satisfying Assumption 1.2. It realizes the unique weak solution of the master equation as its one-time densities. Uniqueness here concerns the density equation. The proof uses an enlarged probability space and does not assert pathwise uniqueness for a prescribed Brownian motion.
+
+For $i<j$ the three coordinates of $Z^{ij}$ are independent standard Brownian motions. The family is independent across unordered pairs. Set $Z^{ji}=-Z^{ij}$. The [equation](../FengWangKac/KacPathEquation.lean) holds simultaneously for every nonnegative time and every coordinate, almost surely.
+
+$$
+V_t^i = V_0^i + \frac{2}{N}\int_0^t\sum_{j\ne i} b(V_s^i-V_s^j)\,ds
++ \frac{\sqrt{2}}{\sqrt N}\sum_{j\ne i}\int_0^t \sigma(V_s^i-V_s^j)\,dZ_s^{ij}.
+$$
+
+The [joint theorem](../FengWangKac/KacStochasticRates.lean) fixes a single process for all horizons. Its densities satisfy both original estimates, the improved full entropy bound and the sharp local upper bounds.
+
+## Obtaining the noise directions
+
+1. Compactly supported tests give the starting family. [Energy localization](../FengWangKac/KacEnergyRestriction.lean) uses conservation to extend the construction to [linear observables](../FengWangKac/KacCoupledLinear.lean). The [pair cost](../FengWangKac/KacGaussianCost.lean) controls the drift and second moments at the singularity.
+2. Write $F$ for the matrix of [diffusion rows](../FengWangKac/KacParticleRow.lean). There are $3N$ rows and $d=3N^2$ columns after padding the matrix by zero columns. Only entries with $i<j$ act on the particles. The matrix may have a nontrivial kernel.
+3. The [product construction](../FengWangKac/KacJointTests.lean) supplies an independent auxiliary system of $d+1$ particles. Pair each of its first $d$ particles with the last one. [Testing on these columns](../FengWangKac/KacAuxiliaryColumns.lean) proves linear independence of $d$ auxiliary rows away from a null set. [Absolute continuity of the marginals](../FengWangKac/KacAuxiliaryRank.lean) transfers this rank statement to almost every time and sample.
+4. Let $P$ be the orthogonal projection onto the row space of $F$ and $J$ the isometry onto the orthonormalized auxiliary span. The [completion](../FengWangKac/ItoCompletion.lean) sends $x$ to $(Px,J(x-Px))$. It preserves inner products and sends each original row $f$ to $(f,0)$. The [predictable construction](../FengWangKac/KacNoiseDirections.lean) produces integrable directions for the basis vectors and recovers all rows exactly.
+
+## Brownian motions and continuous integrals
+
+For a deterministic vector $\xi$, the squared norm of the corresponding linear combination of directions equals $|\xi|^2$ almost everywhere. The [conditional phase identity](../FengWangKac/ItoConditionalPhase.lean) gives the characteristic function of this linear combination of increments on a past event $D$.
+
+$$
+\mathbb E[1_D\exp(i\xi\cdot(B_t-B_s))]
+=\mathbb P(D)\exp\big(-|\xi|^2(t-s)/2\big).
+$$
+
+[Uniqueness of the characteristic function](../FengWangKac/ItoJointGaussian.lean) yields the product Gaussian law. The proof of [independence](../FengWangKac/ItoBrownianIndependence.lean) includes the entire past filtration. [Lower grid limits](../FengWangKac/ItoGridDriver.lean) give continuous adapted versions, producing the [Brownian family](../FengWangKac/KacBrownian.lean).
+
+The integrals with singular coefficients need their own continuity argument. Combining the phase identities at [two frequencies](../FengWangKac/ItoIncrementSine.lean), controlling the [maximum of the truncated fourth moment](../FengWangKac/ItoFourthPeak.lean) and [passing to the limit](../FengWangKac/ItoFourthLimit.lean) gives the following [increment bound](../FengWangKac/ItoFourthIncrement.lean) for a field $u$ and its integral $M$.
+
+$$
+\mathbb E (M_t-M_s)^4\le 36(t-s)\int_s^t\mathbb E\|u_r\|^4\,dr.
+$$
+
+Each [pair coefficient](../FengWangKac/KacPairCoefficient.lean) has fourth power at most $16(1+|v_i-v_j|^{-2})$ off the diagonal. The [marginal estimate](../FengWangKac/KacPairFourth.lean) therefore gives an increment bound of order $(t-s)^2$. The resulting [continuous integrals](../FengWangKac/ItoContinuousIntegral.lean) retain the mean-square approximation above.
+
+[Signed channels](../FengWangKac/KacOrientedNoise.lean) and the [ordered sum identity](../FengWangKac/KacOrderedRows.lean) translate the rectangular representation to the paper's indexing. The [isometry argument](../FengWangKac/KacPairSum.lean) identifies each sum with the corresponding compensated particle coordinate at every fixed time. [Indistinguishability](../FengWangKac/ItoIndistinguishable.lean) extends the identity from the countable grid to all nonnegative times. Finally the [projection to the primary sample](../FengWangKac/KacPrimarySample.lean) preserves all finite observation histories, hence the Markov property and the initial product law.
