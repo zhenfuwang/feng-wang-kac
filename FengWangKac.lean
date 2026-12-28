@@ -491,6 +491,7 @@ import FengWangKac.BoltzmannLongLogMass
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
 import FengWangKac.BoltzmannLongMonotone
+import FengWangKac.BoltzmannLongNormalize
 import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongPairBound
 import FengWangKac.BoltzmannLongPairChange
@@ -501,6 +502,7 @@ import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRelaxation
 import FengWangKac.BoltzmannLongRenyi
 import FengWangKac.BoltzmannLongRoot
+import FengWangKac.BoltzmannLongScaling
 import FengWangKac.BoltzmannLongSigned
 import FengWangKac.BoltzmannLongSobolev
 import FengWangKac.BoltzmannLongSplit
