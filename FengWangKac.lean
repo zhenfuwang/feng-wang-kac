@@ -72,6 +72,7 @@ import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
 import FengWangKac.BoltzmannAppendixFloor
 import FengWangKac.BoltzmannAppendixGain
+import FengWangKac.BoltzmannAppendixGaussianData
 import FengWangKac.BoltzmannAppendixGaussianJet
 import FengWangKac.BoltzmannAppendixGaussianLower
 import FengWangKac.BoltzmannAppendixGaussianTaylor
@@ -106,6 +107,7 @@ import FengWangKac.BoltzmannAppendixOrbit
 import FengWangKac.BoltzmannAppendixOrbitExistence
 import FengWangKac.BoltzmannAppendixOrbitTime
 import FengWangKac.BoltzmannAppendixPath
+import FengWangKac.BoltzmannAppendixPhysicalStop
 import FengWangKac.BoltzmannAppendixPositive
 import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRecoil
@@ -133,6 +135,7 @@ import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTranspose
 import FengWangKac.BoltzmannAppendixUniform
+import FengWangKac.BoltzmannAppendixUniformGaussian
 import FengWangKac.BoltzmannAppendixUpperAngle
 import FengWangKac.BoltzmannAppendixUpperContact
 import FengWangKac.BoltzmannAppendixUpperShift
