@@ -95,6 +95,8 @@ import FengWangKac.BoltzmannAppendixFirstHit
 import FengWangKac.BoltzmannAppendixFloor
 import FengWangKac.BoltzmannAppendixFluxBoundary
 import FengWangKac.BoltzmannAppendixFluxDerivative
+import FengWangKac.BoltzmannAppendixFormContinuity
+import FengWangKac.BoltzmannAppendixFormReserve
 import FengWangKac.BoltzmannAppendixFrameDerivative
 import FengWangKac.BoltzmannAppendixFrameDivergence
 import FengWangKac.BoltzmannAppendixFramePlane
@@ -131,6 +133,7 @@ import FengWangKac.BoltzmannAppendixJetWeight
 import FengWangKac.BoltzmannAppendixJetWindow
 import FengWangKac.BoltzmannAppendixJets
 import FengWangKac.BoltzmannAppendixJoin
+import FengWangKac.BoltzmannAppendixJointGrazing
 import FengWangKac.BoltzmannAppendixJointJet
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLinearSites
