@@ -49,13 +49,31 @@ The estimate is uniform in the choice of probability space. The bound separates 
 
 ## Evolution and smoothing
 
-[SharpTailOriginal](../FengWangKac/SharpTailOriginal.lean) proves a common power estimate for the original and smoothed master equations under the initial assumptions and solution class of the original paper. One exponent $1<p<2$ works for all particle counts and all radii $0<h\le1$. [GlobalPowerEstimate](../FengWangKac/SharpTailCommon.lean) records both a moment bound at every time and an integrated collision cost. The smoothed solution is constructed and unique in the weak density class.
+[Sharp.powers_from_law](../FengWangKac/SharpLawPowers.lean) constructs a single global reference flow from an initial law with weak logarithmic derivatives. It also constructs the original and smoothed particle laws and proves uniqueness in the weak density class. For each finite $T$, one exponent $1<p<2$ works for all particle counts and all radii $0<h\le1$ with $Nh^2\le1$. [AllPowers.power_bound](../FengWangKac/SharpTailSupremum.lean) bounds the two supremum moments of the density ratios and the integrated power dissipation of the smoothed system for $h=N^{-1/2-\eta}$, uniformly over $\eta\ge0$. See [GlobalPowerEstimate](../FengWangKac/SharpTailCommon.lean) for the precise costs and [SharpTailOriginal](../FengWangKac/SharpTailOriginal.lean) for the original data class.
+
+Write $\rho_t$ for the velocity convolution of $f_t$ at scale $h$. The [positive-time estimates](../FengWangKac/SharpPositiveReference.lean) and the [initial trace](../FengWangKac/SharpAveragedTrace.lean) give [smoothing_of_sobolev](../FengWangKac/SharpSobolevSmoothing.lean). Both $\rho_t/f_t-1$ in $L^r(f_t)$ and $f_t/\rho_t-1$ in $L^r(\rho_t)$ are $O_r(h^2)$ for $1\le r<\infty$, including at zero. The differential identities hold for positive times.
+
+Let $F_1$ and $P_1$ denote the first marginals at time $t$ for the original and smoothed initial products, respectively. For $Nh^2\le1$, [transfer_of_sobolev](../FengWangKac/SharpSobolevTransfer.lean) gives the [two comparisons](../FengWangKac/SharpSmoothTransferEstimate.lean) uniformly on $[0,T]$,
+
+$$
+\int\frac{(F_1-P_1)^2}{P_1+\rho_t}\,dv\le Ah^4,\qquad
+H(F_1\mid f_t)\le100H(P_1\mid\rho_t)+Bh^4(1+\log N)+C/N^3.
+$$
 
 [SharpSmoothLocalRates](../FengWangKac/SharpSmoothLocalRates.lean) combines this estimate with the static reduction, the smoothing comparison and Pinsker's inequality. Its input [SmoothFirstBound](../FengWangKac/SharpSmoothLocalFirst.lean) asks for $D_1(P_t\mid\rho_t)\le D/N^2$ at $h=N^{-1/2-\eta}$ for all sufficiently large $N$. Here $P$ starts from the product of the smoothed initial profile and $\rho_t$ is the smoothing of $f_t$. The constants and the large-particle threshold must be uniform in the solutions. The proof handles the smaller counts separately.
 
 ## Regularity and particle geometry
 
 [SharpCommonRegular](../FengWangKac/SharpCommonRegular.lean) constructs a spatially smooth representative $g$ of the smoothed system's first marginal, with continuity of every spatial derivative up to time zero. Set $s=g+\rho$ and $\phi=\nabla\log s-\nabla\log\rho$. The results [smder and smder_score](../FengWangKac/SharpCommonRegularity.lean) control the Gaussian moment of $s$ and, for each coordinate and ordered derivative $I$, the $L^r(s)$ norm of $h^{|I|+1}\partial_I\phi_i$ for every fixed $r\ge1$. The bounds are uniform when $Nh^2\le1$.
+
+[smder_of_sobolev](../FengWangKac/SharpSobolevCommon.lean) gives the same estimates from weak initial logarithmic derivatives. One representative works on $[0,T]$ for every finite $r\ge1$ and every ordered derivative. For $j=|I|\ge1$,
+
+$$
+\|\partial_I\log s\|_{L^r(s)}+\|\partial_I\log\rho\|_{L^r(s)}
+\le C_{I,r}h^{-j}.
+$$
+
+At fixed $h$, [differentiating the convolution kernel](../FengWangKac/SharpCommonTrace.lean) gives a right limit for each spatial derivative. The [normalized derivatives of the product](../FengWangKac/SharpCommonTraceProduct.lean) inherit this limit. [Fatou's lemma](../FengWangKac/SharpCommonTraceMoment.lean) passes their uniform moments to time zero before [contraction along the particle evolution](../FengWangKac/SharpCommonTraceRegular.lean). This avoids evaluating a weak Hessian at individual initial velocities.
 
 [SharpGeometryProjection](../FengWangKac/SharpGeometryProjection.lean) separates the four conserved affine modes from the residual controlled by the collision form. [SharpGeometrySubsample](../FengWangKac/SharpGeometrySubsample.lean) proves that the least eigenvalue of the weighted Gram matrix of any fixed subsample of $m$ labels is positive almost surely under the reference product. Its inverse moment of order $b>0$ is bounded uniformly for $m\ge8(b+4)$. The [compensating field](../FengWangKac/SharpGeometryParallel.lean) and its [divergence estimate](../FengWangKac/SharpGeometryAverage.lean) use a regularized inverse.
 

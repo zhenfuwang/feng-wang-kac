@@ -2,6 +2,8 @@
 
 This guide follows the Boltzmann manuscript by Xuanrui Feng and Zhenfu Wang. Theorems here live in the namespace `FengWangKac.Boltzmann`. The particle generator divides by $N-1$. The surface measure has mass $4\pi$. A rate includes the angular density against this surface measure.
 
+Further Boltzmann work is paused. The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean.
+
 ## Collisions and reversal
 
 Write $u=(v+w)/2$, $z=v-w$, $r=|z|$. The [collision map](../FengWangKac/BoltzmannCollision.lean) sends $(v,w)$ to $(u+r\sigma/2,u-r\sigma/2)$. It fixes equal velocities and preserves momentum and energy. The [direction identities](../FengWangKac/BoltzmannDirection.lean) show that reversing a collision preserves the scattering cosine.
@@ -161,9 +163,32 @@ The constants precede the quantifier over $N$. [hard_spheres](../FengWangKac/Bol
 
 ### Continuum inputs
 
-The [evolution hypotheses](../FengWangKac/BoltzmannSphereBounds.lean) specify the integrated equation for a nonnegative density, mass one and a uniform energy bound. The result uses the global Gaussian upper and late Gaussian lower estimates cited from Gamba, Panferov and Villani, and the exponential $L^1$ convergence to equilibrium cited from Mouhot. These external continuum results and existence of the conservative mild solution remain inputs. The [Maxwellian](../FengWangKac/BoltzmannThermal.lean) in the convergence hypothesis admits any mean and positive temperature. Its mass, Gaussian bounds and collision invariance are proved.
+[SphereEvolution.gaussian_rates](../FengWangKac/BoltzmannSphereContinuum.lean) starts with a measurable nonnegative evolution satisfying the integrated equation, unit mass and a uniform energy bound. Its [Gaussian hypotheses](../FengWangKac/BoltzmannSphereBounds.lean) are an initial lower bound, an upper bound at all times and a lower bound for $t\ge1$. The two lower exponents may differ. Constructing a global conservative mild solution and deriving the uniform upper and late lower bounds from the initial two-sided Gaussian bounds remain open in Lean. The manuscript cites the continuum estimates of Gamba, Panferov and Villani.
+
+[hard_spheres_from_gaussians](../FengWangKac/BoltzmannSphereGaussianRates.lean) accepts any uniform pair of almost-everywhere bounds and the integrated equation for a measurable probability density. Both entry points derive exponential relaxation within the proof. Neither requires an external convergence theorem or a prescribed limiting Maxwellian.
 
 The [loss bound](../FengWangKac/BoltzmannSphereLoss.lean) is $\|v\|+\sqrt E$ for energy at most $E$. [Backward Grönwall](../FengWangKac/BoltzmannSurvival.lean) propagates the initial lower bound to time one. The Gaussian estimates may hold almost everywhere with a different exceptional set at each time. The [velocity slice argument](../FengWangKac/BoltzmannVelocitySlices.lean) gives continuity in time for almost every velocity. The [pointwise representative](../FengWangKac/BoltzmannCurveAE.lean) satisfies the same [collision equation](../FengWangKac/BoltzmannCollisionCongr.lean) and preserves the [initial law and entropy rates](../FengWangKac/BoltzmannRepresentative.lean).
+
+### Exponential relaxation for hard spheres
+
+Let $g$ be the [Maxwellian](../FengWangKac/BoltzmannSphereMaxwellian.lean) with the initial mass, momentum and energy. Write $P=f(v)f(w)$ and $P'=f(v')f(w')$. With surface measure of mass $4\pi$, define
+
+$$
+\mathcal D(f)=\int |v-w|(P'-P)(\log P'-\log P)\,d\sigma\,dw\,dv .
+$$
+
+[HardRelaxation.coercivity](../FengWangKac/BoltzmannCoerciveTheorem.lean) gives
+$\int(f-g)(\log f-\log g)\,dv\le K\mathcal D(f)$ for measurable densities with matching moments and common two-sided Gaussian bounds. There is no closeness condition on the Gaussian exponents.
+
+1. A [tail estimate](../FengWangKac/BoltzmannCoerciveReduction.lean) reduces the problem to a ball of fixed radius. If the inequality fails, normalize the logarithmic differences so that the scaled symmetric entropy is one and the scaled productions are summable.
+2. [Local approximation](../FengWangKac/BoltzmannCoerciveEstimate.lean) and [compactness](../FengWangKac/BoltzmannCoerciveAscoli.lean) give a subsequence converging [locally in square mean](../FengWangKac/BoltzmannCoerciveConvergence.lean) to a [collision invariant](../FengWangKac/BoltzmannCoerciveLimit.lean). The moment equalities give [orthogonality](../FengWangKac/BoltzmannCoerciveOrthogonality.lean) to this invariant. The [truncation argument](../FengWangKac/BoltzmannCoerciveContradiction.lean) contradicts the normalization.
+3. [Quadratic tests](../FengWangKac/BoltzmannSphereMoments.lean) propagate the moments. The [entropy balance](../FengWangKac/BoltzmannSphereBalance.lean) gives
+
+$$
+H(f_t\mid g)=H(f_0\mid g)-\frac{1}{16\pi}\int_0^t\mathcal D(f_s)\,ds .
+$$
+
+[Exponential decay](../FengWangKac/BoltzmannSphereCoerciveDecay.lean) follows with rate $1/(16\pi K)$ in relative entropy and half that rate in $L^1$ by Pinsker's inequality. [HardRelaxation.limit_ae](../FengWangKac/BoltzmannSphereLimitAE.lean) transfers the result to the original almost-everywhere representatives.
 
 ### Transfer to late times
 
@@ -859,6 +884,8 @@ The proof fixes an arbitrary $0<s<a_0$ before choosing the interval. [The tail d
 ## Global corollary for an unfolded angular kernel
 
 [ISV.corollary](../FengWangKac/BoltzmannISVCorollary.lean) uses the [existence and smoothing input](../FengWangKac/BoltzmannISVExistence.lean) corresponding to [Imbert, Silvestre and Villani, Theorems 1.6, 2.1 and Section 10](https://arxiv.org/abs/2409.01183). The input is an explicit proposition. It supplies a bounded classical solution with an initial trace and derivative decay on positive-time strips for data satisfying all polynomial weights.
+
+This existence input remains unproved here. For $\gamma+\nu\le-2$, the [direct global construction](#global-construction-in-the-subcritical-range) does not apply.
 
 The [initial weight estimate](../FengWangKac/BoltzmannISVWeights.lean) works for every real exponent. For $\alpha(r)=(2r)^\gamma$ the [radial derivative ratio](../FengWangKac/BoltzmannISVPower.lean) is $|\gamma|$. We take $s=\nu/2$ and impose the stated two-sided comparison with $|\sin\theta|^{-2-\nu}$ and the sphere criterion on the unfolded kernel. [Folding the reflected collision integral](../FengWangKac/BoltzmannISVFolding.lean) transfers the solution to the equation used throughout this project.
 

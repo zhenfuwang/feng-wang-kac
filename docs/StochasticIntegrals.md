@@ -56,6 +56,8 @@ The definition requires the squared errors to be integrable. The supremum is out
 
 [`sde_from_initial`](../FengWangKac/KacStochasticSolution.lean) constructs a weak stochastic solution for every positive particle number and every datum satisfying Assumption 1.2. It realizes the unique weak solution of the master equation as its one-time densities. Uniqueness here concerns the density equation. The proof uses an enlarged probability space and does not assert pathwise uniqueness for a prescribed Brownian motion.
 
+[KacProcess.sde_of_gaussian](../FengWangKac/KacProfileSolution.lean) also gives a stochastic realization from a strictly positive probability density with a pointwise Gaussian upper bound. It requires no continuity of that density. For initial laws with [weak logarithmic derivatives](SharpLocal.md#initial-regularity-and-uniformity), [Sharp.stochastic_rates_from_law](../FengWangKac/SharpStochasticRates.lean) realizes both the original and mollified products. The original law has the full and marginal rates for every finite horizon. The power estimates use the same Landau flow. The two particle systems may use different Brownian motions.
+
 For $i<j$ the three coordinates of $Z^{ij}$ are independent standard Brownian motions. The family is independent across unordered pairs. Set $Z^{ji}=-Z^{ij}$. The [equation](../FengWangKac/KacPathEquation.lean) holds simultaneously for every nonnegative time and every coordinate, almost surely.
 
 $$
