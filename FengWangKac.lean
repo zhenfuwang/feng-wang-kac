@@ -526,6 +526,7 @@ import FengWangKac.BoltzmannFisherDissipation
 import FengWangKac.BoltzmannFisherEnvelope
 import FengWangKac.BoltzmannFisherExchange
 import FengWangKac.BoltzmannFisherFolding
+import FengWangKac.BoltzmannFisherGain
 import FengWangKac.BoltzmannFisherIntegratedGap
 import FengWangKac.BoltzmannFisherMeasurable
 import FengWangKac.BoltzmannFisherPair
@@ -534,12 +535,14 @@ import FengWangKac.BoltzmannFisherRemainder
 import FengWangKac.BoltzmannFisherResponse
 import FengWangKac.BoltzmannFisherReversal
 import FengWangKac.BoltzmannFisherRotation
+import FengWangKac.BoltzmannFisherSample
 import FengWangKac.BoltzmannFisherScoreBound
 import FengWangKac.BoltzmannFisherShell
 import FengWangKac.BoltzmannFisherSpeedBound
 import FengWangKac.BoltzmannFisherSphere
 import FengWangKac.BoltzmannFisherSymmetrization
 import FengWangKac.BoltzmannFisherTest
+import FengWangKac.BoltzmannFisherTransfer
 import FengWangKac.BoltzmannFisherWeights
 import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
