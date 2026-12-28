@@ -1,0 +1,4248 @@
+% Manuscript for discussion. Compile with pdfLaTeX, three passes.
+% The bibliography is embedded. No external figures or nonstandard class files.
+% Formal development: feng-wang-kac, revision 11b48b5, Lean 4.24.0.
+% This is an AI-assisted research draft for review by the authors.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headsep=18pt]{geometry}
+\usepackage{mathtools,amssymb,mathrsfs}
+\usepackage{microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{inkblue}{RGB}{26,63,100}
+\usepackage[unicode,colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Sharp propagation of chaos from Kac's diffusion to the Coulomb Landau equation},
+ pdfauthor={Xuanrui Feng and Zhenfu Wang},
+ pdfsubject={Research manuscript on quantitative propagation of chaos},
+ pdfkeywords={Kac model, Landau equation, Coulomb interaction, relative entropy, propagation of chaos}}
+\setcounter{tocdepth}{1}
+\setlist[enumerate]{leftmargin=2em,label=\textup{(\roman*)},topsep=.45em,itemsep=.25em}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ang}{\mathbb S^2}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wt}{\widetilde}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\T}{^{\mathsf T}}
+
+\begin{document}
+\title[Sharp propagation of chaos for the Coulomb Landau equation]
+{Sharp propagation of chaos from Kac's diffusion\\ to the Coulomb Landau equation}
+\author[X. Feng]{Xuanrui Feng}
+\author[Z. Wang]{Zhenfu Wang}
+\date{Discussion draft, December 2026}
+\subjclass[2020]{Primary 82C40, 35Q70. Secondary 60H10, 60K35, 94A17}
+\keywords{Kac's program, Coulomb interaction, Landau equation, relative entropy,
+  propagation of chaos, kinetic theory}
+
+\begin{abstract}
+We study the conservative $N$-particle diffusion for the spatially homogeneous
+Landau equation in three dimensions with Coulomb interaction. For product
+initial data with a Gaussian upper bound and weighted bounds on two weak
+logarithmic derivatives, the relative entropy of the first $k$ velocities
+with respect to the Landau product is at most $C_T(k/N)^2$ on $[0,T]$.
+The corresponding $L^1$ error is of order $k/N$. For every centered
+anisotropic Gaussian of energy three, matching lower bounds hold at one
+positive time for all $k$ and all sufficiently large $N$.
+For classical data the full entropy per particle is bounded by
+$Ae^{Bt}/N$ and, uniformly in time, by $C\exp[-c(\log N)^{2/5}]$.
+We isolate a static estimate for exchangeable laws which reduces the
+marginal problem to a moment of the likelihood ratio and a one-particle
+bias. A uniform bound on a single moment of order $p>1$ suffices,
+even when the second moment grows exponentially in $N$.
+The bias estimate uses
+common translations of the particle system and a cancellation in the
+radial component of the Coulomb flux.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction and results}\label{sec:intro}
+
+Take $N$ independent velocities in a three-dimensional plasma. Allow each
+pair to diffuse on the sphere on which its momentum and energy are fixed.
+The diffusion becomes very fast when two velocities nearly agree. At a
+later time, how many of the velocities can one observe jointly before
+the dependence created by these collisions becomes detectable?
+
+For the Coulomb law the answer, in $L^1$ on compact time intervals, is
+any $o(N)$ velocities. The error for $k$ observations is of order $k/N$.
+There are two effects of the same size. Even one velocity can have a bias of
+order $1/N$, since it interacts with $N-1$ partners at rate $1/N$.
+Conservation of momentum creates correlations between distinct velocities.
+For an anisotropic Gaussian both effects can be detected at the same
+time. The upper bound requires a distinction between them. We estimate
+correlations by a static inequality for exchangeable laws and the bias
+by a dissipative estimate for a single marginal.
+
+\subsection{The two evolutions}
+For $z\in\R^3\setminus\{0\}$ set
+\[
+ \Pi_z=\Id-\frac{z\otimes z}{|z|^2},\qquad
+ a(z)=\frac{\Pi_z}{|z|},\qquad b(z)=-\frac{2z}{|z|^3},
+ \qquad \sigma(z)=\frac{\Pi_z}{|z|^{1/2}}.
+\]
+We set all four functions equal to zero at the origin.
+In distributions, $\Div a=b$ and $\Div b=-8\pi\delta_0$. For a density
+$f$ let $A_f=a*f$, $b_f=b*f$. The spatially homogeneous Landau equation
+with Coulomb interaction is
+\begin{equation}\label{eq:landau}
+ \partial_t f=Q(f):=\Div(A_f\nabla f-b_f f)
+              = A_f:\nabla^2f+8\pi f^2 .
+\end{equation}
+For $V=(v_1,\ldots,v_N)\in(\R^3)^N$ write $z_{ij}=v_i-v_j$ and
+$D_{ij}=\nabla_i-\nabla_j$. The master equation is
+\begin{equation}\label{eq:kac}
+ \partial_t F_N=\cL_N F_N,\qquad
+ \cL_N=\frac{1}{N}\sum_{i<j} D_{ij}\cdot a(z_{ij})D_{ij},
+ \qquad F_N(0)=f_0^{\otimes N}.
+\end{equation}
+The divergence acts on the whole flux. In particular the drift of one
+particle is $2N^{-1}\sum_{j\ne i} b(z_{ij})$. All the statements below
+use the normalization in \eqref{eq:kac}, including the empty generator for
+$N=1$.
+
+A weak solution of \eqref{eq:kac} is a probability density at every time
+such that, for every $\psi\in C^\infty_c((\R^3)^N)$,
+\begin{equation}\label{eq:weak}
+ \int\psi F_N(t)-\int\psi F_N(0)=
+ \int_0^t\int (\cL_N\psi)F_N(s)\dd V\dd s .
+\end{equation}
+We require integrability in $V$ at almost every time and local
+integrability of the resulting scalar in time. The generator is evaluated
+off the pair diagonals. All initial identities for densities are
+understood almost everywhere. Neither symmetry nor a dissipation inequality
+is imposed. For \eqref{eq:landau} we use nonnegative solutions jointly
+continuous through time zero, smooth for positive times, satisfying the
+scalar equation in \eqref{eq:landau} pointwise for $t>0$. Local boundedness of a time-dependent norm means boundedness on
+$0<t\le T$ for every finite $T$.
+
+\subsection{Data and conventions}
+Put $x(v)=\av v=(1+|v|^2)^{1/2}$. Throughout, $f_0$ is a probability
+density with
+\begin{equation}\label{eq:normal}
+  \int vf_0(v)\dd v=0,\qquad \int |v|^2 f_0(v)\dd v=3 .
+\end{equation}
+The equilibrium with these moments is
+$M(v)=(2\pi)^{-3/2}\exp(-|v|^2/2)$. We distinguish two interpretations
+of the bounds
+\begin{equation}\label{eq:data}
+ f_0(v)\le L_0 e^{-|v|^2/L_0},\qquad
+ |\nabla\log f_0(v)|\le L_1 x(v),\qquad
+ \|\nabla^2\log f_0(v)\|_{\op}\le L_2 x(v)^2 .
+\end{equation}
+Here $L_0,L_1,L_2>0$.
+\begin{description}[leftmargin=3.3em,labelwidth=2.5em]
+\item[\textup{(W)}] $f_0>0$ almost everywhere,
+$\log f_0\in W^{2,\infty}_{\rm loc}(\R^3)$, and \eqref{eq:data} holds
+almost everywhere, with weak derivatives.
+\item[\textup{(C)}] $f_0>0$, $\log f_0$ and its gradient are differentiable
+everywhere, and \eqref{eq:data} holds pointwise. No continuity of the
+initial Hessian is required.
+\end{description}
+In (W) we take the exponential of the locally $C^{1,1}$ representative
+of the logarithm when pointwise values are needed. Condition (C) implies
+(W) by the mean value theorem on balls. We write
+\[
+  H_0=\int f_0\log f_0,\qquad I_0=I(f_0),\qquad
+  I(f)=\int |\nabla\log f|^2 f.
+\]
+For a general density we use $I(f)=4\int|\nabla\sqrt f|^2$, taking
+$+\infty$ if $\sqrt f\notin H^1$. The initial quantities are finite. Indeed, a fixed ball carries at least
+half the mass by \eqref{eq:normal}. Integrating the gradient bound from
+a point of positive density in that ball gives
+$f_0(v)\ge c\exp(-C|v|^2)$ with constants depending only on $L_1$.
+
+For probability measures $P,Q$ we write $D(P\mid Q)=\int \log(\dd P/\dd Q)\dd P$,
+with the value $+\infty$ if $P\not\ll Q$. Use the same notation for
+densities. If $F_{N,k}$ denotes the first $k$-coordinate marginal of $F_N$,
+put
+\begin{equation}\label{eq:quantities}
+ \begin{split}
+ D_{N,k}(t)&=D(F_{N,k}(t)\mid f_t^{\otimes k}),\qquad
+ H_N(t)=N^{-1}D_{N,N}(t),\\
+ d_{N,k}(t)&=\|F_{N,k}(t)-f_t^{\otimes k}\|_{L^1}.
+ \end{split}
+\end{equation}
+In particular $D_{N,k}$ is \emph{total} block entropy. Our $L^1$ distance
+is twice the total variation distance.
+
+\subsection{Quantitative statements}
+
+\begin{theorem}[Optimal marginal rates]\label{th:local}
+Assume \textup{(W)}. The two Cauchy problems have the solutions specified
+in Theorem~\ref{th:flow}. For every $T<\infty$ there exists
+$K_T=K(T,L_0,L_1,L_2)$ such that, for $1\le k\le N$,
+\begin{equation}\label{eq:local}
+ \sup_{0\le t\le T}D_{N,k}(t)\le K_T\Big(\frac{k}{N}\Big)^2,\qquad
+ \sup_{0\le t\le T}d_{N,k}(t)\le \sqrt{2K_T}\,\frac{k}{N}.
+\end{equation}
+If $f_0$ is any centered non-isotropic nondegenerate Gaussian of energy
+three, then for every $T>0$ there exist $t_*\in(0,T]$, $b_*>0$ and $N_0$
+such that for all $N\ge N_0$, simultaneously for $1\le k\le N$,
+\begin{equation}\label{eq:matching}
+ d_{N,k}(t_*)\ge b_*\frac{k}{N},\qquad
+ D_{N,k}(t_*)\ge \frac{b_*^2}{2}\Big(\frac{k}{N}\Big)^2 .
+\end{equation}
+\end{theorem}
+
+The time $t_*$ in \eqref{eq:matching} can depend on the Gaussian and on
+$T$. A claim of sharpness for every datum is impossible, since $M^{\otimes N}$
+is stationary. If $k/N$ stays away from zero along a subsequence, the
+second assertion already precludes chaos in $L^1$ along that subsequence
+at the one time $t_*$. Taking $k=N$ in \eqref{eq:local} bounds the full
+relative entropy on every compact interval. Our next estimate specifies
+its growth with the length of that interval.
+
+\begin{theorem}[Full entropy and uniform chaos]\label{th:global}
+Under \textup{(C)} there are $A,B,C,c>0$, depending only on
+$H_0,I_0,L_0,L_1,L_2$, such that for $N\ge1$ and $t\ge0$
+\begin{equation}\label{eq:global}
+ H_N(t)\le \min\left\{\frac{A e^{Bt}}{N},\
+              C\exp\big[-c(\log N)^{2/5}\big]\right\}.
+\end{equation}
+Each upper bound $E$ in \eqref{eq:global} gives
+$D_{N,k}(t)\le kE$ and $d_{N,k}(t)\le\sqrt{2kE}$.
+\end{theorem}
+
+The estimates in \cite{FW} have the form
+\begin{equation}\label{eq:original}
+ H_N(t)\le\frac{C}{N}\exp(Ct\sqrt{\log N}),\qquad
+ \sup_{t\ge0} H_N(t)\le C\exp[-c(\log N)^{1/5}].
+\end{equation}
+Both follow from \eqref{eq:global} after changing constants. The second
+improvement is a consequence of the first. At the time
+$s=(\log N)/(2B)$ the finite-time bound is still $A/\sqrt N$, whereas the
+one-particle entropy relative to $M$ has already decayed by a factor of
+order $\exp(-c s^{2/5})$. The change of reference in
+Section~\ref{sec:global} makes this argument uniform for $t\ge s$.
+We do not claim a uniform-in-time constant in \eqref{eq:local}.
+
+\begin{theorem}[The reference flow and its particle realization]\label{th:flow}
+Assume \textup{(W)}.
+\begin{enumerate}
+\item There is a unique solution of \eqref{eq:landau} with locally bounded
+mass and $L^\infty$ norm in the class defined above. It conserves mass,
+momentum and energy. It is continuous into $C_0(\R^3)$ and $L^1(\R^3)$ up to time zero.
+Entropy and Fisher information are nonincreasing. Uniformly for $t>0$,
+\begin{equation}\label{eq:profile}
+ c e^{-C|v|^2}\le f_t(v)\le C e^{-c|v|^2},\quad
+ |\nabla\log f_t(v)|\le Cx(v),\quad
+ |\nabla^2\log f_t(v)|\le Cx(v)^2 .
+\end{equation}
+Under \textup{(C)}, unit mass and locally bounded Fisher information
+also suffice for uniqueness, and the estimates extend pointwise to zero.
+If, in addition to \textup{(C)}, the logarithm has derivatives
+through order $m\ge1$ initially,
+bounded at order $j$ by $L_j x^j$, then, for $1\le j\le m$ and $t\ge0$,
+\begin{equation}\label{eq:higher}
+ |\nabla^j\log f_t(v)|\le C_m x(v)^j,\qquad
+ |\nabla^j A_{f_t}(v)|\le C_m x(v)^{-j-1}.
+\end{equation}
+The constant may also depend on $m$ and the bounds through order $m$.
+\item For each $N$ there is a unique solution of \eqref{eq:weak}, up to
+equality almost everywhere at each time. It is exchangeable. Its one-time
+laws are realized by a continuous Markov process with i.i.d.\ initial
+velocities and, on an extension of its probability space, by the It\^o
+equations
+\begin{equation}\label{eq:sde}
+ \dd V_t^i=\frac2N\sum_{j\ne i} b(V_t^i-V_t^j)\dd t+
+ \sqrt{\frac2N}\sum_{j\ne i}\sigma(V_t^i-V_t^j)\dd Z_t^{ij}.
+\end{equation}
+Here $(Z^{ij})_{i<j}$ are independent three-dimensional Brownian motions
+and $Z^{ji}=-Z^{ij}$. Almost surely, $\sum_i V_t^i$ and
+$\sum_i|V_t^i|^2$ are constant simultaneously for all $t\ge0$.
+Uniqueness is asserted for the one-time densities in
+\eqref{eq:weak}.
+\end{enumerate}
+\end{theorem}
+
+Under (W) the constants in \eqref{eq:profile} may be chosen in terms of
+$L_0,L_1,L_2$. The two-sided Gaussian bounds and the gradient estimate
+also hold at time zero for the indicated representative. In the sequel
+$C$ and $c$ denote positive constants which may change from line to line.
+A subscript $T$ permits dependence on the time horizon. All rate constants
+are independent of $N$ and $k$.
+
+\begin{corollary}[Empirical measures]\label{cor:empirical}
+Set $\mu_N(t)=N^{-1}\sum_i\delta_{V_t^i}$. For real measurable
+$\psi$ with $\|\psi\|_\infty\le1$,
+$N\ge2$ and $\lambda>0$,
+\begin{equation}\label{eq:empirical}
+ \lambda^2\Prob\left(\left|\int\psi\dd\mu_N(t)-\int\psi f_t\right|
+             \ge\lambda\right)
+ \le \frac{2}{N}+2d_{N,1}(t)+d_{N,2}(t).
+\end{equation}
+For each fixed $\lambda>0$ this is $O_T(N^{-1})$ on compact intervals
+under \textup{(W)} and tends to zero uniformly in $t\ge0$ under \textup{(C)}.
+\end{corollary}
+\begin{proof}
+Expand the square in Chebyshev's inequality, writing
+$m=\int\psi f_t$. In the second moment of the empirical average the
+diagonal has weight $1/N$ and the distinct pairs have weight $1-1/N$.
+Subtract $m^2$ and estimate the two errors by $2/N$ and $d_{N,2}$.
+The first moment contributes at most $2|m|d_{N,1}$.
+\end{proof}
+
+In particular the empirical measures converge in probability for
+the topology of weak convergence. Indeed take a countable
+convergence-determining family of continuous compactly supported tests
+bounded by one. Form a metric by summing the absolute differences of
+their integrals with weights $2^{-j}$, $j\ge1$. Jensen's inequality
+gives \eqref{eq:empirical} for that metric with the same right side.
+Uniformity in time here refers to a supremum of one-time probabilities.
+We make no assertion about the maximum along a sample path.
+
+This weak convergence in probability at a fixed time is equivalent,
+for exchangeable laws, to weak convergence of every fixed block to
+the corresponding tensor power \cite{Sznitman}. In one direction it
+suffices to repeat the variance argument with bounded continuous tests,
+using weak convergence for just the first two blocks. Conversely, the
+product of $k$ empirical integrals of continuous tests bounded by one
+differs in expectation from the corresponding $k$-particle tensor test
+by at most $k(k-1)/N$. Indeed the discrepancy comes only from a repeated
+label in sampling with replacement. Boundedness and convergence in
+probability give convergence of those products in mean. Tightness of
+the first marginal implies tightness of every fixed block, and tensor
+tests determine its limit.
+
+\subsection{The information carried by the first marginal}
+Let $G_N=f_t^{\otimes N}$ and $R_N=F_N/G_N$. A central step in the
+proof is the existence, on each compact time interval, of some $p>1$
+such that
+\begin{equation}\label{eq:intropower}
+ \sup_N\,\sup_{t\le T}\int R_N^p G_N <\infty .
+\end{equation}
+This is more than a bound on relative entropy. On the other hand one
+cannot in general prescribe $p=2$.
+
+\begin{proposition}[Failure of a global square bound]\label{prop:square}
+Suppose \textup{(C)} holds and
+$\int (e\cdot v)^2 f_0(v)\dd v>2$ for some unit vector $e$. There exist
+$q>1$ and $T_*<\infty$ such that
+\[
+ 1+\chi^2(F_N(t)\mid G_N(t))=\int R_N(t)^2G_N(t)\dd V
+                 \ge q^N \qquad(t\ge T_*,\ N\ge1).
+\]
+Here $\chi^2(F\mid G)=\int(F/G-1)^2G$ may be infinite. The Gaussian example with
+mean zero and covariance $\diag(5/2,1/4,1/4)$ exhibits this growth
+while satisfying both \eqref{eq:local} and \eqref{eq:matching}.
+\end{proposition}
+
+The exact quantity needed from \eqref{eq:intropower} is a bound
+on the dependence of a block. Theorem~\ref{th:static} below gives
+\[
+ 0\le D_{N,k}-kD_{N,1}\le C_T\,k(k-1)/N^2.
+\]
+It applies to exchangeable laws on arbitrary standard Borel spaces.
+An independent sample from a density displaced by $N^{-1/2}$ already
+shows why this estimate cannot bound the one-particle term. For instance,
+translate a standard Gaussian by $e/\sqrt N$. The likelihood ratio of
+the resulting product has bounded moments of every fixed order, while
+$D_{N,1}=1/(2N)$. The gain of a further factor $1/N$ in $D_{N,1}$ is
+a statement about the dynamics.
+
+\subsection{Background}
+Kac \cite{Kac} proposed to study a nonlinear kinetic equation by
+following the marginals of a conservative Markov process. We refer
+to Sznitman \cite{Sznitman} for the probabilistic formulation and to
+Mischler and Mouhot \cite{MM} for a quantitative theory in kinetic
+settings. In the equation introduced by Landau \cite{Landau} the
+scattering is described by a diffusion. At the particle level the
+diffusion for one pair is angular. Its rate on the unit sphere is
+proportional to the inverse \emph{cube} of the relative speed. Thus
+the fast collisions occur precisely where the direction of the
+projection $\Pi_z$ is most sensitive to the velocities.
+
+For Maxwell molecules, Carrapatoso \cite{Carrapatoso} derived the
+conservative diffusion by grazing collisions and obtained quantitative
+chaos. Fournier and Guillin \cite{FG} developed a coupling approach
+for Maxwell molecules and hard potentials. For Maxwell molecules,
+Feng, Liu and Wang \cite{FLW} proved uniform-in-time estimates in
+relative entropy for the conservative model. Related entropy estimates
+for a Nanbu system and for a random pairing model with regular
+coefficients are due, respectively, to Carrillo, Feng, Guo, Jabin and
+Wang \cite{CFGJW} and to Du and Li \cite{DL}. Conservation along
+each trajectory will be important in both directions of our theorem.
+
+For the Coulomb problem, Miot, Pulvirenti and Saffirio \cite{MPS}
+and Carrillo and Guo \cite{CG} studied the passage to a hierarchy.
+In particular \cite{CG} obtains compactness from monotonicity of the
+particle Fisher information. Two approaches led to qualitative
+propagation of chaos. Feng and Wang \cite{FWqual} used the duality
+method of Bresch, Duerinckx and Jabin \cite{BDJ}. Tabary \cite{Tabary}
+used tightness and uniqueness, exploiting dissipation of the Fisher
+information. Du \cite{Du} also studied the joint grazing and mean
+field limit of a binary jump process and the grazing limit at fixed
+particle number. The estimates of \cite{FW} give the quantitative
+bounds \eqref{eq:original} for the diffusion itself.
+
+On the continuum side, Villani \cite{Villani} introduced $H$-solutions.
+Desvillettes \cite{Desvillettes} related entropy dissipation to
+weighted Fisher information. Fournier \cite{Fournier} proved uniqueness
+for bounded solutions, and Tabary \cite{TabaryWS} established a
+weak--strong stability inequality in relative entropy. The global
+regularity theorem of Guillen and Silvestre \cite{GS} rests on the
+monotonicity of Fisher information. Our reference estimates combine
+their angular argument with the relaxation method of Carrapatoso,
+Desvillettes and He \cite{CDH} and the weighted logarithmic derivative
+bounds of \cite{FW}. We give the arguments in the normalization needed
+here, including the initial trace for the data in (W).
+
+The relative entropy method of Jabin and Wang \cite{JW} exploits
+cancellations under independent sampling. Lacker \cite{Lacker}
+obtained the scale in \eqref{eq:local} for mean field diffusions by
+estimating a hierarchy of local entropies. For developments in time
+uniformity and for singular drifts see Lacker and Le Flem \cite{LLF}
+and Wang \cite{Wang}. In \eqref{eq:kac} the second-order part itself
+couples the particles. It has a radial null direction for each pair and
+four common infinitesimal invariances for a generic configuration.
+Even after averaging against the limiting density there is a substantial
+loss of ellipticity. At a large velocity $v$, the radial and tangential
+eigenvalues of $A_f$ have orders $x^{-3}$ and $x^{-1}$, respectively.
+Replacing both by the smaller one loses two powers of $x$, enough to
+invalidate the exponential moment estimate used below.
+
+The present paper gives a unified account of \cite{FW}, the subsequent
+inverse-particle and sharp marginal estimates, and the analytic
+constructions in the accompanying Lean formalization. We retain the
+weak-score hypothesis in the finite dissipation estimate and distinguish
+uniqueness of a projection from uniqueness of its coefficients. The
+distinctions are relevant even for two particles. The proof of
+\eqref{eq:global} uses the time dependence of the improved estimate
+before the comparison with equilibrium.
+
+\subsection{Where the powers of the particle number enter}
+We describe three steps of the proof. The first is purely probabilistic.
+In Section~\ref{sec:information} the second differences of the block
+entropies are written as conditional mutual informations. Given the
+first $j$ velocities, the remaining $N-j$ are still exchangeable.
+Testing their two-coordinate density against centered functions gains
+a factor $(N-j)^{-1}$ in an expectation. To square this gain in entropy
+one must also control rows on which the conditional density is large.
+We do this by conditioning once more, now on a single coordinate.
+The resulting estimates can be averaged over the first $j$ velocities
+even though the conditional likelihood moments have no pointwise bound.
+
+For the second step consider the \emph{total} entropy. Formally, with
+$S_i=\nabla_i\log R_N$ and $g=\nabla\log f_t$, one has
+\[
+ D_{N,N}'=-\frac1N\sum_{i<j}
+       \int F_N\big|\sigma(z_{ij})(S_i-S_j)\big|^2
+             -\int F_N\sum_i S_i\cdot C_i ,
+\]
+where $C_i$ is the empirical average of
+$a(v_i-w)(g(v_i)-g(w))$ minus its mean in $w$ under $f_t$.
+Sections~\ref{sec:master} and \ref{sec:reference} supply the analytic
+facts behind this formula. The constructions are in
+Appendices~\ref{app:master} and \ref{app:landau}.
+If the dissipation controlled all the $S_i$ and the $C_i$ were bounded
+centered averages, a sum of $N$ variances of order $1/N$ would give
+the desired bound. Neither simplification is available.
+Section~\ref{sec:flux} separates the four fields $b+\lambda v_i$ killed
+by every collision. For the remaining score the correct cost of the
+flux is $x_i(|C_i|^2+|v_i\cdot C_i|^2)$, $x_i=x(v_i)$. In the radial
+component a single summand can be cubic in the partner's velocity.
+Section~\ref{sec:selection} removes only pairs for which \emph{both}
+labels see too much empirical energy in the tail. This preserves the
+affine moments of the pair sum. The remaining fluctuation can be tested
+at precisely the exponential scale allowed by the Gaussian tails.
+Section~\ref{sec:global} gives \eqref{eq:global}. Appendix~\ref{app:high}
+sharpens the dependence of the discarded entropy on the initial data.
+
+The last step is to gain another factor $1/N$ in the first marginal.
+Sections~\ref{sec:smooth} and \ref{sec:power} apply the same spatial
+estimate to a law proportional to $R_N^p G_N$, allowing $p$ to
+decrease in time. The result controls both a moment and the integral
+of a dissipation $\cD_p$. At the first marginal the relevant estimate
+will have the form
+\[
+ \cH'+c Z^2\le C\cH+\frac C N(1+\sqrt{\cD_p})(Z+N^{-2}),
+\]
+where $\cH$ is equivalent to the one-particle relative entropy of a
+smoothed system and $Z^2$ measures its weighted score. Absorbing the
+term linear in $Z$ squares the factor $1/N$. To obtain this linear
+estimate we use common translations at short distances
+(Section~\ref{sec:geometry}), disjoint sets of labels to correct the
+affine moments of a test (Section~\ref{sec:duality}), and an
+antisymmetric matrix which cancels a radial flux against a gradient
+(Sections~\ref{sec:first} and \ref{sec:cancel}). Section~\ref{sec:transfer}
+removes the smoothing. In Section~\ref{sec:lower} the exact coefficient
+$(N-1)/N$ in the equation of the first marginal yields the leading
+short-time bias and, eventually, the lower bounds for every block.
+
+\section{The entropy of an exchangeable block}\label{sec:information}
+
+In this section there is no evolution. Write $\mu^j$ for the product
+of $j$ copies of a probability measure $\mu$ on a standard Borel space
+$S$. Subscripts on a law designate marginals.
+
+\begin{theorem}\label{th:static}
+For every $\delta>0$ and $M_*>0$ there is a constant $C$ with the
+following property. Let $P=R\mu^N$ be exchangeable and suppose
+$\int R^{1+\delta}\dd\mu^N\le M_*$. Then all the marginal entropies
+$D_j=D(P_j\mid\mu^j)$ are finite and
+\begin{equation}\label{eq:static}
+ 0\le D_k-kD_1=D(P_k\mid P_1^{\otimes k})
+       \le C\,\frac{k(k-1)}{N^2},\qquad 1\le k\le N .
+\end{equation}
+The same $C$ works for every $S$ and $\mu$, including purely atomic laws.
+\end{theorem}
+
+Set $D_0=0$. The key observation, also used in \cite{FB}, is the identity
+\begin{equation}\label{eq:chain}
+ D_{j+2}-2D_{j+1}+D_j
+    =\int D(Q_2^x\mid(Q_1^x)^{\otimes 2})\dd P_j(x),
+       \qquad j\le N-2 ,
+\end{equation}
+where $Q^x$ is the conditional law of the last $N-j$ coordinates given
+the first $j$. Indeed the chain rule gives $D_{j+i}-D_j$ as the mean
+of $D(Q_i^x\mid\mu^i)$ for $i=1,2$. Exchangeability of the remaining
+coordinates yields \eqref{eq:chain}. We will bound each of these
+increments by $C/(N-j)^2$. There are two issues. The conditional density
+need not have a uniformly bounded moment, and the entropy of a pair
+can be concentrated on a very small set of rows. We deal with the
+second issue first.
+
+\subsection{Testing a pair under a product law}
+Fix an even integer $q\ge4$, put $q'=q/(q-1)$ and let $m\ge2$. For
+a symmetric function $h$ on $S^2$ write
+\[
+ h_1(x)=\int h(x,y)\dd\mu(y),\qquad
+ h^\circ(x,y)=h(x,y)-h_1(x)-h_1(y)+\int h\dd\mu^2.
+\]
+Both conditional means of $h^\circ$ vanish. Norms in this section,
+unless specified, are taken with respect to the appropriate product
+of $\mu$.
+
+\begin{lemma}\label{lem:pairtest}
+Suppose $|h|\le1$, $u=\int h^2\dd\mu^2$ and
+$\int h(x,y)^2\dd\mu(y)\le K/m$ for almost every $x$, with $K\ge1$.
+For independent $X_i$ of law $\mu$,
+\begin{equation}\label{eq:pairtest}
+ \left\|\sum_{1\le i\ne j\le m}h^\circ(X_i,X_j)\right\|_q
+ \le C_q\left\{m\sqrt u+\sqrt K\,(m^2u)^{1/q}\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the following moment inequality for independent copies of a
+centered Hilbert space random variable $Y$,
+\begin{equation}\label{eq:ros}
+ \left\|\sum_{i=1}^nY_i\right\|_{L^q}
+ \le C_q\big(\sqrt n\,\|Y\|_{L^2}+n^{1/q}\|Y\|_{L^q}\big).
+\end{equation}
+To see this, expand the $q/2$ power of the squared norm. Every index
+occurring just once gives zero. A pattern with $\ell$ distinct indices
+of multiplicities $d_1,\ldots,d_\ell\ge2$ contributes in absolute value
+at most $C_q n^\ell\prod_i\E |Y|^{d_i}$. Interpolation of each moment
+between $2$ and $q$ bounds this by $C_q$ times
+\[
+ \big((n\E|Y|^2)^{q/2}\big)^\theta
+ \big(n\E|Y|^q\big)^{1-\theta},\qquad
+ \theta=\frac{2(\ell-1)}{q-2}.
+\]
+This proves \eqref{eq:ros}.
+
+Put $H=h^\circ$. Split the labels uniformly at random into two sets
+$I,J$ of sizes differing by at most one. Averaging
+$\sum_{i\in I,j\in J}H(X_i,X_j)$ over this split multiplies the sum
+in \eqref{eq:pairtest} by $|I||J|/(m(m-1))\ge1/4$. By convexity we can
+work with a single split. Given $(X_j)_{j\in J}$, apply \eqref{eq:ros}
+to $\sum_{i\in I} Z(X_i)$ with $Z(x)=\sum_{j\in J}H(x,X_j)$. Its norm
+is bounded after averaging by
+\[
+ C_q\left[\sqrt m\,\big\|\|Z\|_{2}\big\|_{L^q(\mu^J)}
+       +m^{1/q}\big\|\|Z\|_{q}\big\|_{L^q(\mu^J)}\right].
+\]
+Use \eqref{eq:ros} again, first with values in $L^2(\mu)$ and then at
+fixed $x$. Writing $v(x)=\int H(x,y)^2\dd\mu(y)$, we obtain
+\[
+ C_q\big[m\|H\|_2+m^{1/2+1/q}\|\sqrt v\|_q+m^{2/q}\|H\|_q\big].
+\]
+The two conditional centerings are commuting orthogonal projections.
+Thus $\|H\|_2^2\le u$. Also $\|H\|_\infty\le4$ and
+$\|v\|_\infty\le16K/m$. Interpolate the last two norms in the display
+between $2$ and $\infty$ to conclude.
+\end{proof}
+
+\subsection{Entropy localized to rows}
+Let $Q=r\mu^m$ be exchangeable, with $Q_1=a_1\mu$ and $Q_2=a_2\mu^2$.
+For this section only write $a=a_1$, $b=a_2$. Define
+\[
+ \Lambda(s,t)=s\log(s/t)-s+t,\qquad
+ A=1+\|r\|_{q'}+\|r\log_+r\|_{q'} ,
+\]
+where $\Lambda(0,t)=t$ and $\Lambda(s,0)=+\infty$ for $s>0$.
+We may assume $A<\infty$. Write $L(x)$ for the relative entropy of
+the conditional law of $X_2$ given $X_1=x$ with respect to $\mu$,
+taking it to be zero when $a(x)=0$. In particular,
+\[
+ \int\Lambda(b(x,y),a(x))\dd\mu(y)=a(x)L(x).
+\]
+For $U\subset S$ measurable, let $Z_U=\sum_{i=1}^m\one_U(X_i)$ and
+$z=m\mu(U)$. We claim that
+\begin{equation}\label{eq:row}
+ m(m-1)\int_U aL\dd\mu\le
+ \E_Q[Z_U\log r]-m\int_U a\log a\dd\mu
+ \le C_q A(z+z^{1/q}).
+\end{equation}
+Condition on the first coordinate. The entropy of the remaining labels
+relative to $\mu^{m-1}$ dominates $(m-1)L(x)$ by superadditivity. Integrate
+over $U$ and sum over the choice of the conditioning coordinate. This
+gives the first inequality. For the second use $-s\log s\le1/e$ and
+H\"older's inequality. The binomial moment bound
+$\|Z_U\|_l\le C_l(z+z^{1/l})$ for positive integers $l$ follows by
+counting the distinct labels in the expansion of $Z_U^l$.
+
+\begin{lemma}\label{lem:pairinfo}
+With the preceding notation,
+\begin{equation}\label{eq:pairinfo}
+ D(Q_2\mid Q_1^{\otimes2})\le C_q A^4/m^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integrand with respect to $\mu^2$ is $\Lambda(b,a(x)a(y))$.
+Null sets of a marginal can be ignored in terms integrated against $Q_2$.
+Put $H=\{1/2\le a\le2\}$, $E=S\setminus H$. Since
+$mD(Q_1\mid\mu)\le D(Q\mid\mu^m)\le A$, scalar bounds for $\Lambda$ give
+\begin{equation}\label{eq:exc}
+ m\left[\mu(E)+Q_1(E)+\int_H(a-1)^2\dd\mu\right]\le C A .
+\end{equation}
+
+\smallskip
+\noindent\emph{Exceptional coordinates.}
+The integral on $E\times S$ is
+\begin{equation}\label{eq:rowbad}
+ \int_E aL\dd\mu - \int_{E\times S} b(x,y)\log a(y)\dd\mu^2 .
+\end{equation}
+By \eqref{eq:row} and \eqref{eq:exc} the first term is at most
+$C_q A^2/m^2$. Test the conditional law of $X_2$ by
+$Y=-\one_{\{a\ge1/2\}}\log a$. Its expectation is at most
+$L(x)+\log\int e^Y\dd\mu$, and
+\[
+ e^Y\le 1-(a-1)+C\Lambda(a,1),\qquad
+ \log\int e^Y\dd\mu\le C A/m .
+\]
+After integration over $E$ this gives another $C_q A^2/m^2$.
+It remains to control $a(y)<1/2$. With $\log^-s=\max(0,-\log s)$,
+the remaining cost times $m(m-1)$ is at most
+\[
+ \E_Q\left[Z_E\sum_{i:X_i\in E}\log^-a(X_i)\right]
+ \le(\E_Q Z_E^3)^{1/2}
+       \left(m\int_E a(\log^-a)^2\dd\mu\right)^{1/2}.
+\]
+The first factor is at most $C_q A^2$, by H\"older and the binomial
+moment of order $3q$. The second is at most $C A^{1/2}$ by
+\eqref{eq:exc}. Symmetry and nonnegativity now control all of
+$(H\times H)^c$.
+
+\smallskip
+\noindent\emph{Truncating the difference on $H^2$.}
+Write $s=b-a(x)a(y)$, $h=\one_{H^2}\max(-1,\min(s,1))$ and
+$X=m^2\int sh\dd\mu^2$. We have $h^2\le sh$. To use
+Lemma~\ref{lem:pairtest}, set
+\[
+ U=\left\{x:\int h(x,y)^2\dd\mu(y)>K/m\right\},\qquad
+ \wt h=h\one_{(U^c)^2}.
+\]
+Here $K\ge1$ and $z=m\mu(U)\le X/K$. On $H^2$,
+\[
+ sh\le C\big(\Lambda(b,a(x))+(a(y)-1)^2\big).
+\]
+For $b\le8$ this follows by writing $s=b-a(x)+a(x)(1-a(y))$
+and using $\Lambda(b,a(x))\ge c(b-a(x))^2$. For $b>8$ use
+$\Lambda(b,a(x))\ge c b$. Thus \eqref{eq:row} and \eqref{eq:exc}
+bound $m^2\int s(h-\wt h)\dd\mu^2$ by $C_q A(z+z^{1/q})$.
+For the rest, centering yields
+\[
+ \int s\wt h\dd\mu^2
+   =\E_{Q_2}\wt h^\circ
+      -\int \wt h(x,y)(a(x)-1)(a(y)-1)\dd\mu^2 .
+\]
+The second term times $m^2$ costs at most $CA\sqrt X$ by Cauchy--Schwarz.
+For the first term average over distinct ordered labels, apply H\"older
+against $r$ and use \eqref{eq:pairtest} with $u\le X/m^2$. In total,
+\[
+ X\le C_q A\big[\sqrt X+\sqrt K\,X^{1/q}+X/K+(X/K)^{1/q}\big].
+\]
+Choose $K=C_q' A$ with $C_q'$ sufficiently large to absorb the linear
+term. Since $3q/(2(q-1))\le2$, Young's inequality gives $X\le C_q A^2$.
+On $H^2\cap\{b\le16\}$ the entropy integrand is at most $C sh$,
+as follows by a Taylor bound for $|s|\le1$ and boundedness otherwise.
+
+\smallskip
+\noindent\emph{Large joint density.}
+For $l\ge16$ take instead $h=\one_{H^2\cap\{b>l\}}$,
+$X=m^2\int bh\dd\mu^2$. Now $\int h^2\dd\mu^2\le X/(m^2 l)$.
+With the same definition of $U$ we have $z\le X/(Kl)$.
+The lost contribution is bounded as above since $bh\le C\Lambda(b,a(x))$
+on the support. For the retained part use
+\[
+ \int b\wt h\dd\mu^2\le \E_{Q_2}\wt h^\circ+4\int\wt h\dd\mu^2 .
+\]
+It follows that
+\[
+ X\le C_q A\big[(X/l)^{1/2}+\sqrt K\,(X/l)^{1/q}
+                +X/(Kl)+(X/(Kl))^{1/q}\big]+4X/l .
+\]
+Keeping the same $K$, absorption and Young's inequality give
+$X\le C_q A^2 l^{-1/(q-1)}$. On $H^2\cap\{2^j<b\le2^{j+1}\}$,
+$j\ge4$, the entropy integrand is at most $C(j+1)b$. The series
+$\sum_{j\ge4}(j+1)2^{-j/(q-1)}$ converges. Adding \eqref{eq:rowbad}
+and its transpose proves the lemma.
+\end{proof}
+
+\subsection{Conditioning and summation}
+\begin{proof}[Proof of Theorem~\ref{th:static}]
+By data processing and Jensen's inequality,
+$D_j\le D_N\le\delta^{-1}\log M_*$. Choose $q$ even so large that
+$s=2q'-1$ satisfies
+\[
+ 0<\alpha=4(s-1)/\delta\le 1/(1+\delta).
+\]
+Fix $j\le N-2$ and $m=N-j$. From $R(x,\cdot)$ form the functions
+\[
+ R_j(x)=\int R(x,y)\dd\mu^m(y),\qquad
+ B(x)=\int R(x,y)^{1+\delta}\dd\mu^m(y).
+\]
+The density of $Q^x$ is $r_x=R(x,\cdot)/R_j(x)$ on $\{R_j>0\}$.
+For the quantity $A(x)$ of Lemma~\ref{lem:pairinfo}, use
+$(t\log_+t)^{q'}+t^{q'}\le C_q(1+t^s)$ and interpolate to get
+\[
+ A(x)^4\le C_q\left[1+\left(\int r_x^s\dd\mu^m\right)^4\right]
+ \le C_q\left[1+\left(\frac{B(x)}{R_j(x)^{1+\delta}}\right)^\alpha\right].
+\]
+The denominator here is the reason for allowing arbitrarily large $q$.
+In fact
+\[
+ \int_{\{R_j>0\}} B^\alpha R_j^{1-(1+\delta)\alpha}\dd\mu^j
+ \le M_*^\alpha .
+\]
+Both powers are nonnegative and their sum is at most one. Thus
+\eqref{eq:chain} is bounded above by $C_{\delta,M_*}/(N-j)^2$.
+For $2\le k\le N/2$ sum with weights $k-1-j$ over $0\le j\le k-2$.
+For $k>N/2$, $k\ge2$, use the bound on $D_N$ and
+$k(k-1)/N^2\ge1/8$. For $k=1$ the assertion is an identity.
+The equality in \eqref{eq:static} follows by integrating
+$\sum_{i\le k}\log(\dd P_1/\dd\mu)(X_i)$ under $P_k$.
+\end{proof}
+
+One other consequence of \eqref{eq:chain} will be used independently of
+the power hypothesis. Whenever $D_N$ is finite, $D_j$ is a convex
+sequence starting at zero. In particular
+\begin{equation}\label{eq:convexentropy}
+ D_k/k\le D_N/N .
+\end{equation}
+
+\section{The conservative evolution and entropy identities}\label{sec:master}
+
+We record the particle facts needed in the estimates. Their proofs,
+including the treatment of the diagonals, are given in
+Appendix~\ref{app:master}. The scale of the quadratic form is important.
+For two scalar fields $U,W$ put
+\begin{equation}\label{eq:gamma}
+ \Gamma_N(U,W)=\frac1N\sum_{i<j}
+          D_{ij}U\cdot a(z_{ij})D_{ij}W,\qquad
+ \Gamma_N(U)=\Gamma_N(U,U).
+\end{equation}
+We also use this notation with specified vector fields in place of
+gradients. Our energy variable and total momentum are
+$\cE_N=\sum_i x_i^2$ and $\cP_N=\sum_i v_i$, with $x_i=x(v_i)$.
+
+\begin{proposition}\label{prop:master}
+There is a symmetric conservative Markov semigroup $S_t$ on configuration
+space with the following properties.
+\begin{enumerate}
+\item If $P_0$ is a probability density dominated by
+$C_N e^{-c_N\cE_N}$, then $P_t=S_tP_0$ is the unique weak solution
+of \eqref{eq:weak} with that initial value. It admits a continuous
+Markov realization satisfying \eqref{eq:sde} with initial law
+$P_0\dd V$ and the two pathwise conservation laws.
+The semigroup commutes with common translations, permutations and
+multiplication by bounded functions of $(\cP_N,\cE_N)$. In particular,
+two-sided bounds of the form
+\begin{equation}\label{eq:particlebounds}
+ c^N e^{-C\cE_N}\le P_t\le C^N e^{-c\cE_N}
+\end{equation}
+propagate with the same constants as at time zero.
+\item If $P_0$ is exchangeable with finite Fisher information, under
+the same upper bound,
+\begin{equation}\label{eq:particlefi}
+ I(P_t):=4\int|\nabla\sqrt{P_t}|^2\dd V\le I(P_0).
+\end{equation}
+The weak score $u_i=\nabla_i P_t/P_t$ on the positive set, extended by
+zero, satisfies $\nabla_iP_t=P_tu_i$ and
+$\sum_i\int|u_i|^2 P_t=I(P_t)$. One can use jointly measurable versions.
+For product initial data $I(P_0)=N I(P_{0,1})$.
+\item Relative entropy contracts under simultaneous evolution of the two
+laws. In particular $D(P_t\mid M^{\otimes N})$ is nonincreasing. Under
+\eqref{eq:particlebounds} and the hypotheses of \textup{(ii)},
+\begin{equation}\label{eq:absdrop}
+ \int P_t\log P_t+\int_s^t\int P_r\Gamma_N(\log P_r)\dd V\dd r
+ =\int P_s\log P_s,\qquad 0\le s\le t.
+\end{equation}
+On the left the expression with $\log P_r$ uses the weak score.
+\end{enumerate}
+\end{proposition}
+
+For both product data used below, symmetry and the
+three-dimensional Hardy inequality at fixed $v_j$ imply
+\begin{equation}\label{eq:hardyparticle}
+ \int |v_i-v_j|^{-2}P_t\dd V
+ \le 4\int|\nabla_i\sqrt{P_t}|^2\dd V
+ \le I(P_0)/N,\qquad i\ne j.
+\end{equation}
+The first inequality also bounds the inverse-square potential of the
+first marginal, uniformly over the center of the potential. This
+estimate and \eqref{eq:absdrop} play different roles. The former
+controls the approach of a pair to the diagonal. The latter controls
+a derivative tangent to the spheres of constant separation.
+
+\subsection{The relative entropy identity}
+Fix for the moment a positive, smooth, rapidly decreasing one-particle
+density $\rho$. Write
+\begin{equation}\label{eq:referenceflux}
+ \begin{split}
+ G&=\rho^{\otimes N},\qquad g=\nabla\log\rho,\qquad
+ T(v,w)=a(v-w)(g(v)-g(w)),\\
+ J(v)&=\int T(v,w)\rho(w)\dd w=A_\rho(v)g(v)-b_\rho(v),\\
+ \psi(v)&=\rho^{-1}\Div(\rho J)(v)
+   = A_\rho:(\nabla g+g\otimes g)(v)+8\pi\rho(v).
+ \end{split}
+\end{equation}
+For a probability density $Q$ with a weak score put
+\begin{equation}\label{eq:defect}
+ \begin{split}
+ \cJ_G(Q)&=\int Q\,\Gamma_N(\log(Q/G))\dd V,\\
+ \cI_G(Q)&=-\int Q\left[\Gamma_N(\log(Q/G),\log G)
+                                    +\sum_i\psi(v_i)\right]\dd V .
+ \end{split}
+\end{equation}
+Here and below we integrate score expressions only over the positive
+set of the density. We use $\cI_G$ for the defect, to distinguish it
+from Fisher information $I$. In this notation both quantities are
+\emph{total}, with no further division by $N$.
+
+Let $\rho=\rho_t$ satisfy the bounds \eqref{eq:profile},
+$|\partial_t\log\rho_t|\le C x$ for $t>0$, and continuity through time
+zero. Define the error
+\begin{equation}\label{eq:remainder}
+ e_t=\partial_t\log\rho_t-\psi_t .
+\end{equation}
+In particular $e=0$ for the true reference $f$. Let $P_t$ satisfy the
+hypotheses of Proposition~\ref{prop:master} including
+\eqref{eq:particlebounds}. If $\chi=\chi(\cE_N)$ is a nonnegative
+smooth compactly supported squared cutoff of nonzero mass
+$m=\int\chi P_t$, write $Q_t=\chi P_t/m$. The mass is constant.
+For $0\le s\le t$,
+\begin{align}
+ D(Q_t\mid G_t)-D(Q_s\mid G_s)
+   =\int_s^t\left[-\cJ_{G_r}(Q_r)+\cI_{G_r}(Q_r)
+       -\int Q_r\sum_i e_r(v_i)\dd V\right]\dd r .\label{eq:reldrop}
+\end{align}
+Indeed all angular derivatives of $\chi$ vanish. In the entropy of
+$Q_t$ the term containing $\log(\chi/m)$ has a constant integral
+by conservation. Differentiate the rest using the quadratic form
+\eqref{eq:gamma} against $\chi\log(P_t/G_t)$ and expand
+$\log P_t=\log(P_t/G_t)+\log G_t$.
+The form chain rule is justified on the compact support by the local
+positive lower bounds. Appendix~\ref{app:master} gives the details for
+time zero. The same formula with $\chi=1$ follows by exhaustion under
+the Gaussian bounds. In particular the cross term is integrable by
+\eqref{eq:absdrop} and Cauchy--Schwarz, since
+\begin{equation}\label{eq:tangentpoint}
+ |\sigma(v-w)(g(v)-g(w))|^2
+ \le C\min\big\{|v-w|\,X^4,\ |v-w|^{-1} X^2\big\}\le C X^3,
+ \qquad X=\max(x(v),x(w)).
+\end{equation}
+The two estimates follow respectively from the Hessian and gradient
+bounds.
+
+\subsection{A time-dependent power}
+There is a useful second form of \eqref{eq:reldrop}. Put $R=P_t/G_t$.
+Let $p=p(t)>1$ be differentiable and $\omega=\omega(\cE_N)$ be a
+fixed compactly supported nonnegative squared cutoff. Define
+\[
+ Z=\int\omega G_t R^p,\qquad Q=\omega G_t R^p/Z .
+\]
+Whenever $Z>0$ we have, almost everywhere in time,
+\begin{align}
+ (\log Z)'={}&p'\int Q\log R
+ + (p-1)\left[-\frac1p\cJ_{G_t}(Q)+\cI_{G_t}(Q)
+                        -\int Q\sum_i e_t(v_i)\right].\label{eq:pchain}
+\end{align}
+For the particle derivative test by $p\,\omega R^{p-1}$.
+This yields $-p(p-1)\int Q\Gamma_N(\log R,\log P_t)$ after division by
+$Z$. The derivative of $G_t^{1-p}$ gives the two scalar terms involving
+$\psi$ and $e$. The angular score of $Q/G_t$ is $p$ times that of $R$,
+which proves \eqref{eq:pchain}. In particular
+\begin{equation}\label{eq:pangular}
+ Z\cJ_{G_t}(Q)=4\int\omega G_t\,\Gamma_N(R^{p/2}).
+\end{equation}
+We shall first apply the identity on bounded energy sets. The constants
+in the resulting estimates will be independent of the outer cutoff.
+
+\section{Uniform estimates for the Landau flow}\label{sec:reference}
+
+We give the a priori argument in some detail. In particular the upper
+Gaussian depends only on the initial upper Gaussian, entropy and Fisher
+information. The lower Gaussian uses the initial bound on the score.
+Throughout this section $A=A_f$, $p=\nabla\log f$, and $A[q]=q\cdot A q$.
+Use the two projections $P_v$ onto the radial direction and $P_v^\perp$
+onto its orthogonal complement, with $P_0=0$. Write
+\begin{equation}\label{eq:anis}
+ L(v)[q]=x^{-3}|P_vq|^2+x^{-1}|P_v^\perp q|^2
+       =x^{-3}\big(|q|^2+|v\times q|^2\big).
+\end{equation}
+
+\subsection{A priori assumptions and an angular identity}
+Appendix~\ref{app:landau} constructs a positive solution up to a first
+passage of an arbitrary level $B>\max(1,L_0)$ or the end of any prescribed
+interval. On such an interval one initially has two Gaussian bounds and
+bounds on $|p|/x$ and $|\nabla p|/x^2$ with constants allowed to depend
+on $B$ and the interval. The proof there uses only the \emph{local}
+versions of the differential estimates in
+Sections~\ref{sub:bernstein} and \ref{sub:higher}, which require no
+conservation or monotonicity. The bounds justify integration by parts
+and the first variations below. The objective now is to remove $B$ and
+the length of the interval from the estimates.
+
+For $h(t)=D(f_t\mid M)$ write
+\begin{equation}\label{eq:landaudis}
+ \cD(f)=\frac12\iint f(v)f(w)
+     \frac{|(v-w)\times(p(v)-p(w))|^2}{|v-w|^3}\dd v\dd w .
+\end{equation}
+Symmetrization of the weak equation gives
+\begin{equation}\label{eq:landauweak}
+ \int Q(f)\phi=-\frac12\iint f(v)f(w)
+   (\nabla\phi(v)-\nabla\phi(w))\cdot T(v,w)\dd v\dd w
+\end{equation}
+with $T$ from \eqref{eq:referenceflux} for $\rho=f$. This proves
+conservation of the three moments and $h'=-\cD(f)$.
+
+The derivative of $I(f)$ is nonpositive by the angular calculation
+of Guillen and Silvestre \cite{GS}. Here is the connection with
+Appendix~\ref{app:angular}. Put $U(v,w)=f(v)f(w)$,
+$D=\nabla_v-\nabla_w$ and $\mathscr L=D\cdot a(v-w)D$.
+Then $\int\mathscr L U(v,w)\dd w=Q(f)(v)$, and
+\[
+ 2 I'(f)[Q(f)]=I'(U)[\mathscr L U],\qquad
+ I'(u)[b]=\int (2\nabla\log u\cdot\nabla b-|\nabla\log u|^2 b).
+\]
+After one integration by parts the multiplier of the variation is
+$-2\Delta\log u-|\nabla\log u|^2$. For $U$ it is the sum of the
+two single-variable multipliers, which explains the first identity. The right side is
+nonpositive by \eqref{eq:angularfisher} at rate $4/|v-w|^3$.
+For a direct justification first insert a cutoff in the total pair
+energy and in $|v-w|$ in the integral of the first variation. They are
+constant under rotations. In passing between the two expressions for
+the variation, the derivative of a radial cutoff near $|v-w|=\eta$
+is paired with $p(v)-p(w)=O(\eta(x(v)+x(w))^2)$, while
+$|\mathscr L U|\le C U(1+x(v)+x(w))^m/|v-w|$ near the diagonal for a
+fixed $m$. The resulting error is $O(\eta^2)$. The outer error tends
+to zero by Gaussian decay. For the time derivative, first differentiate
+the integral defining $I(f)$ with a compact cutoff in $v$, integrate
+the derivative on $\partial_t f$ by parts in space, then integrate in
+time. The bounds for $p,\nabla p$ and
+$|\partial_t f|\le C x^2 f$ on the stopped interval give an integrable
+majorant independent of the cutoff. This proves the sign on positive
+times without requiring a bound on third derivatives at time zero.
+Convergence of the score on compact sets at time zero and the preliminary
+bounds give $I(f_t)\le I_0$.
+
+Consequently $\sup_v\int|v-w|^{-2}f(w)\dd w\le I_0$ by Hardy's
+inequality, hence $|A|+|\nabla A|\le C(I_0)$. Entropy and energy give
+\begin{equation}\label{eq:lowerA}
+ A\ge c L(v).
+\end{equation}
+Indeed a fixed large ball carries mass at least $3/4$. Every sufficiently
+thin slab has mass at most $1/4$ inside this ball, uniformly over its
+normal and position. This follows from
+$f(E)\log(1/M(E))\le h(0)+\log2$.
+Thus on the ball the second moment about any affine plane is bounded
+below. Integrating $|q\times(v-w)|^2$ on the ball gives a lower bound
+$c|q|^2$ and also $c|q\times v|^2-C|q|^2$. A convex combination, and
+$|v-w|\le Cx(v)$ there, prove \eqref{eq:lowerA}.
+
+\subsection{Two estimates for moments}\label{sub:moments}
+We show the steps from dissipation to uniform bounds on all moments.
+Let $M_j=\int x^j f$. First, for each integer $j\ge4$,
+\begin{equation}\label{eq:limgrowth}
+ M_j(t)\le C_j(1+t).
+\end{equation}
+The argument is a form of the moment estimate in \cite{CDH}.
+Test by $x^j/j$, splitting the kernel with a smooth radial function
+equal to one for $|z|\le1$ and zero for $|z|\ge2$. In the complementary
+part integrate \eqref{eq:landauweak} by parts. No derivative of the
+cutoff remains, since $a(z)z=0$. With $x=x(v)$, $y=x(w)$, $r=|v-w|$,
+the directed integrand, apart from $f(v)f(w)$ and the cutoff, is
+\[
+ \frac{2 x^{j-2}(|w|^2-|v|^2)+(j-2)x^{j-4}|v\times w|^2}{r^3}.
+\]
+After averaging this expression with its transpose, the first term
+has nonpositive sign. On $x\gg1$, $y\le\delta_j x$ the sum is at
+most $-c_j x^{j-3}$ for small fixed $\delta_j$, since
+$|v\times w|\le xy$. The integral there controls
+$-c_j M_{j-3}+C_j$ by the energy bound. On the remaining comparable
+region $x\ge y\ge\delta_j x$, $r\ge1$, the positive part is at most
+$C_j x^{j-2}$, using $|v\times w|\le yr$. Integrating first in $w$
+costs $C_j M_{j-4}$, which is absorbed up to a constant. The region
+$y\ge x$ gives the same estimates.
+
+In the near part use the difference of test gradients in
+\eqref{eq:landauweak}. Its square divided by $r$ is at most
+$C_j r x^{2j-4}\le C_j x^j y^{j-3}$ on $r\le2$. The absolute value
+of this contribution is at most $C_j(\cD M_j M_{j-3})^{1/2}$.
+Young's inequality leaves
+$M_j'\le C_j+C_j\cD M_j$. Since $\int_0^t\cD\le h(0)$, we obtain
+\eqref{eq:limgrowth}.
+
+For the second step we use the same elementary covariance calculation
+that will control the particle form. Let $(X,U)$ be a random pair of
+vectors, $(X',U')$ an independent copy, and suppose
+$\E X=\E U=0$ and $\E X\cdot U=0$. With $C_X=\E X\otimes X$ and
+$B=\E X\otimes U$, expansion gives
+\begin{align}
+ \tfrac12\E|(X-X')\times(U-U')|^2
+  ={}&\E|X\times U|^2+\E\big[(\tr C_X)|U|^2-U\cdot C_X U\big]\notag\\
+     &+2\|B\|_{\HS}^2-\tr(B^2).\label{eq:crossid}
+\end{align}
+The last line is nonnegative. For the probability proportional to
+$x^{-3} f$, the covariance has a uniform lower bound by the slab
+argument used for \eqref{eq:lowerA}. Its mean is bounded and its
+normalizing mass is bounded away from zero. Take $X$ to be the centered
+velocity for this measure. Subtract from $p+v$ its orthogonal projection
+$b+\lambda v$ onto translations and scalar dilations in the same
+weighted space, calling the residual $U$. The cross product in
+\eqref{eq:crossid} is unchanged. Since $|v-w|\le 2x(v)x(w)$, this gives
+\[
+ \int x^{-3}|U|^2 f\le C\cD(f).
+\]
+In the original law $f$, $\int(p+v)f=0$ and
+$\int v\cdot(p+v)f=0$. Thus $b=-\int U f$ and
+$3\lambda=-\int v\cdot U f$. By Cauchy--Schwarz,
+\begin{equation}\label{eq:weightedI}
+ \int x^{-3}|p+v|^2 f\le C M_5\cD(f).
+\end{equation}
+
+Here is a short truncation argument to conclude the uniform moment
+estimate. Use the Gaussian logarithmic Sobolev inequality \cite{Gross}
+on $u=\chi_R\sqrt{f/M}$, where $\chi_R=1$ for $x\le R$, vanishes for
+$x\ge2R$, $0\le\chi_R\le1$, and $|\nabla\chi_R|\le C/R$, $R\ge2$.
+With $m=\int u^2M$, it gives
+\[
+ \int \Lambda(u^2,1)M
+ \le 2\int|\nabla u|^2 M+1-m
+ \le C R^3 M_5\cD(f)+C\int_{x>R} f.
+\]
+On $x>R$ the entropy density $\Lambda(f,M)$ is bounded above by
+$C(f^{3/2}+x^2 f+M)$. By Sobolev applied to $\sqrt f$,
+$\int f^3\le C I_0^3$. The integral of $f^{3/2}$ on this tail
+is at most $C(\int_{x>R}f)^{3/4}$. We have proved
+\[
+ h(t)\le C R^3 M_5\cD(f)
+       +C\left[\left(\frac{M_{100}}{R^{100}}\right)^{3/4}
+              +\frac{M_{100}}{R^{98}}+e^{-cR^2}\right].
+\]
+Take $R=2(1+t)^{1/12}$ and use $M_5\le M_{100}^{1/20}$.
+By \eqref{eq:limgrowth} and $h'=-\cD$ this implies
+$h'+c(1+t)^{-3/10}h\le C(1+t)^{-3/10-4}$. Comparison for large times
+with $C'(1+t)^{-2}$, increasing $C'$ on a fixed initial interval,
+yields $h(t)\le C(1+t)^{-2}$. Finally
+\[
+ \int x^j |f-M|\le\|f-M\|_1^{1/2}
+              \left(\int x^{2j}(f+M)\right)^{1/2}\le C_j
+\]
+by Pinsker and \eqref{eq:limgrowth}. This proves uniform moment
+bounds of every real order, with constants independent of the stopping
+level and horizon.
+
+\subsection{Excluding first passage and obtaining Gaussian bounds}
+Set $\mathcal P=\partial_t-A:\nabla^2$ and
+$Y=x^{-6}|\nabla f|^2$. While $f\le B$, differentiating the equation
+and applying \eqref{eq:lowerA} gives
+\[
+ \mathcal P Y\le C(x^3+B)Y,\qquad
+ \mathcal P(f^2)\le -c x^3Y+16\pi B^3 .
+\]
+In the first inequality, $|\nabla A|\le C$ and
+$2|\nabla f||\nabla A||\nabla^2 f|$ costs $Cx^3|\nabla f|^2$
+after using half of the Hessian dissipation. Derivatives on $x^{-6}$
+are absorbed with the remaining half. Take $\theta(t)=1-e^{-t}$ and
+apply the maximum principle to $\theta Y+D B f^2$, with $D$ large.
+At an interior positive-time maximum,
+$cB x^3Y\le C B^4$. The initial value is at most $D B^3$.
+These comparisons are legitimate on the whole space by the preliminary
+decay on the stopped interval. Thus
+\begin{equation}\label{eq:ceilinggrad}
+ \theta(t)|\nabla f_t(v)|^2\le C B^3 x(v)^6 .
+\end{equation}
+On $0\le t\le(16\pi L_0)^{-1}$ scalar comparison gives
+$f_t\le L_0/(1-8\pi L_0 t)\le2L_0$. At later times, if
+$f_t(v)\ge B/2$, then $f_t\ge B/4$ on a ball centered at $v$ of
+radius $r=c B^{-1/2} x(v)^{-3}\le1/2$ by \eqref{eq:ceilinggrad}.
+The inverse-square potential bound and the fourteenth moment respectively
+yield
+\[
+ Br\le C,\qquad Br^3 x(v)^{14}\le C .
+\]
+Thus $B^{1/2}\le C x(v)^3$ and $x(v)^5\le C B^{1/2}$.
+Together these bound $B$ by a constant depending only on $H_0,I_0,L_0$.
+Taking $B$ larger prevents first passage, even by a limit from the left.
+This proves global existence by Appendix~\ref{app:landau} and the uniform
+density bound.
+
+At times beyond the short initial interval, \eqref{eq:ceilinggrad}
+and the uniform moments give $f_t(v)\le C_j x(v)^{-j}$ for every $j$.
+Indeed, a value $a_0$ persists at height $a_0/2$ in a ball of radius
+$c a_0 x^{-3}$. On the short interval a Gaussian with decreasing
+exponent gives the same conclusion. More precisely,
+$L_0\exp(Ct-\alpha(t)|v|^2)$ is a supersolution for
+$\mathcal P-8\pi f$ with $\alpha(0)=1/L_0$,
+$-\alpha'=4\sup\|A\|_{\op}\alpha^2$ and $C\ge8\pi\sup f$.
+It follows by splitting at $|v-w|=|v|/2$ that
+\begin{equation}\label{eq:Aupper}
+ |A|\le C x^{-1},\qquad |\nabla A|\le Cx^{-2},\qquad
+ A[v]\le C x^{-1}.
+\end{equation}
+For the last bound use $|v\times(v-w)|\le|v||w|$ away from the
+singularity. In the near part use $|v|^2/|v-w|$ and the polynomial
+bound of sufficiently high order.
+
+Now a stationary Gaussian $a_0 e^{-b|v|^2}$, divided out of
+$(\mathcal P-8\pi f)(a_0 e^{-b|v|^2})$, gives
+$2b\tr A-4b^2 A[v]-8\pi f$. By \eqref{eq:lowerA},
+\eqref{eq:Aupper} and the polynomial bound this is positive outside
+a fixed ball for small $b>0$. Increasing $a_0$ covers the boundary
+and the datum. This proves the uniform upper Gaussian.
+
+For the lower bound, on any fixed time interval one can compare from
+below with $c_0 e^{-b_0|v|^2-Ct}$ by taking $C$ large.
+On $|v|\le1$ and at large times there is a positive lower bound
+by $L^1$ convergence to $M$ and the uniform local Lipschitz bound
+\eqref{eq:ceilinggrad}. Indeed a fixed deficit at a point would persist
+on a ball of fixed radius. On $|v|\ge1$ we have $A[v]\ge c x^{-1}$.
+The stationary Gaussian test now has the opposite sign for sufficiently
+large $b$. Decreasing its prefactor covers the initial and lateral
+boundaries. All whole-space comparisons can first be made on balls
+with a positive error tending to zero on compact sets, using uniform
+decay on each finite interval.
+
+\subsection{The logarithmic gradient}\label{sub:bernstein}
+The rest of the argument uses only a two-sided Gaussian bound, the
+equation, and initial traces on compact sets. In particular it also
+works on a short interval prior to any of the uniform estimates.
+There \eqref{eq:lowerA} follows by integrating against the lower Gaussian
+on a ball. Besides \eqref{eq:Aupper} we use
+\begin{equation}\label{eq:anider}
+ \begin{split}
+ c L(v)&\le A(v)\le C L(v),\qquad
+ \|P_v(\partial_q A)P_v\|\le C x^{-3}|q|,\\
+ |(\partial_q A)[q]|&\le C |q|x^{-1}A[q]
+ \qquad(\partial_q=q\cdot\nabla).
+ \end{split}
+\end{equation}
+For $v$ in a bounded set the claims follow by ellipticity and
+$|\nabla A|\le C$. For large $|v|$ put $e=v/|v|$. In the integral
+for $A[e]$ use $|e\times z|\le\min(|z|,|w|)$, $z=v-w$.
+Differentiating $|e\times z|^2/|z|^3$ with $e$ frozen gives the
+second estimate after the same split as in \eqref{eq:Aupper}.
+The matrix upper bound follows by positivity. In the derivative along
+$q$ of $|q\times z|^2/|z|^3$ the numerator has zero derivative.
+For $|z|\ge|v|/2$ the remaining derivative is bounded by $C|q|/x$
+times the integrand itself. The other region costs at most
+$C|q|^3e^{-c|v|^2}$ by local integrability of $|z|^{-2}$.
+This proves \eqref{eq:anider}.
+
+We use a quotient as in Hamilton's gradient estimate \cite{Hamilton}.
+For applications to Landau-type equations see \cite{DL,FW}.
+Let $H=\nabla^2\log f$, $Y=U-\log f$ with $U$ sufficiently large that
+$Y\ge1$ and $Y\asymp x^2$. Set
+$\Psi=|p|^2/Y$ and
+$\mathcal P_p=\partial_t-A:\nabla^2-2Ap\cdot\nabla$. Differentiating
+$\partial_t\log f=A:H+A[p]+8\pi f$ yields
+\begin{align}
+ Y\mathcal P_p\Psi+2Ap\cdot\nabla\Psi
+ ={}&-2\tr(HAH)+2\partial_p A:(H+p\otimes p)\notag\\
+    &+16\pi f|p|^2-(A[p]-8\pi f)\Psi .\label{eq:bern}
+\end{align}
+To pair the Hessians, observe that
+\[
+ \tr(HAH)\ge c\big(x^{-3}|P_v H P_v|^2+
+                     x^{-1}|H-P_v H P_v|^2\big).
+\]
+Here $H$ is symmetric and matrix norms in quadratic sums are Frobenius
+norms. Equations \eqref{eq:Aupper} and \eqref{eq:anider} imply
+$|\nabla A:H|\le C x^{-3/2}\tr(HAH)^{1/2}$. Absorb this term. The
+cubic term is bounded by $C\sqrt\Psi\,A[p]$ and the reaction terms by
+$CA[p]$. Thus
+\[
+ \left(\mathcal P_p+2Y^{-1}Ap\cdot\nabla\right)\Psi
+ \le Y^{-1}A[p]\big(C+C\sqrt\Psi-\Psi\big).
+\]
+
+Let $\chi=\xi_R^2$ with a radial cutoff equal to one on $|v|\le R$
+and zero for $|v|\ge2R$, $R\ge1$, whose first two derivatives are
+bounded by $C/R$ and $C/R^2$. At a positive-time maximum of $\chi\Psi$
+where $\Psi$ exceeds a fixed constant, substitute
+$\nabla\Psi=-\Psi\nabla\chi/\chi$ and absorb the drift by Young's
+inequality. This gives
+\[
+ \frac{\chi A[p]}{4Y}
+ \le |A:\nabla^2\chi|+(2+4Y)A[\nabla\chi]/\chi\le C x^{-3}.
+\]
+In the last inequality the radial eigenvalue estimate is essential.
+Since $A[p]/Y\ge c x^{-3}\Psi$, we have a bound independent of $R$.
+The initial trace is bounded by \eqref{eq:data} and $Y\asymp x^2$.
+Letting $R\to\infty$ proves $|p|\le Cx$.
+
+\subsection{Coupling consecutive derivatives}\label{sub:higher}
+We give the higher order step, including the Hessian. For ordered
+indices $I$ put $u_I=\partial_I f/f$,
+$U_j=\sum_{|I|=j}u_I^2$ and $W_j=x^{-2j}U_j$.
+Suppose $W_l\le C_l$ for $l<j$, $j\ge2$. We first have
+\begin{equation}\label{eq:difforder}
+ |\nabla^l A|\le C_l x^{-l-1}\qquad(1\le l\le j).
+\end{equation}
+At a fixed evaluation point use a cutoff at radius $x(v)/4$ in
+$z=v-w$, keeping the radius fixed in the differentiation. For the
+far kernel use homogeneity, including derivatives on the cutoff.
+On the near kernel leave one derivative on the kernel and transfer
+the remaining $l-1$ to $f$. The resulting integrals are bounded by
+a polynomial times $e^{-c x^2}$ for $|v|$ large, since the singularity
+is at most $C|z|^{-2}$. Bounded velocities use the same argument.
+This proof also applies at time zero with weak derivatives of the
+density through order $l-1$.
+
+We claim, for $l=j-1,j$,
+\begin{equation}\label{eq:upperorder}
+ \mathcal P_p U_l\le-\sum_{|I|=l} A[\nabla u_I]
+                +C_l x^{-1}(U_l+x^{2l}).
+\end{equation}
+Indeed $\mathcal P_p u_I$ is $1/f$ times
+\[
+ \sum_{\emptyset\ne S\subset I}
+     \big[\partial_S A:\nabla^2\partial_{I\setminus S} f
+           +8\pi\,\partial_S f\,\partial_{I\setminus S} f\big],
+\]
+where subsets are taken among the positions of $I$.
+For $|S|=1$ the derivative of order $l+1$ divided by $f$ is a
+component of $\nabla u_J+p u_J$, $|J|=l$. The corresponding sum
+in $\mathcal P_p U_l$ is bounded by
+\[
+ C_l x^{-2}\sqrt{U_l}\left[\left(\sum_{|J|=l}|\nabla u_J|^2\right)^{1/2}
+                      +Cx\sqrt{U_l}\right]
+ \le \sum_{|J|=l} A[\nabla u_J]+C_l x^{-1} U_l .
+\]
+This uses half the negative term from differentiating the squares.
+For $|S|=2$ use $|\partial_S A|\le C x^{-3}$ directly. All other
+coefficient terms contain only lower derivatives of $f$, and the
+products from the reaction contain a factor $f$ after division by $f$
+and expression in terms of the $u_J$. Their bounds follow by the
+induction hypothesis and Gaussian decay. This proves
+\eqref{eq:upperorder}, including $l=1$.
+
+With $\omega=x^{-2l}$ or $\xi_R^2 x^{-2l}$,
+$|\mathcal P_p\omega|\le C x^{-2l-1}$ and
+$A[\nabla\omega]/\omega\le C x^{-2l-3}$ where $\omega>0$.
+Absorbing the cross derivative in \eqref{eq:upperorder} therefore gives
+\[
+ \mathcal P_p(\omega U_l)\le
+ -\tfrac12\omega\sum_{|I|=l}A[\nabla u_I]+C_l x^{-1}(1+W_l).
+\]
+The last term here contains the \emph{uncut} $W_l$. At order $j-1$,
+use $A\ge c x^{-3}\Id$ before expanding
+$\nabla u_I=\nabla\partial_I f/f-u_I p$. This gives
+\[
+ x^{-2(j-1)}\sum_{|I|=j-1}A[\nabla u_I]\ge c x^{-1}W_j-C x^{-1}W_{j-1}.
+\]
+Thus for a fixed large $D_j$,
+\begin{equation}\label{eq:coupled}
+ \mathcal P_p(\xi_R^2 W_j+D_j W_{j-1})\le x^{-1}(C_j-W_j).
+\end{equation}
+The lower order term is already bounded. A larger maximum must occur
+inside the support of $\xi_R$, where \eqref{eq:coupled} precludes it
+at positive times. At zero it suffices to have, on each fixed ball,
+$\limsup_{t\downarrow0}\sup W_j(t,\cdot)\le C_j$ with $C_j$
+independent of that ball. This is proved in
+Appendix~\ref{app:trace}. Let $R\to\infty$ and use induction. The
+ordinary derivative ratios and logarithmic derivatives are polynomials
+in one another whose products preserve the total order. This proves
+\eqref{eq:profile} and \eqref{eq:higher}. The equation now also gives
+\begin{equation}\label{eq:timebound}
+ |\partial_t\log f_t(v)|\le Cx(v),\qquad t>0 .
+\end{equation}
+
+\subsection{Relaxation at the Coulomb scale}\label{sub:relax}
+We record the time dependence that will enter the particle comparison.
+Since $M_5$ is now uniformly bounded, the truncation argument following
+\eqref{eq:weightedI} and the upper Gaussian give, for every $R\ge2$,
+\[
+ h(t)\le C R^3\cD(f_t)+C e^{-cR^2}.
+\]
+Equivalently, the Gaussian logarithmic Sobolev inequality can be applied
+without a cutoff and $\int_{x>R}|p+v|^2 f$ estimated by Gaussian decay.
+For fixed $R$ integration of $h'=-\cD$ yields
+$h(t)\le h(0)e^{-ct/R^3}+C e^{-cR^2}$. Balancing the two exponents
+at $R=\max(2,t^{1/5})$ proves
+\begin{equation}\label{eq:relax}
+ D(f_t\mid M)\le C e^{-ct^{2/5}},\qquad
+ \|f_t-M\|_1\le C e^{-c' t^{2/5}} .
+\end{equation}
+The first proof of this bound uses no initial score constant beyond
+the bound on $I_0$.
+
+\section{The collision defect and the four conserved modes}\label{sec:flux}
+
+The next two sections prove a spatial inequality. All the time dependence
+of the reference has disappeared. In particular the estimate can be
+used for a density tilted by a power of its likelihood, for which no
+master equation is available.
+
+\subsection{Statement and domain}
+Let $\rho$ be a positive $C^2$ probability density satisfying the two
+Gaussian bounds and the two logarithmic derivative bounds in
+\eqref{eq:profile}. Use the notation \eqref{eq:referenceflux} and
+\eqref{eq:defect}. For a probability density $Q$ write
+$u_i=\nabla_i\log(Q/G)$ in the following sense,
+\begin{equation}\label{eq:weakscore}
+ Q u_i\in L^1,\qquad
+ \int Q\Div_i \Phi=-\int Q(u_i+g(v_i))\cdot\Phi
+                 \qquad(\Phi\in C_c^1(\R^{3N},\R^3)).
+\end{equation}
+This determines $u_i$ uniquely $Q$-almost everywhere. For fields $u$
+write
+\[
+ \mathfrak q_V(u)=\frac1N\sum_{i<j}
+        |\sigma(z_{ij})(u_i-u_j)|^2,\qquad
+ \cJ_G(Q)=\int Q\,\mathfrak q_V(u).
+\]
+A finite dissipation in what follows includes \eqref{eq:weakscore}.
+
+\begin{theorem}[Spatial defect inequality]\label{th:defect}
+Fix $K\ge1$, $\epsilon>0$. For every probability density $Q$ supported
+almost everywhere on $\{\cE_N\le KN\}$ with finite $D(Q\mid G)$ and
+$\cJ_G(Q)$,
+\begin{equation}\label{eq:sharper}
+ \cI_G(Q)\le\epsilon\,\cJ_G(Q)+C_{\epsilon,K}\big(D(Q\mid G)+1\big).
+\end{equation}
+The constant depends otherwise only on the profile bounds. No symmetry
+of $Q$ is needed. The same estimate holds for the integral of the
+scalar defect
+\begin{equation}\label{eq:scalardef}
+ V_G=\frac{\cL_N G}{G}-\sum_i\psi(v_i)
+     =\frac1N\sum_{i<j}\Phi(v_i,v_j)-\sum_i\psi(v_i),
+\end{equation}
+where $\Phi=(\nabla_v-\nabla_w)\cdot T+(g(v)-g(w))\cdot T$.
+In fact $V_G\in L^1(Q)$ and $\int Q V_G=\cI_G(Q)$.
+\end{theorem}
+
+We first justify the last assertion. On an energy ball
+$Q\in W^{1,1}$ by \eqref{eq:weakscore}. For $i\ne j$,
+$\int |z_{ij}|^{-1} Q<\infty$. Indeed, test the $i$th derivative by
+$z_{ij}/\sqrt{|z_{ij}|^2+\eta^2}$ with an outer cutoff and use Fatou
+on its divergence. The bounds on the logarithmic derivatives imply
+$|\Phi(v,w)|\le C_{N,K}(1+|v-w|^{-1})$ on this ball.
+Integrate by parts after cutting off $|v-w|\le\eta$. The cutoff
+derivative pairs to zero with $T$. Letting $\eta\downarrow0$ proves the
+claim by dominated convergence. Integration by parts in the one-particle
+term likewise gives
+\begin{equation}\label{eq:fluxform}
+ \cI_G(Q)=-\int Q\sum_i u_i\cdot C_i,\qquad
+ C_i=\frac1N\sum_{j=1}^N T(v_i,v_j)-J(v_i) .
+\end{equation}
+Set $T(v,v)=0$ throughout. Integrating $\Phi(v,w)$ against $\rho(w)$
+gives $\psi(v)$.
+
+This proof also identifies the natural extended formulation. Put
+$\cJ_G(Q)=+\infty$ in the absence of a weak score with integrable
+collision cost. Assign the value $+\infty$ to the left side of
+\eqref{eq:sharper} whenever $V_G\notin L^1(Q)$, and use $\int QV_G$
+otherwise. The inequality then holds for every density on the stated
+energy set. Indeed if the right side is finite the preceding calculation
+gives absolute integrability and reduces the assertion to
+Theorem~\ref{th:defect}. The convention avoids subtracting two infinite
+integrals.
+
+\begin{remark}[A two-particle obstruction]\label{rem:weak}
+The distributional requirement in \eqref{eq:weakscore} matters in
+interpreting Proposition~3.5 of \cite{FW}. Take a centered Gaussian
+$\rho$ with precision matrix $\diag(2,4/5,4/5)$, so the energy is three.
+For $N=2$ put
+\[
+ Q(v,w)=c\,\one_{\{x(v)^2+x(w)^2\le10\}} |v-w|^{-2}
+\]
+off the diagonal, with $c$ the normalizing constant. Entropy is finite.
+The classical logarithmic derivative of $Q$ in the interior is radial
+in $z=v-w$, so the collision cost computed from the pointwise derivatives
+of $\log(Q/G)$ is finite. On the other hand for $e=z/|z|$,
+\[
+ \tfrac12 V_G(v,w)=\frac{3}{5|z|}(3e_1^2-1)+O(1).
+\]
+Indeed for the precision matrix $D$ the differentiated pair flux is
+$2(3e\cdot De-\tr D)/|z|$. The other terms are bounded on the support.
+Each sign persists in a cone of positive solid angle for small $|z|$
+and bounded midpoints near zero. Both parts of $Q V_G$ have divergent
+radial integral $\int_0^\delta\dd r/r$. Thus the signed integral is
+undefined. The distributional gradient of $Q$ is not integrable, as
+one can see already near the diagonal. This example concerns the
+static domain. The localized laws of Section~\ref{sec:master} have
+the required weak scores.
+\end{remark}
+
+For later use we collect elementary bounds, with $x=x(v)$ and
+$y=x(w)$,
+\begin{align}
+ |T(v,w)|&\le C\min(x^2,y^2),\qquad
+ |T(v,w)|\le C\quad\text{if }y\le x/2,\label{eq:tbound}\\
+ |v\cdot T(v,w)|&=|w\cdot T(v,w)|
+   \le C\min\{y^3,xy^2,\ y+xy^2\one_{\{y\ge x/2\}}\},\label{eq:radbound}\\
+ |\sigma(v-w)(g(v)-g(w))|^2&\le C x^2 y^2,\label{eq:tenergy}\\
+ |J|+|v\cdot J|&\le C,\qquad
+ |\nabla J|+|\psi|\le Cx,\qquad
+ |\nabla(v\cdot J)|\le Cx^2.\label{eq:jbound}
+\end{align}
+On comparable velocities use the Hessian bound along the line segment
+for $T$ and \eqref{eq:tangentpoint} for the quadratic cost. At separated
+scales use $|v-w|\ge\max(x,y)/2$ and $|g|\le Cx$.
+Tangency moves the factor $v$ in \eqref{eq:radbound} to $w$.
+Integrating gives the first bounds for $J$. For its derivative use
+$J=A_\rho g-b_\rho$, $|\nabla A_\rho|\le Cx^{-2}$ and
+$\nabla b_\rho=b*\nabla\rho$, and for $\psi$ use
+\eqref{eq:referenceflux}.
+
+\subsection{Weighted projection and the dual norm}
+For any configuration put $\eta_i=x_i^{-3}$ and minimize
+\[
+ \sum_i\eta_i|u_i-b-\lambda v_i|^2
+ \quad\text{over }(b,\lambda)\in\R^3\times\R.
+\]
+Denote the residual by $u_i^\perp$. It is unique. If all velocities are
+equal to $v$, the coefficients $(b-dv,\lambda+d)$ give the same
+projection for every $d$. In this case use slope zero. Otherwise the
+coefficients are unique. This is the qualification needed in
+Definition~5.7 of \cite{FW}. The normal equations are
+$\sum\eta_i u_i^\perp=0$ and $\sum\eta_i v_i\cdot u_i^\perp=0$.
+
+Write $\overline X=N^{-1}\sum_i X_i$ for empirical averages. Define
+\[
+ m=\overline\eta,\quad n=\overline{\eta v},\quad S=\overline{\eta v\otimes v},
+ \quad \bar v_\eta=n/m,\quad C_V=S-n\otimes n/m .
+\]
+Let $\kappa_V$ be the sum of the two smallest eigenvalues of $C_V$.
+On applying \eqref{eq:crossid} with probabilities $\eta_i/(Nm)$ to
+$X_i=v_i-\bar v_\eta$, $U_i=u_i^\perp$, we get
+\begin{equation}\label{eq:projection}
+ \mathfrak q_V(u)\ge
+ \sum_i\eta_i\big[\kappa_V|u_i^\perp|^2+
+           m|(v_i-\bar v_\eta)\times u_i^\perp|^2\big].
+\end{equation}
+Indeed the cross products in the differences are invariant under
+subtraction of the affine field, and $|v_i-v_j|\le x_i x_j$ since
+$x_i^2 x_j^2-|v_i-v_j|^2=1+2v_i\cdot v_j+|v_i|^2|v_j|^2\ge0$.
+The inequality for a coincident pair is read as $0\ge0$.
+The covariance term in \eqref{eq:crossid} uses the minimum eigenvalue
+of $(\tr C_V)\Id-C_V$.
+
+Let $\zeta(v)=(\eta,\eta v,\eta v\otimes v)$,
+$\zeta_\rho=\int\zeta\rho$. The components and the first two
+derivatives are bounded. The lower Gaussian on the unit ball gives
+a positive lower bound for $m_\rho$ and the smallest eigenvalue of
+$C_\rho$ by minimizing $\int\eta(e\cdot v-a)^2\rho$ over $a$.
+Thus there is $\delta>0$ such that on
+\[
+ \cG=\{|\overline\zeta-\zeta_\rho|\le2\delta\}
+\]
+we have $m,\kappa_V\ge c>0$ and $|\bar v_\eta|\le C$. Reducing the
+constant in \eqref{eq:projection} gives
+\begin{equation}\label{eq:goodnorm}
+ \mathfrak q_V(u)\ge c\sum_i L(v_i)[u_i^\perp],\qquad
+ L(v)^{-1}[z]=x(v)\big(|z|^2+|v\cdot z|^2\big).
+\end{equation}
+The inverse is obtained by separating the radial eigenvalue $x^{-3}$
+from the tangential eigenvalue $x^{-1}$. The second term in
+\eqref{eq:projection} is crucial to retaining the latter.
+
+\subsection{Localization of the law}
+It suffices to prove \eqref{eq:sharper} for laws supported either
+on $\cG$ or on $\cB=\{|\overline\zeta-\zeta_\rho|\ge\delta\}$.
+Indeed choose smooth $\chi_1,\chi_2$ of the empirical vector with those
+supports and $\chi_1^2+\chi_2^2=1$, using the sine and cosine of a
+smooth transition. Put $m_l=\int\chi_l^2 Q$, $Q_l=\chi_l^2 Q/m_l$,
+omitting zero masses. The product rule in \eqref{eq:weakscore} gives
+\begin{align}
+ \sum_l m_l\cI_G(Q_l)&=\cI_G(Q),\nonumber\\
+ \sum_l m_l D(Q_l\mid G)&\le D(Q\mid G)+\log2,\nonumber\\
+ \sum_l m_l\cJ_G(Q_l)&=\cJ_G(Q)+4\int Q\sum_l\Gamma_N(\chi_l)
+                         \le \cJ_G(Q)+C/N.\label{eq:ims}
+\end{align}
+In the last equality the mixed term vanishes by
+$\sum_l\chi_l\nabla\chi_l=0$. On a zero set the cutoff derivatives
+vanish almost everywhere. The last inequality follows from
+$|D_{ij}\chi_l|\le C N^{-1}\min(|z_{ij}|,1)$.
+For the entropy inequality use
+$-\sum_l m_l\log m_l\le\log2$ and $\chi_l^2\log\chi_l^2\le0$.
+
+On $\cB$, use \eqref{eq:defect} without a projection.
+Equations \eqref{eq:tenergy} and \eqref{eq:jbound} and the energy
+constraint give
+\[
+ \cI_G(Q)\le\epsilon\cJ_G(Q)+C_{\epsilon,K}N .
+\]
+Since $\zeta$ is bounded, the product law satisfies
+$G(\cB)\le C e^{-cN}$ by the exponential Markov inequality applied
+componentwise. A law supported on $\cB$ has entropy at least
+$-\log G(\cB)$, which pays for $N$ up to a constant. This proves the
+estimate on that set.
+
+\subsection{The affine part}
+On $\cG$ we shall use a modified array
+\begin{equation}\label{eq:selected}
+ C_i^*=\frac1N\sum_j s_{ij} T(v_i,v_j)-J(v_i),\qquad
+ s_{ij}=s_{ji}\in\{0,1\}.
+\end{equation}
+The selectors can be discontinuous. For every choice, antisymmetry
+and tangency give
+\[
+ \overline{C^*}=-\overline J,\qquad
+ \overline{v\cdot C^*}=-\overline{v\cdot J}.
+\]
+Define $B_i:\R^4\to\R^3$ by $B_i(b,\lambda)=b+\lambda v_i$ and let
+\[
+ \mathbb A=\overline{\eta B\T B}
+    =\begin{pmatrix}m\Id&n\\n\T&\tr S\end{pmatrix},
+ \qquad d=-\mathbb A^{-1}\binom{\overline J}{\overline{v\cdot J}},
+ \qquad C_i^\parallel=\eta_i B_i d .
+\]
+The Schur complement is $\tr C_V$, so the inverse is uniformly bounded
+on a neighborhood of $\cG$. We have the exact decomposition
+\begin{equation}\label{eq:orthodecomp}
+ \sum_i u_i\cdot C_i^*=\sum_i u_i^\perp\cdot C_i^*
+                             +\sum_i u_i\cdot C_i^\parallel .
+\end{equation}
+The entire term to be differentiated is independent of the selectors.
+
+For any $Q$ supported on $\cG$ and the energy set,
+\begin{equation}\label{eq:affine}
+ \left|\int Q\sum_i u_i\cdot C_i^\parallel\right|
+                      \le C(D(Q\mid G)+1).
+\end{equation}
+Indeed extend the coefficients smoothly in the empirical variables
+off the good region using a cutoff before inversion. The required
+regularity in velocities is $C^1$. We have
+$|d|\le C(|\overline J|+|\overline{v\cdot J}|)$ and
+$|\nabla_i d|\le Cx_i^2/N$ by \eqref{eq:jbound}. In the integration by
+parts against the score, derivatives of $d$ therefore cost at most $C$,
+since $\eta_i|B_i|\le C x_i^{-2}$. The remaining sum is $N d\cdot
+\overline\phi$, up to sign, where
+\[
+ \phi(v)=\big(\nabla\eta+\eta g,\ \Div(\eta v)+\eta v\cdot g\big).
+\]
+Each entry of $\phi,J,v\cdot J$ is bounded and has zero $\rho$-mean,
+by integration by parts or by the two symmetries of $T$.
+For any such scalar $Y$, $\int G\exp(cN|\overline Y|^2)\le C$
+by the bounded-variable concentration inequality and integration of
+the tail. Using $2ab\le a^2+b^2$ and the entropy inequality
+\begin{equation}\label{eq:var}
+ \int Q Z\le\lambda^{-1}\left(D(Q\mid G)+\log\int G e^{\lambda Z}\right)
+                    \qquad(\lambda>0)
+\end{equation}
+proves \eqref{eq:affine}. It remains to estimate the first sum in
+\eqref{eq:orthodecomp} and the pairs discarded in \eqref{eq:selected}.
+
+\section{Selecting pairs by the empirical tail energy}\label{sec:selection}
+
+A fixed row of the collision flux has a Gaussian-type fluctuation
+bound for its ordinary components on an energy ball. In the radial
+component $v_i\cdot T(v_i,v_j)$ the largest possible size grows like
+$x_j^3$. Thus its exponential moment cannot be estimated by a uniform
+Gaussian tail argument in $v_j$. We use two facts together. The
+range of useful exponential parameters is of order $1/x_i$ and only a
+bounded range of the empirical mean needs to be tested. We enforce the
+second property by a symmetric selection of pairs.
+
+\subsection{The cost of the exceptional labels}
+For $r>0$ define
+\[
+ T_V(r)=\sum_{j:x_j\ge r}x_j^2,\qquad
+ \mathcal C=\{i:x_i T_V(x_i/2)>D N\},\qquad
+ U_V=\sum_{i\in\mathcal C}x_i^2 .
+\]
+The threshold $D$ is a large constant, chosen independently of $N$.
+We call a label in $\mathcal C$ marked.
+
+\begin{lemma}\label{lem:crowd}
+For suitable $D$ and $b>0$, $\int G e^{b U_V}\le C$. In particular
+$\int Q U_V\le C(D(Q\mid G)+1)$.
+\end{lemma}
+
+\begin{proof}
+Choose $b>0$ sufficiently small. The Gaussian upper bound and independence
+give, for integers $m\ge1$,
+\[
+ \int G e^{3b T_V(m/2)}\le\exp(C N e^{-c m^2}).
+\]
+If the smallest marked bracket is in $[m,m+1)$, then $T_V(m/2)$
+dominates each of $U_V$, $m^2$ and $DN/(m+1)$. Therefore
+\[
+ \int G e^{b U_V}
+ \le 1+\sum_{m\ge1}
+ \exp\left(-b m^2-\frac{bDN}{m+1}+CNe^{-c m^2}\right).
+\]
+Choose $D$ so that the last two terms of the exponent have nonpositive
+sum. Apply \eqref{eq:var} to obtain the second assertion.
+\end{proof}
+
+In \eqref{eq:selected} take $s_{ij}=0$ only when both $i,j\in\mathcal C$,
+and one otherwise. We have pointwise on $\cE_N\le KN$
+\begin{align}
+ \left|\sum_i u_i\cdot(C_i-C_i^*)\right|
+ &\le\epsilon\,\mathfrak q_V(u)
+       +\frac{C_\epsilon}{N}\sum_{i<j:\ i,j\in\mathcal C} x_i^2 x_j^2
+ \le\epsilon\,\mathfrak q_V(u)+C_{\epsilon,K}U_V.\label{eq:removed}
+\end{align}
+Here we paired the two orientations before applying Cauchy--Schwarz
+and \eqref{eq:tenergy}. Every unmarked row is unchanged.
+
+For marked $i$ the retained entries satisfy
+\begin{equation}\label{eq:marked}
+ |C_i^*|+|v_i\cdot C_i^*|\le C_{K,D}.
+\end{equation}
+For the first term use $|T(v_i,v_j)|\le Cx_j^2$. For the second,
+indices with $x_j<x_i/2$ cost $C\sum_j x_j/N$ by
+\eqref{eq:radbound}. Among unmarked partners with $x_j\ge x_i/2$,
+if any exist, let $l$ minimize $x_j$. Then
+\[
+ x_i\sum_{j\notin\mathcal C:\,x_j\ge x_i/2} x_j^2
+ \le 2 x_l T_V(x_l/2)\le 2DN .
+\]
+Now use \eqref{eq:radbound} again. In particular
+$\sum_{i\in\mathcal C} L(v_i)^{-1}[C_i^*]\le C_{K,D} U_V$.
+
+\subsection{Conditional fluctuations on an unmarked row}
+We claim that for small $b>0$, uniformly in the fixed velocity $v_i=v$,
+\begin{equation}\label{eq:condrow}
+ \E_G\left[\exp\left(\frac{bN}{x_i}
+    \big(|C_i|^2+|v_i\cdot C_i|^2\big)\one_{E_i}\right)
+        \,\middle|\,v_i=v\right]\le C,
+ \quad E_i=\{\cE_N\le KN,\ i\notin\mathcal C\}.
+\end{equation}
+All coordinates are left random except the pivot $v$. The event $E_i$
+can involve every other coordinate.
+
+Consider a component of $T(v,w)-J(v)$ or its scalar product with $v$,
+denoted by $Y(w)$. With $x=x(v)$ and $y=x(w)$, the three estimates
+\eqref{eq:tbound}, \eqref{eq:radbound}, \eqref{eq:jbound} imply
+\[
+ \int Y\rho=0,\qquad |Y|\le C x y^2,\qquad
+ |Y|\le C y^3,\qquad \int Y^2 e^{a|Y|/x}\rho\le C
+\]
+for some $a>0$. In the last estimate use the quadratic bound in the
+exponent and the cubic one outside. Thus for $|\theta|\le a/x$,
+$\log\int e^{\theta Y}\rho\le C\theta^2$. For
+$S=\sum_{j\ne i}Y(v_j)$ the exponential Markov inequality gives
+\begin{equation}\label{eq:fluctail}
+ \Prob_G(|S|\ge s\mid v_i=v)
+ \le2\exp\big[-c\min(s^2/N,s/x)\big].
+\end{equation}
+This uses $\theta$ of size $\min(s/N,1/x)$ with the sign of the tail.
+
+On $E_i$ the deterministic estimate
+\[
+ |S|\le C\sum_j x_j^2+C x_i T_V(x_i/2)\le C_{K,D}N
+\]
+follows from \eqref{eq:radbound}. Up to this cap the minimum in
+\eqref{eq:fluctail} is at least $c_{K,D}s^2/(Nx)$.
+Above it the truncated tail is empty. Hence
+$\E_G[\exp(b S^2\one_{E_i}/(Nx))\mid v_i=v]\le C$.
+The missing diagonal contributes $-J(v)$, or $-v\cdot J(v)$, to
+the corresponding sum $N C_i$ or $N v_i\cdot C_i$. Both corrections
+are bounded. Applying H\"older to the four scalar estimates proves
+\eqref{eq:condrow}.
+
+\subsection{Averaging with the actual energy}
+For the random exponents $Z_i$ inside \eqref{eq:condrow} we have
+$\int G x_i^2 e^{Z_i}\le C$. Jensen's inequality gives
+\[
+ \int G\exp\left(\frac{\sum_i x_i^2 Z_i}{\cE_N}\right)
+ \le\int G\frac{\sum_i x_i^2 e^{Z_i}}{\cE_N}
+ \le\frac1N\sum_i\int G x_i^2 e^{Z_i}\le C .
+\]
+Using the actual energy in the denominator makes the weights sum to
+one everywhere. On the support of $Q$ this exponent dominates
+$(b/K)\sum_{i\notin\mathcal C}x_i(|C_i|^2+|v_i\cdot C_i|^2)$.
+Together with \eqref{eq:marked}, Lemma~\ref{lem:crowd} and
+\eqref{eq:var} we have proved
+\begin{equation}\label{eq:dualest}
+ \int Q\sum_i L(v_i)^{-1}[C_i^*]\le C_K(D(Q\mid G)+1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:defect}]
+On $\cG$ apply \eqref{eq:goodnorm} to the first term of
+\eqref{eq:orthodecomp} to bound its absolute value by
+\[
+ \tfrac{\epsilon}{2}\mathfrak q_V(u)
+      +C_\epsilon\sum_i L(v_i)^{-1}[C_i^*].
+\]
+Integrate, and add \eqref{eq:affine}, \eqref{eq:dualest} and
+\eqref{eq:removed} with parameter $\epsilon/2$.
+This proves \eqref{eq:sharper} on $\cG$. The localization
+\eqref{eq:ims} and the exceptional-set estimate complete the proof.
+\end{proof}
+
+One may also recover the radius-dependent form of Proposition~3.5
+of \cite{FW} on its finite domain. With the normalization of this
+paper it reads, for $R>0$,
+\[
+ \frac1N\int Q V_G\le \frac{\cJ_G(Q)}{N}
+       +C R\left(\frac{D(Q\mid G)}{N}+\frac1N\right)+C e^{-c R^2}.
+\]
+Divide \eqref{eq:sharper} with $\epsilon=1$ by $N$.
+For radii $R\ge1$ the coefficient of $D(Q\mid G)/N+1/N$ can be
+enlarged by $R$. For $0<R<1$ use the crude bound from
+\eqref{eq:tenergy} on the whole energy set, with cost $C$ after
+normalization, hence at most $C'e^{-cR^2}$. The pair selection has
+removed the need to optimize such a radius.
+
+For a classical initial profile in (C) the same spatial conclusion
+holds even if the initial Hessian is discontinuous. Indeed the score
+is locally Lipschitz and all integrations by parts above hold for weak
+derivatives. Equivalently, convolve the logarithm, exponentiate and
+renormalize. The bounds are uniform. On compact sets the scores converge
+uniformly and their derivatives converge almost everywhere, with common
+bounds. In \eqref{eq:scalardef} the dominating singularity is
+$C_{N,K}(1+\sum_{i<j}|z_{ij}|^{-1})$, integrable by
+\eqref{eq:weakscore}. For the change in dissipation keep the absolute
+score fixed and use \eqref{eq:tangentpoint} and Cauchy--Schwarz.
+This passes all the terms to the limit.
+
+\section{Full entropy on finite and infinite time intervals}\label{sec:global}
+
+\subsection{Energy localization}
+We apply Theorem~\ref{th:defect} first to the actual law, with
+$G_t=f_t^{\otimes N}$. Choose $K$ sufficiently large in terms of
+$L_0$ and a smooth cutoff $\chi$ of $\cE_N/N$, one up to $K-1$ and
+zero above $K$, with values in $[0,1]$. Take $\chi$ and $1-\chi$ to
+be smooth squares. For $F=F_N(t)$ set
+\[
+ m=\int\chi F,\qquad n=1-m,\qquad
+ F^+=\chi F/m,\qquad F^-=(1-\chi)F/n .
+\]
+The weights are fixed in time. We may take the explicit threshold of
+Proposition~\ref{prop:high} in Appendix~\ref{app:high}. Since the energy law is conserved, there
+are $c,C>0$ such that
+\begin{equation}\label{eq:hightail}
+ \int_{\cE_N>(K-1)N}\left(1+\cE_N/N\right)F\le C e^{-cN},
+ \qquad n\le e^{-2N}.
+\end{equation}
+Indeed with $\theta=1/(2L_0)$ the exponential moment at the initial
+time is $(\int f_0 e^{\theta x^2})^N$. For the energy-weighted moment
+differentiate this expression in $\theta$ and divide by $N$. Increasing
+$K$ proves \eqref{eq:hightail}.
+
+At time zero $D(F^+(0)\mid G_0)\le-\log m\le C e^{-2N}$.
+For the other law use the upper and lower Gaussian bounds
+\eqref{eq:particlebounds} and \eqref{eq:profile} directly,
+\[
+ nD(F^-\mid G_t)\le -n\log n+C\int_{\cE_N>(K-1)N}\cE_N F
+               \le C N e^{-cN}.
+\]
+This short proof uses the lower Gaussian parameter, allowed in
+Theorem~\ref{th:global}. In Appendix~\ref{app:high} we prove the
+more precise bound $C(L_0)N e^{-2N}$ by comparing logarithmic
+tests at different times.
+
+On the low energy set the weak scores of $F^+$ exist by
+\eqref{eq:particlefi} and the squared cutoff. The dissipation is finite
+for almost every time by \eqref{eq:absdrop} and \eqref{eq:tangentpoint}.
+Apply \eqref{eq:reldrop} and \eqref{eq:sharper} with $\epsilon=1/2$.
+Writing $Y(t)=D(F^+(t)\mid G_t)+1$, we have
+\[
+ Y(t)+\tfrac12\int_0^t\cJ_{G_s}(F^+(s))\dd s
+          \le Y(0)+C\int_0^t Y(s)\dd s .
+\]
+All constants are uniform in the time interval by
+Section~\ref{sec:reference}. Gronwall's inequality and convexity give
+\begin{equation}\label{eq:finite}
+ H_N(t)\le \frac{m}{N}D(F^+(t)\mid G_t)+
+             \frac{n}{N}D(F^-(t)\mid G_t)\le\frac{Ae^{Bt}}{N}.
+\end{equation}
+
+\subsection{Comparison at two times}
+For one-particle densities $u,v$ we use the R\'enyi divergence of
+order $1+r$, given for $r>0$ by
+\[
+ \mathcal R_r(u\mid v)=r^{-1}\log\int u^{1+r}v^{-r}.
+\]
+For either ordering of $f_t,M$ the Gaussian bounds give, with $r$
+small enough and independent of $t$,
+\[
+ 0\le\mathcal R_r(u\mid v)\le C\|u-v\|_1^{1/2}.
+\]
+Indeed subtract $\int v$ under the logarithm and use
+$|u^{1+r}-v^{1+r}|\le C_r |u-v|(u^r+v^r)$. Cauchy--Schwarz leaves the
+factor $\big(\int (u+v)(1+(u/v)^{2r})\big)^{1/2}$, uniformly bounded
+by reducing $r$.
+
+For a probability density $P$ on configuration space,
+\begin{equation}\label{eq:tworef}
+ \frac1N D(P\mid v^{\otimes N})
+ \le (1+r^{-1})\frac1N D(P\mid u^{\otimes N})+\mathcal R_r(u\mid v).
+\end{equation}
+Apply \eqref{eq:var} relative to $u^{\otimes N}$ to the sum of the
+logarithms of $u/v$ and factor the resulting integral.
+For $s\le t$, change the reference to $M$ at time $s$, use contraction
+towards $M^{\otimes N}$, then change back to $f_t$. Thus
+\begin{align}
+ H_N(t)&\le(1+r^{-1})^2 H_N(s)
+       +(1+r^{-1})\mathcal R_r(f_s\mid M)+\mathcal R_r(M\mid f_t)
+        \notag\\
+       &\le C H_N(s)+C e^{-c s^{2/5}}, \label{eq:compare}
+\end{align}
+by \eqref{eq:relax}. There is no relaxation assertion about the
+particle law on each surface of fixed energy and momentum in this
+argument. Only contraction is used.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:global}]
+Set $s_N=(\log N)/(2B)$ in \eqref{eq:finite}. Up to that time we have
+$H_N\le A N^{-1/2}$. At all later times \eqref{eq:compare} gives
+\[
+ H_N(t)\le C A N^{-1/2}
+       +C\exp\left[-c(2B)^{-2/5}(\log N)^{2/5}\right].
+\]
+Since $y^{2/5}\le1+y$ for $y\ge0$, both ranges are covered by
+\eqref{eq:global}, including $N=1$. The block bounds follow from
+\eqref{eq:convexentropy} and Pinsker's inequality. The first bound in
+\eqref{eq:original} follows for $N\ge2$ since $\sqrt{\log N}$ is
+bounded below there, and for $N=1$ by the uniform estimate. The
+second follows directly, or by using the earlier switching time of
+order $\sqrt{\log N}$ in \eqref{eq:compare}.
+\end{proof}
+
+This also recovers the two marginal estimates of \cite{FW}. Applying
+\eqref{eq:convexentropy} and Pinsker to \eqref{eq:original} gives, with
+possibly different constants,
+\[
+ d_{N,k}(t)\le C\sqrt{k/N}\,\exp(Ct\sqrt{\log N}),\qquad
+ \sup_{t\ge0}d_{N,k}(t)\le C\sqrt k\,\exp[-c(\log N)^{1/5}].
+\]
+The effect of the improved bounds can be seen by letting the block size
+and the observation time grow together. With the constants of
+\eqref{eq:global}, take $0<\alpha<1/B$. Then
+\[
+ \begin{aligned}
+ k_N=o(N^{1-\alpha B}) &\quad\Longrightarrow\quad
+     \sup_{0\le t\le\alpha\log N}D_{N,k_N}(t)\longrightarrow0,\\
+ k_N=o\big(\exp[c(\log N)^{2/5}]\big) &\quad\Longrightarrow\quad
+     \sup_{t\ge0}D_{N,k_N}(t)\longrightarrow0 .
+ \end{aligned}
+\]
+Indeed the two upper bounds are $A k_N N^{\alpha B-1}$ and
+$C k_N\exp[-c(\log N)^{2/5}]$. These are sufficient conditions for
+growing time intervals. The matching lower bounds in
+Theorem~\ref{th:local} concern the dependence on $k$ and $N$ on a
+fixed interval.
+
+\subsection{Why the likelihood exponent must be allowed to vary}
+\begin{proof}[Proof of Proposition~\ref{prop:square}]
+Define $m_t(z)=\int e^{ze\cdot v}f_t(v)\dd v$ and
+$\sigma_t=\int(e\cdot v)^2 f_t(v)\dd v$. The Gaussian upper bound
+and \eqref{eq:relax} imply $\sigma_t\to1$. Choose $T_*$ so that
+$\sigma_0-2\sigma_t$ is bounded below by a strictly positive constant
+for $t\ge T_*$. Since the mean vanishes,
+\[
+ 2\log m_0(z)-\log m_t(2z)
+       =(\sigma_0-2\sigma_t)z^2+O(|z|^3)
+\]
+uniformly near zero, by the Gaussian bound. Fix a small $z>0$ so
+the right side is bounded below by $\log q>0$. Conservation of total
+momentum and Cauchy--Schwarz give
+\[
+ m_0(z)^{2N}
+   =\left(\int R_N e^{ze\cdot\cP_N}G_N\right)^2
+   \le \left(\int R_N^2G_N\right)m_t(2z)^N .
+\]
+Since $\int R_N G_N=1$, expanding $(R_N-1)^2$ gives the asserted
+identity even when the second moment is infinite. The covariance has trace
+three and largest eigenvalue $5/2$, so the example follows.
+\end{proof}
+
+The proof of \eqref{eq:finite} leaves the single-particle entropy at
+order $1/N$ by projection. We turn to the additional argument which
+reduces it to order $1/N^2$.
+
+\section{Smoothing the reference and the initial product}\label{sec:smooth}
+
+From now on assume (W) and fix a finite time horizon $T$. We write
+$h$ for a smoothing length, initially subject only to $0<h\le1$,
+$Nh^2\le1$. Fix an even nonnegative $\zeta\in C_c^\infty(B_1)$
+of integral one, set $\zeta_h=h^{-3}\zeta(\cdot/h)$ and put
+\begin{equation}\label{eq:smdefs}
+ \rho_t=\zeta_h*f_t,\quad P_t=S_t(\rho_0^{\otimes N}),\quad
+ G_t=\rho_t^{\otimes N},\quad R_t=P_t/G_t .
+\end{equation}
+The particle equation has been changed only at its initial time.
+The continuum density is convolved at every time. In particular
+$P_t$ is generally different from the convolution of $F_N(t)$ by
+the product mollifier. We also use $h=0$ to denote the original pair.
+Write $\ell=\nabla\log\rho$ for the score in \eqref{eq:referenceflux}
+and $A=A_\rho$. The letter $T$ with velocity arguments continues to
+denote the pair flux.
+
+\begin{lemma}\label{lem:smoothing}
+The bounds \eqref{eq:profile}, \eqref{eq:timebound} hold for $\rho$,
+independently of $h$. For some fixed integer $b$ the errors $E$ and
+$e$ defined below satisfy, at positive times,
+\begin{align}
+ \partial_t\rho&=\Div(\rho(J+E)),\qquad
+ e=\rho^{-1}\Div(\rho E),\qquad \int \rho e=0,\label{eq:smerr}\\
+ |E(v)|&\le Ch^2 x^b e^{Chx},\qquad
+ |e(v)|\le C\min(x,h x^b e^{Chx}).\label{eq:smerrbound}
+\end{align}
+For $1\le a_1<\infty$, including at the initial time,
+\begin{equation}\label{eq:smrat}
+ \|\rho/f-1\|_{L^{a_1}(f)}+
+ \|f/\rho-1\|_{L^{a_1}(\rho)}\le C_{a_1}h^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $|z|\le h$, the score bound gives
+$e^{-Chx}\le f(v-z)/f(v)\le e^{Chx}$. Averaging the bounds
+on $\nabla f/f$, $\nabla^2 f/f$ and $\partial_t f/f$ proves the
+profile estimates. Taylor's formula with the even mollifier gives
+$|\rho-f|\le Ch^2 x^2 e^{Chx} f$, and the same inequality with $\rho$
+on the right after changing $C$. Integration proves \eqref{eq:smrat}.
+At zero use the locally Lipschitz gradient and the almost everywhere
+bound on $\nabla^2 f_0$, or pass to zero by convergence under Gaussian
+domination.
+
+Write $[u]=\zeta_h*u$, $A_f=a*f$ and $b_f=b*f$. Since convolution
+commutes with these linear operators, the exact flux difference is
+\[
+ \rho E=[A_f\nabla f]-[A_f][\nabla f]-[b_f f]+[b_f][f].
+\]
+A covariance of two functions under the mollifier equals half the
+mean of the product of their differences at two independent translates.
+The oscillations of $A_f$ and $b_f$ are at most $Ch$ by
+\eqref{eq:Aupper} and $\nabla b_f=b*\nabla f$. Those of $\nabla f$
+and $f$ are at most $Ch x^2 e^{Chx}\rho$.
+This gives the vector estimate. In the scalar equation,
+\[
+ \rho e=[A_f:\nabla^2 f]-[A_f]:[\nabla^2 f]
+                       +8\pi([f^2]-[f]^2).
+\]
+Here use one oscillation of $A_f$ and the size of the Hessian, losing
+one power of $h$. Both scalar evolution terms separately are bounded by
+$Cx\rho$. Integrate the divergence in \eqref{eq:smerr} to obtain
+centering. For $h=0$ both errors vanish. We record also that
+$I(\rho_0)\le I_0$ by averaging the score of $f_0$ conditional on
+its translated argument. Thus \eqref{eq:hardyparticle} is uniform in
+the smoothing length.
+\end{proof}
+
+The difference between the two powers of $h$ is useful. The scalar
+error appears once per particle in the full equation, but has mean
+zero. Independence and Taylor's inequality imply
+\begin{equation}\label{eq:smerrmgf}
+ \log\int G\exp\left(\pm\sum_i e(v_i)\right)
+      \le CN\int e^2 e^{|e|}\rho\le C N h^2\le C .
+\end{equation}
+In the first marginal we shall need the vector bound, which gives an
+error of order $h^4$ after one application of Young's inequality.
+
+\section{A likelihood moment and its dissipation}\label{sec:power}
+
+\begin{proposition}\label{prop:power}
+For every finite $T$ there exist $p=p(T,L_0,L_1,L_2)\in(1,2)$ and
+$C_T<\infty$ such that for all $N$ and all $h\ge0$ with $Nh^2\le1$,
+\begin{equation}\label{eq:power}
+ \sup_{0\le t\le T}\int G_t R_t^p\dd V+
+       \int_0^T\cD_p(t)\dd t\le C_T,\qquad
+ \cD_p(t)=\int G_t\,\Gamma_N(R_t^{p/2})\dd V .
+\end{equation}
+The exponent is chosen before the smoothing length.
+\end{proposition}
+
+The proof lets the exponent decrease with time. The entropy of a
+tilted law is then controlled by the derivative in the exponent.
+The time integral in \eqref{eq:power} is needed at a \emph{fixed}
+power, which requires a second use of the differential inequality.
+
+\begin{proof}
+The bounds \eqref{eq:particlebounds} hold for both $P$ and $G$ with
+constants independent of $h$. For suitable $a,b,c,C>0$ they lie
+between $c^N e^{-b\cE_N}$ and $C^N e^{-a\cE_N}$.
+Choose $p_0\in(1,2)$ sufficiently close to one that
+$q a-(q-1)b\ge a/2$ on $1\le q\le p_0$.
+Thus $G R^q\le C_1^N e^{-a\cE_N/2}$. For sufficiently large fixed
+$K$,
+\begin{equation}\label{eq:tilttail}
+ \int_{\cE_N>KN}(1+\cE_N)^2 G R^q\le C e^{-cN},
+ \qquad \int_{\cE_N\le KN}P\ge\tfrac12 .
+\end{equation}
+Indeed a quarter of the Gaussian absorbs the polynomial, another
+quarter supplies an exponential in $KN$, and the integral of the
+remaining factor is a fixed constant to the power $N$.
+
+Use an outer smooth squared cutoff $\omega$ equal to one for
+$\cE_N\le BN$, zero beyond $2BN$, $B>2K$, and $0\le\omega\le1$.
+Set
+\[
+ Z(t,q)=\int\omega G R^q,\qquad
+ \Psi(t,q)=\log Z(t,q),\qquad Q=Z^{-1}\omega G R^q.
+\]
+All bounds below are independent of $B$. H\"older on the inner energy
+set gives $Z\ge 2^{-p_0}$. We claim that
+\begin{equation}\label{eq:tilt}
+ \cI_G(Q)-\int Q\sum_i e(v_i)
+        \le\tfrac14\cJ_G(Q)+C\big(D(Q\mid G)+1\big)
+\end{equation}
+for almost every time. The error $e$ is covered by \eqref{eq:smerrmgf}
+and \eqref{eq:var}. To handle the defect take a second squared energy
+cutoff $\chi$, one up to $KN$ and zero above $2KN$, and
+$m=\int\chi Q$. The law $\chi Q/m$ has finite Fisher information for
+fixed $N,B$ by the compact positive bounds on $P,G$ and
+\eqref{eq:particlefi}. Its angular relative score is that of $q\log R$,
+with finite dissipation for almost every time by \eqref{eq:absdrop}.
+Apply Theorem~\ref{th:defect} with $\epsilon=1/4$ and multiply by
+$m$, using $m D(\chi Q/m\mid G)\le D(Q\mid G)+\log2$.
+On the complement weighted by $1-\chi$, directly estimate the mixed
+term of \eqref{eq:defect} by one quarter of the corresponding
+dissipation and
+\[
+ C\int Q(1-\chi)\left[\Gamma_N(\log G)+\sum_i|\psi(v_i)|\right]\le C
+\]
+by \eqref{eq:tenergy}, \eqref{eq:jbound} and \eqref{eq:tilttail}.
+This proves \eqref{eq:tilt}. In particular the constant in the spatial
+inequality is used only at the fixed inner energy threshold.
+
+At fixed time $\Psi$ is convex in $q$, and
+\begin{equation}\label{eq:derivtilt}
+ D(Q\mid G)=q\partial_q\Psi-\Psi+\int Q\log\omega
+        \le q\partial_q\Psi-\Psi .
+\end{equation}
+The logarithm of the cutoff is understood on its positive set.
+Use \eqref{eq:pchain} with moving exponent $q=q(t)$.
+Equations \eqref{eq:tilt} and \eqref{eq:derivtilt} give
+\[
+ \frac{\dd}{\dd t}\Psi(t,q(t))+\tfrac14(q-1)\cJ_G(Q)
+ \le \big[q'+Cq(q-1)\big]\partial_q\Psi+C(q-1)(1-\Psi).
+\]
+Take $q(0)=p_0$ and $q'=-Cq(q-1)$. Then
+$1-1/q(t)=(1-1/p_0)e^{-Ct}$, so $q(T)>1$.
+At time zero $R=1$. Thus $\Psi(0,p_0)\le0$, and comparison bounds
+$\Psi(t,q(t))$ from above by one.
+
+Choose $p=(1+q(T))/2$. By convexity, $\Psi(t,1)\le0$ and the uniform
+lower bound on $\Psi$,
+\[
+ \Psi(t,p)\le1,\qquad
+ \partial_q\Psi(t,p)\le
+ \frac{\Psi(t,q(t))-\Psi(t,p)}{q(t)-p}\le C_T .
+\]
+In particular the entropy of the law tilted at $p$ is bounded by
+\eqref{eq:derivtilt}. Return to \eqref{eq:pchain} at this fixed
+exponent and integrate \eqref{eq:tilt}. We obtain
+$\int_0^T\cJ_{G_t}(Q)\dd t\le C_T$.
+Multiplying by $Z(t,p)\le\exp(1)$ and using \eqref{eq:pangular}
+gives the truncated version of \eqref{eq:power}. Exhausting the
+energy axis proves the assertion, including for $h=0$.
+\end{proof}
+
+For the rest of the proof fix the exponent of
+Proposition~\ref{prop:power}. We may choose
+\begin{equation}\label{eq:scales}
+ \eta=\frac{p-1}{200},\qquad h=N^{-1/2-\eta}.
+\end{equation}
+The slight extra power in the length will pay for a logarithm when
+we return to the original initial law. It will also be important that
+$\eta$ is small compared to $p-1$.
+
+\section{Common translations and estimates at small separation}\label{sec:geometry}
+
+Let $g=P_1$ be the first marginal of the smoothed evolution
+\eqref{eq:smdefs}. In this and the next three sections put
+\begin{equation}\label{eq:shift}
+ r=g/\rho,\qquad s=g+\rho,\qquad
+ \phi=\nabla\log(s/\rho),\qquad
+ Z^2=\int s|\phi|_{L}^2,\qquad U=Z+N^{-2},
+\end{equation}
+where $|\xi|_L^2=L(v)[\xi]$ as in \eqref{eq:anis}. We will estimate
+two-particle observables to order $U/N$. The small term $N^{-2}$
+allows estimates on regions of very small density without a comparison
+of $g$ and $\rho$. Constants in these estimates may depend on $T$ and
+the fixed power $p$.
+
+\subsection{Derivatives of the first marginal}
+\begin{lemma}\label{lem:common}
+There is a representative of $g$ smooth in velocity, with every
+spatial derivative jointly continuous up to $t=0$. Uniformly on
+$[0,T]$,
+\begin{align}
+ \int e^{c_T x^2}s&\le C_T,\label{eq:sgau}\\
+ \|\nabla^j\log s\|_{L^a(s)}
+       +\|\nabla^j\log\rho\|_{L^a(s)}
+       &\le C_{j,a,T} h^{-j}\qquad(j\ge1,\ 1\le a<\infty).
+                         \label{eq:smder}
+\end{align}
+These bounds hold for every $h>0$ with $Nh^2\le1$.
+\end{lemma}
+
+\begin{proof}
+The marginal likelihood is the conditional mean of $R$ under $G$.
+Thus $\int r^p\rho\le C_T$ by \eqref{eq:power}. H\"older and the
+Gaussian upper bound give \eqref{eq:sgau}. For $j\ge2$, put two
+derivatives on $f$ and $j-2$ on the convolution kernel, obtaining
+\[
+ |\nabla^j\rho|/\rho\le C_j h^{2-j}x^2 e^{Chx},\qquad
+ |\nabla\rho|/\rho\le Cx .
+\]
+This holds also at zero with distributional derivatives of $f_0$.
+Every term of $\nabla^j\log\rho$ is a product of ordinary derivative
+ratios of total order $j$. Hence its $L^a(s)$ norm is bounded by
+$C_{j,a,T}h^{-(j-2)_+}$.
+
+Let $D_c=\sum_{i=1}^N\nabla_i$ denote differentiation in a common
+translation. For $P^0=\rho_0^{\otimes N}$ the vectors
+$\nabla\log\rho_0(v_i)$ are independent and centered under $P^0$. By
+\eqref{eq:ros} at an even exponent at least $a$,
+\[
+ \|D_c\log P^0\|_{L^a(P^0)}\le C_a\sqrt N,\qquad
+ \|D_c^j\log P^0\|_{L^a(P^0)}
+                 \le C_{j,a}N h^{2-j}\quad(j\ge2).
+\]
+The second estimate just sums the one-coordinate bounds. Since
+$\sqrt N\le h^{-1}$, the product rule and H\"older give
+$\|D_c^jP^0/P^0\|_{L^a(P^0)}\le C_{j,a}h^{-j}$.
+
+By Proposition~\ref{prop:master} the evolution commutes with common
+translations. A common translation before taking the first marginal
+translates this marginal by the same vector. Differentiating in $L^1$
+therefore gives
+\begin{equation}\label{eq:common}
+ \nabla^j g=(S_t D_c^jP^0)_1,\qquad
+ \int g\,|\nabla^j g/g|^a\le \int P^0\,|D_c^jP^0/P^0|^a .
+\end{equation}
+The inequality is conditional Jensen for evolution followed by
+projection. The right side of the identity is continuous in $L^1$
+in time for every $j$. Sobolev embedding at successively higher orders
+gives the stated representative. Adding $\rho$ to $g$ preserves the
+bound on derivative ratios by convexity of the perspective
+$(z,u)\mapsto |z|^a/u^{a-1}$. Expand the logarithmic derivatives
+of $s$ and use H\"older once more.
+\end{proof}
+
+\subsection{A weighted estimate for differences}
+We need estimates on $\phi(v)-\phi(w)$ at distances shorter than the
+typical fluctuation scale. An unweighted local average of a derivative
+of $\phi$ would introduce a comparison of $s$ at nearby points where
+it can be arbitrarily small. We only make this comparison where a
+small fractional power of $s$ is large enough.
+
+\begin{lemma}\label{lem:difference}
+Take \eqref{eq:scales} and $m=\lceil(p-1)^{-1}\rceil$.
+For all sufficiently large $N$ there is a nonnegative measurable $W$
+such that
+\begin{equation}\label{eq:shortdiff}
+ |\phi(v)-\phi(w)|\le |v-w|\,(W(v)+W(w)),\qquad
+ \|W\|_{L^2(s)}\le C N^{1/2+3\eta} U .
+\end{equation}
+In particular $N^{-1-1/(2m)}\int s W^2\le C U^2$.
+\end{lemma}
+
+\begin{proof}
+Put $X=N^{\eta/4}$, $\delta=hX^{-4}$, and fix an integer $q\ge4$
+so large that $X^q\ge N^6 X^4$. Write $\alpha(v)=s(v)^{1/(4q)}$.
+The following pointwise estimates follow from \eqref{eq:smder},
+\begin{equation}\label{eq:pointwisecommon}
+ |\nabla\alpha|\le C X/h,\qquad
+ \alpha|\nabla^j\phi|\le C X h^{-j-1}\qquad(j=0,1,q).
+\end{equation}
+Indeed for $F=h^{j+1}\nabla^j\phi$ or $h\nabla\log s$,
+$\|\alpha F\|_{4q}+h\|\nabla(\alpha F)\|_{4q}\le C_q$ in ordinary
+Lebesgue norms. This uses $\nabla\alpha=\alpha\nabla\log s/(4q)$
+and H\"older with \eqref{eq:smder}. Sobolev embedding after scaling by
+$h$ gives a supremum bound $C_q h^{-3/(4q)}\le C_q X$.
+In particular the first inequality in \eqref{eq:pointwisecommon}
+holds with a fixed constant $C_0$.
+
+If $X\alpha(v)\ge1$, the ball $B(v,2\delta)$ satisfies
+$\alpha(y)\ge\alpha(v)/2$ for large $N$, since
+$2C_0 X\delta/h=2C_0 X^{-3}$. Thus $s(y)\ge2^{-4q}s(v)$ there, and
+\[
+ \delta^q\sup_{B(v,2\delta)}|\nabla^q\phi|
+                 \le C X^{2-4q}h^{-1}\le C N^{-2}.
+\]
+Define
+\[
+ A_\delta(v)=
+ \left(\frac1{s(v)|B(0,2\delta)|}
+       \int_{B(v,2\delta)}s(y)|\phi(y)|^2\dd y\right)^{1/2}.
+\]
+For $|w-v|\le\delta$ we obtain
+\[
+ |\phi(v)-\phi(w)|\le
+       C_q\,|v-w|\,\delta^{-1}\big(A_\delta(v)+N^{-2}\big).
+\]
+For example, on the rescaled ball of radius two subtract the Taylor
+polynomial of degree $q-1$ at the center. The function and first
+derivative of the remainder are bounded by the displayed highest
+derivative estimate in scaled coordinates. For the polynomial the
+supremum of its gradient on the unit ball is bounded by its $L^2$
+norm on the double ball by finite dimensionality. The lower bound
+on $s(y)$ then proves the claim. Fubini gives the exact identity
+$\int s A_\delta^2=\int s|\phi|^2$.
+
+Consider next two endpoints with $X\alpha<1$. If
+$C_0 X|v-w|/h\le\alpha(v)/2$, then $\alpha$ stays above
+$\alpha(v)/2$ on the segment, and \eqref{eq:pointwisecommon} bounds
+the difference quotient by $C X h^{-2}\alpha(v)^{-1}$. If the
+corresponding condition holds at $w$ use that endpoint. Otherwise
+$|\phi(v)|/|v-w|\le C X^2 h^{-2}\alpha(v)^{-2}$ and the analogous
+bound holds at $w$. At either such endpoint $y$ both bounds are at
+most $C N^{-2}\alpha(y)^{-q}=C N^{-2}s(y)^{-1/4}$ by our choice of
+$q$. The squared $L^2(s)$ norm of this last function is $O(N^{-4})$
+since $\int\sqrt s\le C$ by \eqref{eq:sgau}.
+
+For distances greater than $\delta$ use
+$\delta^{-1}(|\phi(v)|+|\phi(w)|)$. These cases prove the first
+assertion with
+\[
+ W=C\delta^{-1}\big(|\phi|+A_\delta+N^{-2}\big)+C N^{-2}s^{-1/4}.
+\]
+To estimate $\int s|\phi|^2$, on $x\le X^2$ use
+$|\phi|^2\le X^6|\phi|_L^2$. On the complement use
+\eqref{eq:sgau} and \eqref{eq:smder} at order four in integrability.
+The cost is $C h^{-2}e^{-c X^4}\le C N^{-4}$. Consequently
+$\|W\|_{L^2(s)}\le C\delta^{-1} X^3 U\le C N^{1/2+3\eta}U$.
+Finally $m\le2/(p-1)$ implies $6\eta\le 1/(2m)$.
+\end{proof}
+
+\subsection{The geometry of a sample}
+For a set of labels $S$ let
+\begin{equation}\label{eq:gram}
+ H_S=\frac1{|S|}\sum_{i\in S}\eta_i(1,v_i)^{\otimes2},\quad
+ \lambda_S=\lambda_{\min}(H_S),\qquad
+ M_S=\frac1{|S|}\sum_{i\in S}\eta_i B_i\T B_i .
+\end{equation}
+Here $\eta_i=x_i^{-3}$ and $B_i(b,d)=b+d v_i$ as before. We use
+$\lambda=\lambda_{\{1,\ldots,N\}}$. Each component of $B_i(b,d)$
+is an affine function, hence $M_S\ge\lambda_S\Id$.
+Also the covariance $C_V$ in Section~\ref{sec:flux} is bounded below
+by $\lambda\Id$ by minimizing the corresponding affine square over
+the constant term. The weighted mean of the velocities has norm at
+most $C/\lambda$ when $\lambda>0$. It follows from
+\eqref{eq:projection} that for every field $a_i$, with the same
+weighted residual,
+\begin{equation}\label{eq:quantcoerc}
+ \mathfrak q_V(a)\ge c\lambda^3\sum_i |a_i^\perp|_{L_i}^2,
+                    \qquad L_i=L(v_i).
+\end{equation}
+Indeed $m=\overline\eta\ge\lambda$ and
+$|v_i\times a_i^\perp|^2\le
+2|(v_i-\bar v_\eta)\times a_i^\perp|^2+C\lambda^{-2}|a_i^\perp|^2$.
+A zero $\lambda$ gives the trivial estimate.
+
+\begin{lemma}\label{lem:inverse}
+Under $G$, if $|S|\ge8(b+4)$ and $b>0$, then
+$\lambda_S>0$ almost surely and $\E_G\lambda_S^{-b}\le C_b$.
+\end{lemma}
+
+\begin{proof}
+On four labels the trace of $H_S$ is bounded by one. Its determinant
+is $4^{-4}\prod_i\eta_i$ times the squared determinant of the matrix
+with rows $(1,v_i\T)$. The absolute determinant of this latter matrix
+is the product of three distances, from the next point to the affine
+span of its predecessors. Conditional on the preceding velocities
+each such distance is below $u\in(0,1)$ with probability at most $Cu$.
+Indeed projection onto a unit normal has bounded density by the Gaussian
+upper bound. By successive conditioning the product has finite inverse
+moments of every order less than one. Gaussian moments and H\"older's
+inequality now imply $\E_G\lambda_{\rm block}^{-a}\le C_a$ for
+$a<1/2$, since $\lambda_{\min}\ge\det H_S/(\tr H_S)^3$.
+Split $S$ into $j=\lfloor|S|/4\rfloor$ disjoint blocks, discarding
+at most three labels. Then $\lambda_S$ dominates half the mean of
+the block minima. Choose $a<1/2$ depending only on $b$ with
+$b/j\le a$ for the indicated sample sizes. By arithmetic-geometric
+mean and independence,
+\[
+ \E_G\lambda_S^{-b}\le 2^b
+  \big(\E_G\lambda_{\rm block}^{-b/j}\big)^j
+ \le 2^b\big(\E_G\lambda_{\rm block}^{-a}\big)^{b/a} .
+\]
+\end{proof}
+
+Two simple consequences will be used frequently. For $S$ of size
+comparable to $N$, $\lambda\ge (|S|/N)\lambda_S$. Moreover
+\begin{equation}\label{eq:matrixfield}
+ \|B_i\T L_i^{1/2}\|+\|L_i^{-1/2}\eta_i B_i\|\le C,\qquad
+ Y(v)=\rho^{-1}\Div_v(\rho\,x^{-3}B(v))
+\end{equation}
+defines a bounded four-vector $Y$ of zero $\rho$-mean, taking divergence
+columnwise. The norm bounds use the radial eigenvalues, and the
+assertion on $Y$ follows by \eqref{eq:profile} and integration by parts.
+
+\section{Dual estimates for centered pair observables}\label{sec:duality}
+
+Work at a fixed time when $\cD_p<\infty$. Write $\E$ for integration
+against $G$, $\E_P$ for integration against $P$, and $\E_i$ for
+integration in the single variable $v_i$ against $\rho$. Thus
+$\E_P Y=\E RY$. Use the relative score
+$S_i=\nabla_i\log(P/G)$ in the sense of \eqref{eq:weakscore}. We
+abbreviate the average over distinct ordered labels by
+\[
+ [F_{ij}]_{\ne}=\frac1{N(N-1)}\sum_{i\ne j}F_{ij}.
+\]
+Inside expectations, square brackets with this subscript denote
+the average before integration. For a scalar function $b(v,w)$ let
+\[
+ b_1(v)=\int b(v,w)\rho(w)\dd w,\quad
+ b_2(w)=\int b(v,w)\rho(v)\dd v,\quad
+ b^\circ=b-b_1-b_2+\iint b\,\rho\otimes\rho .
+\]
+The two conditional means of $b^\circ$ vanish. For a vector or matrix
+$K(v,w)$ put $\Delta_2 K=K-\int K(v,y)\rho(y)\dd y$.
+Define
+\begin{equation}\label{eq:tphi}
+ \begin{split}
+ T^\phi(v,w)&=a(v-w)(\phi(v)-\phi(w)),\qquad
+ J^\phi(v)=\int T^\phi(v,w)\rho(w)\dd w,\\
+ C_i^\phi&=\frac1{N-1}\sum_{j\ne i}T^\phi(v_i,v_j)-J^\phi(v_i).
+ \end{split}
+\end{equation}
+Recall the quantities $Z,U$ in \eqref{eq:shift}. The main estimate
+of this section is the following.
+
+\begin{proposition}\label{prop:dual}
+For all sufficiently large $N$,
+\begin{equation}\label{eq:primary}
+ \left|\E_P\frac1N\sum_i S_i\cdot C_i^\phi\right|
+       \le \frac C N(1+\sqrt{\cD_p})\,U .
+\end{equation}
+Suppose that a vector $B(v,w)$ and a matrix $K(v,w)$ satisfy, for
+some fixed $a_0$,
+\begin{equation}\label{eq:envelope}
+ |B(v,w)|_{L(v)^{-1}}+
+ \|L(v)^{-1/2}K(v,w)L(v)^{-1/2}\|\le C x(w)^{a_0}.
+\end{equation}
+For $b(v,w)=\phi(v)\cdot B(v,w)$ we have
+\begin{align}
+ \big|\E_P[b^\circ(v_i,v_j)]_{\ne}\big|&\le C Z/N,\label{eq:secondary}\\
+ \left|\E_P[S_i\cdot(\Delta_2 K)(v_i,v_j)\T\phi(v_i)]_{\ne}\right|
+                  &\le C(1+\sqrt{\cD_p})Z/N .\label{eq:tertiary}
+\end{align}
+All the pairings are integrable. Constants may additionally depend on
+the bounds in \eqref{eq:envelope}.
+\end{proposition}
+
+Two independent averages enter these estimates. One is over the
+partners of a given label. The other comes from the dissipation or
+from an average with zero conditional mean. A direct use of H\"older
+against $R$ would replace the norm $Z$ by a high moment of $\phi$.
+We first prove an inequality that keeps the second moment under $s$.
+
+\subsection{An estimate with a random denominator}\label{sub:denom}
+Let $m=\lceil(p-1)^{-1}\rceil$, so $2-p\le1-1/m$. Let $I$ be $n$
+independent labels under $G$. Auxiliary randomness independent of $I$
+may be shared. Suppose $Y_i$ takes values in a Hilbert space and depends
+on $v_i$ and the auxiliary variables only. Let $W_i=W(v_i)\ge0$ and
+assume
+\begin{equation}\label{eq:ymoment}
+ \E[|Y_i|^{2m}\mid v_i]\le B_0^{2m} W_i^m .
+\end{equation}
+With $Y=\sum_{i\in I}(Y_i-\E_iY_i)$ and
+$A=\sum_{i\in I} W_i+n\int W\rho$ we have
+\begin{align}
+ \E\frac{|Y|^{2m}}{A^{m-1}}&\le C_m n B_0^{2m}\int W\rho,
+          \label{eq:denomfirst}\\
+ \E R^{2-p}|Y|^2&\le C_m n B_0^2\int W s .\label{eq:denom}
+\end{align}
+Quotients with both entries zero are set to zero.
+
+Introduce independent copies of the labels in $I$ with the same
+auxiliary variables, denoting corresponding quantities by primes.
+The map $(y,a)\mapsto |y|^{2m}/a^{m-1}$ is convex for $a>0$, by the
+perspective inequality applied to $(|y|^2,a)$. Conditional Jensen
+bounds the first expectation by the one with numerator
+$|\sum_i(Y_i-Y_i')|^{2m}$ and denominator
+$(\sum_i(W_i+W_i'))^{m-1}$. Swap each pair independently. This
+randomizes the signs in the numerator and leaves the denominator
+fixed. Averaging signs bounds the numerator by
+$C_m(\sum_i(|Y_i|^2+|Y_i'|^2))^m$, by expanding the power of the
+squared norm and retaining only even multiplicities. Weighted Jensen
+bounds the resulting quotient by
+\[
+ C_m\sum_{i\in I}\left(\frac{|Y_i|^{2m}}{W_i^{m-1}}
+                +\frac{|Y_i'|^{2m}}{(W_i')^{m-1}}\right).
+\]
+This gives \eqref{eq:denomfirst}. For \eqref{eq:denom} use
+$R^{2-p}\le(1+R)^{1-1/m}$ and H\"older on
+\[
+ ((1+R)A)^{1-1/m}
+       \left(\frac{|Y|^{2m}}{A^{m-1}}\right)^{1/m},
+ \qquad \E(1+R)A\le 3n\int sW .
+\]
+A single-coordinate form of the same argument is
+\begin{equation}\label{eq:oneanchor}
+ \E[|Y|^{2m}\mid v_i]\le B_0^{2m}W_i^m
+        \quad\Longrightarrow\quad
+ \E R^{2-p}|Y|^2\le B_0^2\int sW .
+\end{equation}
+This follows by conditional H\"older since $\E[R\mid v_i]=r(v_i)$.
+Independent factors can be included in $Y_i$ before applying these
+estimates, at the cost of their $2m$-moments.
+
+\subsection{Group averages of a kernel}
+Divide the labels into three disjoint sets $I,J,S$ of comparable
+sizes. For a vector kernel $F_{ji}=F(v_j,v_i)$ suppose
+\[
+ |F_{ji}|\le d_{ji}\sqrt{W(v_i)}
+       \quad\text{or}\quad
+ |F_{ji}|\le d_{ji}\sqrt{W(v_j)},\qquad d_{ji}=d(v_j,v_i)\ge0,
+\]
+and suppose for integers $1\le l\le m$ that
+\begin{equation}\label{eq:dcond}
+ \E_i d_{ji}^{2l}\le C_l N^{l-1}D_0^{2l},
+ \qquad \E_j d_{ji}^{2l}\le C_l N^{l-1}D_0^{2l}.
+\end{equation}
+We claim
+\begin{equation}\label{eq:group}
+ \E R^{2-p}\lambda_S^{-3}\sum_{j\in J}
+ \left|\frac1{|I|}\sum_{i\in I}(F_{ji}-\E_iF_{ji})\right|^2
+                  \le C D_0^2\int s W .
+\end{equation}
+In the first case use \eqref{eq:denom} with
+$Y_i=\lambda_S^{-3/2}(F_{ji})_{j\in J}$ in the space with squared
+norm $|J|^{-1}\sum_{j\in J}|\cdot|^2$. To check \eqref{eq:ymoment},
+conditional on $v_i$,
+\[
+ \E\left[\left(\frac1{|J|}\sum_{j\in J}d_{ji}^2\right)^m
+                      \,\middle|\, v_i\right]\le C_m D_0^{2m}.
+\]
+In the expansion, $l$ distinct labels give $O(N^l)$ choices and the
+moments cost $O(N^{m-l}D_0^{2m})$ by \eqref{eq:dcond}.
+Lemma~\ref{lem:inverse} handles the independent factor from $S$.
+Normalization in \eqref{eq:group} now contributes $|J|/|I|$.
+In the second case condition on $v_j$. Symmetrize in $I$ with independent
+copies and signs as in \eqref{eq:denomfirst}. The same moment expansion
+bounds the conditional $2m$-moment of the centered average by
+$C |I|^{-m} D_0^{2m} W(v_j)^m$. Include $\lambda_S^{-3/2}$,
+apply \eqref{eq:oneanchor}, and sum over $j$.
+
+\subsection{Application to the collision field}
+We next prove
+\begin{equation}\label{eq:pairnorm}
+ \E R^{2-p}\lambda^{-3}\sum_j|C_j^\phi|_{L_j^{-1}}^2\le C U^2 .
+\end{equation}
+Choose a uniform random partition into $I,J,S$ with sizes differing
+by at most one. For fixed velocities $C_j^\phi$ is the partition
+average of
+\[
+ \frac N{|J|}\one_{\{j\in J\}}\frac1{|I|}
+ \sum_{i\in I}\big[T^\phi(v_j,v_i)-\E_i T^\phi(v_j,v_i)\big]
+\]
+where the sum is used only for $j\in J$. Jensen's inequality and
+$\lambda\ge c\lambda_S$ reduce the claim to \eqref{eq:group} for
+pieces of $L_j^{-1/2}T^\phi(v_j,v_i)$, centered after splitting.
+
+For $v=v_j,w=v_i$, set $x=x(v),y=x(w),z=v-w$. If $|z|\ge N^{-1/2}$
+separate the two values of $\phi$, taking $W(v)=|\phi(v)|_{L(v)}^2$.
+The two envelopes can be bounded by the same $d$ with
+\begin{align}
+ d^2&=\one_{\{|z|\ge N^{-1/2}\}}
+          \max_{k=i,j}\|L_j^{-1/2} a(z)L_k^{-1/2}\|^2 \notag\\
+ &\le C\one_{\{|z|\ge N^{-1/2}\}}
+                  \frac{(x+y)^2\min(x,y)^4}{|z|^2} .\label{eq:farenv}
+\end{align}
+Indeed $\Pi_z v=\Pi_z w$, so the projected inverse metrics have
+norms at most $x\min(x,y)^2$ and $y\min(x,y)^2$, respectively.
+For integration in $w$ the displayed bound is at most $C N y^6$.
+Its first moment, even multiplied by any fixed polynomial in $y$,
+is uniformly bounded in $v$. For $|z|<1$ use $x\le y+1$, Gaussian
+decay and integrability of $|z|^{-2}$. For $|z|\ge1$ use
+$(x+y)/|z|\le1+2y$. The same holds in the other variable. Applying
+the pointwise bound to $l-1$ factors proves \eqref{eq:dcond} with
+$D_0=1$.
+
+If $|z|<N^{-1/2}$, split the vector in the proportions $W(v)$ and
+$W(w)$ of Lemma~\ref{lem:difference}, using zero when both vanish.
+The two pieces have envelopes $d W(v)$ and $d W(w)$ with
+$d^2=C x^3\one_{\{|z|<N^{-1/2}\}}$. Each conditional $2l$-moment
+of $d$ is bounded by $C_l N^{-3/2}$ by the volume of the ball and
+Gaussian decay. Thus \eqref{eq:dcond} holds with
+$D_0^2=N^{-1-1/(2m)}$, since $N^{-1-l/(2m)}\ge N^{-3/2}$.
+Use \eqref{eq:group} with the square of the difference majorant.
+The last assertion of Lemma~\ref{lem:difference} proves
+\eqref{eq:pairnorm}. This is where the volume of a three-dimensional
+ball compensates for the derivative introduced by smoothing.
+
+\subsection{Compensating a prescribed affine moment}\label{sub:compensate}
+The chain rule for $R^{p/2}$ and \eqref{eq:quantcoerc} give
+\begin{equation}\label{eq:projecteddual}
+ \E R^p\lambda^3\sum_i |S_i^\perp|_{L_i}^2
+  \le C\E R^p\mathfrak q_V(S)=\frac{4C}{p^2}\cD_p .
+\end{equation}
+For later use define, for a four-vector $q$ depending only on
+coordinates outside a set $J$ with $|J|\asymp N$,
+\begin{equation}\label{eq:comp}
+ D_j(q)=\frac1{|J|}\eta_j B_j M_J^{-1}q,\quad j\in J .
+\end{equation}
+Almost surely $\sum_{j\in J}B_j\T D_j(q)=q$. By
+\eqref{eq:matrixfield} and $\lambda\ge c\lambda_J$,
+\begin{equation}\label{eq:compcost}
+ \lambda^{-3}\sum_{j\in J}|D_j(q)|_{L_j^{-1}}^2
+                 \le C |J|^{-1}\lambda_J^{-5}|q|^2 .
+\end{equation}
+Integration by parts in $J$ alone gives
+\begin{equation}\label{eq:compibp}
+ \E_P\sum_{j\in J} S_j\cdot D_j(q)=-\E R\, Z_J\cdot q,\qquad
+ Z_J=M_J^{-1}\frac1{|J|}\sum_{j\in J}Y(v_j)+E_J,
+ \quad |E_J|\le C |J|^{-1}\lambda_J^{-2}.
+\end{equation}
+Indeed on the support of $P$, $P S_j=\nabla_j P-P\ell(v_j)$.
+The derivative of $M_J^{-1}$ is
+$-M_J^{-1}(\nabla_j M_J)M_J^{-1}$ with
+$|\nabla_j M_J|\le C/|J|$, giving the stated remainder.
+No derivative falls on $q$. Since $Y$ in \eqref{eq:matrixfield} is
+bounded and centered, \eqref{eq:ros} and Lemma~\ref{lem:inverse} give
+\begin{equation}\label{eq:compZ}
+ \|Z_J\|_{L^{2m}(G)}\le C_m |J|^{-1/2}.
+\end{equation}
+In these estimates and below choose $N$ large enough for all required
+inverse moments, which have fixed order once $p$ is fixed.
+
+\begin{proof}[Proof of \eqref{eq:primary}]
+The part with $S_i^\perp$ follows by Cauchy--Schwarz with
+\eqref{eq:projecteddual} and \eqref{eq:pairnorm}, using
+$R=R^{p/2}R^{(2-p)/2}$. We still have to pair the affine component of the score. A compensating
+field as in Section~\ref{sec:flux} would normally involve differentiating
+the empirical moment of the test itself. This would lose a derivative of
+$\phi$. Instead we place a copy of each moment on a disjoint set of labels,
+so that only the smooth matrix in \eqref{eq:comp} gets differentiated.
+Put
+$L^\phi(v)=B(v)\T J^\phi(v)$. By antisymmetry and tangency,
+\[
+ \sum_i B_i\T C_i^\phi=-\sum_i L^\phi(v_i),\qquad
+ \int L^\phi\rho=0 .
+\]
+We have
+\begin{equation}\label{eq:liftcost}
+ |L^\phi(v)|\le C\big(|\phi(v)|_{L(v)}+Z\big),\qquad
+                    \int s|L^\phi|^2\le C Z^2 .
+\end{equation}
+Indeed use $\|B\T L^{1/2}\|\le C$ and the conditional second
+moment from \eqref{eq:farenv}, which holds without the distance
+cutoff for the second moment. Apply Cauchy--Schwarz in $w$ for
+the term containing $\phi(w)$.
+
+Split the labels into two comparable groups $I,J$. For $j\in J$ put
+$C_j^\parallel=D_j(-\sum_{i\in I}L^\phi(v_i))$, and interchange
+the groups for $j\in I$. The field $C^\phi-C^\parallel$ has zero total
+affine moment. Thus
+\[
+ \sum_i S_i\cdot C_i^\phi
+   =\sum_i S_i^\perp\cdot(C_i^\phi-C_i^\parallel)
+                        +\sum_i S_i\cdot C_i^\parallel .
+\]
+By \eqref{eq:compcost}, \eqref{eq:denom} applied to
+$\lambda_J^{-5/2} L^\phi(v_i)$ and \eqref{eq:liftcost},
+\[
+ \E R^{2-p}\lambda^{-3}\sum_{j\in J}
+                    |C_j^\parallel|_{L_j^{-1}}^2\le C Z^2 .
+\]
+This handles the other projected term. For the last sum use
+\eqref{eq:compibp}, then Cauchy--Schwarz in the form
+\begin{equation}\label{eq:powercs}
+ |\E R A|\le(\E R^p)^{1/2}(\E R^{2-p}|A|^2)^{1/2}.
+\end{equation}
+In \eqref{eq:denom} take $Y_i=Z_J\cdot L^\phi(v_i)$ and
+$W_i=|L^\phi(v_i)|^2$. By \eqref{eq:compZ} the conditional moment
+constant $B_0$ is $C|J|^{-1/2}$. The centering in $i$ is exact,
+so the resulting bound is $C(|I|/|J|)^{1/2}Z\le C Z$.
+After adding the other half and dividing by $N$, we obtain
+\eqref{eq:primary}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:secondary} and \eqref{eq:tertiary}]
+For \eqref{eq:secondary} put
+$Y_i=|J|^{-1}\sum_{j\in J}(\Delta_2 b)(v_i,v_j)$, $i\in I$.
+Then the centered average over $I\times J$ is
+$|I|^{-1}\sum_{i\in I}(Y_i-\E_i Y_i)$. Conditional on $v_i$,
+\eqref{eq:envelope} and the centered moment estimate \eqref{eq:ros}
+give
+\[
+ \E[|Y_i|^{2m}\mid v_i]\le C|J|^{-m}|\phi(v_i)|_{L_i}^{2m}.
+\]
+Equations \eqref{eq:denom} and \eqref{eq:powercs} bound the expectation
+of the centered average by $C Z/\sqrt{|I||J|}$. Averaging over the
+partitions gives the distinct-label average.
+
+For \eqref{eq:tertiary} fix a label $i$ and split the remaining
+labels into comparable groups $I,J$. Let
+\[
+ \Phi_i=\frac1{|I|}\sum_{l\in I}
+         (\Delta_2 K)(v_i,v_l)\T\phi(v_i),\quad
+ q=-B_i\T\Phi_i,\qquad D_j=D_j(q)\quad(j\in J).
+\]
+Then $B_i\T\Phi_i+\sum_{j\in J}B_j\T D_j=0$. Consequently
+\begin{equation}\label{eq:thirdsplit}
+ S_i\cdot\Phi_i=S_i^\perp\cdot\Phi_i+
+             \sum_{j\in J} S_j^\perp\cdot D_j-\sum_{j\in J}S_j\cdot D_j.
+\end{equation}
+Again by \eqref{eq:envelope} and \eqref{eq:ros},
+$\E[|\Phi_i|_{L_i^{-1}}^{2m}\mid v_i]\le
+ C N^{-m}|\phi(v_i)|_{L_i}^{2m}$. Also $|q|\le C|\Phi_i|_{L_i^{-1}}$.
+Use independence of $J$, \eqref{eq:oneanchor}, and
+\eqref{eq:compcost} to get
+\begin{align*}
+ \E R^{2-p}\lambda^{-3}|\Phi_i|_{L_i^{-1}}^2&\le C Z^2/N,\\
+ \E R^{2-p}\lambda^{-3}\sum_{j\in J}|D_j|_{L_j^{-1}}^2&\le C Z^2/N^2 .
+\end{align*}
+Average \eqref{eq:thirdsplit} uniformly over $i$ and over the splits.
+In the first projected term the average of the score squares in
+\eqref{eq:projecteddual} contributes an additional $1/N$. In the
+second term use the whole bound \eqref{eq:projecteddual}. Both
+pairings therefore cost at most $C\sqrt{\cD_p}\,Z/N$. Finally
+\eqref{eq:compibp} gives the expectation of $R Z_J\cdot q$ up to
+sign. Use \eqref{eq:powercs} and \eqref{eq:oneanchor} with
+\eqref{eq:compZ} and the preceding conditional bound for $q$.
+It costs $C Z/N$. Averaging over the labels yields precisely
+\eqref{eq:tertiary}. This argument does not require choosing
+pointwise permutation-equivariant versions of weak gradients.
+\end{proof}
+
+\subsection{Admissibility of the pairings}
+We finish the justification for the actual particle law.
+On compact energy balls $R$ is bounded above and below by positive
+constants depending on the ball and $N$. The local Sobolev chain rule
+and \eqref{eq:particlefi} identify its angular derivative and that of
+$R^{p/2}$ with the weak derivatives off the diagonals. In particular
+\eqref{eq:projecteddual} holds for the same score as the integrations
+by parts. At fixed $N$ the test $T^\phi$ belongs to $L^2(P_2)$.
+In fact for the two-particle density a split at radius $g(v)^{1/3}$
+gives
+\begin{equation}\label{eq:fixedN}
+ \int\frac{P_2(v,w)}{|v-w|^2}\dd w\le C_N g(v)^{1/3}.
+\end{equation}
+Use boundedness of $P_2$ inside and the marginal identity outside.
+The integral of $g^{1/3}|\phi|^2$ is finite. For instance factor out
+$(s|\phi|^8)^{1/4}$ and use $g\le s$ and the fixed-$N$ Gaussian upper
+bound for the remaining power. Symmetry gives the assertion for the
+other test value. For the compensating fields, $L^\phi(v_i)$ and
+$\Phi_i$ have all fixed finite moments under $G$ by \eqref{eq:smder},
+\eqref{eq:liftcost} and polynomial growth of the coefficients.
+H\"older, \eqref{eq:power} and Lemma~\ref{lem:inverse} give the finite
+moments used against $P$ for sufficiently large $N$. For
+\eqref{eq:compibp} first use $(M_J+\epsilon\Id)^{-1}$, compact cutoffs
+in $J$ and bounded simple approximations of the exterior variables.
+The inverse and its derivative have the same integrable majorants as
+in \eqref{eq:compcost}--\eqref{eq:compibp}. Remove the cutoffs by
+Cauchy--Schwarz and the finite Fisher information, then let
+$\epsilon\downarrow0$. This proves Proposition~\ref{prop:dual} for
+the weak solution.
+
+\section{The first marginal entropy balance}\label{sec:first}
+
+A direct test by $\log(g/\rho)$ puts $g$ in the dissipation, while
+the centered pair estimates contain integrals against $\rho$ as well.
+We use the convex function
+\begin{equation}\label{eq:shiftH}
+ H(r)=(1+r)\log((1+r)/2)-(r-1),\qquad \cH=\int\rho H(g/\rho).
+\end{equation}
+Since $H''(r)=1/(1+r)$ and $H(1)=H'(1)=0$,
+\begin{equation}\label{eq:Hcomp}
+ \frac{(r-1)^2}{4(1+r)}\le H(r),\qquad
+ \tfrac14\Lambda(r,1)\le H(r)\le\Lambda(r,1).
+\end{equation}
+For $r\ge1$ use $H''\ge1/(2r)$ and for $r\le1$ use
+$H''\ge1/2$ and $\Lambda(r,1)\le(r-1)^2$. The derivatives of the
+integrand in the two densities have spatial gradients
+\begin{equation}\label{eq:twoder}
+ \nabla H'(r)=\phi,\qquad
+ \nabla\big(H(r)-r H'(r)\big)=-r\phi,\qquad
+ \rho\nabla r=\nabla g-g\ell=s\phi .
+\end{equation}
+In particular the shifted density $s$ from Section~\ref{sec:geometry}
+appears exactly.
+
+\subsection{An identity retaining the finite-particle coefficient}
+Let $c_N=(N-1)/N$ for $N\ge2$, and use the pair notation from
+Section~\ref{sec:duality} with $b(v,w)=\phi(v)\cdot T(v,w)$. Define
+\begin{align}
+ \mathfrak B&=\E_P\left\{\frac1N\sum_i S_i\cdot C_i^\phi+
+                               [b^\circ(v_i,v_j)]_{\ne}\right\},\notag\\
+ \mathfrak A&=\int s|\phi|_A^2-
+   \iint\rho(v)s(w)\,\phi(v)\cdot a(v-w)\phi(w)\dd v\dd w .\label{eq:response}
+\end{align}
+For the smoothed pair of evolutions, in integrated form from time zero,
+\begin{equation}\label{eq:firstid}
+ \cH'=-c_N\left(\mathfrak B+\mathfrak A+\int(g-\rho)b_2\right)
+                    +\int g\phi\cdot(J/N+E).
+\end{equation}
+
+To derive this, first test the particle equation in a single variable.
+For $D=\nabla_v-\nabla_w$ it gives
+\begin{equation}\label{eq:firstflux}
+ \partial_t g=c_N\Div\mathcal F,\qquad
+ \mathcal F(v)=\int a(v-w)D P_2(v,w)\dd w .
+\end{equation}
+Both derivatives of the two-particle density must be retained.
+Indeed one may first multiply the one-coordinate test by an energy
+cutoff, whose angular derivatives vanish, and remove it using the
+Fisher and inverse-square bounds. By \eqref{eq:twoder} and
+\eqref{eq:smerr}, $\cH'=-c_N\int\phi\cdot\mathcal F+
+\int g\phi\cdot(J+E)$. Expanding the absolute particle score as
+$S_i+\ell(v_i)$ and averaging over labels gives
+\[
+ \int\phi\cdot\mathcal F=
+   \E_P\big[S_i\cdot T^\phi(v_i,v_j)+b(v_i,v_j)\big]_{\ne}.
+\]
+In the first term interchange the two orientations of the part
+containing $S_j$. Subtract its average in the partner coordinate.
+For any suitable vector test $Y$,
+\begin{equation}\label{eq:margscore}
+ \E_P S_i\cdot Y(v_i)
+       =\int(\nabla g-g\ell)\cdot Y=\int s\phi\cdot Y .
+\end{equation}
+This follows by weak differentiation of the marginal, first for compact
+tests and then by approximation. With $Y=J^\phi$ the right side equals
+$\mathfrak A$ by transposing the cross term. For the scalar part,
+\[
+ \E_P[b(v_i,v_j)]_{\ne}=
+ \E_P[b^\circ(v_i,v_j)]_{\ne}+\int g\phi\cdot J+\int(g-\rho)b_2 .
+\]
+Combining these equalities proves \eqref{eq:firstid}. The remaining
+factor $1/N$ is $1-c_N$.
+
+We justify the time and space tests. For each fixed $N,h$,
+$\int P_2(v,w)|v-w|^{-2}\dd w\le C_N e^{-c_N'|v|^2}$ by the particle
+envelope. Thus $\mathcal F$ is bounded in $L^2_v$ by Cauchy--Schwarz
+and the bound on Fisher information of $P_2$, which follows by
+marginalization. Also $g$ is bounded in $H^1$ and
+$\partial_tg\in L^2(0,T;H^{-1})$. On compact sets $\rho$ is bounded
+below, and the scalar derivatives of the integrand in \eqref{eq:shiftH}
+are smooth on the attained range. Use time convolution in the weak
+equation and the ordinary chain rule with a compact spatial cutoff.
+On passing to the limit the gradients of the scalar tests converge
+locally in $L^2$ by the Sobolev chain rule and local bounds, and the
+time traces are given by $L^1$ continuity and Lemma~\ref{lem:common}.
+For exhaustion, $|H'(r)|\le C_N(1+|v|^2)$ by the Gaussian bounds.
+The boundary term with $\mathcal F$ tends to zero by its preceding
+weighted Cauchy--Schwarz estimate. The main pairing is integrable
+by \eqref{eq:fixedN}, \eqref{eq:smder} and the Fisher bound.
+For the reference boundary term,
+$\rho |H-rH'|\le C(g+\rho)$, and \eqref{eq:smerrbound} and
+\eqref{eq:sgau} apply. These bounds also justify the integrated
+identity with either endpoint. In \eqref{eq:margscore} the test
+$J^\phi$ is square integrable against $g$ by \eqref{eq:liftcost}.
+All the scores used here are those of the solution in
+Proposition~\ref{prop:power}.
+
+\subsection{Terms depending on a single marginal}
+From \eqref{eq:Hcomp} and \eqref{eq:sgau}, for any fixed $a\ge0$,
+\begin{equation}\label{eq:weightedL1}
+ \int x^a|g-\rho|\le C_a\sqrt{\cH}.
+\end{equation}
+Also $\int\rho|\phi|x^a\le C_a Z$ by the inverse metric in
+\eqref{eq:goodnorm}. Thus \eqref{eq:tbound} gives
+$|b_2(w)|\le C x(w)^2 Z$. Since $h^2\le N^{-1}$, the vector error
+bound and \eqref{eq:jbound} yield
+\begin{equation}\label{eq:firstlower}
+ \left|\int(g-\rho)b_2\right|\le C\sqrt{\cH}\,Z,\qquad
+ \left|\int g\phi\cdot(J/N+E)\right|\le C Z/N .
+\end{equation}
+
+\begin{lemma}\label{lem:response}
+There exist $c,C>0$ such that
+$\mathfrak A\ge c Z^2-C\sqrt{\cH}\,Z$.
+\end{lemma}
+
+\begin{proof}
+The first term in \eqref{eq:response} is at least $c_0 Z^2$ by
+the Gaussian lower bound and \eqref{eq:lowerA}. Split the second
+term by a smooth radial cutoff equal to one for $|v-w|\le d$ and
+zero above $2d$, with $0<d<1/4$. We have
+\begin{equation}\label{eq:nearhardy}
+ \sup_v\int_{|v-w|\le 2d} s(w)x(v)^3 |v-w|^{-1}\dd w\le C\sqrt d .
+\end{equation}
+Indeed $\int s(w)|v-w|^{-2}\dd w\le C$ uniformly by
+\eqref{eq:hardyparticle} and the Fisher bound for $\rho$. The mass in
+the ball is therefore at most $C d^2$, and is also at most
+$C e^{-c x(v)^2}$ by \eqref{eq:sgau}. Use their geometric mean and
+Cauchy--Schwarz with the inverse-square bound. This proves
+\eqref{eq:nearhardy}. For $|v-w|\le2d$ the brackets are comparable,
+so the integrand of the cross term is bounded in absolute value by
+\[
+ C\rho(v)s(w)\frac{x(v)^3}{|v-w|}
+        \big(|\phi(v)|_{L(v)}^2+|\phi(w)|_{L(w)}^2\big).
+\]
+Interchange the variables for the second summand and use $\rho\le s$.
+The whole near contribution is bounded by $C\sqrt d\,Z^2$.
+
+For the rest write $s(w)\phi(w)=\rho(w)\nabla_w(r(w)-1)$
+and integrate in $w$ by parts. The differentiated cutoff vanishes
+after contraction with $a(v-w)$. The remaining kernel and its first
+derivatives are bounded by $C_d$, while $|\ell(w)|\le Cx(w)$.
+Equation \eqref{eq:weightedL1} bounds this part by
+$C_d\sqrt{\cH}\, Z$. An outer cutoff is removed by Gaussian moments.
+Take $d$ small enough that $C\sqrt d\le c_0/2$.
+\end{proof}
+
+\section{Cancellation of the radial flux}\label{sec:cancel}
+
+It remains to control $\mathfrak B$ in \eqref{eq:firstid}. Its score
+term has already been estimated in \eqref{eq:primary}. To control the
+scalar term one would like to take $B=T$ in \eqref{eq:secondary}.
+For $|v|$ large and $w$ bounded, however, the radial part of
+$T(v,w)$ need not decay as $x(v)^{-3/2}$. Centering alone drops the
+leading term independent of $w$. To handle the next term we use that
+$\phi$ is a gradient.
+
+\begin{lemma}\label{lem:radial}
+With the preceding notation,
+\begin{equation}\label{eq:centered}
+ |\mathfrak B|\le \frac C N(1+\sqrt{\cD_p})(Z+N^{-2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $x=x(v)$, $y=x(w)$ and define
+\begin{align}
+ A_0(v)&=x^{-1}(\Id-x^{-2}v\otimes v),\qquad
+ K(v,w)=x^{-3}(v\otimes w-w\otimes v),\notag\\
+ B(v,w)&=T(v,w)-A_0(v)\ell(v)-K(v,w)\ell(v).\label{eq:skew}
+\end{align}
+We claim that for some fixed $b_0$,
+\begin{equation}\label{eq:skewnorm}
+ |B|_{L(v)^{-1}}+|\Div_v K|_{L(v)^{-1}}+
+        \|L(v)^{-1/2}K L(v)^{-1/2}\|\le C y^{b_0},
+\end{equation}
+where $(\Div_v K)_i=\sum_j\partial_{v_j}K_{ij}$.
+The skew matrix couples radial and tangential components only.
+The two factors in the inverse metric cost $x^{3/2}x^{1/2}=x^2$,
+compensated by $|K|\le Cy/x^2$. Its derivative costs $Cy/x^3$.
+For $x\le2y$ all factors are polynomial in $y$ by \eqref{eq:tbound}.
+For $x>2y$ we have
+\[
+ |a(v-w)-A_0(v)|\le C y/x^2,\qquad
+ v\T a(v-w)=w\T a(v-w),\qquad
+ v\T K=w\T A_0-w\T/x^3 .
+\]
+The first inequality follows by integrating the derivative of $a$
+from $v$ to $v-w$ and using $|a(v)-A_0(v)|\le Cx^{-3}$.
+These identities, $v\T A_0=v\T/x^3$ and the score bound yield
+\[
+ |B|\le C y/x,\qquad |v\cdot B|\le C y^2/x .
+\]
+Substitution in \eqref{eq:goodnorm} proves \eqref{eq:skewnorm}.
+
+Write $\wt K=\Delta_2 K$ and $d(v,w)=\phi(v)\cdot\Div_v K(v,w)$.
+Since $(\nabla\phi)\T=\nabla\phi$, the contraction of $\nabla\phi$
+with $\wt K$ is identically zero. Thus for each fixed $w$,
+\[
+ \int \rho(v)\phi(v)\cdot\big[\wt K(v,w)\ell(v)
+                              +\Div_v\wt K(v,w)\big]\dd v=0 .
+\]
+The integrand without $\rho$ is already centered in $w$.
+Integrating the same divergence with respect to the joint particle
+law gives, with $b_K=\phi(v)\cdot K(v,w)\ell(v)$,
+\begin{equation}\label{eq:skewid}
+ \E_P[(b_K+d)^\circ(v_i,v_j)]_{\ne}
+     =-\E_P[S_i\cdot\wt K(v_i,v_j)\T\phi(v_i)]_{\ne}.
+\end{equation}
+Indeed differentiate with respect to $v_i$ only and write
+$\nabla_i P=P(S_i+\ell(v_i))$. One may first make this computation
+with an outer cutoff. Its error tends to zero by the finite moments
+of $\phi$, \eqref{eq:sgau}, \eqref{eq:power} and the growth bounds
+for $K$. The weak derivative in \eqref{eq:skewid} is admissible by
+the Fisher estimate. In particular no quantitative estimate of
+$\nabla\phi$ is spent on this term.
+
+The contribution of $A_0\ell$ is killed by centering in $w$.
+Use \eqref{eq:secondary} for $\phi\cdot(B-\Div_v K)$ and
+\eqref{eq:tertiary} on the right of \eqref{eq:skewid}. They apply by
+\eqref{eq:skewnorm}. Adding \eqref{eq:primary} proves
+\eqref{eq:centered}.
+\end{proof}
+
+\begin{proposition}[The smoothed one-particle bias]\label{prop:first}
+With \eqref{eq:scales} and for all sufficiently large $N$,
+\begin{equation}\label{eq:smfirst}
+ \sup_{t\le T}D(P_1(t)\mid\rho_t)+\int_0^T Z(t)^2\dd t
+                  \le C_T/N^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Combine \eqref{eq:firstid}, \eqref{eq:firstlower} and
+Lemmas~\ref{lem:response}, \ref{lem:radial}. Since $1/2\le c_N\le1$,
+\[
+ \cH'\le -c Z^2+C\sqrt{\cH}\,Z+
+              \frac C N(1+\sqrt{\cD_p})(Z+N^{-2}).
+\]
+Thus by Young's inequality, in integrated form,
+\[
+ \cH'+\tfrac c2 Z^2\le C\cH+\frac C{N^2}(1+\cD_p).
+\]
+Initially $g=\rho_0$. Gronwall's inequality, \eqref{eq:power} and
+\eqref{eq:Hcomp} prove \eqref{eq:smfirst}.
+\end{proof}
+
+\section{Return to the original law}\label{sec:transfer}
+
+We compare $F=F_N(t)$, started from $f_0^{\otimes N}$, with $P=P_t$,
+started from $\rho_0^{\otimes N}$. Estimating the error by the entire
+initial relative entropy would retain a factor $N$ in the cost. We
+recover this factor by using exchangeability at the testing step.
+
+\begin{lemma}\label{lem:transfer}
+Uniformly for $0\le t\le T$, $h>0$ and $Nh^2\le1$,
+\begin{align}
+ \int\frac{(F_{N,1}-g)^2}{g+\rho}&\le C_T h^4,\label{eq:stability}\\
+ D(F_{N,1}\mid f_t)&\le100D(g\mid\rho)
+            +C_T h^4(1+\log N)+C_T N^{-3}.\label{eq:transfer}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $Y=F/P-1$. For each fixed $b\ge2$,
+\begin{equation}\label{eq:productcost}
+ \|Y\|_{L^b(P)}\le C_b\sqrt N\,h^2 .
+\end{equation}
+By conditional Jensen for the common Markov kernel it suffices to
+check this initially. Under $\rho_0^{\otimes N}$ let
+$X_i=f_0(v_i)/\rho_0(v_i)-1$. These are independent and centered
+with $\|X_i\|_a\le C_a h^2$ for every finite $a$ by \eqref{eq:smrat}.
+Expand the moment of even order $2l\ge b$ of $\prod_i(1+X_i)-1$.
+Each of the $2l$ factors selects a nonempty subset of labels. For a
+nonzero contribution each active label occurs at least twice.
+With $j$ active labels, all choices together cost at most
+\[
+ \binom N j C_l^j h^{2\max(2j,2l)}.
+\]
+Indeed each label has at most $2^{2l}$ membership patterns and the
+total multiplicity is at least $\max(2j,2l)$. Summing over $j\le l$
+gives $C_l(Nh^4)^l$. The remaining sum has the same bound by the
+exponential series and $Nh^4\le1$. This proves \eqref{eq:productcost}.
+
+Put $p_1=(1+p)/2$. By Cauchy--Schwarz under $P$,
+\[
+ \int G R^{p_1}Y^2
+  \le\left(\int G R^p\right)^{1/2}\left(\int P Y^4\right)^{1/2}
+  \le C_T N h^4 .
+\]
+For a bounded scalar test $b$ use the centered average
+$\bar b=N^{-1}\sum_i(b(v_i)-\int b\rho)$. Since $\int P Y=0$,
+exchangeability gives
+\[
+ \left|\int(F_{N,1}-g)b\right|
+ =\left|\int P Y\bar b\right|
+ \le C_T\sqrt N h^2\left(\int G R^{2-p_1}|\bar b|^2\right)^{1/2}
+ \le C_T h^2\|b\|_{L^2(s)} .
+\]
+The last step uses \eqref{eq:denom} with $p_1$ in place of $p$,
+$Y_i=b(v_i)$ and $W=b^2$. Duality proves \eqref{eq:stability}.
+
+For the entropy let $a=F_{N,1}/\rho$ and $b=g/\rho$. The following
+scalar inequality suffices,
+\begin{equation}\label{eq:liftentropy}
+ \Lambda(a,1)\le50\Lambda(b,1)+
+       C(1+\log_+ a)\frac{(a-b)^2}{1+b}.
+\end{equation}
+If $b\ge2$ and $a\le2b$, use
+$\Lambda(b,1)\ge b\log b/4$ and convexity on $[0,2b]$.
+If $b\le2$ and $a\le4$, use $\Lambda(a,1)\le(a-1)^2$ and
+$\Lambda(b,1)\ge (b-1)^2/4$. In all remaining cases $a>4$ and
+$a>2b$, and the second term suffices.
+
+For some $\alpha>0$ we have $\int\rho a^{1+\alpha}\le C_T$.
+Indeed express the integral under $f_t$ as the product of
+$(F_{N,1}/f_t)^{1+\alpha}$ and $(f_t/\rho)^\alpha$. The first
+factor is controlled by \eqref{eq:power} for the original law and
+conditional Jensen, the second by \eqref{eq:smrat} since all its
+fixed moments under $f_t$ are bounded. Take $1+\alpha<p$ and apply
+H\"older. On $a>N^L$ the integral of $\Lambda(a,1)$ against $\rho$
+is $O_T(N^{-3})$ for sufficiently large fixed $L$.
+On the rest apply \eqref{eq:liftentropy} and \eqref{eq:stability}
+using $\log_+a\le L\log N$. Finally the entropy inequality gives
+\[
+ D(F_{N,1}\mid f_t)\le 2D(F_{N,1}\mid\rho)
+           +\log\int\rho^2/f_t
+ \le 2D(F_{N,1}\mid\rho)+C h^4,
+\]
+since $\int\rho^2/f_t=1+\int(\rho/f_t-1)^2 f_t$.
+This proves \eqref{eq:transfer}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{th:local}]
+At \eqref{eq:scales}, $N^2 h^4(1+\log N)=N^{-4\eta}(1+\log N)$
+is bounded. Proposition~\ref{prop:first} and Lemma~\ref{lem:transfer}
+give $D_{N,1}\le C_T/N^2$ for all sufficiently large $N$. For smaller
+$N$, \eqref{eq:power} at $h=0$ bounds $D_{N,N}$ uniformly by Jensen,
+so we may enlarge $C_T$. Theorem~\ref{th:static} applied to the
+original law with the same power gives
+\[
+ D_{N,k}\le kD_{N,1}+C_T k(k-1)/N^2\le K_T k^2/N^2.
+\]
+Pinsker's inequality proves the $L^1$ bound. The exponent, all fixed
+moment orders and the particle threshold were chosen using only
+$T,L_0,L_1,L_2$. In particular the constants are uniform over data
+with the indicated weak derivative bounds.
+\end{proof}
+
+\begin{remark}[An alternative passage to weak initial data]
+One can also prove the upper bound first for (C). For (W), start at
+$f_\delta$, $\delta>0$, and take the particle law
+$S_t(f_\delta^{\otimes N})$. The continuum solution is $f_{t+\delta}$
+by uniqueness. Equations \eqref{eq:profile} and \eqref{eq:normal}
+give the same classical bounds for every $\delta$, so the constant in
+\eqref{eq:local} is uniform. For fixed $N$,
+\[
+ \|S_t(f_\delta^{\otimes N})-F_N(t)\|_1
+ \le \|f_\delta^{\otimes N}-f_0^{\otimes N}\|_1
+ \le N\|f_\delta-f_0\|_1\longrightarrow0 .
+\]
+Since $f_{t+\delta}\to f_t$ in $L^1$, joint lower semicontinuity
+of relative entropy gives the desired assertion at each $N,k,t$.
+One takes the supremum only after this limit. Conversely, the first
+marginal estimate alone implies uniqueness between any two reference
+flows for which the estimate holds, since both are $L^1$ limits of
+the same particle marginals.
+\end{remark}
+
+\section{Sharpness for anisotropic Gaussians}\label{sec:lower}
+
+We prove \eqref{eq:matching}. A quadratic test will detect the bias
+of a single velocity and then, by conservation of momentum, the
+correlations of an arbitrary block. For one velocity we need to know
+that the interaction error is smaller than the bias at short times.
+An $O(1/N)$ estimate alone would not decide this.
+
+\subsection{A short-time expansion with a uniform remainder}
+Here all laws have the original initial data. For a smooth compact
+test or a quadratic form $\psi$ put $m_\psi(t)=\int\psi f_t$ and
+$m_{N,\psi}(t)=\int\psi F_{N,1}(t)$. The test determines a kernel
+\[
+ B_\psi(v,w)=\tfrac12(\nabla_v-\nabla_w)\cdot
+             \big[a(v-w)(\nabla\psi(v)-\nabla\psi(w))\big].
+\]
+This symmetric kernel is continuous off the diagonal and
+$|B_\psi|\le C_\psi/|v-w|$. The drift singularity loses one power
+by the gradient difference. Tangency removes any boundary term from
+a radial cutoff. The weak equations imply
+\begin{equation}\label{eq:lowerincrement}
+ m_\psi'=\iint B_\psi f_t^{\otimes2},\qquad
+ m_{N,\psi}'=c_N\iint B_\psi F_{N,2},\qquad N\ge2 ,
+\end{equation}
+in integrated form. For quadratic tests use a cutoff of the total
+energy in the particle equation, so no derivative hits the cutoff.
+Use conservation and \eqref{eq:hardyparticle} to exhaust it.
+The continuum identity follows from \eqref{eq:landauweak} by
+integration by parts. Its right side is continuous at zero by joint
+continuity and Gaussian domination.
+
+\begin{lemma}\label{lem:shorttime}
+For each such $\psi$ and every $\epsilon>0$ there exist $N_\epsilon$
+and $\tau_\epsilon>0$ such that for $N\ge N_\epsilon$ and
+$0\le t\le\tau_\epsilon$,
+\begin{equation}\label{eq:correction}
+ \left|N\big(m_{N,\psi}(t)-m_\psi(t)\big)
+                      +m_\psi(t)-m_\psi(0)\right|\le\epsilon t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the interval $[0,1]$. We will show for every continuous
+off-diagonal kernel $B$ with $|B|\le C/|v-w|$ that
+\begin{equation}\label{eq:joint}
+ N\iint B(v,w)\big(F_{N,2}(t)-f_t^{\otimes2}\big)\longrightarrow0
+                  \quad\text{as } N\to\infty,\ t\downarrow0
+\end{equation}
+with no coupling of the two limits.
+
+First, for any probability densities $P,Q$ and test $Y$,
+\begin{equation}\label{eq:Htest}
+ \int |P-Q|\,|Y|\le
+ \left(2D(P\mid Q)\int(P+Q)|Y|^2\right)^{1/2}.
+\end{equation}
+Factor the difference of the square roots and use
+$\int(\sqrt P-\sqrt Q)^2\le D(P\mid Q)$. By
+\eqref{eq:hardyparticle} and the upper bound in Theorem~\ref{th:local}
+for $k=2$, the left side of \eqref{eq:joint} is bounded in absolute
+value by a constant. Consequently for every fixed smooth compact test
+$\xi$, \eqref{eq:lowerincrement} gives
+\begin{equation}\label{eq:smallrow}
+ N\left|\int \xi\,(F_{N,1}(t)-f_t)\right|\le C_\xi t .
+\end{equation}
+Indeed the derivative of this scaled difference is the bounded
+two-particle error times $c_N$ minus $m_\xi'$. By the uniform bound on
+$N d_{N,1}$, approximation extends the convergence to zero in
+\eqref{eq:smallrow} to every fixed continuous compact test.
+
+Suppose now that $B$ is bounded, continuous and compactly supported.
+Subtract both of its conditional means under $f_t^{\otimes2}$ and
+add the total mean, obtaining $B_t^\circ$. The subtracted one-variable
+functions converge uniformly to the corresponding functions at zero
+by $L^1$ continuity of $f_t$. Their contributions in \eqref{eq:joint}
+therefore vanish by \eqref{eq:smallrow}. For the centered part, set
+\[
+ U_N(t)=\frac1{N-1}\sum_{i\ne j} B_t^\circ(v_i,v_j).
+\]
+Under $f_t^{\otimes N}$ its mean is zero and all fixed moments are
+bounded uniformly in $N,t$. In the expansion of the $2l$th moment
+any label appearing once has zero integral. Thus at most $2l$ labels
+remain among the $4l$ places, and the number of surviving terms is
+at most $C_l N^{2l}$. By symmetry the desired centered contribution is
+$\int (R_N-1)U_N f_t^{\otimes N}$.
+
+Retaining the initial term in the argument for \eqref{eq:finite} gives
+\begin{equation}\label{eq:initialdrop}
+ D_{N,N}(t)\le C t+C N e^{-cN},\qquad 0\le t\le1 .
+\end{equation}
+Indeed the low-energy entropy plus one is at most
+$e^{Ct}(1+C e^{-2N})$, while the weighted high-energy entropy
+is at most $CN e^{-cN}$. Thus $R_N-1\to0$ in $L^1(f_t^{\otimes N})$
+in the joint limit. Interpolation with \eqref{eq:power} at $h=0$
+gives convergence in some $L^q$, $q>1$. H\"older with the moment
+bound for $U_N$ proves \eqref{eq:joint} for this class of kernels.
+
+It remains to make the singular truncation uniform after multiplication
+by $N$. For any $\alpha>0$ there is $C_\alpha$ such that
+\begin{equation}\label{eq:asymtest}
+ \left|\int Y(P-Q)\right|^2\le D(P\mid Q)
+                  \int |Y|^2(\alpha P+C_\alpha Q).
+\end{equation}
+Indeed $(r-1)^2/\Lambda(r,1)$, extended at one, is bounded on compact
+sets and is $o(r)$ at infinity. Apply the resulting scalar inequality
+and Cauchy--Schwarz. Approximate $B$ by compact continuous cutoffs
+$B_l$ vanishing near the diagonal and equal to $B$ on expanding
+compact subsets of its complement, with $|B_l|\le|B|$. In
+\eqref{eq:asymtest} use $P=F_{N,2}$, $Q=f_t^{\otimes2}$ and
+$Y=B-B_l$. The scaled entropy $N^2 D(P\mid Q)$ is bounded.
+The integral of $|Y|^2P$ is uniformly bounded by Hardy, while
+$\int |Y|^2 Q\to0$ uniformly in $t$ by Gaussian domination. Choose
+$\alpha$ small first and then $l$ large. This proves \eqref{eq:joint}
+also for the singular kernel.
+
+Finally, integrate \eqref{eq:lowerincrement} and use the common
+initial value. The expression inside the absolute value in
+\eqref{eq:correction} is
+\[
+ (N-1)\int_0^t\iint B_\psi(F_{N,2}(r)-f_r^{\otimes2})\dd v\dd w\dd r .
+\]
+The joint limit \eqref{eq:joint} bounds the integrand with its prefactor
+by $\epsilon$ throughout an interval independent of $N$ once $N$ is
+large enough. This proves the lemma.
+\end{proof}
+
+\subsection{The quadratic observable}
+Let $f_0$ be the Gaussian in Theorem~\ref{th:local} with covariance
+$\Sigma$. Take $q(v)=-v\cdot\Sigma^{-1}v/2$, so $\log f_0$ differs
+from $q$ by a constant. Write $m=m_q$ and $m_N=m_{N,q}$. By
+\eqref{eq:landauweak},
+\begin{equation}\label{eq:strictsign}
+ 2m'(0)=-\iint f_0(v)f_0(w)
+       |\sigma(v-w)(\nabla q(v)-\nabla q(w))|^2\dd v\dd w<0 .
+\end{equation}
+The integral is finite. A nonscalar symmetric matrix takes some vector
+to a nonparallel vector. The same is true on an open set of vectors,
+so the integrand there is strictly positive. This proves the strict
+inequality. It also explains why the isotropic case has to be excluded.
+
+By continuity of the source at zero choose $\epsilon>0$ and a small
+interval on which $|m(t)-m(0)|\ge2\epsilon t$. Apply
+Lemma~\ref{lem:shorttime} and fix a single $t_*>0$ in the intersection
+of the two intervals with $(0,T]$. Then for all sufficiently large $N$,
+\begin{equation}\label{eq:onetest}
+ |m_N(t_*)-m(t_*)|\ge\epsilon t_*/N,\qquad
+ |m(0)-m_N(t_*)|\ge\tfrac12|m(0)-m(t_*)| .
+\end{equation}
+For the second inequality use $m_N(t_*)\to m(t_*)$, also a consequence
+of \eqref{eq:correction}.
+
+\subsection{One time for all block sizes}
+Set $Y_1=q(v_1)$ and for $2\le k\le N$ put
+\[
+ Y_k=\frac1k q\left(\sum_{i=1}^k v_i\right)-q(v_1).
+\]
+Under $f_{t_*}^{\otimes k}$ the latter observables are centered.
+For the particle law, the diagonal terms cancel in expectation by
+exchangeability. Every ordered off-diagonal term has the same
+expectation, and conservation of the total momentum law determines
+this expectation by taking $k=N$. Precisely,
+\begin{equation}\label{eq:blocktest}
+ \int Y_k F_{N,k}(t_*)=\frac{k-1}{N-1}\big(m(0)-m_N(t_*)\big).
+\end{equation}
+Equations \eqref{eq:onetest} and \eqref{eq:blocktest} give a gap
+of at least $a_* k/N$ for every $k$, with the same positive $a_*$.
+
+All fixed moments of $Y_k$ are bounded uniformly in $k$ under the
+product law. This follows from \eqref{eq:ros} for
+$k^{-1/2}\sum_{i=1}^k v_i$ and the Gaussian moments. The bound
+\eqref{eq:power} at $h=0$ and H\"older therefore bound the fourth
+moments under $F_{N,k}$ uniformly in both indices. For any two
+densities $P,Q$ and test $Y$, Cauchy--Schwarz against $|P-Q|$ and
+\eqref{eq:Htest} with $Y^2$ give
+\[
+ \left|\int (P-Q)Y\right|^2
+ \le \|P-Q\|_1\left(2D(P\mid Q)\int(P+Q)Y^4\right)^{1/2}.
+\]
+Apply this with the two block laws. The left side is at least
+$a_*^2 k^2/N^2$ and the last factor on the right is at most $C k/N$
+by \eqref{eq:local}. Thus $d_{N,k}(t_*)\ge b_*k/N$. Pinsker gives
+the corresponding entropy lower bound, completing the proof of
+Theorem~\ref{th:local}.
+
+\medskip
+The argument separates two consequences of conservation. The affine
+null directions in the dissipation require a correction in the upper
+bound. The same conserved quantities leave an observable correlation
+in every block of two or more velocities. For one velocity it is the
+exact collision frequency which leaves a detectable correction.
+
+\appendix
+\section{Construction and uniqueness for the master equation}\label{app:master}
+
+We give details of Proposition~\ref{prop:master}. They also prove
+Theorem~\ref{th:flow}\textup{(ii)}. There are two distinct uses of
+angular derivatives. They allow a bounded convex function of the density
+to be tested even if the density is unbounded. They also give the sign
+of the variation of Fisher information for symmetric data.
+
+\subsection{The form and its diagonals}
+Write $\Delta$ for the union of the pair diagonals. With the midpoint
+and all complementary labels fixed use $z=v_i-v_j$ as the relative
+variable, and set
+\[
+ X_{ij,l}=\tfrac12(e_l\times z)\cdot D_{ij},\qquad
+ \lambda_{ij}=4/(N|z|^3),\quad 1\le l\le3 .
+\]
+Each $X=X_{ij,l}$ is a linear skew field, divergence free and satisfying
+$X\lambda_{ij}=0$. In these coordinates $D_{ij}=2\nabla_z$ and
+$\sum_l X_{ij,l}^2=\Delta_{\ang}$ on each sphere. Consequently,
+off $\Delta$,
+\begin{equation}\label{eq:squares}
+ \cL_N=\sum_{i<j,l} X_{ij,l}\lambda_{ij}X_{ij,l},\qquad
+ \Gamma_N(U)=\sum_{i<j,l}\lambda_{ij}|X_{ij,l}U|^2 .
+\end{equation}
+For smooth tests the divergence identity holds distributionally across
+$\Delta$. The flux of the pair through $|z|=\eta$ vanishes identically,
+and $|z|^{-1}+|z|^{-2}$ is locally integrable in the relative variable.
+
+The quadratic form $\int\Gamma_N(U)$ on $C_c^\infty$ is closable in
+$L^2(\dd V)$. Indeed the limit of each weighted derivative of a form
+Cauchy sequence converging to zero vanishes distributionally off $\Delta$.
+Normal contractions decrease its closure, by the scalar chain rule and
+approximation. The representation theorem for closed symmetric forms
+therefore gives a self-adjoint Markov contraction semigroup $S_t$
+\cite{FOT}. All smooth compactly supported functions of $\cE_N$ have
+zero form, and their exhaustion of one gives conservativity.
+The same calculation, followed by bounded approximation, shows that
+multiplication by functions of $\cE_N,\cP_N$ commutes with $S_t$.
+Permutations and simultaneous translations act by form isometries.
+These facts give the envelopes by positivity. They give also the full
+law of the two conserved quantities. Strong continuity in $L^1$ on
+the dominated class follows by cutting off the energy and using strong
+continuity in $L^2$ there.
+
+Here is an estimate on the capacity of $\Delta$ which we use repeatedly.
+Take $\zeta_\eta$ equal to the product over pairs of smooth functions
+of $|z_{ij}|/\eta$ vanishing up to one and equal to one from two onwards,
+with values in $[0,1]$. On any fixed compact energy ball $B$,
+\begin{equation}\label{eq:cap}
+ \int_B\Gamma_N(\zeta_\eta)\dd V\le C_{N,B}\eta .
+\end{equation}
+A derivative from the same pair as the factor vanishes after tangential
+projection. Disjoint pairs give zero as well. The other terms are bounded
+by a finite sum of
+$C_N\eta^{-2}\one_{\{|v_i-v_j|\le2\eta\}}|v_i-v_l|^{-1}$
+with distinct labels, proving the estimate by integration in two
+independent relative coordinates.
+
+For a dominated initial density $P_0$ the semigroup solution satisfies
+the weak form identity by the spectral theorem. To identify its
+right side with \eqref{eq:weak}, integrate in the angular variables
+of each pair at fixed positive radius. One can first restrict that
+radius to be above $\eta$, since its derivative in the corresponding
+form is zero. The generator on a smooth test is dominated on its
+support by $C\sum_{i<j}(|z_{ij}|^{-1}+|z_{ij}|^{-2})$, and the form
+pairing converges by Cauchy--Schwarz. This proves the required identity
+at every endpoint.
+
+For clarity, the nonlinear tests in Section~\ref{sec:master} can be
+taken directly in the closed form. On a bounded energy set the two
+bounds in \eqref{eq:particlebounds} confine $P_t$ to a positive compact
+interval. Extend the relevant scalar functions smoothly outside this
+interval with bounded first derivatives. The chain and product rules
+follow by approximating in the form norm, taking a subsequence converging
+pointwise and applying dominated convergence to the factors multiplying
+the limiting form gradient. For $t\ge s>0$, $S_tP_0$ is differentiable
+in $L^2$, so the chain rule for the integral follows by Taylor's formula
+with bounded second derivative. This proves \eqref{eq:absdrop} first
+with an energy cutoff, and the two relative identities with their
+stated cutoffs. At $s=0$ use strong continuity, and the finiteness of
+$\int_0^t\int\Gamma_N(P_r)$ from the spectral theorem. For
+\eqref{eq:absdrop} exhaust the energy axis using monotone cutoffs. The
+endpoint integrals converge by the Gaussian bounds. Contraction of
+relative entropy for simultaneous evolution is the integral form of
+Jensen's inequality for a Markov kernel.
+
+\subsection{Uniqueness without an a priori density bound}
+Let $U_t$ be any nonnegative probability solution of \eqref{eq:weak}.
+The test formulation gives narrow continuity and the constancy of
+the law of $\cE_N$. Densities can be chosen jointly measurable by
+spatial convolution and differentiation of measures. The function
+\[
+ B(u)=(1+u)^{-1}-1
+\]
+has the two properties $|B(u)|\le u$ and $B'(u)^2/B''(u)\le1/2$ for
+$u\ge0$. We prove that $\int B(U_t)$ is nonincreasing.
+
+Fix a compact set away from $\Delta$ and convolve spatially at scale
+$\eps$ with a nonnegative round mollifier $j_\eps$ of integral one,
+chosen as the square of a bump. Round convolution commutes with
+each $X$ since its flow is orthogonal. If $u=j_\eps*U$, then locally
+\begin{equation}\label{eq:comm}
+ \partial_t u=\sum_X X(\lambda Xu+E_X),\qquad
+ E_X(V)=\int [\lambda(W)-\lambda(V)]X_V j_\eps(V-W)U(W)\dd W .
+\end{equation}
+Here $\lambda$ belongs to $X$. This follows from $X\lambda=0$ and the
+weak equation tested against translates of the mollifier. On this set,
+for sufficiently small $\eps$, the tests and generators are uniformly
+bounded for each fixed $\eps$. This justifies the time integrations in
+\eqref{eq:comm} with the original endpoint densities.
+
+The kernel in $E_X$ integrates to zero in $W$, again by $X\lambda=0$.
+Its absolute value is bounded by $C\eps^{-3N}$ on the ball of radius
+$\eps$. Its square is bounded by
+$C j_\eps(V-W)\bar j_\eps(V-W)$, with $\bar j_\eps$ the normalized
+indicator of that ball. Indeed the Lipschitz increment of $\lambda$
+pays for the derivative of the squared bump. Hence at almost every
+space-time point $E_X\to0$, and
+\[
+ |E_X|^2\le C u(\bar j_\eps*U),\qquad
+ B''(u)|E_X|^2\le C(\bar j_\eps*U).
+\]
+The majorants converge in local space-time $L^1$. This gives
+$B''(u)|E_X|^2\to0$ in $L^1$ on the fixed set. No square integrability
+of $U$ has been used.
+
+Test \eqref{eq:comm} by $\xi(\cE_N)\zeta_\eta^2 B'(u)$, with $\xi$ a
+nonnegative smooth energy cutoff. For fixed $\eta$ this operation
+stays away from the diagonals. The main term is
+$-\xi\zeta_\eta^2 B''(u)\Gamma_N(u)$. Cauchy--Schwarz absorbs the
+mixed terms at the cost of
+\[
+ C\xi\Gamma_N(\zeta_\eta)+
+ C\xi\zeta_\eta^2 B''(u)\sum_X |E_X|^2/\lambda .
+\]
+Indeed the factors differentiated on the cutoff use
+$B'^2/B''\le1/2$. First let $\eps\downarrow0$, using the preceding
+$L^1$ convergence and the Lipschitz bound for $B$ at both endpoints.
+Then \eqref{eq:cap} allows $\eta\downarrow0$. Finally exhaust the energy
+axis to prove the contraction.
+
+If $U_0=M^{\otimes N}=M_N$, conservation of the expectation of
+$B'(M_N)$ and the identity
+\[
+ B(u)-B(y)-B'(y)(u-y)=\frac{(u-y)^2}{(1+u)(1+y)^2}
+\]
+give $U_t=M_N$ at every time. For a general solution $U$ starting
+from $P_0$, let $P_t=S_tP_0$ be the dominated solution. On a fixed
+energy ball take a smooth function $\theta$ of the energy, positive
+there, compactly supported and so small that $\theta P_t\le M_N/2$
+for all $t$. The function $M_N+\theta(U_t-P_t)$ is a nonnegative
+weak solution of mass one starting from $M_N$. The last assertion uses
+$\cL_N(\theta\psi)=\theta\cL_N\psi$ and the conserved energy law.
+Rigidity gives equality of $U_t$ and $P_t$ on the ball. Exhaustion
+proves uniqueness. In particular permutation symmetry follows from
+the initial data alone.
+
+\subsection{Angular Fisher information}\label{app:angular}
+We give the even-function argument for the angular inequality underlying
+Fisher monotonicity \cite{GS}. It applies to one collision in a many-body
+system as well as to a tensor square. On $\ang$ write
+$X_i=(e_i\times z)\cdot\nabla_z$. If $F>0$ is smooth and even, then
+\begin{equation}\label{eq:angulargap}
+ \sum_{i,j}\int_{\ang} F|X_iX_j\log F|^2
+ \ \ge\ \frac{12}{5}\sum_j\int_{\ang}F|X_j\log F|^2 .
+\end{equation}
+Here the order of the two derivatives is retained. To verify the
+constant, put $u=\sqrt F$, $B_{ij}=X_iX_j u$,
+$A_{ij}=uX_iX_j\log F$. Direct differentiation gives
+\[
+ 8 B_{ij}^2=2 A_{ij}^2+
+  4 X_i\big[(X_i u)(X_j u)X_j\log F\big]
+          -4 B_{ii}(2 B_{jj}-A_{jj}).
+\]
+After summation the last term is at most
+$(\tr A)^2\le3\sum A_{ij}^2$ and the angular divergence integrates to
+zero. Each $X_j u$ is even and has mean zero. The first positive even
+eigenvalue of $-\Delta_{\ang}$ is six, by the spherical harmonic
+expansion. Hence
+\[
+ 5\int\sum A_{ij}^2\ge8\int\sum B_{ij}^2
+       \ge48\int\sum_j(X_j u)^2 ,
+\]
+which proves \eqref{eq:angulargap}.
+
+Freeze the midpoint, the other labels and $r=|z|$. Run the heat flow
+on this sphere at a smooth positive rate $\lambda(r)$ with
+$|r\lambda'|\le3\lambda$. The derivative of the Fisher contribution
+in the relative variable, divided by $-2$, is
+\begin{equation}\label{eq:angularfisher}
+ \sum_j\int F\big[\lambda|\nabla_z Y_j|^2+
+                   \lambda'Y_j\partial_rY_j\big],
+       \qquad Y_j=X_j\log F .
+\end{equation}
+To check this, insert $\partial_t F=\sum_j X_j(\lambda F Y_j)$ in
+the variation $2\nabla\log F\cdot\nabla\partial_t F-
+|\nabla\log F|^2\partial_t F$. Integrate only in angle. In moving
+$X_j$ past the gradient, its constant skew matrix cancels between
+the two differentiated factors, by invariance of the Euclidean
+inner product under the rotations. The remaining integrand is
+$-2F\nabla Y_j\cdot\nabla(\lambda Y_j)$. Derivatives in the other
+variables give the same formula without $\lambda'$. The two particle
+gradients have squared norm sum
+$2|\nabla_z|^2+\tfrac12|\nabla_{\rm midpoint}|^2$ in these coordinates.
+Completing the radial square in \eqref{eq:angularfisher} leaves at least
+\[
+ \frac{\lambda}{r^2}\sum_j\int F
+       \left(\sum_i|X_iY_j|^2-\tfrac94 Y_j^2\right).
+\]
+This is nonnegative by \eqref{eq:angulargap}. All these calculations
+hold on a fixed shell, hence also with a nonnegative energy weight.
+Evenness follows from exchange of the two labels and is preserved by
+the heat flow.
+
+For completeness we pass from one pair to \eqref{eq:particlefi}.
+For $N\ge2$ let $d=\binom N2$. At a time step $\tau$ apply the
+average over the $d$ pairs of the spherical heat operators of duration
+$d\tau$ and rates
+\[
+ \lambda_a(r)=\frac{4}{N(r^2+a^2)^{3/2}},\qquad a>0 .
+\]
+This average preserves exchangeability and the radial envelopes. At
+each step the input is even for every pair. By convexity of
+$(p,\xi)\mapsto|\xi|^2/p$ and \eqref{eq:angularfisher}, total Fisher
+information cannot increase. For nonsmooth input, approximate its
+square root in $H^1$ by positive smooth functions, symmetrize and
+use lower semicontinuity under $L^1$ convergence. For the smooth
+calculation one can work on compact energy balls and positive radii,
+then exhaust. The heat operator is smooth away from $r=0$. The resulting
+weak $H^1$ estimate for the square root extends across $r=0$ by a
+radial cutoff, first for bounded truncations and then by taking their
+limit. This uses the ordinary zero $H^1$ capacity of a codimension
+three subspace.
+
+At fixed $a$ the difference quotient of the averaged step on a smooth
+compact test converges uniformly to $\sum_{i<j}\lambda_a\Delta_{\ang,ij}$
+applied to that test. The remainder after division by $\tau$ is bounded
+by $C_{a,N,\psi}\tau$ from the second generator iterate. The increments
+against a fixed test are bounded by $C_{N,\psi}\tau$ independently of
+$a$, since the angular Laplacian is $O(r+r^2)$ on its support and
+the density is dominated by the same radial Gaussian at every step.
+Interpolate in time and use compactness on a countable dense family
+of tests, with tightness from the envelope. First send $\tau\downarrow0$,
+then $a\downarrow0$. For the second limit truncate the generator near
+$\Delta$. The error is uniformly small by domination by
+$C_{N,\psi}\sum_{i<j}(r_{ij}^{-2}+r_{ij}^{-1})$ on a compact set,
+where $r_{ij}=|z_{ij}|$. This gives \eqref{eq:weak} and thus $P_t$
+by uniqueness. The variational formula
+\[
+ I(P)=\sup_{\Phi\in C_c^\infty(\R^{3N},\R^{3N})}
+       \int (-2\Div\Phi-|\Phi|^2)P
+\]
+passes the Fisher bound to every time. For $N=1$ the statement is
+immediate. Weak scores are obtained by the chain rule for
+$P=(\sqrt P)^2$. Jointly measurable versions follow, for example, by
+taking limits of the spatially mollified weak derivatives at Lebesgue
+points.
+
+\subsection{From the semigroup to the Brownian motions}
+We include the realization since a square root of the full covariance
+alone does not specify the antisymmetric pair noises. The semigroup on
+bounded densities dominated by a radial Gaussian determines consistent
+finite-dimensional laws. More explicitly one can use a normalized
+stationary radial Gaussian $\nu$ dominating $P_0$ up to a constant.
+Disintegrate $\nu(\dd V)S_t(V,\dd W)$, defined on rectangles by
+$\int_A S_t\one_B\dd\nu$, with respect to the first coordinate. The
+measure on the product exists by the kernel representation of positive
+normal Markov operators on standard Borel spaces, or by first defining
+the functionals on a countable dense algebra of $C_0$ and exhausting
+the energy axis. Transition kernels are required only $\nu$-almost
+everywhere, as all intermediate laws, even when restricted to past
+events, are dominated by a multiple of $\nu$. The semigroup identity
+gives consistency. Extension gives a Markov process $V_t$. For any
+smooth compact test $u$ and bounded variable $H$ measurable up to time
+$s$, the weak equation for the restricted law gives
+\begin{equation}\label{eq:past}
+ \E H[u(V_t)-u(V_s)]=\int_s^t \E[H\cL_Nu(V_r)]\dd r .
+\end{equation}
+
+Here is a continuity estimate which avoids any path assumption at this
+stage. Put $Y_r=u(V_r)$. Expanding the square in \eqref{eq:past} gives
+$\E|Y_t-Y_s|^2\le C_u(t-s)$, by Gaussian domination of the one-time
+laws. Expanding the fourth power, its expected increment from zero is
+the integral of
+\[
+ \E\left[(Y_r-Y_s)^2
+  \big(6\cL_N(u^2)(V_r)-(8Y_r+4Y_s)\cL_Nu(V_r)\big)\right] .
+\]
+This follows from the diffusion product rule. The expression in
+parentheses is bounded by $C_u(\delta^{-3}+\delta W(V_r))$ for
+$0<\delta\le1$, where $W=1+\sum_{i<j}|z_{ij}|^{-8/3}$ is integrable
+against $\nu$. Use $a\le\delta^{-3}+\delta a^{4/3}$ for $a\ge0$.
+Consequently
+\[
+ \E|Y_t-Y_s|^4\le C_u\big[\delta^{-3}(t-s)^2+\delta(t-s)\big]
+       \le 2C_u(t-s)^{5/4}
+\]
+for $t-s\le1$ on choosing $\delta=(t-s)^{1/4}$. Apply Kolmogorov's
+continuity criterion to coordinate functions cut off on increasing
+energy balls. At rational times the conserved quantities agree with
+their initial values simultaneously, by the two-time laws. Thus the
+continuous versions on the balls are consistent and yield a continuous
+modification of the whole process. The same argument extends both
+conservation laws to every real time on a single event. The Markov
+property and \eqref{eq:past} pass to the modification, first for finite
+histories and then by the monotone class theorem.
+
+Write $\beta_i(V)=2N^{-1}\sum_{j\ne i} b(z_{ij})$. Let $B(V)$ be the
+$3N$ by $3d$ matrix with block column $ij$, $i<j$, equal to
+$\sqrt{2/N}\,\sigma(z_{ij})$ at $i$, its negative at $j$, and zero
+elsewhere. Testing \eqref{eq:past} by localized coordinates and their
+products gives the continuous local martingale
+\[
+ L_t=V_t-V_0-\int_0^t\beta(V_r)\dd r,\qquad
+ [L]_t=\int_0^t B B\T(V_r)\dd r .
+\]
+All coefficients are integrable in the requisite first or second
+power by the Gaussian envelope and polar integration. Localization
+can be removed on each event of bounded initial energy. On an
+independent extension let $W$ be a standard Brownian motion of
+dimension $3d$. With the Borel Moore--Penrose inverse $B^+$ define
+\[
+ Z_t=\int_0^t B^+(V_r)\dd L_r+
+           \int_0^t(\Id-B^+ B)(V_r)\dd W_r .
+\]
+The first integrand has bracket density $B^+B$, an orthogonal
+projection, so no inverse moment is required. The complementary
+projection and orthogonality give $[Z]_t=t\Id$. L\'evy's
+characterization gives independent Brownian coordinates. Finally
+$L-\int B\dd Z$ has zero bracket, proving \eqref{eq:sde}. When
+$d=0$ use the constant process. This construction makes no assertion
+of pathwise uniqueness at a prescribed Brownian noise.
+
+Conversely, any process satisfying the integrated martingale identity
+\eqref{eq:past} with absolutely continuous one-time laws and the stated
+integrability of the generator solves the master equation in law.
+Indeed take $s=0$, $H=1$, and insert the densities on both sides.
+The value assigned to the generator on the diagonals is immaterial.
+In particular the estimates apply to the one-time laws of any such
+realization with the same initial distribution.
+
+\section{Construction and traces for the nonlinear equation}\label{app:landau}
+
+We justify the starting point of Section~\ref{sec:reference} and the
+uniqueness class in Theorem~\ref{th:flow}. The construction is included
+to specify what regularity is used at time zero. An important feature
+is that the stopping level is removed only after passing to the exact
+Coulomb equation.
+
+\subsection{A stopped regularization}
+Choose a smooth cutoff $0\le\chi_R\le1$ on $|v|\le2R$, equal to one
+on $|v|\le R$, obtained by dilation of a fixed function. Set
+\[
+ a_\eps(z)=\frac{|z|^2\Id-z\otimes z}{(\eps^2+|z|^2)^{3/2}},\qquad
+ A_\eps=a_\eps*u,\qquad \mathcal A=\chi_R^2 A_\eps.
+\]
+For $T<\infty$, $B>\max(1,L_0)$ solve, up to reaching $B$,
+\begin{equation}\label{eq:stopped}
+ \partial_t u=\mathcal A:\nabla^2 u+8\pi\chi_R^2 u^2,\qquad
+ u_0=\chi_R(j_\eps*f_0)
+\end{equation}
+with a smooth compact probability mollifier. Use $0<\eps\le1$ and
+$R\ge2$. The scalar reaction is retained exactly. No moment conservation
+is assumed for \eqref{eq:stopped}.
+
+We first explain existence for fixed regularization parameters.
+The kernel has three smooth square-root columns
+$S_i(z)=(e_i\times z)(\eps^2+|z|^2)^{-3/4}$, in the sense
+$\sum_i S_i\otimes S_i=a_\eps$. Let $\nu$ be normalized volume on
+the ball of radius $2R$, with volume $V_R$. Write
+$W_i(v,w)=\sqrt{6V_R}\,\chi_R(v) S_i(v-w)$. Starting with $U=u_0$,
+make steps of size $\tau$ by replacing $U(v)$ by
+\begin{equation}\label{eq:walk}
+ \frac16\sum_{i=1}^3\int\big[
+  U(v+\sqrt{\tau U(w)}\,W_i(v,w))+
+  U(v-\sqrt{\tau U(w)}\,W_i(v,w))\big]\dd\nu(w)
+      +8\pi\tau\chi_R(v)^2 U(v)^2 .
+\end{equation}
+The iterates are smooth in $v$, nonnegative and supported in the same
+ball. Stop on the first crossing of $B$ or at $T$.
+
+We detail the stability of spatial derivatives in this construction.
+For fixed $w,i$ and $r=\sqrt{\tau U(w)}$, the vector of derivatives
+through order $l$ of $U(v\pm r W_i)$ is given by matrices
+$\Id\pm r C(v,w)+O_l(r^2)$ acting on the derivative vectors at the
+two displaced points. This follows by the chain rule and polynomial
+expansion in $r$. For vectors $a,b$ of norm at most $M$,
+\[
+ \left|\tfrac12(a+b)+\tfrac r2 C(a-b)\right|^2
+ \le (1+C_l r^2)M^2 .
+\]
+Indeed $|\tfrac12(a+b)|^2\le M^2-\tfrac14|a-b|^2$, which absorbs the
+linear cross term. The same bound, with a larger constant, holds for
+the two full matrices. Averaging costs a factor at most $1+C_l\tau$
+as long as $U\le B$. In the reaction the highest derivatives occur
+linearly, with coefficient bounded by $C_l B$. Induction and the
+discrete Gronwall inequality bound every fixed derivative through the
+last step independently of $\tau$. Taylor expansion of \eqref{eq:walk}
+now gives the right side of \eqref{eq:stopped} as difference quotient
+up to $O(\sqrt\tau)$, also in each fixed spatial derivative norm using
+three more derivatives. Piecewise linear interpolation and compactness
+therefore give a smooth spatial solution through a positive stopping
+time. If it is less than $T$, the maximum at that time is $B$, since
+the overshoot tends to zero. The constants so far may depend on
+$\eps,R$.
+
+\subsection{Estimates independent of the regularization}
+For every integer $l\ge4$ on the stopped interval,
+\begin{equation}\label{eq:prebound}
+ 0\le u(t,v)\le C_l x^{-l},\qquad
+ \tr A_\eps\le C,\qquad A_\eps\ge c x^{-3}\Id .
+\end{equation}
+To obtain the first estimate compare with $K e^{Dt}x^{-l}$. At a
+first contact at $v$, the global bound by the barrier and $u(v)\le B$
+give
+\[
+ u(w)\le B\min\{1,(x(v)/x(w))^l\}.
+\]
+Rescaling $w$ by $x(v)$ bounds $\tr A_\eps(v)$ by $C_l B x(v)^2$,
+since $|z|^{-1}$ is locally integrable. As
+$|\nabla^2 x^{-l}|\le C_l x^{-l-2}$, choosing $D>C_l' B$ prevents
+contact. Applying the proved estimate with $l=4$ bounds the trace
+uniformly. The initial Gaussian lower bound holds on $|v|\le R$
+with constants independent of the parameters. Comparison from below
+with
+$d e^{-Ct-A_0|v|^2}-d e^{-A_0 R^2}$, using the trace bound, yields
+a fixed positive lower bound on a unit ball for all sufficiently
+large $R$. Integrating the kernel on that ball gives the ellipticity
+in \eqref{eq:prebound}. In particular the constants here use only
+$B,T$ and the initial bounds.
+
+Write $Y_j=\sum_{|I|=j}|\partial_I u|^2$ and
+$E_j=\sum_{|I|=j} A_\eps[\nabla\partial_I u]$. Suppose the derivatives
+below order $j$ are bounded by $C_l x^{-l}$ for every $l$. Then
+\begin{equation}\label{eq:stoppedder}
+ (\partial_t-\mathcal A:\nabla^2)Y_j
+       \le -\chi_R^2 E_j+C_{j,l}(Y_j+x^{-2l}) .
+\end{equation}
+To verify it, $|\nabla a_\eps(z)|\le C|z|^{-2}$ uniformly in $\eps$,
+so $|\nabla\mathcal A|\le C\chi_R x^{-2}$ by splitting at
+$|v-w|=|v|/2$ for $|v|\ge2$. For derivatives of $\mathcal A$ of
+orders two through $j$ leave one derivative on the kernel and put
+the rest on the density, differentiating the cutoff separately.
+This gives bounded coefficients by the induction hypothesis.
+The top commutator is bounded by
+$C\chi_R x^{-2}Y_j^{1/2}Y_{j+1}^{1/2}\le\chi_R^2 E_j+C Y_j$.
+The second coefficient derivative multiplies a derivative of order
+$j$. All remaining terms involve lower orders or are linear in the
+top derivative. These bounds prove \eqref{eq:stoppedder}.
+Comparison with $C e^{Dt}x^{-2l}$ propagates all orders for which
+the initial estimates hold. In particular, by \eqref{eq:data}, they
+hold through order two, uniformly in the approximations. In (W) this
+uses $\nabla^2f_0=f_0(\nabla^2\log f_0+\nabla\log f_0\otimes\nabla\log f_0)$
+almost everywhere before convolution.
+
+For use in taking the limit we spell out how to gain derivatives.
+On a ball of radius $2r$ well inside $R$ the same estimates hold if
+the lower order bounds are known on the ball of radius $4r$, $r\ge1$.
+In the complement one differentiates a separated kernel, using only
+the zeroth order global decay. Let $\xi_r$ be a squared cutoff
+supported in $|v|\le2r$ and one on $|v|\le r$. On a time interval
+starting at $s$ apply \eqref{eq:stoppedder} to
+\[
+ (t-s)\xi_r^2 x^{-4}Y_{j+1}+D\xi_r Y_j .
+\]
+The cutoff derivative terms are bounded by half of the corresponding
+negative gradient terms and
+$C(t-s)\xi_r x^{-4}Y_{j+1}+C Y_j$. This follows from
+$|\nabla\xi_r|^2\le C r^{-2}\xi_r$, $|\nabla^2\xi_r|\le C r^{-2}$
+and $|A_\eps|\le C$. Terms from $x^{-4}$ satisfy the same bound.
+Since $E_j\ge c x^{-3}Y_{j+1}$, a fixed $D=D(j,l,T)$ absorbs the
+new derivative, including the derivative of $t-s$. When $Y_j\le
+C_l x^{-2l}$ the remaining source is bounded by $C_l' x^{-2l}$.
+Comparison yields $Y_{j+1}\le C_{\delta,l} x^{4-2l}$ for $t\ge s+\delta$
+on the inner ball. This is uniform in $r$ and both regularizations.
+Starting with arbitrary polynomial decay and iterating on nested
+balls gives bounds of every spatial order at positive times.
+
+\subsection{The limiting solution and its initial traces}\label{app:trace}
+Take $\eps\downarrow0$, $R\uparrow\infty$. Freeze each solution at its
+stopping time. The bounds through order two give a common local
+space-time Lipschitz estimate for $u$ itself. A subsequence and the
+stopping times converge, locally uniformly for the functions.
+By the uniform decay, a first-passage point stays in a fixed compact
+set, so the limiting time is positive and the level $B$ is attained
+there if this time is smaller than $T$. The higher estimates give
+convergence of all spatial derivatives on positive-time compact sets
+in the interior, by applying the differentiated equation to obtain
+time continuity. For the coefficient integral first remove a small
+ball about the singularity at cost $O(\delta^2 B)$ and then use
+polynomial decay. This proves the limiting equation and the time
+integral identity through zero. Successively differentiating the
+equation and the convolution proves joint smoothness in the interior.
+The limiting lower barrier is Gaussian. An upper Gaussian follows
+from the widening supersolution in Section~\ref{sec:reference} using
+$\tr A\le C$ and $f\le B$ on this interval.
+
+There is no need for continuity of the top initial derivative.
+Suppose derivatives are prescribed through order $m$ as in
+Theorem~\ref{th:flow}, or $m=2$ in (W). The preceding argument gives
+bounds through $m$ for the approximations, since the last weak derivative
+of the initial density has all polynomial bounds. Fix $v_0$. On a
+sufficiently small ball about $v_0$, for all sufficiently fine
+approximations,
+\[
+ Y_m(0,v)\le C_m f_0(v_0)^2 x(v_0)^{2m}=:K(v_0).
+\]
+This follows by convolution, continuity of $f_0 x^m$ and the almost
+everywhere derivative bound. The constant $C_m$ is independent of
+$v_0$. In that ball \eqref{eq:stoppedder} and the already proved crude
+bound on $Y_m$ give an upper bound for
+$(\partial_t-\mathcal A:\nabla^2)Y_m$. Hence
+$K(v_0)+D_{v_0}|v-v_0|^2+C_{v_0}t$ is an upper barrier. Choose $D_{v_0}$
+to cover the lateral boundary, then $C_{v_0}$ to cover the equation,
+both independently of the approximation. Pass to the limit. We get
+\[
+ \limsup_{(t,v)\to(0,v_0),\ t>0}
+ \frac{|\nabla^m f_t(v)|^2}{f_t(v)^2 x(v)^{2m}}\le C_m .
+\]
+Compactness gives the required bound on each fixed ball. Lower
+derivatives converge locally uniformly through zero by interpolation,
+or by compactness using the bound on the next derivative. This includes
+the gradient of the logarithm. Thus the local arguments in
+Sections~\ref{sub:bernstein} and \ref{sub:higher} apply before first
+passage. Inserting the resulting estimates in the information
+identities of Section~\ref{sec:reference} and then using
+\eqref{eq:ceilinggrad} rules out early passage for large $B$.
+
+\subsection{Uniqueness in the stated classes}\label{app:uniqueness}
+First let $u$ be another solution with locally bounded mass and
+supremum norm. On $[0,T]$ these bounds imply $|A_u|\le C_T$. Gaussian
+comparison gives $u\le C_T e^{-c_T|v|^2}$, by the same widening
+Gaussian as above. To make comparison without a decay assumption on
+$u$, add $\eps e^{Dt}x^2$ to the barrier, with $D$ larger than the
+zero-order and diffusion costs, and let $\eps\downarrow0$. For
+$w=u-f$,
+\[
+ (\partial_t-A_u:\nabla^2)w
+     =(a*w):\nabla^2 f+8\pi(u+f)w .
+\]
+With $m(t)=\sup x^4|w(t)|$ the right side is bounded by
+$C_T x^{-4}m(t)$ using $\sup_v\int |v-z|^{-1}x(z)^{-4}\dd z<\infty$
+and \eqref{eq:profile} for $f$. The Gaussian bounds make $m$
+continuous. Comparing both signs of $w$ with $b(t)x^{-4}$ where
+$b'=C_T(b+m)$ and $b(0)=0$ gives $m\le b$ and hence $m=0$.
+This also proves that the solutions constructed on different finite
+intervals agree. Joint continuity and Gaussian domination give
+continuity into $C_0(\R^3)$ and $L^1(\R^3)$.
+
+We finish by giving the local density estimate for the alternative
+class in Theorem~\ref{th:flow}. Suppose $u$ has mass one and bounded
+Fisher information on $0<t\le T$, with the classical datum (C).
+By Hardy, $A_u,\nabla A_u,b_u$ are bounded. Joint continuity, mass
+one and compactness of $[0,T]$ supply a finite family of balls,
+on one of which $u$ has a fixed positive lower bound at each time.
+Thus $A_u\ge c_T x^{-3}\Id$ by integrating over that ball. Testing
+against compact cutoffs of $x^j$ and using the adjoint expression
+$A_u:\nabla^2\phi+2 b_u\cdot\nabla\phi$ gives finite moments through
+order sixteen uniformly on this interval. Indeed the differentiated
+cutoffs are bounded by $C_j x^{j-1}$ and $C_j x^{j-2}$, independently
+of the cutoff radius. Proceed by induction from mass, using the
+equation first with compact tests and then Fatou's lemma.
+
+We justify differentiating up to the initial face in the local estimate.
+On a fixed compact cylinder the solution is bounded by continuity.
+For the affine Taylor polynomial $l_v$ of $u_0$ at $v$, comparison
+on a unit ball gives
+\[
+ |u(s,y)-l_v(y)|\le C_T(|y-v|^2+s)
+\]
+locally uniformly in $v$, with a constant here allowed to depend on
+the compact set. The quadratic covers the initial and lateral faces
+and the time term covers the bounded reaction and trace. Rescale
+$y=v+\sqrt t\,z$, $s=t\theta$ and divide this difference by $t$.
+The resulting function $U$ is bounded on $|z|\le1$, $1/2\le\theta\le1$.
+The rescaled equation is locally uniformly parabolic with bounded first
+spatial coefficient derivatives. Its source is $8\pi u^2$ with
+$z$-gradient bounded by $C(1+|\nabla_z U|)$. Applying the product rule
+to $(\theta-1/2)\xi^2|\nabla_z U|^2+D U^2$, for an interior spatial
+cutoff $\xi$, bounds $|\nabla_z U(1,0)|$. Indeed the Hessian errors
+cost half the Hessian square and $C(1+|\nabla_z U|^2)$ and the last
+gradient term is absorbed by $-2D A_u[\nabla_z U]$ for large $D$.
+This gives $\nabla u(t,v)-\nabla u_0(v)=O(\sqrt t)$ on each compact set.
+
+Fix now any velocity $v_0$ and maximize
+$(1-|v-v_0|^2)^2 u(t,v)$ on the closed unit cylinder over $[0,T]$.
+Write $b$ for the value of $u$ at a maximum point $(t_1,v_1)$,
+and $d=1-|v_1-v_0|$. If the weighted maximum exceeds
+$4\max(1,L_0)$ then $d^{-2}\le b$ and $u\le Cb$ throughout
+$[0,T]\times B(v_1,d/2)$. The local version of \eqref{eq:ceilinggrad}
+on the ball of radius $d/4$ is
+\[
+ |\nabla u|\le C_T b^{3/2}x^3 .
+\]
+To see it use $\xi^2 x^{-6}|\nabla u|^2+D b u^2$, where $\xi$ cuts
+off between the two balls. The errors from differentiating $\xi$
+are bounded after absorption by $C_T d^{-2}x^{-6}|\nabla u|^2$,
+hence by $C_T b x^{-6}|\nabla u|^2$. The term $D b u^2$ covers the
+lateral boundary and supplies the negative gradient square as before.
+At time zero use the just proved trace and \eqref{eq:data}. All
+constants in this last estimate are independent of $v_0$.
+At time $t_1$ the value $b$ now persists at height $b/2$ on a ball
+of radius $c_T b^{-1/2}x(v_1)^{-3}\le d/4$. The inverse-square and
+fourteenth moment argument after \eqref{eq:ceilinggrad} bounds $b$
+uniformly. The weighted maximum bounds $u(t,v_0)$, giving the required
+supremum estimate. This reduces uniqueness to the first case and
+completes the proof of Theorem~\ref{th:flow}.
+
+\section{The high-energy estimate with one initial parameter}\label{app:high}
+
+In Section~\ref{sec:global} we bounded the discarded entropy using
+both Gaussian bounds for the reference. The dependence of its constant
+can be sharpened to that in Lemma~3.3 of \cite{FW}. The issue is at
+short times. For example, let $g$ be a smooth radially symmetric
+compactly supported density of energy three. The densities
+$(1-\epsilon)g+\epsilon M$, $0<\epsilon<1$, satisfy (C) with a common
+upper Gaussian. They have no common strictly positive lower bound at
+any point outside the support of $g$.
+
+\begin{proposition}\label{prop:high}
+In the notation of Section~\ref{sec:global}, write $L=L_0$ and take
+\[
+ \theta=\frac1{4L},\qquad
+ B_L=L e^{2\theta}\left(\frac{\pi}{2\theta}\right)^{3/2},
+ \qquad K=1+\frac{B_L+2}{\theta}.
+\]
+Under \textup{(C)}, there is a constant $C(L)$ such that
+\begin{equation}\label{eq:hightwo}
+ \frac1N D(F^+(0)\mid G_0)\le\frac2N e^{-2N},\qquad
+ \frac nN D(F^-(t)\mid G_t)\le C(L)e^{-2N}\quad(t\ge0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $D_t=(1-\chi)F_N(t)=nF^-(t)$, $\delta_N=e^{-2N}$,
+and let $\gamma_L$ denote the centered Gaussian of covariance $L\Id$.
+All constants in the estimates of this proof depend only on $L$.
+The upper envelope in Proposition~\ref{prop:master} gives
+\begin{equation}\label{eq:unbranched}
+ 0\le e^{\theta\cE_N}D_t\le\delta_N\gamma_L^{\otimes N}.
+\end{equation}
+Indeed the product of the initial upper envelopes, multiplied by
+$e^{2\theta\cE_N}$, is $B_L^N\gamma_L^{\otimes N}$. Both functions
+are stationary, and $B_L^N e^{-\theta(K-1)N}\le e^{-2N}$.
+Thus $n\le\delta_N$, $-n\log n\le 2N\delta_N$, and the first bound
+follows from $-\log m\le2n$.
+
+\smallskip
+\noindent\emph{Positive times bounded away from zero.}
+Set $\tau=(64\pi L)^{-1}$. We first prove that
+\begin{equation}\label{eq:late}
+ f_t(v)\ge c\exp(-C x(v)^5)\qquad(t\ge\tau).
+\end{equation}
+For $0\le t\le\tau$, scalar comparison gives $f_t\le2L$.
+By mass one this bounds $A_f$ and $\nabla A_f$ uniformly, splitting
+the convolutions at distance one. The widening Gaussian of
+Section~\ref{sec:reference} gives $f_t\le C e^{-c|v|^2}$ up to
+$\tau$. The lower estimate \eqref{eq:lowerA} uses just the energy
+and $H_0\le\log L$. Differentiating the integral of the square root
+and integrating by parts twice using $\Div b_f=-8\pi f$, we obtain
+\[
+ \frac{\dd}{\dd t}\int\sqrt f
+  =\tfrac14\int\sqrt f\, A_f[\nabla\log f]-4\pi\int f^{3/2}
+  \ge c I(f)-C .
+\]
+Here $\sqrt f\,x^{-3}\ge c f$ by the upper Gaussian. The regularity
+already proved justifies these identities for each datum. Since the
+integral on the left is bounded and $I$ is nonincreasing,
+$I(f_{\tau/4})\le C$. Starting the upper estimates of
+Section~\ref{sec:reference} at $\tau/4$ now gives, for $t\ge\tau/2$,
+a uniform upper bound, $\|A_f\|\le C$, and $|\nabla f|\le C x^3$ by
+\eqref{eq:ceilinggrad}. None of these constants uses $L_1,L_2$.
+
+At time $t-\tau/2$, $t\ge\tau$, there is a ball $B(y,r)$, $|y|\le4$,
+$r\in(0,1)$, on which $f$ exceeds a fixed positive constant, by energy,
+mass and the gradient estimate. Move the center at speed
+$w=2(v-y)/\tau$ towards $v$. For $0\le s\le\tau/2$ and a point $z$
+inside this moving ball put
+\[
+ u=z-y-sw,\qquad d=r^2-|u|^2,\qquad
+ \beta(s,z)=a_0 e^{-ks}d^2 .
+\]
+Choose $a_0>0$ small enough to cover the initial face from below.
+For $A=A_{f_{t-\tau/2+s}}(z)$,
+\[
+ \frac{\partial_s\beta-A:\nabla^2\beta}{\beta}
+  =-k+\frac{4u\cdot w+4\tr A}{d}-\frac{8A[u]}{d^2}.
+\]
+On $|u|\le r/2$ the positive terms cost at most $C x(v)$.
+Elsewhere $A[u]\ge c x(v)^{-3}$ and completing a square in $1/d$
+bounds the last two terms together by $C x(v)^5$.
+Choose $k=C' x(v)^5$. The comparison principle applies inside the
+moving ball, where the reaction of $f$ is nonnegative and $\beta$
+vanishes on the lateral boundary. Its value at the final center gives
+\eqref{eq:late}. For these times, $\log D_t\le C N$ on the positive
+set. Equation \eqref{eq:unbranched} bounds the integral of
+$\sum_i x_i^5$ against $D_t$ by $C N\delta_N$, proving
+\eqref{eq:hightwo} in this range.
+
+\smallskip
+\noindent\emph{A path of logarithmic tests.}
+For $0<t=3s\le\tau$ we will prove
+\begin{equation}\label{eq:pathtarget}
+ \int D_0\log G_0\le \int D_t\log G_t+C N\delta_N .
+\end{equation}
+Let $P_b$ denote convolution on $\R^3$ with the heat kernel of
+$\Delta$ at time $b$, $P_0=\Id$. Put $l_a=\log f_a$, let $\mu_r$
+be the first marginal of the unnormalized $D_r$ and define
+\[
+ \mathcal A(a,r,b)=\int\mu_r P_b l_a .
+\]
+We connect the two endpoints along the following three line segments,
+with the first parameter increasing at unit speed,
+\[
+ (0,0,0)\ \longrightarrow\ (s,0,s)\
+ \longrightarrow\ (2s,3s,s)\ \longrightarrow\ (3s,3s,0).
+\]
+Keeping the heat time fixed during the particle evolution will allow
+an error of order $\delta_N/s$ on the middle segment.
+
+Write $u=P_b\mu_r$, $p_a=\nabla l_a$, and set
+\[
+ J(a,r,b)=\int x^{-3}|p_a|^2 u,\qquad
+ I_3(u)=\int x^3|\nabla u|^2/u .
+\]
+For $0<a,b\le\tau$, $|\alpha|\le1$ we have
+\begin{equation}\label{eq:pathdiff}
+ (\partial_a+\alpha\partial_b)\mathcal A
+        \ge c J(a,r,b)-C I_3(u)-C\delta_N .
+\end{equation}
+In fact the logarithmic equation contributes
+$\int u(A_{f_a}[p_a]+8\pi f_a)$ besides the Hessian term.
+Integrate the latter, including the heat term, by parts once to get
+\[
+ -\int p_a\cdot\big[(A_{f_a}+\alpha\Id)\nabla u+u b_{f_a}\big].
+\]
+Use boundedness of the coefficients, the lower estimate for $A_{f_a}$
+and Young's inequality with weight $x^{-3}$. Equation
+\eqref{eq:unbranched} gives $u\le C\delta_N e^{-c|v|^2}$ for $b\le\tau$.
+
+For fixed $r$, the following two bounds hold,
+\begin{equation}\label{eq:heatcost}
+ \int_0^\tau I_3(P_b\mu_r)\dd b\le C\delta_N,\qquad
+ I_3(P_s\mu_r)\le C\delta_N/s .
+\end{equation}
+To prove the first, differentiate $\int x^3 u\log(u/\delta_N)$ in
+$b$. The result is $-I_3(u)+\int(\Delta x^3)u\log(u/\delta_N)$.
+Both weighted entropy integrals are bounded in absolute value by
+$C\delta_N$, since $u/\delta_N$ has a fixed Gaussian envelope.
+Integrate from a positive heat time and let it decrease to zero.
+These integrations by parts are valid on positive heat strips by
+Gaussian convolution. A ball of positive $\mu_r$-mass gives a lower
+Gaussian there, with constants used only to justify the calculation.
+For the second estimate apply Cauchy--Schwarz to the convolution
+derivative, using $|\nabla P_s(z)|^2/P_s(z)=|z|^2P_s(z)/(4s^2)$
+in kernel notation and the third moment of $\mu_r$. Thus
+\eqref{eq:pathdiff} integrated on either end segment gives a loss
+of at most $C\delta_N$.
+
+\smallskip
+\noindent\emph{The middle segment.}
+For $h=P_s l_a$ and $E(v)=P_s(x^{-3}|p_a|^2)(v)$, we claim
+\begin{align}
+ |\nabla^2 h(v)|&\le C s^{-1/2}x(v)^{3/2}\sqrt{E(v)},\notag\\
+ |\nabla h(v)-\nabla h(w)|&\le
+ C s^{-1/2}|v-w|\big(x(v)^{3/2}+x(w)^{3/2}\big)
+                    \sqrt{E(v)+E(w)} .\label{eq:heatpair}
+\end{align}
+Write $k_v(y)$ for the translated heat density at time $s$ with
+mean $v$. The Gaussian calculation just used also gives
+\[
+ \|x(\cdot)^{3/2}\nabla_v\sqrt{k_v(\cdot)}\|_2
+                      \le C s^{-1/2}x(v)^{3/2}.
+\]
+For the first estimate differentiate the kernel in
+$\nabla h(v)=\int k_v p_a$, and use $\nabla k_v=2\sqrt{k_v}\nabla\sqrt{k_v}$.
+For the second write $k_v-k_w$ as the difference of the square roots
+times their sum. Apply the displayed bound along the line segment
+from $v$ to $w$ to the difference, and Cauchy--Schwarz with the
+weight $x^{-3}$ to the sum.
+
+The weak equation, averaged over labels, gives
+\[
+ \partial_r\mathcal A(a,r,s)
+   =\frac1{N^2}\sum_{i<j}\int D_r
+     \Big\{a(z_{ij}):(\nabla^2 h(v_i)+\nabla^2 h(v_j))
+        +2b(z_{ij})\cdot(\nabla h(v_i)-\nabla h(v_j))\Big\}\dd V .
+\]
+Here $a(\cdot)$ denotes the collision matrix. For every $\epsilon>0$,
+\eqref{eq:heatpair} bounds each expression in braces in absolute
+value by
+\[
+ \epsilon(E(v_i)+E(v_j))+
+     C_\epsilon s^{-1}(x_i^3+x_j^3)|z_{ij}|^{-2}.
+\]
+The second term integrates to at most $C_\epsilon\delta_N/s$ by
+\eqref{eq:unbranched}. The first term, after summing and normalizing,
+costs at most $\epsilon J(a,r,s)$ by exchangeability. Consequently
+\[
+ |\partial_r\mathcal A(a,r,s)|\le
+          \epsilon J(a,r,s)+C_\epsilon\delta_N/s .
+\]
+On this segment $r=3(a-s)$. Taking $3\epsilon<c$ in
+\eqref{eq:pathdiff} and using the second part of \eqref{eq:heatcost}
+shows that the loss along this segment too is at most $C\delta_N$.
+
+For precision, these derivative identities are used in integrated
+form. On the middle segment one can cut the test off in total energy,
+apply the weak equation with a time-dependent test by time subdivision,
+and exhaust the energy axis. There is no cutoff derivative in the
+generator. For each fixed datum the bounds on $l_a$, its spatial
+derivatives through order two and \eqref{eq:timebound} give polynomial
+majorants, integrable against \eqref{eq:unbranched} even with the
+pair singularities. The same domination and continuity give the two
+zero-heat-time endpoints. Summing the three comparisons and multiplying
+by $N$ proves \eqref{eq:pathtarget}.
+
+Finally $\int D_t\log D_t\le\int D_0\log D_0$ by the Markov
+contraction applied to $F^-$ against $M^{\otimes N}$ and conservation
+of the energy of this branch. Combining this inequality with
+\eqref{eq:pathtarget} yields
+\[
+ nD(F^-(t)\mid G_t)\le nD(F^-(0)\mid G_0)+C N\delta_N
+                        \le -n\log n+C N\delta_N .
+\]
+The initial estimate uses $D_0=(1-\chi)G_0\le G_0$.
+This completes the proof.
+\end{proof}
+
+\bigskip
+\noindent\textsc{Formalization and manuscript preparation.}
+The accompanying Lean~4 development \texttt{feng-wang-kac}
+(revision \texttt{11b48b5}) contains the results of \cite{FW}, the
+improved full entropy estimate, the marginal bounds and the examples
+of sharpness and growth. The companion index records the relevant
+declarations. This discussion draft was prepared with the assistance
+of OpenAI Codex from the formalization, \cite{FW} and subsequent
+research notes. The presentation uses some alternative arguments, in
+particular for the analytic constructions in the appendices. The
+formal checks apply to the Lean statements and proofs. The text and
+its correspondence with those statements require separate review.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{.5pt}
+\setlength{\baselineskip}{10.5pt}
+
+\bibitem{BDJ}
+D.~Bresch, M.~Duerinckx and P.-E.~Jabin,
+\emph{A duality method for mean-field limits with singular interactions},
+\arxiv{2402.04695}.
+
+\bibitem{Carrapatoso}
+K.~Carrapatoso,
+\href{https://doi.org/10.3934/krm.2016.9.1}{\emph{Propagation of chaos
+for the spatially homogeneous Landau equation for Maxwellian molecules}},
+Kinet. Relat. Models \textbf{9} (2016), 1--49.
+
+\bibitem{CDH}
+K.~Carrapatoso, L.~Desvillettes and L.~He,
+\href{https://doi.org/10.1007/s00205-017-1078-3}{\emph{Estimates for the large
+time behavior of the Landau equation in the Coulomb case}},
+Arch. Ration. Mech. Anal. \textbf{224} (2017), 381--420.
+
+\bibitem{CFGJW}
+J.~A.~Carrillo, X.~Feng, S.~Guo, P.-E.~Jabin and Z.~Wang,
+\href{https://doi.org/10.1016/j.matpur.2025.103838}{\emph{Relative entropy
+method for particle approximation of the Landau equation for Maxwellian
+molecules}}, J. Math. Pures Appl. (9) \textbf{206} (2026), Paper No.~103838.
+
+\bibitem{CG}
+J.~A.~Carrillo and S.~Guo,
+\href{https://doi.org/10.1016/j.aim.2026.111462}{\emph{From Fisher information
+decay for the Kac model to the Landau--Coulomb hierarchy}},
+Adv. Math., in press, Paper No.~111462, \arxiv{2502.18606}.
+
+\bibitem{Desvillettes}
+L.~Desvillettes,
+\href{https://doi.org/10.1016/j.jfa.2015.05.009}{\emph{Entropy dissipation
+estimates for the Landau equation in the Coulomb case and applications}},
+J. Funct. Anal. \textbf{269} (2015), 1359--1403.
+
+\bibitem{Du}
+K.~Du, \emph{Propagation of chaos for the Landau equation via microcanonical
+binary collisions}, \arxiv{2511.09035}.
+
+\bibitem{DL}
+K.~Du and L.~Li, \emph{A collision-oriented interacting particle system
+for Landau-type equations and the molecular chaos}, \arxiv{2408.16252}.
+
+\bibitem{FLW}
+X.~Feng, C.~Liu and Z.~Wang, \emph{Uniform-in-time relative entropy
+estimates for Kac's approximation of the Landau equation}, \arxiv{2608.29815}.
+
+\bibitem{FWqual}
+X.~Feng and Z.~Wang,
+\href{https://doi.org/10.1007/s00205-026-02230-3}{\emph{Kac's program for
+the Landau equation}}, Arch. Ration. Mech. Anal. \textbf{250} (2026),
+Paper No.~72.
+
+\bibitem{FW}
+X.~Feng and Z.~Wang, \emph{Quantitative Kac's particle approximation
+for the Landau equation with Coulomb interactions}, \arxiv{2612.05077v1}.
+
+\bibitem{FB}
+X.~Feng and Z.~Wang, \emph{From Kac's particle system to the Boltzmann
+equation by relative entropy}, manuscript.
+
+\bibitem{Fournier}
+N.~Fournier,
+\href{https://doi.org/10.1007/s00220-010-1113-9}{\emph{Uniqueness of bounded
+solutions for the homogeneous Landau equation with a Coulomb potential}},
+Comm. Math. Phys. \textbf{299} (2010), 765--782.
+
+\bibitem{FG}
+N.~Fournier and A.~Guillin,
+\href{https://doi.org/10.24033/asens.2318}{\emph{From a Kac-like particle
+system to the Landau equation for hard potentials and Maxwell molecules}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{50} (2017), 157--199.
+
+\bibitem{FOT}
+M.~Fukushima, Y.~Oshima and M.~Takeda,
+\href{https://doi.org/10.1515/9783110218091}{\emph{Dirichlet Forms and
+Symmetric Markov Processes}}, 2nd revised and extended ed.,
+De Gruyter Stud. Math. \textbf{19}, De Gruyter, Berlin, 2011.
+
+\bibitem{Gross}
+L.~Gross,
+\href{https://doi.org/10.2307/2373688}{\emph{Logarithmic Sobolev
+inequalities}}, Amer. J. Math. \textbf{97} (1975), 1061--1083.
+
+\bibitem{GS}
+N.~Guillen and L.~Silvestre,
+\href{https://doi.org/10.4310/acta.2025.v234.n2.a2}{\emph{The Landau
+equation does not blow up}}, Acta Math. \textbf{234} (2025), 315--375.
+
+\bibitem{Hamilton}
+R.~S.~Hamilton,
+\href{https://doi.org/10.4310/cag.1993.v1.n1.a6}{\emph{Matrix Harnack
+estimate for the heat equation}}, Comm. Anal. Geom. \textbf{1} (1993),
+113--126.
+
+\bibitem{JW}
+P.-E.~Jabin and Z.~Wang,
+\href{https://doi.org/10.1007/s00222-018-0808-y}{\emph{Quantitative
+estimates of propagation of chaos for stochastic systems with
+$W^{-1,\infty}$ kernels}}, Invent. Math. \textbf{214} (2018), 523--591.
+
+\bibitem{Kac}
+M.~Kac, \emph{Foundations of kinetic theory},
+in Proc. Third Berkeley Sympos. Math. Statist. Probab., Vol.~III,
+Univ. California Press, Berkeley, 1956, 171--198.
+
+\bibitem{Lacker}
+D.~Lacker,
+\href{https://doi.org/10.2140/pmp.2023.4.377}{\emph{Hierarchies, entropy,
+and quantitative propagation of chaos for mean field diffusions}},
+Probab. Math. Phys. \textbf{4} (2023), 377--432.
+
+\bibitem{LLF}
+D.~Lacker and L.~Le Flem,
+\href{https://doi.org/10.1007/s00440-023-01192-x}{\emph{Sharp uniform-in-time
+propagation of chaos}}, Probab. Theory Related Fields \textbf{187} (2023),
+443--480.
+
+\bibitem{Landau}
+L.~D.~Landau, \emph{Die kinetische Gleichung f\"ur den Fall Coulombscher
+Wechselwirkung}, Phys. Z. Sowjetunion \textbf{10} (1936), 154--164.
+
+\bibitem{MPS}
+E.~Miot, M.~Pulvirenti and C.~Saffirio,
+\href{https://doi.org/10.3934/krm.2011.4.333}{\emph{On the Kac model
+for the Landau equation}}, Kinet. Relat. Models \textbf{4} (2011), 333--344.
+
+\bibitem{MM}
+S.~Mischler and C.~Mouhot,
+\href{https://doi.org/10.1007/s00222-012-0422-3}{\emph{Kac's program in
+kinetic theory}}, Invent. Math. \textbf{193} (2013), 1--147.
+
+\bibitem{Sznitman}
+A.-S.~Sznitman,
+\href{https://doi.org/10.1007/BFb0085169}{\emph{Topics in propagation
+of chaos}}, in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIX---1989,
+Lecture Notes in Math. \textbf{1464}, Springer, Berlin, 1991, 165--251.
+
+\bibitem{TabaryWS}
+C.~Tabary,
+\href{https://doi.org/10.1137/25M178701X}{\emph{Weak-strong uniqueness
+for the Landau equation by a relative entropy method}},
+SIAM J. Math. Anal. \textbf{58} (2026), 4601--4640.
+
+\bibitem{Tabary}
+C.~Tabary,
+\href{https://doi.org/10.2140/pmp.2026.7.743}{\emph{Propagation of chaos for
+the Landau equation with very soft and Coulomb potentials}},
+Probab. Math. Phys. \textbf{7} (2026), 743--813.
+
+\bibitem{Villani}
+C.~Villani,
+\href{https://doi.org/10.1007/s002050050106}{\emph{On a new class of weak
+solutions to the spatially homogeneous Boltzmann and Landau equations}},
+Arch. Ration. Mech. Anal. \textbf{143} (1998), 273--307.
+
+\bibitem{Wang}
+S.~Wang,
+\href{https://doi.org/10.1016/j.jfa.2025.111240}{\emph{Sharp local
+propagation of chaos for mean field particles with $W^{-1,\infty}$ kernels}},
+J. Funct. Anal. \textbf{290} (2026), Paper No.~111240.
+
+\end{thebibliography}
+
+\end{document}
