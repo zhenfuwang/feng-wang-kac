@@ -1961,6 +1961,9 @@ import FengWangKac.ItoReplace
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoSineQuotient
+import FengWangKac.ItoStep
+import FengWangKac.ItoStepJoin
+import FengWangKac.ItoStepSum
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
