@@ -1914,6 +1914,9 @@ import FengWangKac.InitialVectorDifferenceRecover
 import FengWangKac.InitialVectorDifferenceTest
 import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
+import FengWangKac.ItoLocal
+import FengWangKac.ItoUnit
+import FengWangKac.ItoWindow
 import FengWangKac.KacAngularBasic
 import FengWangKac.KacAngularDivergence
 import FengWangKac.KacAngularEstimate
