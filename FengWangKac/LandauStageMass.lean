@@ -22,7 +22,7 @@ variable {Z : Extraction a B T f}
 
 open WeakTimeMass MomentGrowth
 
-theorem Flow.mass (h : Flow S u σ) (hi : InitialDensity a (u 0))
+theorem Flow.mass (h : Flow S u σ) (hi : Admissible a (u 0))
     (hu : ∃ A > 0, ∃ α > 0, ∀ t, 0 ≤ t → ∀ v, u t v ≤ A * exp (-α * ‖v‖ ^ 2))
     (T : ℝ) (hT : 0 ≤ T) (hTS : T ≤ S) :
     (∫ v, u T v) = 1 := by

@@ -44,7 +44,7 @@ end Extraction
 theorem stopped (hf : InitialDensity a f) (hb : a.L₀ < B) (ht : 0 < T) :
     ∃ τ ∈ Ioc 0 T, ∃ u K, u 0 = f ∧ Piece u τ K ∧
       (∀ t ∈ Icc 0 τ, ∀ x, u t x ≤ B) ∧ (τ < T → ∃ x, u τ x = B) := by
-  obtain ⟨Z⟩ := extract hf hb ht
+  obtain ⟨Z⟩ := extract (admissible hf) hb ht
   refine ⟨Z.τ,⟨Z.positive,Z.horizon.2⟩,Z.u,Z.K,Z.initial,Z.piece,fun t _ x => (Z.range t x).2,?_⟩
   intro h
   obtain ⟨x,_,hx⟩ := Z.hit h

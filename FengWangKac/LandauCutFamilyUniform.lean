@@ -36,7 +36,7 @@ theorem Uniform.subsequence (h : Uniform F K L C) (hφ : StrictMono φ) :
     Uniform (F.subsequence hφ) K L C :=
   ⟨h.size,h.trace_pos,h.first_pos,fun _ => h.decay _,fun _ => h.trace _,fun _ => h.first _⟩
 
-theorem uniform (hf : InitialDensity a f) (hb : a.L₀ < B) (ht : 0 < T) :
+theorem uniform (hf : Admissible a f) (hb : a.L₀ < B) (ht : 0 < T) :
     ∃ (F : Family a B T f) (K L C : ℝ), Uniform F K L C := by
   obtain ⟨F⟩ := family hf hb ht
   obtain ⟨K,hK,h⟩ := F.decay (by decide : 3 ≤ 4)

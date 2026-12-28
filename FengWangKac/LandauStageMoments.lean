@@ -51,7 +51,7 @@ theorem moment_derivative (hψ : LandauMoment ψ M)
     (ht : t ∈ Ioo 0 S) : HasDerivAt (fun s => ∫ v, ψ v * W.u s v) 0 t := by
   obtain ⟨l,hl,L,hL,G,H,he⟩ := W.bounds
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (Ioo_mem_nhds ht.1 ht.2)
-  have hb (s) (hs : s ∈ ball t δ) := he s (Ioo_subset_Icc_self (hball hs))
+  have hb (s) (hs : s ∈ ball t δ) := he s (Ioo_subset_Ioc_self (hball hs))
   obtain ⟨hp,hf,hd⟩ := hb t (mem_ball_self hδ)
   let F := fun s v => ψ v * W.u s v
   let F' := fun s v => ψ v * velocityDivergence (landauMassFlux (W.u s)) v

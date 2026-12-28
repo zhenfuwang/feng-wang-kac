@@ -21,7 +21,7 @@ namespace Cut
 open Walk
 variable {seq : ℕ → Velocity → ℝ} {φ : ℕ → ℕ} {ι : Type*} [Fintype ι]
 
-theorem initial_decay (hf : InitialDensity a f) (m : ℕ) :
+theorem initial_decay (hf : Admissible a f) (m : ℕ) :
     ∃ K > (0:ℝ), ∀ n, Decay 2 m K (initial n f) := by
   obtain ⟨A,ha,h⟩ := average_decay hf m
   obtain ⟨C,hc,hc'⟩ := cutoff_bound 2
@@ -36,7 +36,7 @@ theorem initial_decay (hf : InitialDensity a f) (m : ℕ) :
     (h n K (by omega) x) (abs_nonneg _) hc.le
 
 structure Family (a : InitialBounds) (B T : ℝ) (f : Velocity → ℝ) where
-  density : InitialDensity a f
+  density : Admissible a f
   level : a.L₀ < B
   time : 0 < T
   index : ℕ → ℕ
@@ -46,7 +46,7 @@ structure Family (a : InitialBounds) (B T : ℝ) (f : Velocity → ℝ) where
   solves : ∀ n, Solution (SmoothProfile.radius (index n)) (extent (index n)) B T
     (initial (index n) f) (flow n) (stop n)
 
-theorem family (hf : InitialDensity a f) (hb : a.L₀ < B) (ht : 0 < T) :
+theorem family (hf : Admissible a f) (hb : a.L₀ < B) (ht : 0 < T) :
     Nonempty (Family a B T f) := by
   choose τ u hu using fun n => solve (SmoothProfile.radius_pos n) (extent_pos n)
     (initial_start hf hb ht n)

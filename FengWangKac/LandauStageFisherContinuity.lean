@@ -26,21 +26,25 @@ variable (W : Run Z S)
 theorem fisher_int (ht : t ∈ Icc 0 S) :
     Integrable (fun v => ‖logGradient (W.u t) v‖ ^ 2 * W.u t v) := by
   obtain ⟨d,hd,L,hL,_,_,hb⟩ := W.bounds
-  exact FisherVariation.integrable ((hb t ht).1.fluxWeight hd hL) (hb t ht).2.1
+  rcases ht.1.eq_or_lt with rfl|ht'
+  · exact W.density.fisher_int
+  have h := hb t ⟨ht',ht.2⟩
+  exact FisherVariation.integrable (h.1.fluxWeight hd hL) h.2.1
 
 theorem fisher_continuous :
     ContinuousOn (fun s => ∫ v, ‖logGradient (W.u s) v‖ ^ 2 * W.u s v) (Icc 0 S) := by
-  obtain ⟨d,hd,L,_,G,_,hb⟩ := W.bounds
+  obtain ⟨d,hd,L,_,hpr⟩ := W.profile
+  obtain ⟨G,_,hg⟩ := W.gradient
   refine continuousOn_of_dominated
     (F := fun s v => ‖logGradient (W.u s) v‖ ^ 2 * W.u s v)
     (fun _ hs => (W.fisher_int hs).aestronglyMeasurable)
     ?_ (integrable_entropyEnvelope hd (G^2) L) ?_
   · intro s hs
-    obtain ⟨hp,hf,_⟩ := hb s hs
+    have hp := hpr s hs.1
     filter_upwards [hp.upper] with v hv
     rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (hp.pos v).le),
       entropyEnvelope,← mul_pow]
-    exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hf.gradient v) 2)
+    exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hg s hs.1 hs.2 v) 2)
       hv (hp.pos v).le (sq_nonneg _)
   · filter_upwards with v
     have hg : ContinuousOn (fun r => logGradient (W.u r) v) (Ici 0) :=

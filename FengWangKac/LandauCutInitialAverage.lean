@@ -42,11 +42,11 @@ theorem decay_two (hf : ContDiff ℝ ∞ f)
       (by rw [norm_basis,mul_one]; exact (h x).2.2)
   | _::_::_::_ => simp at hi
 
-theorem average_decay (hf : InitialDensity a f) (m : ℕ) :
+theorem average_decay (hf : Admissible a f) (m : ℕ) :
     ∃ A > (0:ℝ), ∀ n, Decay 2 m A (average n f) := by
   obtain ⟨C,hC,h⟩ := initial_local hf m
   have hM := derivativeMass_nonneg
-  have hg := (initial_gradient hf).continuous
+  have hg := (InitialBernstein.gradient_continuous hf.toInitialControl)
   refine ⟨C+derivativeMass*C,by positivity,?_⟩
   intro n
   refine decay_two (average_smooth hf.continuous n) fun x => ?_

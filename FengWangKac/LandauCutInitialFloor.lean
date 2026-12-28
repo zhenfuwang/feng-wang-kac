@@ -28,7 +28,7 @@ theorem lowerMass_pos (a : InitialBounds) : 0 < lowerMass a := by
   unfold lowerMass
   positivity
 
-theorem initial_floor (hf : InitialDensity a f) (hy : ‖y-x‖ ≤ 1) :
+theorem initial_floor (hf : Admissible a f) (hy : ‖y-x‖ ≤ 1) :
     lowerMass a * exp (-(4*a.L₁)*‖x‖^2) ≤ f y := by
   have hh : ‖y‖ ≤ ‖x‖+1 := by
     exact (norm_le_norm_sub_add y x).trans (by linarith)
@@ -40,7 +40,7 @@ theorem initial_floor (hf : InitialDensity a f) (hy : ‖y-x‖ ≤ 1) :
     (exp_le_exp.mpr (by linarith only [mul_le_mul_of_nonneg_left hb a.gradient_pos.le]))
     (exp_pos _).le
 
-theorem average_range (hf : InitialDensity a f) (n : ℕ) (x : Velocity) :
+theorem average_range (hf : Admissible a f) (n : ℕ) (x : Velocity) :
     SmoothProfile.average n f x ∈ Icc (lowerMass a * exp (-(4*a.L₁)*‖x‖^2)) a.L₀ := by
   refine SmoothProfile.average_bounds hf.continuous n x ?_
   intro y hy

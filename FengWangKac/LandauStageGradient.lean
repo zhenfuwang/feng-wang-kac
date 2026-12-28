@@ -20,7 +20,7 @@ namespace Stage
 open Cut
 variable {Z : Extraction a B T f}
 
-theorem Flow.gradient (hsol : Flow S u σ) (hi : InitialDensity a (u 0))
+theorem Flow.gradient (hsol : Flow S u σ) (hi : Admissible a (u 0))
     (hgrad : ContinuousOn (fun z : ℝ × Velocity => logGradient (u z.1) z.2) (Ici 0 ×ˢ univ))
     (hl : 0 < d) (hL : 0 < L) (hp : ∀ t, 0 ≤ t → GaussianProfile d L (u t)) :
     ∃ G > 0, ∀ t, 0 ≤ t → t ≤ S → ∀ v, ‖logGradient (u t) v‖ ≤ G * bracket v := by
@@ -74,13 +74,20 @@ theorem Flow.gradient (hsol : Flow S u σ) (hi : InitialDensity a (u 0))
 namespace Run
 variable (W : Run Z S)
 
+theorem diagonal (t : ℝ) (ht : 0 < t) (i : Fin 3) (x : Velocity) :
+    |secondPartial (W.u t) i i x| ≤ Z.K := by
+  obtain ⟨s,hs,he⟩ := W.positive t ht
+  rw [he]
+  exact (Z.second (Ioo_subset_Ioc_self hs) [i,i] le_rfl x).trans
+    (mul_le_of_le_one_right Z.uniform.size.le (weight_one _ _))
+
 theorem gradient_continuous :
     ContinuousOn (fun z : ℝ × Velocity => gradient (W.u z.1) z.2) (Ici 0 ×ˢ univ) :=
-  W.flow.gradient_continuous W.trace W.density
+  W.flow.gradient_continuous W.diagonal W.density
 
 theorem score_continuous :
     ContinuousOn (fun z : ℝ × Velocity => logGradient (W.u z.1) z.2) (Ici 0 ×ˢ univ) :=
-  W.flow.score_continuous W.trace W.density
+  W.flow.score_continuous W.diagonal W.density
 
 theorem gradient :
     ∃ G > 0, ∀ t, 0 ≤ t → t ≤ S → ∀ v, ‖logGradient (W.u t) v‖ ≤ G * bracket v := by

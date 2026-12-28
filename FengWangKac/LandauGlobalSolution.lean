@@ -19,11 +19,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The target horizon is arbitrary. The approximations use a stopping
 level determined by the initial data and that horizon. -/
-theorem exists_piece (hf : InitialDensity a f) (ht : 0 < T) :
+theorem Admissible.exists_piece (hf : Admissible a f) (ht : 0 < T) :
     ∃ u K, u 0 = f ∧ Piece u T K := by
   obtain ⟨B,hB,h⟩ := Stage.no_early_stop a f ht
   obtain ⟨Z⟩ := Cut.extract hf hB ht
   exact ⟨Z.u,Z.K,Z.initial,(congrArg (fun r => Piece Z.u r Z.K) (h Z)).mp Z.piece⟩
+
+theorem Admissible.exists_complete (hf : Admissible a f) : ∃ u, u 0 = f ∧ Complete u :=
+  glue (fun _ ht => hf.exists_piece ht)
+
+theorem exists_piece (hf : InitialDensity a f) (ht : 0 < T) :
+    ∃ u K, u 0 = f ∧ Piece u T K :=
+  (admissible hf).exists_piece ht
 
 theorem exists_complete (hf : InitialDensity a f) : ∃ u, u 0 = f ∧ Complete u :=
   glue (fun _ ht => exists_piece hf ht)

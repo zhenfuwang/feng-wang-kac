@@ -29,13 +29,13 @@ theorem fisher_derivative (ht : t ∈ Ioo 0 S) :
       (∫ v, (-2 * velocityDivergence (logGradient (W.u t)) v - ‖logGradient (W.u t) v‖ ^ 2) *
         velocityDivergence (landauMassFlux (W.u t)) v) t := by
   obtain ⟨l,hl,L,hL,G,H,hb⟩ := W.bounds
-  obtain ⟨hp,hf,hd⟩ := hb t (Ioo_subset_Icc_self ht)
+  obtain ⟨hp,hf,hd⟩ := hb t (Ioo_subset_Ioc_self ht)
   let I := fun r => ∫ v, ‖logGradient (W.u r) v‖ ^ 2 * W.u r v
   let Q := fun (s : ℝ) (v : Velocity) => test (W.u s) (W.u t) v * slope (fun r => W.u r v) t s
   let D := fun v => test (W.u t) (W.u t) v * velocityDivergence (landauMassFlux (W.u t)) v
   have hq (s : ℝ) (hs : s ∈ Ioo 0 S) :
       Integrable (Q s) ∧ (∫ v, Q s v) = slope I t s := by
-    obtain ⟨hp',hf',hd'⟩ := hb s (Ioo_subset_Icc_self hs)
+    obtain ⟨hp',hf',hd'⟩ := hb s (Ioo_subset_Ioc_self hs)
     obtain ⟨hi,he⟩ := difference (hp'.fluxWeight hl hL) (hp.fluxWeight hl hL)
       hd' hd hp'.pos hp.pos hf' hf
     have heq : Q s = fun v => (test (W.u s) (W.u t) v * (W.u s v - W.u t v)) / (s-t) := by

@@ -40,7 +40,7 @@ theorem entropy_identity (ht : t ∈ Ioo 0 S) :
       (-landauEntropyDissipation (W.u t)) t := by
   obtain ⟨l,hl,L,hL,G,H,he⟩ := W.bounds
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (Ioo_mem_nhds ht.1 ht.2)
-  have hb (s) (hs : s ∈ ball t δ) := he s (Ioo_subset_Icc_self (hball hs))
+  have hb (s) (hs : s ∈ ball t δ) := he s (Ioo_subset_Ioc_self (hball hs))
   obtain ⟨hp,hf,hd⟩ := hb t (mem_ball_self hδ)
   obtain ⟨id,ir,hr⟩ := hf.landau_entropy_ibp hp hl hL hd
   let F (s : ℝ) (v : Velocity) := W.u s v * log (W.u s v / maxwellian v)
@@ -76,8 +76,8 @@ theorem entropy_antitone :
 
 theorem entropy (ht : t ∈ Icc 0 S) :
     velocityEntropy (W.u t) maxwellian ≤ a.H₀ + log maxwellianScale + 3/2 :=
-  (W.entropy_antitone (left_mem_Icc.mpr W.flow.horizon.le) ht ht.1).trans_eq
-    W.density.velocityEntropy_maxwellian
+  (W.entropy_antitone (left_mem_Icc.mpr W.flow.horizon.le) ht ht.1).trans
+    W.density.entropy
 
 end Run
 

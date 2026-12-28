@@ -26,7 +26,7 @@ variable (W : Run Z S)
 
 theorem divergence (ht : t ∈ Ioc 0 S) : LandauFluxEquationAt W.u t := by
   obtain ⟨d,hd,L,hL,G,H,hb⟩ := W.bounds
-  obtain ⟨hp,hf,hg⟩ := hb t (Ioc_subset_Icc_self ht)
+  obtain ⟨hp,hf,hg⟩ := hb t ht
   have hc : LogCurvature (W.u t) H := ⟨hf.hessian_nonneg,hf.diff,hf.hessian⟩
   obtain ⟨_,_,hw,_,hB,hD⟩ := hc.gaussian_derivative (hp.fluxWeight hd hL) hg hp.pos
   intro v

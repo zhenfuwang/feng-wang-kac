@@ -1,5 +1,5 @@
 import FengWangKac.LandauCutSmoothing
-import FengWangKac.InitialControl
+import FengWangKac.LandauControlBounds
 import FengWangKac.SmoothProfileEnvelope
 import FengWangKac.SmoothProfileLimit
 
@@ -54,7 +54,7 @@ theorem gaussian_decay (hL : 0 < L) (n : ℕ) :
   congr 2
   ring
 
-theorem initial_curvature_weight (hf : InitialDensity a f) (m : ℕ) :
+theorem initial_curvature_weight (hf : Admissible a f) (m : ℕ) :
     ∃ A : ℝ, 0 < A ∧ ∀ x, bracket x^2 * f x ≤ A * weight m x := by
   obtain ⟨A,hA,h⟩ := gaussian_decay a.gaussian_pos (m+1)
   refine ⟨A,hA,fun x => ?_⟩

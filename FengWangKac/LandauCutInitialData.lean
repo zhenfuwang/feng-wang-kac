@@ -34,19 +34,19 @@ theorem extent_limit : Tendsto extent atTop atTop :=
 def initial (n : ℕ) (f : Velocity → ℝ) (x : Velocity) :=
   bernsteinCutoff (extent n) x * SmoothProfile.average n f x
 
-theorem initial_limit (hf : InitialDensity a f) (x : Velocity) :
+theorem initial_limit (hf : Admissible a f) (x : Velocity) :
     Tendsto (fun n => initial n f x) atTop (𝓝 (f x)) := by
   refine (SmoothProfile.average_limit hf.continuous x).congr' ?_
   filter_upwards [extent_limit.eventually (eventually_ge_atTop ‖x‖)] with n hn
   rw [initial,bernsteinCutoff_one (extent_pos n) hn,one_mul]
 
-theorem initial_lower (hf : InitialDensity a f) (n : ℕ) :
+theorem initial_lower (hf : Admissible a f) (n : ℕ) :
     Lower (initial n f) (extent n) (lowerMass a) (4*a.L₁) := by
   intro x hx
   rw [initial,bernsteinCutoff_one (extent_pos n) hx,one_mul]
   exact (average_range hf n x).1
 
-theorem initial_start (hf : InitialDensity a f) (hb : a.L₀ < B) (ht : 0 < T) (n : ℕ) :
+theorem initial_start (hf : Admissible a f) (hb : a.L₀ < B) (ht : 0 < T) (n : ℕ) :
     Start (2*extent n) B T (initial n f) := by
   have hm := lowerMass_pos a
   have hh (x) : initial n f x ∈ Icc (0:ℝ) a.L₀ := by

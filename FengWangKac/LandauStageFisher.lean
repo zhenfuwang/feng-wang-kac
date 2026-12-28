@@ -28,7 +28,7 @@ theorem fisher_pair (ht : t ∈ Ioo 0 S) :
     HasDerivAt (fun s => ∫ v, ‖logGradient (W.u s) v‖ ^ 2 * W.u s v)
       ((∫ p, fisherPair (W.u t) p) / 2) t := by
   obtain ⟨d,hd,L,hL,_,_,hb⟩ := W.bounds
-  obtain ⟨hp,hf,hg⟩ := hb t (Ioo_subset_Icc_self ht)
+  obtain ⟨hp,hf,hg⟩ := hb t (Ioo_subset_Ioc_self ht)
   have hc := W.flow.space t ht.1
   refine ⟨fisherPair_nonpos (W.flow.regular t ht.1) hp.pos
     (FisherPair.pair_integrable hd hL hp hc.continuous hf)
@@ -49,7 +49,7 @@ theorem fisher_antitone :
 
 theorem fisher (ht : t ∈ Icc 0 S) :
     (∫ v, ‖logGradient (W.u t) v‖ ^ 2 * W.u t v) ≤ a.I₀ :=
-  (W.fisher_antitone (left_mem_Icc.mpr W.flow.horizon.le) ht ht.1).trans_eq W.density.fisher
+  (W.fisher_antitone (left_mem_Icc.mpr W.flow.horizon.le) ht ht.1).trans W.density.fisher
 
 end Run
 

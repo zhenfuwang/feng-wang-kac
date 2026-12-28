@@ -51,7 +51,7 @@ variable (W : Run Z S)
 
 theorem initial : W.u 0 = f := (W.agree 0 W.flow.horizon.le).trans Z.initial
 
-theorem density : InitialDensity a (W.u 0) := W.initial.symm ▸ Z.family.density
+theorem density : Admissible a (W.u 0) := W.initial.symm ▸ Z.family.density
 
 theorem ceiling (t : ℝ) (ht : 0 ≤ t) (x : Velocity) : W.u t x ≤ B := by
   obtain ⟨s,_,hs⟩ := W.values t ht

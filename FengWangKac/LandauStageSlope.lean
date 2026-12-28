@@ -25,7 +25,7 @@ open FisherVariation
 variable (W : Run Z S) {l G H : ℝ}
 
 theorem slope_bound (ht : t ∈ Ioo 0 S) (hl : 0 < l) (hL : 0 < L)
-    (hb : ∀ r ∈ Icc 0 S, GaussianProfile l L (W.u r) ∧ FluxBounds (W.u r) G H ∧ Differentiable ℝ (W.u r))
+    (hb : ∀ r ∈ Ioc 0 S, GaussianProfile l L (W.u r) ∧ FluxBounds (W.u r) G H ∧ Differentiable ℝ (W.u r))
     (hs : s ∈ Ioo 0 S) (hne : s ≠ t) (v : Velocity) :
     ‖test (W.u s) (W.u t) v * slope (fun r => W.u r v) t s‖ ≤
       entropyEnvelope (6*H + G^2) (FisherVariation.scale l L G H) (2*(l/3)) v := by
@@ -35,10 +35,10 @@ theorem slope_bound (ht : t ∈ Ioo 0 S) (hl : 0 < l) (hL : 0 < L)
     exact (W.divergence (Ioo_subset_Ioc_self hr) v).hasDerivWithinAt
   have he (r : ℝ) (hr : r ∈ Ioo 0 S) :
       ‖D r‖ ≤ FisherVariation.scale l L G H * exp (-(2*(l/3)) * ‖v‖^2) :=
-    density_derivative_bound hl hL (hb r (Ioo_subset_Icc_self hr)).1 (hb r (Ioo_subset_Icc_self hr)).2.1 (hb r (Ioo_subset_Icc_self hr)).2.2 v
+    density_derivative_bound hl hL (hb r (Ioo_subset_Ioc_self hr)).1 (hb r (Ioo_subset_Ioc_self hr)).2.1 (hb r (Ioo_subset_Ioc_self hr)).2.2 v
   have hq := (convex_Ioo 0 S).norm_image_sub_le_of_norm_hasDerivWithin_le
     hd he ht hs
-  have h₁ := test_bound (hb s (Ioo_subset_Icc_self hs)).2.1 (hb t (Ioo_subset_Icc_self ht)).2.1 v
+  have h₁ := test_bound (hb s (Ioo_subset_Ioc_self hs)).2.1 (hb t (Ioo_subset_Ioc_self ht)).2.1 v
   rw [norm_mul]
   refine mul_le_mul h₁ ?_ (norm_nonneg _) ((norm_nonneg _).trans h₁)
   rw [slope_def_field,norm_div,div_le_iff₀ (norm_sub_pos_iff.mpr hne)]

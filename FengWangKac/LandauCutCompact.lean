@@ -33,7 +33,7 @@ structure Extraction (a : InitialBounds) (B T : ℝ) (f : Velocity → ℝ) wher
   u : ℝ → Velocity → ℝ
   values : ∀ t x, Tendsto (fun n => family.frozen n t x) atTop (𝓝 (u t x))
 
-theorem extract (hf : InitialDensity a f) (hb : a.L₀ < B) (ht : 0 < T) :
+theorem extract (hf : Admissible a f) (hb : a.L₀ < B) (ht : 0 < T) :
     Nonempty (Extraction a B T f) := by
   obtain ⟨F,K,L,C,h⟩ := Family.uniform hf hb ht
   let v (n) (z : ℝ × Velocity) := F.frozen n z.1 z.2

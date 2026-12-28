@@ -23,18 +23,12 @@ variable {seq : ℕ → Velocity → ℝ} {φ : ℕ → ℕ} {ι : Type*} [Finty
 
 open InnerProductSpace
 
-theorem initial_gradient (hf : InitialDensity a f) : Differentiable ℝ (gradient f) := by
-  have he : gradient f = f • logGradient f :=
-    funext (gradient_eq_density_smul_logGradient hf.differentiable hf.pos)
-  rw [he]
-  exact hf.differentiable.smul hf.gradient_diff
-
-theorem initial_c1 (hf : InitialDensity a f) : ContDiff ℝ 1 f := by
+theorem initial_c1 (hf : Admissible a f) : ContDiff ℝ 1 f := by
   refine contDiff_one_iff_fderiv.mpr ⟨hf.differentiable,?_⟩
   simpa only [Function.comp_def,gradient,LinearIsometryEquiv.apply_symm_apply] using
-    (toDual ℝ Velocity).continuous.comp (initial_gradient hf).continuous
+    (toDual ℝ Velocity).continuous.comp (InitialBernstein.gradient_continuous hf.toInitialControl)
 
-theorem initial_local (hf : InitialDensity a f) (m : ℕ) :
+theorem initial_local (hf : Admissible a f) (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ x y, ‖y-x‖ ≤ 1 →
       ‖f y‖ ≤ C * weight m x ∧ ‖gradient f y‖ ≤ C * weight m x ∧
         ‖gradient f y - gradient f x‖ ≤ C * weight m x * ‖y-x‖ := by
@@ -67,7 +61,7 @@ theorem initial_local (hf : InitialDensity a f) (m : ℕ) :
     have hq : a.L₁*K ≤ C := by unfold C; linarith [mul_pos (by positivity : 0 < a.L₂+a.L₁^2) hK]
     exact le_trans (by linarith only [mul_le_mul_of_nonneg_left hl hB.le] :
       f y * (a.L₁*bracket y) ≤ a.L₁*K*weight m x) (mul_le_mul_of_nonneg_right hq hw.le)
-  refine hf.control.lip x 1 (C * weight m x) ?_ y
+  refine hf.lip x 1 (C * weight m x) ?_ y
     (by rwa [mem_closedBall,dist_eq_norm]) x (mem_closedBall_self zero_le_one)
   intro z hz
   rw [mem_closedBall,dist_eq_norm] at hz
