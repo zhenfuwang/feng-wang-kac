@@ -1916,9 +1916,12 @@ import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.ItoBalance
 import FengWangKac.ItoCell
+import FengWangKac.ItoEndpoint
+import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoLocal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
+import FengWangKac.ItoSampling
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUnit
 import FengWangKac.ItoWeight
