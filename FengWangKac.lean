@@ -2203,6 +2203,7 @@ import FengWangKac.KacNoiseSpace
 import FengWangKac.KacOrderedRows
 import FengWangKac.KacOrientedIntegral
 import FengWangKac.KacOrientedNoise
+import FengWangKac.KacPacketUniqueness
 import FengWangKac.KacPairCoefficient
 import FengWangKac.KacPairFourth
 import FengWangKac.KacPairIntegrals
@@ -2297,6 +2298,7 @@ import FengWangKac.KacProductExistence
 import FengWangKac.KacProductUniqueness
 import FengWangKac.KacProfileDynamics
 import FengWangKac.KacProfileSample
+import FengWangKac.KacProfileSolution
 import FengWangKac.KacRadialMass
 import FengWangKac.KacRadialSandwich
 import FengWangKac.KacRadialTrajectory
