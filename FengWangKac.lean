@@ -493,6 +493,8 @@ import FengWangKac.BoltzmannLongMonotone
 import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongPairBound
 import FengWangKac.BoltzmannLongPairChange
+import FengWangKac.BoltzmannLongPairIntegral
+import FengWangKac.BoltzmannLongPairWeak
 import FengWangKac.BoltzmannLongPolarNull
 import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRelaxation
