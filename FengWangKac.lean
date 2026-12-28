@@ -2082,7 +2082,9 @@ import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
 import FengWangKac.LandauBootstrapAlgebra
 import FengWangKac.LandauBootstrapCoulomb
+import FengWangKac.LandauBootstrapDifferential
 import FengWangKac.LandauBootstrapDomination
+import FengWangKac.LandauBootstrapIncrement
 import FengWangKac.LandauBootstrapJoint
 import FengWangKac.LandauBootstrapLayer
 import FengWangKac.LandauBootstrapOperator
@@ -2090,6 +2092,7 @@ import FengWangKac.LandauBootstrapPotential
 import FengWangKac.LandauBootstrapPotentialTime
 import FengWangKac.LandauBootstrapProduct
 import FengWangKac.LandauBootstrapRate
+import FengWangKac.LandauBootstrapSmooth
 import FengWangKac.LandauBootstrapTranslate
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
@@ -2173,6 +2176,7 @@ import FengWangKac.LandauCutModel
 import FengWangKac.LandauCutMultiplier
 import FengWangKac.LandauCutOrder
 import FengWangKac.LandauCutOrderBound
+import FengWangKac.LandauCutPiece
 import FengWangKac.LandauCutPotential
 import FengWangKac.LandauCutPrepared
 import FengWangKac.LandauCutPrimitive
