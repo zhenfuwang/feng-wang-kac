@@ -1917,6 +1917,8 @@ import FengWangKac.IteratedIntegral
 import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoBalance
+import FengWangKac.ItoBalanceCast
+import FengWangKac.ItoBalanceLinear
 import FengWangKac.ItoCell
 import FengWangKac.ItoCentered
 import FengWangKac.ItoChainLimit
@@ -1945,6 +1947,7 @@ import FengWangKac.ItoProductSecond
 import FengWangKac.ItoProductSwap
 import FengWangKac.ItoProductWindow
 import FengWangKac.ItoProgressive
+import FengWangKac.ItoRealLift
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoTelescope
