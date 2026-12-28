@@ -1934,6 +1934,7 @@ import FengWangKac.ItoCutFamily
 import FengWangKac.ItoCutFormula
 import FengWangKac.ItoCutProcess
 import FengWangKac.ItoDamping
+import FengWangKac.ItoDampingLimit
 import FengWangKac.ItoDrift
 import FengWangKac.ItoDriftPaths
 import FengWangKac.ItoDriftPhase
@@ -1952,12 +1953,14 @@ import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
 import FengWangKac.ItoIsometry
+import FengWangKac.ItoLimitBalance
 import FengWangKac.ItoLocal
 import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPair
 import FengWangKac.ItoPaste
+import FengWangKac.ItoPhaseLimit
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPrimitive
 import FengWangKac.ItoProcess
