@@ -1935,8 +1935,11 @@ import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPrimitive
+import FengWangKac.ItoProductFirst
 import FengWangKac.ItoProductObservable
 import FengWangKac.ItoProductPast
+import FengWangKac.ItoProductSecond
+import FengWangKac.ItoProductSwap
 import FengWangKac.ItoProductWindow
 import FengWangKac.ItoProgressive
 import FengWangKac.ItoSampling
