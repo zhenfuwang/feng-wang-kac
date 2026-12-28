@@ -1998,36 +1998,47 @@ in the coefficient integral. This proves the assertion at time zero.
 
 \subsection{Energy localization}
 We apply Theorem~\ref{th:defect} first to the actual law, with
-$G_t=f_t^{\otimes N}$. Choose $K$ sufficiently large in terms of
-$L_0$ and a smooth cutoff $\chi$ of $\cE_N/N$, one up to $K-1$ and
-zero above $K$, with values in $[0,1]$. Take $\chi$ and $1-\chi$ to
-be smooth squares. For $F=F_N(t)$ set
+$G_t=f_t^{\otimes N}$. Fix $K$ as in Proposition~\ref{prop:high}
+and a smooth cutoff $\chi$ of $\cE_N/N$, equal to one up to $K-1$
+and zero from $K$ onwards, with values in $[0,1]$. Both $\chi$ and
+$1-\chi$ can be smooth squares. For instance, at $y=\cE_N/N$ take
+\[
+ \chi(y)=\frac{d(K-y)}{d(K-y)+d(1-K+y)},\qquad
+ d(u)=e^{-1/u}\quad(u>0)
+\]
+with $d=0$ on the nonpositive half-line. For $F=F_N(t)$ set
 \[
  m=\int\chi F,\qquad n=1-m,\qquad
  F^+=\chi F/m,\qquad F^-=(1-\chi)F/n .
 \]
-The weights are fixed in time. We may take the explicit threshold of
-Proposition~\ref{prop:high} in Appendix~\ref{app:high}. Since the energy law is conserved, there
-are $c,C>0$ such that
+The weights are fixed in time. With $\theta=1/(4L_0)$ and $B_{L_0}$
+as in Appendix~\ref{app:high}, conservation of the energy law gives
+\[
+ \int e^{2\theta\cE_N}F=
+ \left(\int e^{2\theta x^2} f_0\right)^N\le B_{L_0}^N .
+\]
+On $\{\cE_N>(K-1)N\}$, this pays for one factor
+$e^{\theta\cE_N}$ and leaves
+$B_{L_0}^N e^{-\theta(K-1)N}\le e^{-2N}$. In particular
 \begin{equation}\label{eq:hightail}
- \int_{\cE_N>(K-1)N}\left(1+\cE_N/N\right)F\le C e^{-cN},
- \qquad n\le e^{-2N}.
+ \int_{\cE_N>(K-1)N}\left(1+\cE_N/N\right)F\le C(L_0)e^{-2N},
+ \qquad 0<n\le e^{-2N}.
 \end{equation}
-Indeed with $\theta=1/(2L_0)$ the exponential moment at the initial
-time is $(\int f_0 e^{\theta x^2})^N$. For the energy-weighted moment
-differentiate this expression in $\theta$ and divide by $N$. Increasing
-$K$ proves \eqref{eq:hightail}.
+Indeed $1+y/N\le C(L_0)e^{\theta y}$ for $y\ge0$, and the
+strictly positive initial law charges the open set above $KN$.
+Thus both normalizations make sense.
 
 At time zero $D(F^+(0)\mid G_0)\le-\log m\le C e^{-2N}$.
 For the other law use the upper and lower Gaussian bounds
 \eqref{eq:particlebounds} and \eqref{eq:profile} directly,
 \[
  nD(F^-\mid G_t)\le -n\log n+C\int_{\cE_N>(K-1)N}\cE_N F
-               \le C N e^{-cN}.
+                \le C N e^{-2N}.
 \]
+Here $-n\log n\le 2Ne^{-2N}$ by monotonicity on $[0,e^{-2}]$.
 This short proof uses the lower Gaussian parameter, allowed in
-Theorem~\ref{th:global}. In Appendix~\ref{app:high} we prove the
-more precise bound $C(L_0)N e^{-2N}$ by comparing logarithmic
+Theorem~\ref{th:global}. Appendix~\ref{app:high} obtains the same
+decay with a constant depending only on $L_0$ by comparing logarithmic
 tests at different times.
 
 On the low energy set the weak scores of $F^+$ exist by
@@ -2040,14 +2051,18 @@ Writing $Y(t)=D(F^+(t)\mid G_t)+1$, we have
           \le Y(0)+C\int_0^t Y(s)\dd s .
 \]
 All constants are uniform in the time interval by
-Section~\ref{sec:reference}. Gronwall's inequality and convexity give
+Section~\ref{sec:reference}. Gronwall's inequality gives
+$Y(t)\le (1+C e^{-2N})e^{Bt}$. By convexity,
 \begin{equation}\label{eq:finite}
  H_N(t)\le \frac{m}{N}D(F^+(t)\mid G_t)+
              \frac{n}{N}D(F^-(t)\mid G_t)\le\frac{Ae^{Bt}}{N}.
 \end{equation}
+Keeping the subtraction of one in $D(F^+\mid G_t)=Y(t)-1$
+also gives $D_{N,N}(t)\le C(t+N e^{-2N})\le C'(t+1/N)$
+for $0\le t\le1$.
 
 \subsection{Comparison at two times}
-For one-particle densities $u,v$ we use the R\'enyi divergence of
+For positive one-particle densities $u,v$ we use the R\'enyi divergence of
 order $1+r$, given for $r>0$ by
 \[
  \mathcal R_r(u\mid v)=r^{-1}\log\int u^{1+r}v^{-r}.
@@ -2057,19 +2072,26 @@ small enough and independent of $t$,
 \[
  0\le\mathcal R_r(u\mid v)\le C\|u-v\|_1^{1/2}.
 \]
-Indeed subtract $\int v$ under the logarithm and use
-$|u^{1+r}-v^{1+r}|\le C_r |u-v|(u^r+v^r)$. Cauchy--Schwarz leaves the
-factor $\big(\int (u+v)(1+(u/v)^{2r})\big)^{1/2}$, uniformly bounded
-by reducing $r$.
+Indeed the integral defining the logarithm is at least one by
+Jensen. For its excess above one, subtract $\int v$ and use
+$|u^{1+r}-v^{1+r}|\le C_r |u-v|(u^r+v^r)$. Cauchy--Schwarz leaves
+$\|u-v\|_1^{1/2}$ times a constant multiple of
+$\big(\int (u+v)(1+(u/v)^{2r})\big)^{1/2}$, uniformly bounded
+by reducing $r$. Now use $\log a\le a-1$.
 
 For a probability density $P$ on configuration space,
 \begin{equation}\label{eq:tworef}
  \frac1N D(P\mid v^{\otimes N})
  \le (1+r^{-1})\frac1N D(P\mid u^{\otimes N})+\mathcal R_r(u\mid v).
 \end{equation}
-Apply \eqref{eq:var} relative to $u^{\otimes N}$ to the sum of the
-logarithms of $u/v$ and factor the resulting integral.
-For $s\le t$, change the reference to $M$ at time $s$, use contraction
+When the right side is finite, use \eqref{eq:var} relative to
+$u^{\otimes N}$ with parameter $r$ on the sum of the logarithms
+of $u/v$. Its positive part has an exponential moment since
+$e^{r a_+}\le 1+e^{ra}$, and the negative part has one at parameter
+one by reversing the ratio. Thus both parts are integrable under
+$P$, and the entropy difference is the integral of the sum.
+Factorization gives \eqref{eq:tworef}. For $s\le t$, change the
+reference to $M$ at time $s$, use contraction
 towards $M^{\otimes N}$, then change back to $f_t$. Thus
 \begin{align}
  H_N(t)&\le(1+r^{-1})^2 H_N(s)
@@ -2132,9 +2154,11 @@ for $t\ge T_*$. Since the mean vanishes,
  2\log m_0(z)-\log m_t(2z)
        =(\sigma_0-2\sigma_t)z^2+O(|z|^3)
 \]
-uniformly near zero, by the Gaussian bound. Fix a small $z>0$ so
-the right side is bounded below by $\log q>0$. Conservation of total
-momentum and Cauchy--Schwarz give
+uniformly near zero. Indeed $m_t(z)\ge1$ and the first three
+derivatives of $m_t$ are uniformly bounded on $[-1,1]$ by the
+Gaussian upper estimate. Fix a small $z>0$ so the right side is
+bounded below by $\log q>0$. Conservation of total momentum in law
+and Cauchy--Schwarz give
 \[
  m_0(z)^{2N}
    =\left(\int R_N e^{ze\cdot\cP_N}G_N\right)^2
@@ -4312,8 +4336,10 @@ can be sharpened to that in Lemma~3.3 of \cite{FW}. The issue is at
 short times. For example, let $g$ be a smooth radially symmetric
 compactly supported density of energy three. The densities
 $(1-\epsilon)g+\epsilon M$, $0<\epsilon<1$, satisfy (C) with a common
-upper Gaussian. They have no common strictly positive lower bound at
-any point outside the support of $g$.
+upper Gaussian. For each $\epsilon$ they are smooth and positive on
+the support of $g$ and proportional to $M$ outside. No strictly
+positive lower bound independent of $\epsilon$ holds at any point
+outside this support.
 
 \begin{proposition}\label{prop:high}
 In the notation of Section~\ref{sec:global}, write $L=L_0$ and take
@@ -4337,9 +4363,11 @@ The upper envelope in Proposition~\ref{prop:master} gives
 \begin{equation}\label{eq:unbranched}
  0\le e^{\theta\cE_N}D_t\le\delta_N\gamma_L^{\otimes N}.
 \end{equation}
-Indeed the product of the initial upper envelopes, multiplied by
-$e^{2\theta\cE_N}$, is $B_L^N\gamma_L^{\otimes N}$. Both functions
-are stationary, and $B_L^N e^{-\theta(K-1)N}\le e^{-2N}$.
+Indeed $F_N(t)\le U^{\otimes N}$ for $U(v)=Le^{-|v|^2/L}$,
+since $U^{\otimes N}$ depends only on $\cE_N$ and bounds the
+initial product. Now $e^{2\theta\cE_N}U^{\otimes N}
+=B_L^N\gamma_L^{\otimes N}$. Wherever $1-\chi>0$ we gain the factor
+$e^{-\theta(K-1)N}$, and $\log B_L-\theta(K-1)\le -2$.
 Thus $n\le\delta_N$, $-n\log n\le 2N\delta_N$, and the first bound
 follows from $-\log m\le2n$.
 
@@ -4361,18 +4389,28 @@ and integrating by parts twice using $\Div b_f=-8\pi f$, we obtain
   =\tfrac14\int\sqrt f\, A_f[\nabla\log f]-4\pi\int f^{3/2}
   \ge c I(f)-C .
 \]
-Here $\sqrt f\,x^{-3}\ge c f$ by the upper Gaussian. The regularity
-already proved justifies these identities for each datum. Since the
-integral on the left is bounded and $I$ is nonincreasing,
-$I(f_{\tau/4})\le C$. Starting the upper estimates of
-Section~\ref{sec:reference} at $\tau/4$ now gives, for $t\ge\tau/2$,
-a uniform upper bound, $\|A_f\|\le C$, and $|\nabla f|\le C x^3$ by
-\eqref{eq:ceilinggrad}. None of these constants uses $L_1,L_2$.
+Indeed the single integration by parts on the term with two spatial
+derivatives produces $-\int b_f\cdot\nabla\sqrt f$ besides the
+positive term. This equals $-8\pi\int f^{3/2}$ and the reaction
+restores half of it. Also $\sqrt f\,x^{-3}\ge c f$ by the upper
+Gaussian. The regularity already proved justifies the integrations
+for each datum. Integrating from a positive time, then passing to
+zero, gives $\int_0^{\tau/4}I(f_r)\dd r\le C$ by the uniform bound
+on $\int\sqrt f$. Monotonicity gives $I(f_{\tau/4})\le C$.
+At $\tau/4$ the upper Gaussian, all moments, the entropy and the
+Fisher bound now depend only on $L$. Restart the moment and first
+passage estimates of Section~\ref{sec:reference} there. The gradient
+test \eqref{eq:ceilinggrad} starts with zero time weight, so no
+initial derivative bound enters its constant. This gives, for
+$t\ge\tau/2$, a uniform upper bound, $\|A_f\|\le C$ and
+$|\nabla f|\le C x^3$.
 
-At time $t-\tau/2$, $t\ge\tau$, there is a ball $B(y,r)$, $|y|\le4$,
-$r\in(0,1)$, on which $f$ exceeds a fixed positive constant, by energy,
-mass and the gradient estimate. Move the center at speed
-$w=2(v-y)/\tau$ towards $v$. For $0\le s\le\tau/2$ and a point $z$
+At time $t-\tau/2$, $t\ge\tau$, the ball of radius four about zero
+has mass at least $1-3/16$. Hence some $|y|\le4$ has density bounded
+below by a positive numerical constant. The gradient bound extends
+half this lower bound to $B(y,r)$ for some $r=r(L)\in(0,1)$.
+Move the center at speed $w=2(v-y)/\tau$ towards $v$.
+For $0\le s\le\tau/2$ and a point $z$
 inside this moving ball put
 \[
  u=z-y-sw,\qquad d=r^2-|u|^2,\qquad
@@ -4387,13 +4425,18 @@ For $A=A_{f_{t-\tau/2+s}}(z)$,
 On $|u|\le r/2$ the positive terms cost at most $C x(v)$.
 Elsewhere $A[u]\ge c x(v)^{-3}$ and completing a square in $1/d$
 bounds the last two terms together by $C x(v)^5$.
-Choose $k=C' x(v)^5$. The comparison principle applies inside the
-moving ball, where the reaction of $f$ is nonnegative and $\beta$
-vanishes on the lateral boundary. Its value at the final center gives
-\eqref{eq:late}. For these times, $\log D_t\le C N$ on the positive
-set. Equation \eqref{eq:unbranched} bounds the integral of
-$\sum_i x_i^5$ against $D_t$ by $C N\delta_N$, proving
-\eqref{eq:hightwo} in this range.
+Choose $k=C' x(v)^5$. In coordinates $u$ the cylinder is fixed,
+with positive ellipticity for each fixed $v$. The comparison
+principle applies since the reaction of $f$ is nonnegative and
+$\beta$ vanishes on the lateral boundary. Evaluation at the final
+center gives \eqref{eq:late}. On the positive set $\log D_t\le CN$.
+Thus
+\[
+ nD(F^-(t)\mid G_t)
+ =\int D_t\log(D_t/G_t)-n\log n
+ \le C\int D_t\sum_i x_i^5+2N\delta_N\le C' N\delta_N
+\]
+by \eqref{eq:unbranched}.
 
 \smallskip
 \noindent\emph{A path of logarithmic tests.}
@@ -4433,27 +4476,44 @@ Integrate the latter, including the heat term, by parts once to get
  -\int p_a\cdot\big[(A_{f_a}+\alpha\Id)\nabla u+u b_{f_a}\big].
 \]
 Use boundedness of the coefficients, the lower estimate for $A_{f_a}$
-and Young's inequality with weight $x^{-3}$. Equation
-\eqref{eq:unbranched} gives $u\le C\delta_N e^{-c|v|^2}$ for $b\le\tau$.
+and Young's inequality with weight $x^{-3}$. The two error terms are
+bounded by $C I_3(u)+C\int x^3u$. Equation \eqref{eq:unbranched}
+gives $u\le C\delta_N e^{-c|v|^2}$ for $b\le\tau$.
 
 For fixed $r$, the following two bounds hold,
 \begin{equation}\label{eq:heatcost}
  \int_0^\tau I_3(P_b\mu_r)\dd b\le C\delta_N,\qquad
  I_3(P_s\mu_r)\le C\delta_N/s .
 \end{equation}
-To prove the first, differentiate $\int x^3 u\log(u/\delta_N)$ in
-$b$. The result is $-I_3(u)+\int(\Delta x^3)u\log(u/\delta_N)$.
+In fact the same estimates hold for the weight $x^4$, as used for
+the integrated estimate in the formal proof. Write $w=x^j$, $j=3,4$.
+For the first assertion, at fixed $r$,
+\[
+ \frac{\dd}{\dd b}\int w u\log(u/\delta_N)
+ =-\int w\frac{|\nabla u|^2}{u}
+       +\int(\Delta w)u\log(u/\delta_N).
+\]
 Both weighted entropy integrals are bounded in absolute value by
-$C\delta_N$, since $u/\delta_N$ has a fixed Gaussian envelope.
-Integrate from a positive heat time and let it decrease to zero.
-These integrations by parts are valid on positive heat strips by
-Gaussian convolution. A ball of positive $\mu_r$-mass gives a lower
-Gaussian there, with constants used only to justify the calculation.
-For the second estimate apply Cauchy--Schwarz to the convolution
-derivative, using $|\nabla P_s(z)|^2/P_s(z)=|z|^2P_s(z)/(4s^2)$
-in kernel notation and the third moment of $\mu_r$. Thus
-\eqref{eq:pathdiff} integrated on either end segment gives a loss
-of at most $C\delta_N$.
+$C\delta_N$ since $u/\delta_N$ has a fixed Gaussian envelope and
+$|z\log z|\le C\sqrt z$ on bounded intervals. The calculation
+can first be made with a smooth spatial cutoff on $w$, moving
+both derivatives of the entropy density onto that weight. On
+positive heat strips a ball of positive $\mu_r$-mass gives a lower
+Gaussian, with constants used only to justify the calculation.
+Exhaust space by increasing cutoffs and then let the lower heat
+time decrease to zero, using monotone convergence for the cost.
+
+For the pointwise estimate denote the heat kernel by $k_s$.
+Cauchy--Schwarz under the convolution yields
+\[
+ \int w\frac{|\nabla P_s\mu_r|^2}{P_s\mu_r}
+ \le \iint w(y+z)\frac{|z|^2}{4s^2}k_s(z)\dd z\,\mu_r(\dd y)
+ \le \frac C s\int w(y)\,\mu_r(\dd y)
+ \le C\delta_N/s .
+\]
+The penultimate inequality follows by Gaussian scaling and $s\le\tau$.
+Thus \eqref{eq:pathdiff} integrated on either end segment, with
+$\alpha=1$ and $\alpha=-1$ respectively, costs at most $C\delta_N$.
 
 \smallskip
 \noindent\emph{The middle segment.}
@@ -4477,7 +4537,9 @@ times their sum. Apply the displayed bound along the line segment
 from $v$ to $w$ to the difference, and Cauchy--Schwarz with the
 weight $x^{-3}$ to the sum.
 
-The weak equation, averaged over labels, gives
+For a fixed $a$, test the weak equation by
+$(1-\chi)N^{-1}\sum_i h(v_i)$. Conservation of the energy factor
+and exchangeability give, for almost every $r$,
 \[
  \partial_r\mathcal A(a,r,s)
    =\frac1{N^2}\sum_{i<j}\int D_r
@@ -4491,9 +4553,12 @@ value by
  \epsilon(E(v_i)+E(v_j))+
      C_\epsilon s^{-1}(x_i^3+x_j^3)|z_{ij}|^{-2}.
 \]
-The second term integrates to at most $C_\epsilon\delta_N/s$ by
-\eqref{eq:unbranched}. The first term, after summing and normalizing,
-costs at most $\epsilon J(a,r,s)$ by exchangeability. Consequently
+For each $i\ne j$ the second term integrates to at most
+$C_\epsilon\delta_N/s$ by \eqref{eq:unbranched}. Only two Gaussian
+coordinates are used and $|z|^{-2}$ is locally integrable in three
+dimensions. Each label occurs $N-1$ times. Since
+$\int E\dd\mu_r=J(a,r,s)$ by symmetry of the heat kernel, the first
+term contributes at most $\epsilon(N-1)J(a,r,s)/N$. Consequently
 \[
  |\partial_r\mathcal A(a,r,s)|\le
           \epsilon J(a,r,s)+C_\epsilon\delta_N/s .
@@ -4502,16 +4567,25 @@ On this segment $r=3(a-s)$. Taking $3\epsilon<c$ in
 \eqref{eq:pathdiff} and using the second part of \eqref{eq:heatcost}
 shows that the loss along this segment too is at most $C\delta_N$.
 
-For precision, these derivative identities are used in integrated
-form. On the middle segment one can cut the test off in total energy,
-apply the weak equation with a time-dependent test by time subdivision,
-and exhaust the energy axis. There is no cutoff derivative in the
-generator. For each fixed datum the bounds on $l_a$, its spatial
-derivatives through order two and \eqref{eq:timebound} give polynomial
+To justify the derivative along this segment, use the weak equation
+with the time-dependent test directly. Indeed a statement for almost
+every $r$ at fixed $a$ need not hold along a prescribed curve. Cut off
+in total energy and apply \eqref{eq:weak} to the test frozen on each
+interval of a time partition. The test and its first two spatial
+derivatives are continuous in time on this compact set. The particle
+error in freezing tends to zero by integrability of the pair kernels
+against \eqref{eq:unbranched}. The change of the test converges to
+the integral of its time derivative by continuity of that derivative
+and $L^1$ continuity of the density. There is no cutoff derivative in
+the generator. At fixed datum the bounds on $l_a$, its first two
+spatial derivatives and \eqref{eq:timebound} give polynomial
 majorants, integrable against \eqref{eq:unbranched} even with the
-pair singularities. The same domination and continuity give the two
-zero-heat-time endpoints. Summing the three comparisons and multiplying
-by $N$ proves \eqref{eq:pathtarget}.
+pair singularities. We may therefore exhaust the energy axis.
+The resulting integral contains $\partial_a\mathcal A$ and three
+times the displayed particle expression. At either end of the entire
+path, Gaussian domination and continuity through $a=0$ justify passage
+to zero heat time. Summing the three comparisons and multiplying by
+$N$ proves \eqref{eq:pathtarget}.
 
 Finally $\int D_t\log D_t\le\int D_0\log D_0$ by the Markov
 contraction applied to $F^-$ against $M^{\otimes N}$ and conservation
