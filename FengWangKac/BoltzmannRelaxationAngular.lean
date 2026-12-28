@@ -39,7 +39,7 @@ theorem cost_measurable (γ A R : ℝ) (hf : Continuous f) : Measurable (costPai
 def majorant (b : Angular) (γ A R : ℝ) (f : Velocity → ℝ) (x : Event) :=
   product f f x.1 * bound b γ A R x
 
-theorem angular_mean (hf : LogSlice f c C a A L) (hγ : VerySoft γ)
+theorem angular_mean (hf : LogSlice f c C a A' L) (hγ : VerySoft γ)
     (hB : Expected volume (fun w => f w^3) B) (he : A = coefficient γ B (moment 2 f))
     (R : ℝ) (b : Angular) :
     Expected events (majorant b γ A R f) ((3/2) * ((2*A*R^3 - 2*moment 3 f) * b.betaTwo)) := by

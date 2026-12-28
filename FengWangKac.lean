@@ -1135,7 +1135,10 @@ import FengWangKac.BoltzmannRelaxationOrdering
 import FengWangKac.BoltzmannRelaxationPair
 import FengWangKac.BoltzmannRelaxationPartner
 import FengWangKac.BoltzmannRelaxationPenalty
+import FengWangKac.BoltzmannRelaxationPortion
 import FengWangKac.BoltzmannRelaxationPower
+import FengWangKac.BoltzmannRelaxationProduction
+import FengWangKac.BoltzmannRelaxationReflection
 import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
 import FengWangKac.BoltzmannRelaxationTest

@@ -40,7 +40,7 @@ theorem coefficient_pos (hf : PositiveDensity f) (γ : ℝ)
   unfold coefficient radialCost
   positivity
 
-theorem cost_mean (hf : LogSlice f c C a A L) (hγ : VerySoft γ)
+theorem cost_mean (hf : LogSlice f c C a A' L) (hγ : VerySoft γ)
     (hB : Expected volume (fun w => f w^3) B) (he : A = coefficient γ B (moment 2 f)) (R : ℝ) :
     Expected volume (costPair γ A R f) (2*A*R^3 - 2*moment 3 f) := by
   have hp : Integrable (product f f) := hf.density.integrable.mul_prod hf.density.integrable
