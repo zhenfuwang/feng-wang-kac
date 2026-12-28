@@ -472,6 +472,7 @@ import FengWangKac.BoltzmannLongCutWeak
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
 import FengWangKac.BoltzmannLongEnvelope
+import FengWangKac.BoltzmannLongEquilibrium
 import FengWangKac.BoltzmannLongExhaust
 import FengWangKac.BoltzmannLongFisher
 import FengWangKac.BoltzmannLongFixed
@@ -492,6 +493,7 @@ import FengWangKac.BoltzmannLongSplit
 import FengWangKac.BoltzmannLongSpreading
 import FengWangKac.BoltzmannLongSquareRoot
 import FengWangKac.BoltzmannLongTest
+import FengWangKac.BoltzmannLongThermal
 import FengWangKac.BoltzmannLongTruncation
 import FengWangKac.BoltzmannLongWeights
 import FengWangKac.BoltzmannLossEnvelope
