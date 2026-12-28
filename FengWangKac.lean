@@ -2225,6 +2225,7 @@ import FengWangKac.KacPerturbationWeight
 import FengWangKac.KacPhaseChain
 import FengWangKac.KacPhaseComplex
 import FengWangKac.KacPhaseGenerator
+import FengWangKac.KacPrimarySample
 import FengWangKac.KacProbability
 import FengWangKac.KacProcessAnswerContent
 import FengWangKac.KacProcessAnswerLaw
@@ -2349,6 +2350,8 @@ import FengWangKac.KacSampleRate
 import FengWangKac.KacSampleSelection
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacSeparateTests
+import FengWangKac.KacStochasticRates
+import FengWangKac.KacStochasticSolution
 import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
 import FengWangKac.KacTestRestriction
