@@ -2141,8 +2141,10 @@ import FengWangKac.LandauWalkBalance
 import FengWangKac.LandauWalkCentered
 import FengWangKac.LandauWalkChain
 import FengWangKac.LandauWalkCompact
+import FengWangKac.LandauWalkCompactness
 import FengWangKac.LandauWalkConsistency
 import FengWangKac.LandauWalkDirection
+import FengWangKac.LandauWalkExit
 import FengWangKac.LandauWalkExpansion
 import FengWangKac.LandauWalkFamily
 import FengWangKac.LandauWalkField
@@ -2151,11 +2153,13 @@ import FengWangKac.LandauWalkGrowth
 import FengWangKac.LandauWalkJet
 import FengWangKac.LandauWalkKernel
 import FengWangKac.LandauWalkLaw
+import FengWangKac.LandauWalkLimit
 import FengWangKac.LandauWalkLinearity
 import FengWangKac.LandauWalkMean
 import FengWangKac.LandauWalkMeanJet
 import FengWangKac.LandauWalkMesh
 import FengWangKac.LandauWalkMix
+import FengWangKac.LandauWalkModulus
 import FengWangKac.LandauWalkProducts
 import FengWangKac.LandauWalkPullback
 import FengWangKac.LandauWalkRate
