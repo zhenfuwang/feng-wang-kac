@@ -2055,6 +2055,7 @@ import FengWangKac.KacProcessFit
 import FengWangKac.KacProcessFourthDerivative
 import FengWangKac.KacProcessFourthMoment
 import FengWangKac.KacProcessGeneratorSplit
+import FengWangKac.KacProcessGridEnergy
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessIdentity
 import FengWangKac.KacProcessIncrement
@@ -2071,6 +2072,8 @@ import FengWangKac.KacProcessPast
 import FengWangKac.KacProcessPolynomial
 import FengWangKac.KacProcessPowerBalance
 import FengWangKac.KacProcessPowers
+import FengWangKac.KacProcessProbe
+import FengWangKac.KacProcessProbeDist
 import FengWangKac.KacProcessProduct
 import FengWangKac.KacProcessPropagator
 import FengWangKac.KacProcessRateBound
