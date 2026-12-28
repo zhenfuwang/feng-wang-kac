@@ -50,6 +50,7 @@ import FengWangKac.BoltzmannAppendixApproximation
 import FengWangKac.BoltzmannAppendixClassical
 import FengWangKac.BoltzmannAppendixCollisionLimit
 import FengWangKac.BoltzmannAppendixComparison
+import FengWangKac.BoltzmannAppendixCompletion
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDissipative
@@ -76,6 +77,7 @@ import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSplit
+import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixTimeLimit
