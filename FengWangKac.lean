@@ -54,6 +54,7 @@ import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixInitialBudget
+import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMixture
@@ -63,6 +64,7 @@ import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixTail
+import FengWangKac.BoltzmannAppendixTranspose
 import FengWangKac.BoltzmannAppendixWeight
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
