@@ -3448,7 +3448,8 @@ leading term independent of $w$. To handle the next term we use that
 $\phi$ is a gradient.
 
 \begin{lemma}\label{lem:radial}
-With the preceding notation,
+At the scale \eqref{eq:scales}, for all sufficiently large $N$ and
+almost every time in $[0,T]$,
 \begin{equation}\label{eq:centered}
  |\mathfrak B|\le \frac C N(1+\sqrt{\cD_p})(Z+N^{-2}).
 \end{equation}
@@ -3460,16 +3461,23 @@ Set $x=x(v)$, $y=x(w)$ and define
  K(v,w)=x^{-3}(v\otimes w-w\otimes v),\notag\\
  B(v,w)&=T(v,w)-A_0(v)\ell(v)-K(v,w)\ell(v).\label{eq:skew}
 \end{align}
-We claim that for some fixed $b_0$,
+We claim that with $b_0=4$,
 \begin{equation}\label{eq:skewnorm}
  |B|_{L(v)^{-1}}+|\Div_v K|_{L(v)^{-1}}+
         \|L(v)^{-1/2}K L(v)^{-1/2}\|\le C y^{b_0},
 \end{equation}
 where $(\Div_v K)_i=\sum_j\partial_{v_j}K_{ij}$.
-The skew matrix couples radial and tangential components only.
-The two factors in the inverse metric cost $x^{3/2}x^{1/2}=x^2$,
-compensated by $|K|\le Cy/x^2$. Its derivative costs $Cy/x^3$.
-For $x\le2y$ all factors are polynomial in $y$ by \eqref{eq:tbound}.
+In fact $A_0=L(v)$. The skew matrix couples only radial and
+tangential components, so the two factors in the inverse metric
+cost $x^{3/2}x^{1/2}=x^2$, compensated by $|K|\le Cy/x^2$
+(at $v=0$ use $K=0$). With $\omega=x^{-3}$,
+\[
+ \Div_v K=(w\cdot\nabla\omega)v-
+                 (v\cdot\nabla\omega+2\omega)w .
+\]
+Thus $|\Div_v K|\le C y/x^3$. If $x\le 2y$, then $|B|\le C y^2$
+by \eqref{eq:tbound} and $|\ell(v)|\le Cx$. Here the factor $x^{3/2}$
+in the inverse norm gives at most $C y^{7/2}$.
 For $x>2y$ we have
 \[
  |a(v-w)-A_0(v)|\le C y/x^2,\qquad
@@ -3477,34 +3485,52 @@ For $x>2y$ we have
  v\T K=w\T A_0-w\T/x^3 .
 \]
 The first inequality follows by integrating the derivative of $a$
-from $v$ to $v-w$ and using $|a(v)-A_0(v)|\le Cx^{-3}$.
-These identities, $v\T A_0=v\T/x^3$ and the score bound yield
+from $v$ to $v-w$ and using $|a(v)-A_0(v)|\le Cx^{-3}$. Along
+the segment, $|v-\tau w|\ge x-y>x/2$ for $0\le\tau\le1$, by
+the Lipschitz bound on the bracket and $|v-\tau w|\ge |v|-|w|$.
+In particular, with $a=a(v-w)$,
+\[
+ v\cdot B=w\T(a-A_0)\ell(v)+(w-v)\T\ell(v)/x^3-w\T a\ell(w).
+\]
+These identities and the score bound yield
 \[
  |B|\le C y/x,\qquad |v\cdot B|\le C y^2/x .
 \]
 Substitution in \eqref{eq:goodnorm} proves \eqref{eq:skewnorm}.
 
 Write $\wt K=\Delta_2 K$ and $d(v,w)=\phi(v)\cdot\Div_v K(v,w)$.
-Since $(\nabla\phi)\T=\nabla\phi$, the contraction of $\nabla\phi$
-with $\wt K$ is identically zero. Thus for each fixed $w$,
+The operator $\Delta_2$ commutes with $\Div_v$ here, since $K$ is
+linear in $w$. For fixed $w$, use the field
+$Y(v,w)=\wt K(v,w)\T\phi(v)$. Differentiation gives
+\[
+ \Div_v Y=\phi(v)\cdot\Div_v\wt K+
+                \sum_{i,j}\wt K_{ij}\,\partial_{v_j}\phi_i
+          =\phi(v)\cdot\Div_v\wt K.
+\]
+The last contraction vanishes since $\phi$ is a gradient. Integrating
+$\Div_v(\rho Y)$ gives
 \[
  \int \rho(v)\phi(v)\cdot\big[\wt K(v,w)\ell(v)
                               +\Div_v\wt K(v,w)\big]\dd v=0 .
 \]
-The integrand without $\rho$ is already centered in $w$.
-Integrating the same divergence with respect to the joint particle
-law gives, with $b_K=\phi(v)\cdot K(v,w)\ell(v)$,
+The bracket paired with $\phi$ is already centered in $w$, so the
+integrand without $\rho$ is precisely $(b_K+d)^\circ$, where
+$b_K=\phi(v)\cdot K(v,w)\ell(v)$. Integrating $\Div_{v_i}(PY)$
+in configuration space therefore gives
 \begin{equation}\label{eq:skewid}
  \E_P[(b_K+d)^\circ(v_i,v_j)]_{\ne}
      =-\E_P[S_i\cdot\wt K(v_i,v_j)\T\phi(v_i)]_{\ne}.
 \end{equation}
-Indeed differentiate with respect to $v_i$ only and write
-$\nabla_i P=P(S_i+\ell(v_i))$. One may first make this computation
-with an outer cutoff. Its error tends to zero by the finite moments
-of $\phi$, \eqref{eq:sgau}, \eqref{eq:power} and the growth bounds
-for $K$. The weak derivative in \eqref{eq:skewid} is admissible by
-the Fisher estimate. In particular no quantitative estimate of
-$\nabla\phi$ is spent on this term.
+Indeed $\nabla_i P=P(S_i+\ell(v_i))$. To justify both integrations
+first put a compact cutoff in the full integration space. The
+fields $Y$ and $\Div_v Y$ are bounded by $C(1+y)|\phi(v)|$,
+and the extra term $\ell\cdot Y$ by $Cx(1+y)|\phi(v)|$.
+They are square integrable under the product and joint laws by
+\eqref{eq:sgau}, \eqref{eq:smder} and H\"older in the two marginals.
+At fixed $N,h$ these bounds and $S_i\in L^2(P)$ allow exhaustion.
+The cutoff error costs at most $C/R$ times the first moment of $Y$
+at radius $R$. In particular no bound on $\nabla\phi$ is needed
+after the exact cancellation.
 
 The contribution of $A_0\ell$ is killed by centering in $w$.
 Use \eqref{eq:secondary} for $\phi\cdot(B-\Div_v K)$ and
@@ -3516,23 +3542,36 @@ Use \eqref{eq:secondary} for $\phi\cdot(B-\Div_v K)$ and
 \begin{proposition}[The smoothed one-particle bias]\label{prop:first}
 With \eqref{eq:scales} and for all sufficiently large $N$,
 \begin{equation}\label{eq:smfirst}
- \sup_{t\le T}D(P_1(t)\mid\rho_t)+\int_0^T Z(t)^2\dd t
+ \sup_{0\le t\le T}D(P_1(t)\mid\rho_t)+\int_0^T Z(t)^2\dd t
                   \le C_T/N^2 .
 \end{equation}
 \end{proposition}
 \begin{proof}
-Combine \eqref{eq:firstid}, \eqref{eq:firstlower} and
-Lemmas~\ref{lem:response}, \ref{lem:radial}. Since $1/2\le c_N\le1$,
+The action $Z^2$ is measurable by joint continuity of the spatial
+derivatives and Tonelli's theorem. The velocity integral is finite
+by \eqref{eq:smder}. Combine \eqref{eq:firstid},
+\eqref{eq:firstlower} and Lemmas~\ref{lem:response}, \ref{lem:radial}.
+Since $1/2\le c_N\le1$ we have almost everywhere
 \[
  \cH'\le -c Z^2+C\sqrt{\cH}\,Z+
               \frac C N(1+\sqrt{\cD_p})(Z+N^{-2}).
 \]
-Thus by Young's inequality, in integrated form,
+Absorb each term linear in $Z$ at cost $c Z^2/4$.
+The remainder $C N^{-3}(1+\sqrt{\cD_p})$ is bounded by
+$C N^{-2}(1+\cD_p)$. Hence
 \[
  \cH'+\tfrac c2 Z^2\le C\cH+\frac C{N^2}(1+\cD_p).
 \]
-Initially $g=\rho_0$. Gronwall's inequality, \eqref{eq:power} and
-\eqref{eq:Hcomp} prove \eqref{eq:smfirst}.
+The right side is integrable by absolute continuity of $\cH$ and
+\eqref{eq:power}, as is $\cH'$. Thus $Z^2\in L^1(0,T)$. Set
+\[
+ F(t)=\cH(t)+\tfrac c2\int_0^t Z(s)^2\dd s .
+\]
+Since $g_0=\rho_0$ we have $F(0)=0$. The last inequality implies
+$F'\le CF+CN^{-2}(1+\cD_p)$. Gronwall's inequality and
+\eqref{eq:power} give $F(t)\le C e^{CT}(T+C_T)/N^2$ on $[0,T]$.
+Use the entropy term at arbitrary $t$ and the integral term at $T$,
+then apply \eqref{eq:Hcomp}.
 \end{proof}
 
 \section{Return to the original law}\label{sec:transfer}
