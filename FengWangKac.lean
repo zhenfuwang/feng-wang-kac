@@ -2215,6 +2215,7 @@ import FengWangKac.LandauEntropyPair
 import FengWangKac.LandauFluxEquivalence
 import FengWangKac.LandauFluxEquivalenceFrame
 import FengWangKac.LandauFrame
+import FengWangKac.LandauGlobalSolution
 import FengWangKac.LandauHigherEstimates
 import FengWangKac.LandauHigherInitial
 import FengWangKac.LandauLocalNorms
@@ -2245,6 +2246,7 @@ import FengWangKac.LandauSecondTransfer
 import FengWangKac.LandauSmoothTrace
 import FengWangKac.LandauStageBarrier
 import FengWangKac.LandauStageBernstein
+import FengWangKac.LandauStageCeiling
 import FengWangKac.LandauStageClock
 import FengWangKac.LandauStageCoefficients
 import FengWangKac.LandauStageCommutator
@@ -2263,6 +2265,7 @@ import FengWangKac.LandauStageFlux
 import FengWangKac.LandauStageGradient
 import FengWangKac.LandauStageHardy
 import FengWangKac.LandauStageHessian
+import FengWangKac.LandauStageHorizon
 import FengWangKac.LandauStageInvariants
 import FengWangKac.LandauStageLocalizedHessian
 import FengWangKac.LandauStageLocalizedScore
