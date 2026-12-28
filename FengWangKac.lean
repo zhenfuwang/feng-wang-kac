@@ -335,12 +335,15 @@ import FengWangKac.BoltzmannCoerciveError
 import FengWangKac.BoltzmannCoerciveEvent
 import FengWangKac.BoltzmannCoerciveGaussians
 import FengWangKac.BoltzmannCoerciveIntegrable
+import FengWangKac.BoltzmannCoerciveInvertible
 import FengWangKac.BoltzmannCoerciveJacobian
 import FengWangKac.BoltzmannCoerciveLarge
 import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveMajorant
 import FengWangKac.BoltzmannCoerciveMeasurable
+import FengWangKac.BoltzmannCoerciveOffsets
 import FengWangKac.BoltzmannCoerciveOutgoing
+import FengWangKac.BoltzmannCoercivePairs
 import FengWangKac.BoltzmannCoercivePoint
 import FengWangKac.BoltzmannCoercivePolynomial
 import FengWangKac.BoltzmannCoerciveRadius
