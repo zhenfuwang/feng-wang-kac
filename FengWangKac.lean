@@ -2106,9 +2106,11 @@ import FengWangKac.LandauCutFrame
 import FengWangKac.LandauCutGaussian
 import FengWangKac.LandauCutHomogeneous
 import FengWangKac.LandauCutInterior
+import FengWangKac.LandauCutJetInequality
 import FengWangKac.LandauCutJetPairs
 import FengWangKac.LandauCutJetSize
 import FengWangKac.LandauCutJetSum
+import FengWangKac.LandauCutJetYoung
 import FengWangKac.LandauCutKernel
 import FengWangKac.LandauCutLaw
 import FengWangKac.LandauCutLocalize
