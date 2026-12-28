@@ -1941,6 +1941,8 @@ import FengWangKac.ItoDampingLimit
 import FengWangKac.ItoDrift
 import FengWangKac.ItoDriftPaths
 import FengWangKac.ItoDriftPhase
+import FengWangKac.ItoElementary
+import FengWangKac.ItoElementaryFamily
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoFactor
@@ -1965,6 +1967,7 @@ import FengWangKac.ItoPair
 import FengWangKac.ItoPaste
 import FengWangKac.ItoPhaseLimit
 import FengWangKac.ItoPhaseSlope
+import FengWangKac.ItoPredictable
 import FengWangKac.ItoPrimitive
 import FengWangKac.ItoProcess
 import FengWangKac.ItoProductFirst
