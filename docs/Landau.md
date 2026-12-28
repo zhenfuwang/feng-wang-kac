@@ -46,3 +46,21 @@ $$
 4. For $n>0$, the constant in this [inequality](../FengWangKac/LandauCutCoefficients.lean) uses lower spatial orders. [Comparison](../FengWangKac/LandauCutGrowthWindow.lean) against a multiple of $w_{2m}$ closes the induction.
 
 These estimates apply to the regularized solutions. To construct a piece one still needs positive-time smoothing, a limit starting from the stated initial regularity and a bound excluding early stopping for large $B$.
+
+## Positive-time smoothing and the limiting equation
+
+[Cut.smoothing](../FengWangKac/LandauCutSmoothing.lean) starts with weighted bounds on the density and its first derivatives. For $\delta>0$, $m\ge3$ and $n\ge0$, an initial weight $w_{m+n}$ suffices for bounds through order $n+1$ with weight $w_m$ on $[\delta,\tau]\times\{|x|\le r\}$. They hold when $r\ge1$ and $R\ge8^n r$ above a fixed cutoff threshold. The constants are independent of $r$, $R$ and $\varepsilon$.
+
+The [two-order quantity](../FengWangKac/LandauCutBlend.lean) starting at $s$ is
+$$
+(t-s)\chi_r^2 w_2 Y_{j+1} + D\chi_r Y_j .
+$$
+At $t=s$ it uses only the lower order. The [localized energy inequality](../FengWangKac/LandauCutLocalEnergy.lean) controls derivatives of the two spatial factors. The [balance](../FengWangKac/LandauCutBlendGrowth.lean) uses $E_j\ge c w_2 Y_{j+1}$ to cover the extra term from the time derivative. [Iteration](../FengWangKac/LandauCutGainStep.lean) costs one weight index at each step.
+
+For the original data, [averaging](../FengWangKac/LandauCutInitialAverage.lean) at radius $1/(n+1)$ and cutting off at radius $n+1$ keep all polynomial bounds through order two uniform. The proof uses local Lipschitz estimates on the gradient, allowing a discontinuous initial Hessian. The [approximations](../FengWangKac/LandauCutPrepared.lean) start strictly below any chosen $B>L_0$.
+
+* [Compactness](../FengWangKac/LandauCutCompact.lean) uses joint Lipschitz estimates after freezing each flow at its stopping time. The limit agrees with the initial density at zero. [Attainment](../FengWangKac/LandauCutExit.lean) holds if the limiting time is less than $T$, since the polynomial bound keeps all threshold points in a fixed ball. In particular $\tau>0$.
+* All [spatial derivatives](../FengWangKac/LandauCutLimitSpatial.lean) are jointly continuous for positive times through $\tau$. [Gaussian positivity](../FengWangKac/LandauCutLimitFloor.lean) holds on the whole closed interval.
+* The [singular integral limit](../FengWangKac/LandauCutForceLimit.lean) uses an integrable majorant independent of the approximation. [Extraction.equation](../FengWangKac/LandauCutEquation.lean) establishes $\partial_t u=(a*u):D^2 u+8\pi u^2$ on $0<t<\tau$ and the associated time integral identity on $0\le t\le\tau$.
+
+At this step joint smoothness of mixed derivatives and exclusion of an early threshold are still separate obligations.
