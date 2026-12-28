@@ -1182,6 +1182,7 @@ import FengWangKac.BoltzmannRelaxationThird
 import FengWangKac.BoltzmannRelaxationTight
 import FengWangKac.BoltzmannRelaxationTimes
 import FengWangKac.BoltzmannRelaxationTranslation
+import FengWangKac.BoltzmannRelaxationUniform
 import FengWangKac.BoltzmannRelaxationVanishing
 import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRelaxationWeighted
