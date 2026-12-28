@@ -3594,10 +3594,14 @@ Let $Y=F/P-1$. For each fixed $b\ge2$,
 \begin{equation}\label{eq:productcost}
  \|Y\|_{L^b(P)}\le C_b\sqrt N\,h^2 .
 \end{equation}
-By conditional Jensen for the common Markov kernel it suffices to
-check this initially. Under $\rho_0^{\otimes N}$ let
-$X_i=f_0(v_i)/\rho_0(v_i)-1$. These are independent and centered
-with $\|X_i\|_a\le C_a h^2$ for every finite $a$ by \eqref{eq:smrat}.
+Let $(V_0,V_t)$ have the joint law of the common Markov evolution
+with initial density $\rho_0^{\otimes N}$. The conditional expectation
+of $f_0^{\otimes N}(V_0)/\rho_0^{\otimes N}(V_0)$ given $V_t$ is
+$F(V_t)/P(V_t)$, as is seen by testing against bounded functions of
+$V_t$. By conditional Jensen it suffices to prove \eqref{eq:productcost}
+at time zero. Under $\rho_0^{\otimes N}$ let
+$X_i=f_0(v_i)/\rho_0(v_i)-1$. These are independent and centered,
+with $\|X_i\|_a\le C_a h^2$ for every finite $a\ge1$ by \eqref{eq:smrat}.
 Expand the moment of even order $2l\ge b$ of $\prod_i(1+X_i)-1$.
 Each of the $2l$ factors selects a nonempty subset of labels. For a
 nonzero contribution each active label occurs at least twice.
@@ -3606,9 +3610,13 @@ With $j$ active labels, all choices together cost at most
  \binom N j C_l^j h^{2\max(2j,2l)}.
 \]
 Indeed each label has at most $2^{2l}$ membership patterns and the
-total multiplicity is at least $\max(2j,2l)$. Summing over $j\le l$
-gives $C_l(Nh^4)^l$. The remaining sum has the same bound by the
-exponential series and $Nh^4\le1$. This proves \eqref{eq:productcost}.
+total multiplicity is at least $\max(2j,2l)$. Use the moment
+bounds through order $2l$ and take absolute values after dropping
+the zero terms. For $j\le l$, use $N^j h^{4l}\le(Nh^4)^l$.
+The rest is bounded by
+$\sum_{j>l}(C_lNh^4)^j/j!\le C_l'(Nh^4)^{l+1}$
+since $Nh^4\le1$. Taking the $2l$-th root and then reducing the
+exponent proves \eqref{eq:productcost}.
 
 Put $p_1=(1+p)/2$. By Cauchy--Schwarz under $P$,
 \[
@@ -3626,30 +3634,51 @@ exchangeability gives
  \le C_T h^2\|b\|_{L^2(s)} .
 \]
 The last step uses \eqref{eq:denom} with $p_1$ in place of $p$,
-$Y_i=b(v_i)$ and $W=b^2$. Duality proves \eqref{eq:stability}.
+$m_1=\lceil(p_1-1)^{-1}\rceil$, $Y_i=b(v_i)$ and $W=b^2$.
+There are no auxiliary variables or inverse matrix moments here.
+The proof of \eqref{eq:denom} applies to the single group of all
+$N$ indices for every $N\ge1$, yielding the factor $1/N$ for
+the square of the average. To conclude, take $b$ to be
+$(F_{N,1}-g)/s$ truncated to $[-M,M]$. The left side dominates
+$\int s b^2$. Letting $M\to\infty$ by monotone convergence proves
+\eqref{eq:stability}.
 
-For the entropy let $a=F_{N,1}/\rho$ and $b=g/\rho$. The following
-scalar inequality suffices,
+For the entropy let $a=F_{N,1}/\rho$ and $b=g/\rho$. Put
+$\log_+a=\log\max(1,a)$. For $a,b\ge0$ we claim
 \begin{equation}\label{eq:liftentropy}
  \Lambda(a,1)\le50\Lambda(b,1)+
-       C(1+\log_+ a)\frac{(a-b)^2}{1+b}.
+        6(1+\log_+ a)\frac{(a-b)^2}{1+b}.
 \end{equation}
-If $b\ge2$ and $a\le2b$, use
-$\Lambda(b,1)\ge b\log b/4$ and convexity on $[0,2b]$.
-If $b\le2$ and $a\le4$, use $\Lambda(a,1)\le(a-1)^2$ and
-$\Lambda(b,1)\ge (b-1)^2/4$. In all remaining cases $a>4$ and
-$a>2b$, and the second term suffices.
+For $b\ge2$ and $a\le2b$, convexity bounds $\Lambda(a,1)$
+by the larger endpoint value on $[0,2b]$, at most $4b\log b$.
+Also $\Lambda(b,1)\ge b\log b/4$, since
+$\tfrac34\log b-1+1/b$ is positive at two and increasing thereafter.
+For $b\le2$, $\Lambda(b,1)\ge(b-1)^2/4$ by the lower bound on
+its second derivative, with zero included by continuity. Hence
+$\Lambda(a,1)\le(a-1)^2\le 2(a-b)^2+8\Lambda(b,1)$.
+In the remaining region $a>2b>4$, and
+$(a-b)^2/(1+b)\ge a/3$, whereas $\Lambda(a,1)\le a\log a$.
 
-For some $\alpha>0$ we have $\int\rho a^{1+\alpha}\le C_T$.
-Indeed express the integral under $f_t$ as the product of
-$(F_{N,1}/f_t)^{1+\alpha}$ and $(f_t/\rho)^\alpha$. The first
-factor is controlled by \eqref{eq:power} for the original law and
-conditional Jensen, the second by \eqref{eq:smrat} since all its
-fixed moments under $f_t$ are bounded. Take $1+\alpha<p$ and apply
-H\"older. On $a>N^L$ the integral of $\Lambda(a,1)$ against $\rho$
-is $O_T(N^{-3})$ for sufficiently large fixed $L$.
-On the rest apply \eqref{eq:liftentropy} and \eqref{eq:stability}
-using $\log_+a\le L\log N$. Finally the entropy inequality gives
+Choose $0<\alpha<p-1$. We have
+\[
+ \int \rho a^{1+\alpha}
+ =\int f_t\left(\frac{F_{N,1}}{f_t}\right)^{1+\alpha}
+              \left(\frac{f_t}{\rho}\right)^\alpha \le C_T .
+\]
+Use H\"older with exponent $p/(1+\alpha)$ on the first ratio
+raised to $1+\alpha$, then conditional Jensen and \eqref{eq:power}
+for $h=0$. The other moment has order
+$q=\alpha p/(p-1-\alpha)$ under $f_t$. It is a moment of order
+$q+1$ under $\rho$ and is bounded by \eqref{eq:smrat}.
+With $L=6/\alpha$ and $a>N^L$,
+$\Lambda(a,1)\le a\log a\le (2/\alpha)a^{1+\alpha/2}
+\le(2/\alpha)N^{-3}a^{1+\alpha}$. On the rest apply
+\eqref{eq:liftentropy} with $\log_+a\le L\log N$ and integrate
+against $\rho$. Since $\rho(a-b)^2/(1+b)=(F_{N,1}-g)^2/s$,
+\eqref{eq:stability} applies. Finally use the entropy inequality
+with test $\log(\rho/f_t)$ and reference $\rho$. This test has at
+most quadratic growth by the Gaussian bounds, so truncation is
+legitimate by the second moment of $F_{N,1}$. We obtain
 \[
  D(F_{N,1}\mid f_t)\le 2D(F_{N,1}\mid\rho)
            +\log\int\rho^2/f_t
@@ -3660,11 +3689,14 @@ This proves \eqref{eq:transfer}.
 \end{proof}
 
 \begin{proof}[Proof of the upper bounds in Theorem~\ref{th:local}]
-At \eqref{eq:scales}, $N^2 h^4(1+\log N)=N^{-4\eta}(1+\log N)$
-is bounded. Proposition~\ref{prop:first} and Lemma~\ref{lem:transfer}
-give $D_{N,1}\le C_T/N^2$ for all sufficiently large $N$. For smaller
-$N$, \eqref{eq:power} at $h=0$ bounds $D_{N,N}$ uniformly by Jensen,
-so we may enlarge $C_T$. Theorem~\ref{th:static} applied to the
+At \eqref{eq:scales},
+$N^2 h^4(1+\log N)=N^{-4\eta}(1+\log N)\le 1+(4\eta)^{-1}$.
+Proposition~\ref{prop:first} and Lemma~\ref{lem:transfer}
+give $D_{N,1}\le C_T/N^2$ for all sufficiently large $N$. For the
+finitely many smaller particle counts, Jensen under $F_N$ gives
+$D_{N,1}\le D_{N,N}\le(\log C_T)/(p-1)$ by \eqref{eq:power} at
+$h=0$. Multiplying this bound by the square of the threshold suffices
+in the constant of $N^{-2}$. Theorem~\ref{th:static} applied to the
 original law with the same power gives
 \[
  D_{N,k}\le kD_{N,1}+C_T k(k-1)/N^2\le K_T k^2/N^2.
@@ -3680,16 +3712,19 @@ One can also prove the upper bound first for (C). For (W), start at
 $f_\delta$, $\delta>0$, and take the particle law
 $S_t(f_\delta^{\otimes N})$. The continuum solution is $f_{t+\delta}$
 by uniqueness. Equations \eqref{eq:profile} and \eqref{eq:normal}
-give the same classical bounds for every $\delta$, so the constant in
-\eqref{eq:local} is uniform. For fixed $N$,
+give common classical bounds for all sufficiently small $\delta>0$,
+with enlarged parameters depending only on the original ones. Thus the
+constant in \eqref{eq:local} is uniform in these shifts. For fixed $N$,
 \[
  \|S_t(f_\delta^{\otimes N})-F_N(t)\|_1
  \le \|f_\delta^{\otimes N}-f_0^{\otimes N}\|_1
  \le N\|f_\delta-f_0\|_1\longrightarrow0 .
 \]
-Since $f_{t+\delta}\to f_t$ in $L^1$, joint lower semicontinuity
-of relative entropy gives the desired assertion at each $N,k,t$.
-One takes the supremum only after this limit. Conversely, the first
+Marginalization is an $L^1$ contraction. The same product estimate
+gives $f_{t+\delta}^{\otimes k}\to f_t^{\otimes k}$ in $L^1$.
+Joint lower semicontinuity of relative entropy therefore gives the
+assertion at each $N,k,t$. One takes the supremum only after this
+limit. Conversely, the first
 marginal estimate alone implies uniqueness between any two reference
 flows for which the estimate holds, since both are $L^1$ limits of
 the same particle marginals.

@@ -3,6 +3,8 @@ import FengWangKac.SharpFirstRealization
 import FengWangKac.SharpSobolevCommon
 import FengWangKac.SharpSobolevSmoothing
 import FengWangKac.SharpSmoothedRate
+import FengWangKac.SharpSmoothLocalRates
+import FengWangKac.SharpSobolevLaw
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Lean.Util.CollectAxioms
@@ -14,7 +16,9 @@ Run with `lake env lean paper/ReviewChecks.lean` from the project root.
 We use the definitions of the main formalization. In Section 12 the
 manuscript compares the original and shifted entropies with factor four.
 Here the comparison includes the zero-density endpoint and is integrated
-for the actual first marginal.
+for the actual first marginal. We then prove the exact integrated chain
+rule, retain the first marginal action (Proposition 13.2), and recover
+the weak-data block bounds by the direct route in Section 14.
 -/
 
 noncomputable section
@@ -1140,6 +1144,7 @@ theorem smoothed_action_of_sobolev
       ∀ {P : ℝ → Configuration n → ℝ}, IsWeakKacSolution P →
         P 0 =ᵐ[volume] tensorDensity (f 0) →
         ∃ g, FirstRegular hn P g ∧
+          (∀ t ∈ Icc 0 T, 0 ≤ firstAction (g t) (f t)) ∧
           (∀ t ∈ Icc 0 T, Integrable (fun v => cost (phi (g t) (f t)) v * (g t v + f t v))) ∧
           IntervalIntegrable (fun t => firstAction (g t) (f t)) volume 0 T ∧
           ∀ t ∈ Icc 0 T, firstEntropy hn (P t) (f t) +
@@ -1201,7 +1206,7 @@ theorem smoothed_action_of_sobolev
     exact loss_nonneg (e.transfer t h.1.le).pair _ _
   obtain ⟨iz,hrate⟩ := comparison_with_action hn hT hcp hB hM.le hint hpower.time
     hy hpower.loss hE (fun t h => (heq t h).le) hz (measurable_action e) hstep
-  refine ⟨g,e.regular,hcost,iz,fun t htime => ?_⟩
+  refine ⟨g,e.regular,hz,hcost,iz,fun t htime => ?_⟩
   have hnt : 0 ≤ ∫ s in (0:ℝ)..t, Z s :=
     intervalIntegral.integral_nonneg htime.1 fun s h => hz s ⟨h.1,h.2.trans htime.2⟩
   have h₁ : E t ≤ S / (n:ℝ)^2 :=
@@ -1214,6 +1219,104 @@ theorem smoothed_action_of_sobolev
     ((show 4 * (S/(n:ℝ)^2) + (c/2)⁻¹ * (S/(n:ℝ)^2) =
       (4+(c/2)⁻¹)*S / (n:ℝ)^2 by ring).trans_le
       (div_le_div_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (sq_nonneg _)))
+
+end FengWangKac.Sharp.Manuscript
+
+namespace FengWangKac.Sharp.Manuscript
+open Filter
+open scoped ContDiff
+
+/-! ## Removing the smoothing at the initial trace (Section 14) -/
+
+variable {L J K T : ℝ}
+
+/-- Sharp bounds for the original flow. No shift to a positive
+initial time enters this reduction. -/
+theorem direct_rates_of_sobolev
+    (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K) (hT : 0 ≤ T) :
+    ∃ B > (0:ℝ), ∀ u, SobolevData L J K (u 0) → SobolevFlow (u 0) u →
+      ∀ {n : ℕ}, 0 < n → ∀ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F →
+        F 0 =ᵐ[volume] tensorDensity (u 0) → LocalRates B T F u := by
+  obtain ⟨p,hp,M,hM,D,hD,n₀,hact⟩ := smoothed_action_of_sobolev hL hJ hK hT
+  obtain ⟨_,_,B,hB,C,hC,htr⟩ := transfer_of_sobolev hL hJ hK hT
+  obtain ⟨l,hl,U,hU,_,_,_,_,hd⟩ := power_data_of_control (SobolevData.bounds hL hJ hK)
+  obtain ⟨R,hR,hpair⟩ := pair_bound hp.1
+  let η := (p-1)/200
+  have hη : 0 < η := div_pos (sub_pos.mpr hp.1) (by norm_num)
+  let A := firstConstant B C D η
+  let W := (n₀:ℝ)^2 * (M / (p-1))
+  let E := max A W
+  have hA : 0 < A := by unfold A firstConstant; positivity
+  have hE : 0 < E := hA.trans_le (le_max_left _ _)
+  have hp' := sub_pos.mpr hp.1
+  refine ⟨E + localConstant p R M,by unfold localConstant; positivity,?_⟩
+  intro u hi hu n hn F hF h₀
+  obtain ⟨hall,hsharp⟩ := hact u hi hu
+  obtain ⟨_,_,_,hx⟩ := (hall hn F hF).1 h₀
+  have hv := hu.complete
+  have hc : Continuous (u 0) :=
+    hv.joint.comp_continuous (continuous_const.prodMk continuous_id) fun _ =>
+      ⟨le_refl (0:ℝ),mem_univ _⟩
+  have d := hd u (hi.control hc hL hJ hK) hv.trajectory hv.smooth hv.norms
+  have hpoint (t : ℝ) (ht : t ∈ Icc 0 T) : LocalRate (E + localConstant p R M) (F t) (u t) := by
+    have hw := transfer_law hl hU hn (d.profile 0 le_rfl) hc
+      (d.profile t ht.1) (d.diff t ht.1).continuous hF h₀ ht.1
+    have hf := (d.profile t ht.1).toPositiveDensity
+    refine local_rate hn hp.1 hR.le hM.le hE.le hf hw (hx.moments t ht).1
+      (hx.moments t ht).2 (hpair _ hf) ?_
+    rcases lt_or_ge n n₀ with hsmall | hlarge
+    · exact (first_small hn hsmall hp.1 hM.le hf hw (hx.moments t ht).1
+        (hx.moments t ht).2).trans (div_le_div_of_nonneg_right (le_max_right A W) (sq_nonneg _))
+    have hh := smoothingRadius_pos hn η
+    have hh' := smoothingRadius_le_one hn hη.le
+    have hb := smoothingRadius_budget hn hη.le
+    obtain ⟨P,hP,hinit,_⟩ := d.smooth_solution hh hh' hn
+    have he := EventuallyEq.of_eq (f := P 0) (l := ae volume) hinit
+    obtain ⟨g,_,hpos,_,_,hcomb⟩ := hsharp hn hlarge hP he
+    have hfg := intervalIntegral.integral_nonneg (μ := volume) hT hpos
+    have hv' := htr u hi hu hn hh hh' hb hF hP h₀ he t ht
+    exact (hv'.remove hη hB.le hC.le ((le_add_of_nonneg_right hfg).trans (hcomb t ht))).trans
+      (div_le_div_of_nonneg_right (le_max_left A W) (sq_nonneg _))
+  refine ⟨hpoint,?_,?_⟩
+  · intro k hk hkn
+    refine csSup_le ((nonempty_Icc.mpr hT).image _) ?_
+    rintro _ ⟨t,ht,rfl⟩
+    exact (hpoint t ht).entropy hk hkn
+  · intro k hk hkn
+    refine csSup_le ((nonempty_Icc.mpr hT).image _) ?_
+    rintro _ ⟨t,ht,rfl⟩
+    exact (hpoint t ht).distance hk hkn
+
+/-- The direct argument starts with a law defined up to null sets and
+provides the same conclusion as Sharp.local_from_law. -/
+theorem direct_rates_from_law (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K) (hT : 0 ≤ T) :
+    ∃ B > (0:ℝ), ∀ {f : Velocity → ℝ}, SobolevLaw L J K f →
+      ∃ u, u 0 =ᵐ[volume] f ∧ SobolevFlow (u 0) u ∧
+        (∀ b, IsLandauSolution b →
+          ContDiffOn ℝ ∞ (Function.uncurry b) (Ioi 0 ×ˢ univ) → LocallyBoundedLandau b →
+          b 0 =ᵐ[volume] f → EqOn u b (Ici 0)) ∧
+        ∀ {n : ℕ}, 0 < n →
+        (∃ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F ∧
+          F 0 =ᵐ[volume] tensorDensity f ∧ UniqueWeakKacFrom F) ∧
+        ∀ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F →
+          F 0 =ᵐ[volume] tensorDensity f → LocalRates B T F u := by
+  obtain ⟨B,hB,h⟩ := direct_rates_of_sobolev hL hJ hK hT
+  refine ⟨B,hB,?_⟩
+  intro f hi
+  obtain ⟨g,hg,he,hg'⟩ := hi.representative hJ.le
+  obtain ⟨u,hu⟩ := hg'.flow hg hL hJ hK
+  have h₀ := hu.reference.initial
+  have hu' : SobolevFlow (u 0) u := by rwa [h₀]
+  have hi' : SobolevData L J K (u 0) := by rwa [h₀]
+  refine ⟨u,(EventuallyEq.of_eq h₀).trans he,hu',
+    fun b hb hs hn he' => hu.unique b hb hs hn (he.trans he'.symm),?_⟩
+  intro n hn
+  obtain ⟨F,hF,hinit,huniq⟩ := hg'.exists_unique_kac hL hg hn
+  have hp := tensorDensity_congr_ae (n := n) he
+  have hx := h u hi' hu' hn
+  rw [h₀] at hx
+  exact ⟨⟨F,hF,(EventuallyEq.of_eq hinit).trans hp,huniq⟩,
+    fun G hG hstart => hx G hG (hstart.trans hp.symm)⟩
 
 end FengWangKac.Sharp.Manuscript
 
@@ -1230,7 +1333,9 @@ run_cmd do
     ``FengWangKac.Sharp.Manuscript.Trace.differences,
     ``FengWangKac.Sharp.Manuscript.measurable_action,
     ``FengWangKac.Sharp.Manuscript.comparison_with_action,
-    ``FengWangKac.Sharp.Manuscript.smoothed_action_of_sobolev
+    ``FengWangKac.Sharp.Manuscript.smoothed_action_of_sobolev,
+    ``FengWangKac.Sharp.Manuscript.direct_rates_of_sobolev,
+    ``FengWangKac.Sharp.Manuscript.direct_rates_from_law
   ]
   let env ← getEnv
   for name in names do
