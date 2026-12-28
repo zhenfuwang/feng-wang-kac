@@ -2918,6 +2918,7 @@ import FengWangKac.SharpFirstTest
 import FengWangKac.SharpFirstUniform
 import FengWangKac.SharpFirstWeak
 import FengWangKac.SharpFluxScales
+import FengWangKac.SharpFullMarginal
 import FengWangKac.SharpGeometryAffine
 import FengWangKac.SharpGeometryAnnulus
 import FengWangKac.SharpGeometryAverage
@@ -3253,6 +3254,7 @@ import FengWangKac.SharpSobolevData
 import FengWangKac.SharpSobolevDensity
 import FengWangKac.SharpSobolevExponential
 import FengWangKac.SharpSobolevFlow
+import FengWangKac.SharpSobolevFullRate
 import FengWangKac.SharpSobolevGradient
 import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
