@@ -143,7 +143,10 @@ import FengWangKac.BoltzmannAppendixJoin
 import FengWangKac.BoltzmannAppendixJointGrazing
 import FengWangKac.BoltzmannAppendixJointJet
 import FengWangKac.BoltzmannAppendixKato
+import FengWangKac.BoltzmannAppendixLiftBounds
 import FengWangKac.BoltzmannAppendixLiftCenter
+import FengWangKac.BoltzmannAppendixLiftChoice
+import FengWangKac.BoltzmannAppendixLiftEnvelope
 import FengWangKac.BoltzmannAppendixLiftPrincipal
 import FengWangKac.BoltzmannAppendixLiftReduction
 import FengWangKac.BoltzmannAppendixLiftReflection
