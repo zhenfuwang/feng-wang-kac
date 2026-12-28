@@ -2116,6 +2116,9 @@ import FengWangKac.LandauCutGaussian
 import FengWangKac.LandauCutGrowth
 import FengWangKac.LandauCutGrowthWindow
 import FengWangKac.LandauCutHomogeneous
+import FengWangKac.LandauCutInitialAverage
+import FengWangKac.LandauCutInitialControl
+import FengWangKac.LandauCutInitialWeight
 import FengWangKac.LandauCutInterior
 import FengWangKac.LandauCutInteriorPair
 import FengWangKac.LandauCutJetInequality
