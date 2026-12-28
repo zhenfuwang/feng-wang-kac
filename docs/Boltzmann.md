@@ -781,3 +781,21 @@ For $0<\sigma\le1$, the [normalized added tail](../FengWangKac/BoltzmannAppendix
 * [Conservation](../FengWangKac/BoltzmannAppendixInvariant.lean) holds for every collision invariant integrable against the Maxwellian, in particular mass, momentum and kinetic energy. The [physical density](../FengWangKac/BoltzmannAppendixOrbit.lean) is positive and satisfies the equation and its first two spatial derivatives, with one-sided time derivatives at both endpoints.
 
 For the specified angular tilt, [the tail estimates](../FengWangKac/BoltzmannAppendixTailSquare.lean) are uniform in the grazing parameter and the upper integration endpoint. The constants in the local construction and its positive polynomial lower bound may still depend on the cutoff. The compactness argument above requires uniform Gaussian and logarithmic derivative bounds up to the stopping time.
+
+## Uniform Gaussian bounds in Appendix A
+
+[Regularized.gaussian_windows](../FengWangKac/BoltzmannAppendixUniformGaussian.lean) proves the Gaussian lemma for general data. Given $T>0$ and a physical density bound $B$ larger than the initial Gaussian amplitude, it selects a common $\sigma>0$, as small as prescribed, and a range $0<\delta\le\delta_0$. Every folded angular cutoff dominated by the reference angular measure admits a positive conservative solution with
+
+$$
+c_T e^{-(L+1)|v|^2}\le f_t(v)\le K_T e^{-\sigma |v|^2},\qquad
+\int f_t(v)e^{\sigma |v|^2}\,dv\le K_T .
+$$
+
+The constants are independent of the angular cutoff and the mixture parameter. If the interval ends before $T$, the density attains $B$ at a finite velocity. The speed kernel remains $|v-w|^\gamma$ throughout.
+
+* [Fixed-cutoff regularity](../FengWangKac/BoltzmannAppendixRoughLog.lean) separates the quadratic Gaussian part of $\log f$. The resulting bounds justify [the angular representation](../FengWangKac/BoltzmannAppendixRoughDatum.lean). A negative minimum of the difference from a Gaussian gives the [uniform lower estimate](../FengWangKac/BoltzmannAppendixGaussianLower.lean).
+* At a maximum of $h=f e^{\sigma |v|^2}$, [transverse transport](../FengWangKac/BoltzmannAppendixGaussianTaylor.lean) moves the Gaussian ratio onto the partner. Symmetric displacements and the bound $6\sigma$ on the Gaussian Hessian control [the drift at the maximum](../FengWangKac/BoltzmannAppendixUpperContact.lean).
+* [Collision reversal](../FengWangKac/BoltzmannAppendixWeightReversal.lean) justifies the unbounded exponential test by first proving integrability of the incoming pair of quotients. [Cancellation of the transverse first variation](../FengWangKac/BoltzmannAppendixWeightKick.lean) bounds the [mass derivative](../FengWangKac/BoltzmannAppendixWeightMass.lean) by a coefficient containing $2\sqrt{\sigma}+6\sigma$.
+* [Simultaneous comparison](../FengWangKac/BoltzmannAppendixBootstrap.lean) uses a fixed exponential ceiling for both the maximum and the mass. The proof [chooses the exponent](../FengWangKac/BoltzmannAppendixCeiling.lean) after fixing the ceiling, then excludes a first crossing. [Stopping at the physical cap](../FengWangKac/BoltzmannAppendixPhysicalStop.lean) eliminates the earlier possible obstruction from the quotient.
+
+Uniform logarithmic derivative estimates for the stopped solutions are still needed to apply the compactness theorem for general data.
