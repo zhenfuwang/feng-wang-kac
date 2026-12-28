@@ -74,3 +74,14 @@ For $0<S<\tau$, [Stage.restrict](../FengWangKac/LandauStageTrajectory.lean) leav
 * The [first-order Bernstein argument](../FengWangKac/LandauStageGradient.lean) bounds the score by $G\langle v\rangle$. The [second-order identity](../FengWangKac/LandauStageHessian.lean) and [coupled comparison](../FengWangKac/LandauStageCoupled.lean) propagate the Hessian ratio. Thus [Run.bounds](../FengWangKac/LandauStageFlux.lean) provides both logarithmic derivative bounds through the endpoints of $[0,S]$.
 
 These constants may depend on $B$. Exclusion of early stopping requires an upper bound on the density independent of the chosen threshold.
+
+## From the stopping time to the full half-line
+
+[Stage.no_early_stop](../FengWangKac/LandauStageHorizon.lean) proves that for every $T>0$ and fixed datum there exists $B>L_0$ such that every extracted path reaches $T$. The key is to choose all the constants in the following argument before choosing $B$.
+
+1. The [divergence identity](../FengWangKac/LandauStageDivergence.lean) gives the physical mass flux. A [dominated first variation](../FengWangKac/LandauStageFisherVariation.lean) and the symmetric two-particle identity prove [Fisher monotonicity](../FengWangKac/LandauStageFisher.lean) on $[0,S]$. The local logarithmic estimates justify differentiation. Their constants disappear from $I(u_t)\le I(f_0)$.
+2. [Momentum and energy](../FengWangKac/LandauStageInvariants.lean) are conserved and [relative entropy](../FengWangKac/LandauStageEntropy.lean) is nonincreasing. The [inverse-square bound](../FengWangKac/LandauStageHardy.lean) controls the diffusion and its first derivative. Entropy and energy give [ellipticity](../FengWangKac/LandauStageCoefficients.lean).
+3. [Testing truncated powers](../FengWangKac/LandauStageMomentGrowth.lean) bounds the growth of each moment by a multiple of the preceding one. [Induction](../FengWangKac/LandauStageMomentBound.lean) gives a bound through time $T$ for every order, in particular fourteen.
+4. The [cylinder estimate](../FengWangKac/LandauStageCylinder.lean) gives $|\nabla u_t(v)|\le G B^{3/2}\langle v\rangle^3$ for $B\ge1$. Together with the moment and inverse-square bounds, [Stage.half_ceiling](../FengWangKac/LandauStageCeiling.lean) yields $B\le A$ whenever $u_t(x)\ge B/2$ for some $x$ and $0\le t\le S<\tau$. Choose $B>\max(1,L_0,A)$. Continuity gives $u_\tau(x)\le B/2$ for every $x$, contradicting attainment if $\tau<T$.
+
+[Landau.global_solution](../FengWangKac/LandauGlobalSolution.lean) glues the pieces. [Landau.reference](../FengWangKac/LandauReference.lean) proves that the resulting trajectory has unit mass and locally bounded Fisher information and is unique among such classical solutions with the same initial data. [original_from_initial](../FengWangKac/OriginalFromInitial.lean) uses this construction to solve both Cauchy problems and prove the original estimates.

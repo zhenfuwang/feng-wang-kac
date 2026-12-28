@@ -14,6 +14,8 @@ The given Landau solution is nonnegative and jointly continuous up to time zero.
 
 ## Initial regularity and uniformity
 
+For the classical data of the original paper, [rates_from_initial](../FengWangKac/SharpLocalFromInitial.lean) constructs both equations' solutions and establishes the full and local estimates for the same pair. [optimal_from_initial](../FengWangKac/SharpOptimalFromInitial.lean) supplies the matching lower bounds for anisotropic Gaussian data and includes the example with an exponentially growing likelihood second moment.
+
 [SobolevData](../FengWangKac/SharpSobolevData.lean) requires a strictly positive probability density with zero momentum, energy three and upper bound $L_0\exp(-|v|^2/L_0)$. The initial trace supplies the continuous representative. [WeakLog](../FengWangKac/SharpSobolevWeak.lean) tests the first and second derivatives of $\log f_0$ against every smooth compactly supported scalar test, in arbitrary directions. The fields obey the weighted bounds $L_1\langle v\rangle$ and $L_2\langle v\rangle^2$ almost everywhere, with the operator norm for the Hessian.
 
 1. [Convolution](../FengWangKac/SharpSobolevBounds.lean) moves both derivatives to smooth kernels. A [quadratic remainder](../FengWangKac/SharpSobolevTaylor.lean) identifies subsequential limits of the gradients. Applying this at two points and [exponentiating](../FengWangKac/SharpSobolevDensity.lean) gives a weighted local Lipschitz estimate for the density gradient.

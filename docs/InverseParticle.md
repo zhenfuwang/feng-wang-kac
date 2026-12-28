@@ -2,6 +2,8 @@
 
 ## Statement
 
+[Sharp.inverse_from_initial](../FengWangKac/SharpInverseFromInitial.lean) starts from Assumption 1.2 and constructs both solutions. The same particle family and Landau flow also satisfy the [local rates](../FengWangKac/SharpLocalFromInitial.lean).
+
 [SharpInverseParticle.lean](../FengWangKac/SharpInverseParticle.lean) proves `FengWangKac.Sharp.inverse_particle_rate`. For each choice of the five data bounds of the original paper there exist positive $A,C$ such that, for every $N\ge 1$ and $T\ge 0$,
 
 $$
