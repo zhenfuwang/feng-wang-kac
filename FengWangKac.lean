@@ -1914,8 +1914,11 @@ import FengWangKac.InitialVectorDifferenceRecover
 import FengWangKac.InitialVectorDifferenceTest
 import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
+import FengWangKac.ItoAccumulation
+import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoBalance
 import FengWangKac.ItoCell
+import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
