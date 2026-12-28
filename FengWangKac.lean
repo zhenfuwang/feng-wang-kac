@@ -2198,6 +2198,7 @@ import FengWangKac.KacNoiseDirections
 import FengWangKac.KacNoiseEnergy
 import FengWangKac.KacNoiseLinear
 import FengWangKac.KacNoiseSpace
+import FengWangKac.KacOrderedRows
 import FengWangKac.KacOrientedIntegral
 import FengWangKac.KacOrientedNoise
 import FengWangKac.KacPairCoefficient
@@ -2208,6 +2209,8 @@ import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
 import FengWangKac.KacPairLimitMultiplier
 import FengWangKac.KacPairLimitSquare
+import FengWangKac.KacPairReconstruction
+import FengWangKac.KacPairSum
 import FengWangKac.KacParticleRow
 import FengWangKac.KacPathBasic
 import FengWangKac.KacPathConservation
