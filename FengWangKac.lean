@@ -1123,6 +1123,7 @@ import FengWangKac.BoltzmannRegularSlice
 import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannRelaxationAngular
+import FengWangKac.BoltzmannRelaxationAverage
 import FengWangKac.BoltzmannRelaxationBoth
 import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationChange
@@ -1153,6 +1154,7 @@ import FengWangKac.BoltzmannRelaxationSpeed
 import FengWangKac.BoltzmannRelaxationSpending
 import FengWangKac.BoltzmannRelaxationTest
 import FengWangKac.BoltzmannRelaxationTimes
+import FengWangKac.BoltzmannRelaxationVanishing
 import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
