@@ -2267,8 +2267,11 @@ import FengWangKac.LandauStageLocalizedScore
 import FengWangKac.LandauStageLowerOrder
 import FengWangKac.LandauStageMass
 import FengWangKac.LandauStageMollifier
+import FengWangKac.LandauStageMomentBound
+import FengWangKac.LandauStageMomentGrowth
 import FengWangKac.LandauStageMoments
 import FengWangKac.LandauStageParabola
+import FengWangKac.LandauStagePower
 import FengWangKac.LandauStageProfile
 import FengWangKac.LandauStageQuotient
 import FengWangKac.LandauStageRatio
