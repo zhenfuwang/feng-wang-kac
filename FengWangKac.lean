@@ -1924,6 +1924,7 @@ import FengWangKac.ItoApproxLinear
 import FengWangKac.ItoApproximation
 import FengWangKac.ItoAttained
 import FengWangKac.ItoAttainedLimit
+import FengWangKac.ItoAuxiliaryBasis
 import FengWangKac.ItoBalance
 import FengWangKac.ItoBalanceCast
 import FengWangKac.ItoBalanceLinear
@@ -2165,6 +2166,7 @@ import FengWangKac.KacMollifiedFlux
 import FengWangKac.KacMollifiedFluxDivergence
 import FengWangKac.KacMollifiedFluxLocal
 import FengWangKac.KacMomentumEnergy
+import FengWangKac.KacNoiseDirections
 import FengWangKac.KacNoiseEnergy
 import FengWangKac.KacNoiseLinear
 import FengWangKac.KacNoiseSpace
@@ -2314,6 +2316,7 @@ import FengWangKac.KacTestRestriction
 import FengWangKac.KacTestTime
 import FengWangKac.KacWeakUniqueness
 import FengWangKac.KacWeightedEntropy
+import FengWangKac.KacWindowRank
 import FengWangKac.Kernel
 import FengWangKac.LandauAdmissible
 import FengWangKac.LandauBilinear
