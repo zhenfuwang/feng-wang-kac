@@ -1967,6 +1967,7 @@ import FengWangKac.ItoField
 import FengWangKac.ItoFieldLimit
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
+import FengWangKac.ItoGramProjection
 import FengWangKac.ItoGramSchmidt
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
@@ -1984,6 +1985,7 @@ import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoNormalize
 import FengWangKac.ItoObservable
+import FengWangKac.ItoOrthogonalSum
 import FengWangKac.ItoPair
 import FengWangKac.ItoPairLimit
 import FengWangKac.ItoPastPoint
@@ -2006,6 +2008,7 @@ import FengWangKac.ItoProgressive
 import FengWangKac.ItoProjection
 import FengWangKac.ItoRealLift
 import FengWangKac.ItoReplace
+import FengWangKac.ItoRowProjection
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoScalarSteps
