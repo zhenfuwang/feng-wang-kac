@@ -476,6 +476,8 @@ import FengWangKac.BoltzmannLongExhaust
 import FengWangKac.BoltzmannLongFisher
 import FengWangKac.BoltzmannLongFixed
 import FengWangKac.BoltzmannLongInformation
+import FengWangKac.BoltzmannLongIntegrated
+import FengWangKac.BoltzmannLongInvariants
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
 import FengWangKac.BoltzmannLongMonotone
