@@ -75,6 +75,7 @@ import FengWangKac.BoltzmannAppendixDiagonal
 import FengWangKac.BoltzmannAppendixDirections
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
+import FengWangKac.BoltzmannAppendixDraftJet
 import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixEventSections
 import FengWangKac.BoltzmannAppendixExponential
@@ -149,9 +150,11 @@ import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRatioChange
 import FengWangKac.BoltzmannAppendixRatioTaylor
 import FengWangKac.BoltzmannAppendixRayDecay
+import FengWangKac.BoltzmannAppendixRayEstimate
 import FengWangKac.BoltzmannAppendixRayField
 import FengWangKac.BoltzmannAppendixRayIntegral
 import FengWangKac.BoltzmannAppendixRayMajorant
+import FengWangKac.BoltzmannAppendixRayProduct
 import FengWangKac.BoltzmannAppendixRayTransfer
 import FengWangKac.BoltzmannAppendixRayZero
 import FengWangKac.BoltzmannAppendixRecoil
