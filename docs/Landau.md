@@ -63,4 +63,14 @@ For the original data, [averaging](../FengWangKac/LandauCutInitialAverage.lean) 
 * All [spatial derivatives](../FengWangKac/LandauCutLimitSpatial.lean) are jointly continuous for positive times through $\tau$. [Gaussian positivity](../FengWangKac/LandauCutLimitFloor.lean) holds on the whole closed interval.
 * The [singular integral limit](../FengWangKac/LandauCutForceLimit.lean) uses an integrable majorant independent of the approximation. [Extraction.equation](../FengWangKac/LandauCutEquation.lean) establishes $\partial_t u=(a*u):D^2 u+8\pi u^2$ on $0<t<\tau$ and the associated time integral identity on $0\le t\le\tau$.
 
-At this step joint smoothness of mixed derivatives and exclusion of an early threshold are still separate obligations.
+## Classical solutions up to the threshold
+
+[Landau.stopped](../FengWangKac/LandauCutPiece.lean) constructs a classical piece for every initial density of the paper, every $B>L_0$ and every $T>0$. Its lifetime $\tau$ satisfies $0<\tau\le T$. If $\tau<T$, the density attains $B$ at a finite velocity at time $\tau$. The [smoothness argument](../FengWangKac/LandauBootstrapSmooth.lean) differentiates the singular convolution and the equation in successive orders. It supplies joint smoothness in the open time interval.
+
+For $0<S<\tau$, [Stage.restrict](../FengWangKac/LandauStageTrajectory.lean) leaves time unchanged on a neighbourhood of $[0,S]$ and uses a smooth clock beyond it. This lets us differentiate on an open set. The equation for the new path is asserted only through $S$.
+
+* A [widening Gaussian](../FengWangKac/LandauStageUpper.lean) controls the density on $[0,\tau)$ using the diffusion bound from polynomial decay. The [compact tests](../FengWangKac/LandauStageTest.lean) then yield [mass conservation](../FengWangKac/LandauStageMass.lean). Combining the Gaussian bounds gives [normalized profiles](../FengWangKac/LandauStageProfile.lean).
+* Near each velocity $x$, the [mollified initial energy](../FengWangKac/LandauStageStart.lean) satisfies $Y_2(0,y)\le A\langle x\rangle^4 f_0(x)^2$ for all sufficiently fine approximations. The constant $A$ is independent of $x$. A [quadratic comparison](../FengWangKac/LandauStageContact.lean) adds $M_x|y-x|^2+C_x t$ to this bound. [Passing to the limit](../FengWangKac/LandauStageTransfer.lean) and covering each compact velocity ball proves [HessianRatioTrace](../FengWangKac/LandauStageTrace.lean). This step uses no continuity of the initial Hessian.
+* The [first-order Bernstein argument](../FengWangKac/LandauStageGradient.lean) bounds the score by $G\langle v\rangle$. The [second-order identity](../FengWangKac/LandauStageHessian.lean) and [coupled comparison](../FengWangKac/LandauStageCoupled.lean) propagate the Hessian ratio. Thus [Run.bounds](../FengWangKac/LandauStageFlux.lean) provides both logarithmic derivative bounds through the endpoints of $[0,S]$.
+
+These constants may depend on $B$. Exclusion of early stopping requires an upper bound on the density independent of the chosen threshold.
