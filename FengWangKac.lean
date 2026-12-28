@@ -48,6 +48,7 @@ import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAlong
 import FengWangKac.BoltzmannAppendixAnalyticFlow
+import FengWangKac.BoltzmannAppendixAngleAverage
 import FengWangKac.BoltzmannAppendixAngularBudget
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
@@ -187,6 +188,7 @@ import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSlopeContact
 import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
+import FengWangKac.BoltzmannAppendixSpinForms
 import FengWangKac.BoltzmannAppendixSpinParts
 import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixSpokeMotion
