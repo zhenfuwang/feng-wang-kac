@@ -920,9 +920,11 @@ import FengWangKac.BoltzmannSpreadExpansion
 import FengWangKac.BoltzmannSpreadFrame
 import FengWangKac.BoltzmannSpreadLargeGain
 import FengWangKac.BoltzmannSpreadMoment
+import FengWangKac.BoltzmannSpreadRadii
 import FengWangKac.BoltzmannSpreadSeed
 import FengWangKac.BoltzmannSpreadSeedGain
 import FengWangKac.BoltzmannSpreadSeedPoint
+import FengWangKac.BoltzmannSpreadStep
 import FengWangKac.BoltzmannSpreadSurplus
 import FengWangKac.BoltzmannSpreadTime
 import FengWangKac.BoltzmannSpreadVolume
