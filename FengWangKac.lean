@@ -56,6 +56,7 @@ import FengWangKac.BoltzmannAppendixCollisionLimit
 import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
 import FengWangKac.BoltzmannAppendixContinuation
+import FengWangKac.BoltzmannAppendixContinue
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDiagonal
 import FengWangKac.BoltzmannAppendixDissipative
@@ -72,6 +73,7 @@ import FengWangKac.BoltzmannAppendixJetCollision
 import FengWangKac.BoltzmannAppendixJetFlux
 import FengWangKac.BoltzmannAppendixJetSum
 import FengWangKac.BoltzmannAppendixJetWeight
+import FengWangKac.BoltzmannAppendixJoin
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLocalJet
 import FengWangKac.BoltzmannAppendixLogLimit
@@ -85,6 +87,7 @@ import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
+import FengWangKac.BoltzmannAppendixRestart
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSliceLimit
