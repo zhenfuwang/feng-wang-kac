@@ -532,6 +532,7 @@ import FengWangKac.BoltzmannFisherComparison
 import FengWangKac.BoltzmannFisherContinuity
 import FengWangKac.BoltzmannFisherCoordinates
 import FengWangKac.BoltzmannFisherDissipation
+import FengWangKac.BoltzmannFisherEnergyLimit
 import FengWangKac.BoltzmannFisherEnvelope
 import FengWangKac.BoltzmannFisherExchange
 import FengWangKac.BoltzmannFisherFirstVariation
@@ -556,6 +557,7 @@ import FengWangKac.BoltzmannFisherScoreBound
 import FengWangKac.BoltzmannFisherShell
 import FengWangKac.BoltzmannFisherSlices
 import FengWangKac.BoltzmannFisherSmoothing
+import FengWangKac.BoltzmannFisherSourceLimit
 import FengWangKac.BoltzmannFisherSpeedBound
 import FengWangKac.BoltzmannFisherSphere
 import FengWangKac.BoltzmannFisherSupport
