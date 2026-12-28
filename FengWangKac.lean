@@ -522,6 +522,7 @@ import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFiniteRate
 import FengWangKac.BoltzmannFisherCarrier
+import FengWangKac.BoltzmannFisherContinuity
 import FengWangKac.BoltzmannFisherCoordinates
 import FengWangKac.BoltzmannFisherDissipation
 import FengWangKac.BoltzmannFisherEnvelope
@@ -550,6 +551,7 @@ import FengWangKac.BoltzmannFisherSphere
 import FengWangKac.BoltzmannFisherSupport
 import FengWangKac.BoltzmannFisherSymmetrization
 import FengWangKac.BoltzmannFisherTest
+import FengWangKac.BoltzmannFisherTime
 import FengWangKac.BoltzmannFisherTransfer
 import FengWangKac.BoltzmannFisherVelocity
 import FengWangKac.BoltzmannFisherWeights
