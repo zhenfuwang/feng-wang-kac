@@ -2080,6 +2080,10 @@ import FengWangKac.KacWeakUniqueness
 import FengWangKac.KacWeightedEntropy
 import FengWangKac.Kernel
 import FengWangKac.LandauBilinear
+import FengWangKac.LandauBootstrapAlgebra
+import FengWangKac.LandauBootstrapLayer
+import FengWangKac.LandauBootstrapProduct
+import FengWangKac.LandauBootstrapRate
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
 import FengWangKac.LandauCutAvailable
