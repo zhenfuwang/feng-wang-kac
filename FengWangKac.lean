@@ -3028,6 +3028,7 @@ import FengWangKac.SharpCommonTime
 import FengWangKac.SharpCommonTrial
 import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
+import FengWangKac.SharpContinuousCdf
 import FengWangKac.SharpControlFlow
 import FengWangKac.SharpControlGaussian
 import FengWangKac.SharpControlSlices
@@ -3267,6 +3268,7 @@ import FengWangKac.SharpGroupTest
 import FengWangKac.SharpIMS
 import FengWangKac.SharpInitialData
 import FengWangKac.SharpIntegrated
+import FengWangKac.SharpInverseCdf
 import FengWangKac.SharpInverseFromInitial
 import FengWangKac.SharpInverseParticle
 import FengWangKac.SharpLabels
@@ -3598,6 +3600,7 @@ import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTailTransfer
 import FengWangKac.SharpTailWindow
 import FengWangKac.SharpTangent
+import FengWangKac.SharpUniformCdf
 import FengWangKac.SharpWeakEntropy
 import FengWangKac.SharpWeightedAverage
 import FengWangKac.ShortCeiling
