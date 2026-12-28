@@ -2137,6 +2137,9 @@ import FengWangKac.LandauCutJetYoung
 import FengWangKac.LandauCutKernel
 import FengWangKac.LandauCutLaw
 import FengWangKac.LandauCutLimit
+import FengWangKac.LandauCutLimitDecay
+import FengWangKac.LandauCutLimitFloor
+import FengWangKac.LandauCutLimitSpatial
 import FengWangKac.LandauCutLocalChoice
 import FengWangKac.LandauCutLocalEnergy
 import FengWangKac.LandauCutLocalPower
