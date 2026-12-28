@@ -2114,6 +2114,8 @@ import FengWangKac.LandauCutFar
 import FengWangKac.LandauCutFirst
 import FengWangKac.LandauCutFloor
 import FengWangKac.LandauCutFlow
+import FengWangKac.LandauCutForce
+import FengWangKac.LandauCutForceLimit
 import FengWangKac.LandauCutFrame
 import FengWangKac.LandauCutFrozen
 import FengWangKac.LandauCutGain
@@ -2139,6 +2141,7 @@ import FengWangKac.LandauCutLaw
 import FengWangKac.LandauCutLimit
 import FengWangKac.LandauCutLimitDecay
 import FengWangKac.LandauCutLimitFloor
+import FengWangKac.LandauCutLimitIntegral
 import FengWangKac.LandauCutLimitSpatial
 import FengWangKac.LandauCutLocalChoice
 import FengWangKac.LandauCutLocalEnergy
