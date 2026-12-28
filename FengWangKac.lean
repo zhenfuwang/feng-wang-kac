@@ -3146,6 +3146,7 @@ import FengWangKac.SharpCommonTraceEstimates
 import FengWangKac.SharpCommonTraceGrowth
 import FengWangKac.SharpCommonTraceLog
 import FengWangKac.SharpCommonTraceMoment
+import FengWangKac.SharpCommonTracePath
 import FengWangKac.SharpCommonTraceProduct
 import FengWangKac.SharpCommonTraceRegular
 import FengWangKac.SharpCommonTraceSample
@@ -3672,6 +3673,7 @@ import FengWangKac.SharpSmoothTransportProduct
 import FengWangKac.SharpSmoothedRate
 import FengWangKac.SharpSobolevApproximation
 import FengWangKac.SharpSobolevBounds
+import FengWangKac.SharpSobolevCommon
 import FengWangKac.SharpSobolevData
 import FengWangKac.SharpSobolevDensity
 import FengWangKac.SharpSobolevExponential
