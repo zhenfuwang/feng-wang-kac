@@ -2036,13 +2036,16 @@ import FengWangKac.KacProcessCurve
 import FengWangKac.KacProcessDensity
 import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessFit
+import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPropagator
 import FengWangKac.KacProcessRead
+import FengWangKac.KacProcessRealization
 import FengWangKac.KacProcessRecord
 import FengWangKac.KacProcessRecordErase
 import FengWangKac.KacProcessRecordTime
+import FengWangKac.KacProcessSample
 import FengWangKac.KacProcessSemigroup
 import FengWangKac.KacProcessTable
 import FengWangKac.KacProcessTransport
