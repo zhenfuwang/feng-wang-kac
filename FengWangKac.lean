@@ -1928,6 +1928,7 @@ import FengWangKac.ItoBalance
 import FengWangKac.ItoBalanceCast
 import FengWangKac.ItoBalanceLinear
 import FengWangKac.ItoBlock
+import FengWangKac.ItoBlockEmbedding
 import FengWangKac.ItoBlockField
 import FengWangKac.ItoBlockLinear
 import FengWangKac.ItoBlockProcess
@@ -1938,6 +1939,7 @@ import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
 import FengWangKac.ItoClosed
 import FengWangKac.ItoCompensation
+import FengWangKac.ItoCompletion
 import FengWangKac.ItoCosine
 import FengWangKac.ItoCut
 import FengWangKac.ItoCutEnergy
@@ -2022,6 +2024,7 @@ import FengWangKac.ItoStepJoin
 import FengWangKac.ItoStepSum
 import FengWangKac.ItoSuccessive
 import FengWangKac.ItoSummable
+import FengWangKac.ItoSynthesis
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoTestExtension
 import FengWangKac.ItoTestSpace
