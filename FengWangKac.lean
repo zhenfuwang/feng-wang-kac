@@ -150,6 +150,9 @@ import FengWangKac.BoltzmannAppendixRatioChange
 import FengWangKac.BoltzmannAppendixRatioTaylor
 import FengWangKac.BoltzmannAppendixRayDecay
 import FengWangKac.BoltzmannAppendixRayField
+import FengWangKac.BoltzmannAppendixRayIntegral
+import FengWangKac.BoltzmannAppendixRayMajorant
+import FengWangKac.BoltzmannAppendixRayTransfer
 import FengWangKac.BoltzmannAppendixRayZero
 import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRegularPath
@@ -162,6 +165,7 @@ import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
 import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
+import FengWangKac.BoltzmannAppendixSecondMajorant
 import FengWangKac.BoltzmannAppendixSeparateBudget
 import FengWangKac.BoltzmannAppendixSeparateErrors
 import FengWangKac.BoltzmannAppendixSeparateForms
