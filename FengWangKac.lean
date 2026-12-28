@@ -66,7 +66,9 @@ import FengWangKac.BoltzmannAppendixExtract
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFloor
 import FengWangKac.BoltzmannAppendixGain
+import FengWangKac.BoltzmannAppendixGaussianJet
 import FengWangKac.BoltzmannAppendixGaussianLower
+import FengWangKac.BoltzmannAppendixGaussianTaylor
 import FengWangKac.BoltzmannAppendixGuardDatum
 import FengWangKac.BoltzmannAppendixGuardLog
 import FengWangKac.BoltzmannAppendixGuardProfile
