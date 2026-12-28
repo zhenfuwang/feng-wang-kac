@@ -61,6 +61,7 @@ import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixContinue
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDiagonal
+import FengWangKac.BoltzmannAppendixDirections
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
@@ -90,6 +91,7 @@ import FengWangKac.BoltzmannAppendixJetCollision
 import FengWangKac.BoltzmannAppendixJetExterior
 import FengWangKac.BoltzmannAppendixJetFlux
 import FengWangKac.BoltzmannAppendixJetSum
+import FengWangKac.BoltzmannAppendixJetTime
 import FengWangKac.BoltzmannAppendixJetTransfer
 import FengWangKac.BoltzmannAppendixJetWeight
 import FengWangKac.BoltzmannAppendixJets
@@ -124,6 +126,7 @@ import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSimultaneous
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
+import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
 import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixStopping
