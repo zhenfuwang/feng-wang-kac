@@ -1932,14 +1932,17 @@ import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
+import FengWangKac.ItoField
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
 import FengWangKac.ItoLocal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
+import FengWangKac.ItoPair
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPrimitive
+import FengWangKac.ItoProcess
 import FengWangKac.ItoProductFirst
 import FengWangKac.ItoProductObservable
 import FengWangKac.ItoProductPast
