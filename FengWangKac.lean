@@ -2051,6 +2051,8 @@ import FengWangKac.KacAngularFluxLocal
 import FengWangKac.KacAngularGenerator
 import FengWangKac.KacAngularTranslate
 import FengWangKac.KacAngularYoung
+import FengWangKac.KacAuxiliaryColumns
+import FengWangKac.KacAuxiliaryRank
 import FengWangKac.KacBoundedUniqueness
 import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
@@ -2058,6 +2060,7 @@ import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
 import FengWangKac.KacCompensatedLinear
 import FengWangKac.KacCompensatedSound
+import FengWangKac.KacComponentSeparation
 import FengWangKac.KacCostSample
 import FengWangKac.KacCoupledLinear
 import FengWangKac.KacDiagonalFatou
