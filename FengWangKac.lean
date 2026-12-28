@@ -336,6 +336,7 @@ import FengWangKac.BoltzmannCoerciveBudget
 import FengWangKac.BoltzmannCoerciveCancellation
 import FengWangKac.BoltzmannCoerciveChange
 import FengWangKac.BoltzmannCoerciveCompact
+import FengWangKac.BoltzmannCoerciveContradiction
 import FengWangKac.BoltzmannCoerciveConvergence
 import FengWangKac.BoltzmannCoerciveCore
 import FengWangKac.BoltzmannCoerciveDefectLimit
@@ -361,6 +362,7 @@ import FengWangKac.BoltzmannCoerciveMass
 import FengWangKac.BoltzmannCoerciveMean
 import FengWangKac.BoltzmannCoerciveMeasurable
 import FengWangKac.BoltzmannCoerciveMoments
+import FengWangKac.BoltzmannCoerciveNormalization
 import FengWangKac.BoltzmannCoerciveOffsets
 import FengWangKac.BoltzmannCoerciveOrthogonality
 import FengWangKac.BoltzmannCoerciveOutgoing
@@ -391,6 +393,7 @@ import FengWangKac.BoltzmannCoerciveSummable
 import FengWangKac.BoltzmannCoerciveTail
 import FengWangKac.BoltzmannCoerciveTent
 import FengWangKac.BoltzmannCoerciveTests
+import FengWangKac.BoltzmannCoerciveTheorem
 import FengWangKac.BoltzmannCoerciveTranslate
 import FengWangKac.BoltzmannCoerciveTruncation
 import FengWangKac.BoltzmannCoerciveViolation
