@@ -209,7 +209,9 @@ import FengWangKac.BoltzmannAppendixSimultaneous
 import FengWangKac.BoltzmannAppendixSkew
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
+import FengWangKac.BoltzmannAppendixSlopeAperture
 import FengWangKac.BoltzmannAppendixSlopeContact
+import FengWangKac.BoltzmannAppendixSlopePrinciple
 import FengWangKac.BoltzmannAppendixSmallAngles
 import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
