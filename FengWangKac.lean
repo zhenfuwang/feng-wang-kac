@@ -2141,8 +2141,12 @@ import FengWangKac.LandauWalkBalance
 import FengWangKac.LandauWalkChain
 import FengWangKac.LandauWalkCompact
 import FengWangKac.LandauWalkExpansion
+import FengWangKac.LandauWalkFamily
 import FengWangKac.LandauWalkJet
+import FengWangKac.LandauWalkLaw
 import FengWangKac.LandauWalkLinearity
+import FengWangKac.LandauWalkMean
+import FengWangKac.LandauWalkMeanJet
 import FengWangKac.LandauWalkProducts
 import FengWangKac.LandauWalkPullback
 import FengWangKac.LandauWalkReaction
