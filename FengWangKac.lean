@@ -685,8 +685,11 @@ import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
+import FengWangKac.BoltzmannHardContrast
+import FengWangKac.BoltzmannHardContrastScale
 import FengWangKac.BoltzmannHardFrequency
 import FengWangKac.BoltzmannHardLow
+import FengWangKac.BoltzmannHardModulus
 import FengWangKac.BoltzmannHardOperator
 import FengWangKac.BoltzmannHardPotential
 import FengWangKac.BoltzmannHardProjection
