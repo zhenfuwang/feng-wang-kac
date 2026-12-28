@@ -328,6 +328,9 @@ import FengWangKac.BoltzmannClosePair
 import FengWangKac.BoltzmannCloseProbability
 import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
+import FengWangKac.BoltzmannCoerciveOutgoing
+import FengWangKac.BoltzmannCoerciveRatios
+import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
 import FengWangKac.BoltzmannCollisionEstimate
