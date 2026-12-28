@@ -1925,6 +1925,7 @@ import FengWangKac.ItoCentered
 import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
 import FengWangKac.ItoCompensation
+import FengWangKac.ItoCosine
 import FengWangKac.ItoDamping
 import FengWangKac.ItoDrift
 import FengWangKac.ItoDriftPaths
@@ -1934,6 +1935,7 @@ import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
 import FengWangKac.ItoField
+import FengWangKac.ItoFrequency
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
@@ -1956,6 +1958,7 @@ import FengWangKac.ItoRealLift
 import FengWangKac.ItoReplace
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
+import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUnit
 import FengWangKac.ItoWeight
