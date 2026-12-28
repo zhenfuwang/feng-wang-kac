@@ -1951,6 +1951,9 @@ import FengWangKac.ItoDriftPaths
 import FengWangKac.ItoDriftPhase
 import FengWangKac.ItoElementary
 import FengWangKac.ItoElementaryFamily
+import FengWangKac.ItoEmbeddedProduct
+import FengWangKac.ItoEmbeddedSum
+import FengWangKac.ItoEmbedding
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoError
