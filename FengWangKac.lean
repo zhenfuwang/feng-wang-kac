@@ -908,6 +908,9 @@ import FengWangKac.BoltzmannSplitError
 import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
 import FengWangKac.BoltzmannSplitVariance
+import FengWangKac.BoltzmannSpreadContact
+import FengWangKac.BoltzmannSpreadMoment
+import FengWangKac.BoltzmannSpreadSurplus
 import FengWangKac.BoltzmannSquarePair
 import FengWangKac.BoltzmannStaticAbsorb
 import FengWangKac.BoltzmannStaticCharge
