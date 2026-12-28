@@ -97,10 +97,13 @@ import FengWangKac.BoltzmannAppendixOrbit
 import FengWangKac.BoltzmannAppendixOrbitExistence
 import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixPositive
+import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixRestart
+import FengWangKac.BoltzmannAppendixRoughDatum
+import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSliceLimit
