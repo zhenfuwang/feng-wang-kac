@@ -1132,6 +1132,7 @@ import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationChange
 import FengWangKac.BoltzmannRelaxationClassification
 import FengWangKac.BoltzmannRelaxationCompact
+import FengWangKac.BoltzmannRelaxationConvolution
 import FengWangKac.BoltzmannRelaxationDefect
 import FengWangKac.BoltzmannRelaxationDerivative
 import FengWangKac.BoltzmannRelaxationDrift
@@ -1150,6 +1151,7 @@ import FengWangKac.BoltzmannRelaxationOrdering
 import FengWangKac.BoltzmannRelaxationPair
 import FengWangKac.BoltzmannRelaxationPartner
 import FengWangKac.BoltzmannRelaxationPenalty
+import FengWangKac.BoltzmannRelaxationPolynomial
 import FengWangKac.BoltzmannRelaxationPortion
 import FengWangKac.BoltzmannRelaxationPositive
 import FengWangKac.BoltzmannRelaxationPower
@@ -1166,6 +1168,7 @@ import FengWangKac.BoltzmannRelaxationSlope
 import FengWangKac.BoltzmannRelaxationSpeed
 import FengWangKac.BoltzmannRelaxationSpending
 import FengWangKac.BoltzmannRelaxationTest
+import FengWangKac.BoltzmannRelaxationThird
 import FengWangKac.BoltzmannRelaxationTimes
 import FengWangKac.BoltzmannRelaxationVanishing
 import FengWangKac.BoltzmannRelaxationWeak
