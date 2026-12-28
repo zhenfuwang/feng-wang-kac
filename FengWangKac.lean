@@ -497,6 +497,7 @@ import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
 import FengWangKac.BoltzmannLongMonotone
 import FengWangKac.BoltzmannLongNormalize
+import FengWangKac.BoltzmannLongNormalizedAverage
 import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongPairBound
 import FengWangKac.BoltzmannLongPairChange
@@ -521,6 +522,7 @@ import FengWangKac.BoltzmannLongUnfold
 import FengWangKac.BoltzmannLongUnfoldedFlow
 import FengWangKac.BoltzmannLongWeak
 import FengWangKac.BoltzmannLongWeakClass
+import FengWangKac.BoltzmannLongWeighted
 import FengWangKac.BoltzmannLongWeights
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
