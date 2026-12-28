@@ -1918,6 +1918,8 @@ import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoAdaptedLimit
 import FengWangKac.ItoAgreement
+import FengWangKac.ItoApproxClosure
+import FengWangKac.ItoApproxLinear
 import FengWangKac.ItoApproximation
 import FengWangKac.ItoAttained
 import FengWangKac.ItoAttainedLimit
@@ -1945,6 +1947,7 @@ import FengWangKac.ItoElementary
 import FengWangKac.ItoElementaryFamily
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
+import FengWangKac.ItoError
 import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
 import FengWangKac.ItoFastBound
