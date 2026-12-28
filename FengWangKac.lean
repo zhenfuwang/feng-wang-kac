@@ -78,6 +78,7 @@ import FengWangKac.BoltzmannAppendixJetCap
 import FengWangKac.BoltzmannAppendixJetCollision
 import FengWangKac.BoltzmannAppendixJetFlux
 import FengWangKac.BoltzmannAppendixJetSum
+import FengWangKac.BoltzmannAppendixJetTransfer
 import FengWangKac.BoltzmannAppendixJetWeight
 import FengWangKac.BoltzmannAppendixJoin
 import FengWangKac.BoltzmannAppendixJointJet
@@ -92,6 +93,8 @@ import FengWangKac.BoltzmannAppendixMinimum
 import FengWangKac.BoltzmannAppendixMixed
 import FengWangKac.BoltzmannAppendixMixedSeries
 import FengWangKac.BoltzmannAppendixMixture
+import FengWangKac.BoltzmannAppendixOrbit
+import FengWangKac.BoltzmannAppendixOrbitExistence
 import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixPositive
 import FengWangKac.BoltzmannAppendixRecoil
