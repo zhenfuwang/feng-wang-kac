@@ -48,6 +48,26 @@ private theorem change_variables (e : Configuration N ≃ₗ[ℝ] Configuration 
   rw [Measure.map_linearMap_addHaar_eq_smul_addHaar _ he]
   exact hf.smul_measure ENNReal.ofReal_ne_top
 
+/-- One relative coordinate may carry an integrable singularity without
+any cutoff on the other particle positions. -/
+theorem relative_product (h : i ≠ j) {g b : Velocity → ℝ} (hg : Integrable g)
+    (hb : Integrable b) :
+    Integrable (fun V : Configuration N =>
+      g (V i - V j) * ∏ k ∈ univ.erase i, b (V k)) := by
+  let p := fun k : Fin N => if k = i then g else b
+  have hp (k) : Integrable (p k) := by
+    by_cases hk : k = i <;> simp only [p,hk,if_true,if_false]
+    · exact hg
+    exact hb
+  have hi : Integrable (fun V : Configuration N => ∏ k, p k (V k)) :=
+    Integrable.fintype_prod (μ := fun _ => volume) hp
+  refine (change_variables (shear h) hi).congr (ae_of_all _ fun V => ?_)
+  simp only [Function.comp_apply]
+  rw [← Finset.mul_prod_erase _ _ (mem_univ i)]
+  refine congrArg₂ (· * ·) (by simp [p,shear]) (Finset.prod_congr rfl fun k hk => ?_)
+  have he := Finset.ne_of_mem_erase hk
+  simp [p,he,shear]
+
 theorem pair_integrable {g : Velocity → ℝ} (hg : Integrable g)
     (h : i ≠ j) (hS : IsCompact S) : IntegrableOn (fun V => g (V i - V j)) S := by
   let e := shear h
