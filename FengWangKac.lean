@@ -1998,6 +1998,7 @@ import FengWangKac.ItoIndependentTests
 import FengWangKac.ItoIndicator
 import FengWangKac.ItoIndicatorApprox
 import FengWangKac.ItoIndicatorUnion
+import FengWangKac.ItoIndistinguishable
 import FengWangKac.ItoIntegrates
 import FengWangKac.ItoIsometry
 import FengWangKac.ItoJointGaussian
@@ -2099,6 +2100,7 @@ import FengWangKac.KacDiagonalTimeSpatial
 import FengWangKac.KacDiffusion
 import FengWangKac.KacDiffusionGenerator
 import FengWangKac.KacDiffusionTrace
+import FengWangKac.KacDriven
 import FengWangKac.KacDual
 import FengWangKac.KacDualDense
 import FengWangKac.KacEmbeddedRows
@@ -2215,6 +2217,7 @@ import FengWangKac.KacParticleRow
 import FengWangKac.KacPathBasic
 import FengWangKac.KacPathConservation
 import FengWangKac.KacPathDiffusion
+import FengWangKac.KacPathEquation
 import FengWangKac.KacPathForward
 import FengWangKac.KacPathProduct
 import FengWangKac.KacPerturbation
