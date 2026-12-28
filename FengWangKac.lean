@@ -51,9 +51,11 @@ import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
+import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixKato
+import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixRelative
