@@ -510,6 +510,8 @@ import FengWangKac.BoltzmannEveryRow
 import FengWangKac.BoltzmannExamplesMixture
 import FengWangKac.BoltzmannExamplesPotential
 import FengWangKac.BoltzmannExamplesQuadratic
+import FengWangKac.BoltzmannExamplesRadial
+import FengWangKac.BoltzmannExamplesRates
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
