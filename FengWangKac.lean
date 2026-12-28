@@ -53,12 +53,15 @@ import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixFirst
+import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixKato
+import FengWangKac.BoltzmannAppendixLoss
 import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixPath
+import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
