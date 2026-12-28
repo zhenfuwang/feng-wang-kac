@@ -1425,6 +1425,8 @@ import FengWangKac.BoltzmannSpeedRate
 import FengWangKac.BoltzmannSphere
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereChange
+import FengWangKac.BoltzmannSphereDissipation
+import FengWangKac.BoltzmannSphereEntropy
 import FengWangKac.BoltzmannSphereFlux
 import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
