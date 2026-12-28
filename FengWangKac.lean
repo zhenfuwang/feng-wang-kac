@@ -55,6 +55,7 @@ import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
+import FengWangKac.BoltzmannAppendixExtract
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixInitialBudget
@@ -79,6 +80,7 @@ import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTranspose
+import FengWangKac.BoltzmannAppendixUniform
 import FengWangKac.BoltzmannAppendixWeight
 import FengWangKac.BoltzmannAppendixWindow
 import FengWangKac.BoltzmannAppendixWindowLimit
