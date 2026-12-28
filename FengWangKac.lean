@@ -59,6 +59,7 @@ import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLoss
 import FengWangKac.BoltzmannAppendixMask
+import FengWangKac.BoltzmannAppendixMixed
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixRecoil
@@ -66,6 +67,7 @@ import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSlope
+import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixTranspose
 import FengWangKac.BoltzmannAppendixWeight
