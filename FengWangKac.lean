@@ -2049,6 +2049,7 @@ import FengWangKac.KacProcessIntegral
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessMartingale
+import FengWangKac.KacProcessMomentControl
 import FengWangKac.KacProcessNoise
 import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPairGenerator
@@ -2058,6 +2059,8 @@ import FengWangKac.KacProcessPowerBalance
 import FengWangKac.KacProcessPowers
 import FengWangKac.KacProcessProduct
 import FengWangKac.KacProcessPropagator
+import FengWangKac.KacProcessRateBound
+import FengWangKac.KacProcessRateSplit
 import FengWangKac.KacProcessRead
 import FengWangKac.KacProcessRealization
 import FengWangKac.KacProcessRecord
