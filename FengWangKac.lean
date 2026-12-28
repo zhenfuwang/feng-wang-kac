@@ -1954,6 +1954,7 @@ import FengWangKac.ItoElementaryFamily
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoError
+import FengWangKac.ItoExhaustion
 import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
 import FengWangKac.ItoFastBound
@@ -1974,10 +1975,12 @@ import FengWangKac.ItoIntegrates
 import FengWangKac.ItoIsometry
 import FengWangKac.ItoLimitBalance
 import FengWangKac.ItoLocal
+import FengWangKac.ItoLocalization
 import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPair
+import FengWangKac.ItoPairLimit
 import FengWangKac.ItoPastPoint
 import FengWangKac.ItoPastSamples
 import FengWangKac.ItoPaste
