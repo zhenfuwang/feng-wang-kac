@@ -2112,8 +2112,11 @@ import FengWangKac.LandauMomentsPair
 import FengWangKac.LandauNondivergence
 import FengWangKac.LandauNondivergenceRates
 import FengWangKac.LandauPiece
+import FengWangKac.LandauPieceContact
+import FengWangKac.LandauPieceDifference
 import FengWangKac.LandauPieceKernel
 import FengWangKac.LandauPieceMatrix
+import FengWangKac.LandauPieceWeight
 import FengWangKac.LandauSecond
 import FengWangKac.LandauSecondCancellation
 import FengWangKac.LandauSecondFrame
