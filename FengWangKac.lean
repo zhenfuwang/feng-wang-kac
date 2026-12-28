@@ -94,8 +94,11 @@ import FengWangKac.BoltzmannAppendixJetBarrier
 import FengWangKac.BoltzmannAppendixJetBounds
 import FengWangKac.BoltzmannAppendixJetCap
 import FengWangKac.BoltzmannAppendixJetCollision
+import FengWangKac.BoltzmannAppendixJetCone
 import FengWangKac.BoltzmannAppendixJetExterior
 import FengWangKac.BoltzmannAppendixJetFlux
+import FengWangKac.BoltzmannAppendixJetGain
+import FengWangKac.BoltzmannAppendixJetPair
 import FengWangKac.BoltzmannAppendixJetSum
 import FengWangKac.BoltzmannAppendixJetTime
 import FengWangKac.BoltzmannAppendixJetTransfer
