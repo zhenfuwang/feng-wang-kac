@@ -341,6 +341,7 @@ import FengWangKac.BoltzmannCoerciveGaussians
 import FengWangKac.BoltzmannCoerciveIntegrable
 import FengWangKac.BoltzmannCoerciveInvertible
 import FengWangKac.BoltzmannCoerciveJacobian
+import FengWangKac.BoltzmannCoerciveJensen
 import FengWangKac.BoltzmannCoerciveLarge
 import FengWangKac.BoltzmannCoerciveLocal
 import FengWangKac.BoltzmannCoerciveLogs
@@ -367,6 +368,7 @@ import FengWangKac.BoltzmannCoerciveSpeed
 import FengWangKac.BoltzmannCoerciveSplit
 import FengWangKac.BoltzmannCoerciveSquares
 import FengWangKac.BoltzmannCoerciveTail
+import FengWangKac.BoltzmannCoerciveTent
 import FengWangKac.BoltzmannCoerciveViolation
 import FengWangKac.BoltzmannCoerciveWeight
 import FengWangKac.BoltzmannCoerciveWindow
