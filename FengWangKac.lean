@@ -645,6 +645,9 @@ import FengWangKac.BoltzmannHighPairs
 import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannHighQuota
 import FengWangKac.BoltzmannHighRare
+import FengWangKac.BoltzmannISVFolding
+import FengWangKac.BoltzmannISVPower
+import FengWangKac.BoltzmannISVWeights
 import FengWangKac.BoltzmannImpactChange
 import FengWangKac.BoltzmannImpactFlux
 import FengWangKac.BoltzmannIncrementLimit
