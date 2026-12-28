@@ -530,9 +530,11 @@ import FengWangKac.BoltzmannFisherIntegratedGap
 import FengWangKac.BoltzmannFisherPair
 import FengWangKac.BoltzmannFisherReaction
 import FengWangKac.BoltzmannFisherRemainder
+import FengWangKac.BoltzmannFisherReversal
 import FengWangKac.BoltzmannFisherRotation
 import FengWangKac.BoltzmannFisherShell
 import FengWangKac.BoltzmannFisherSphere
+import FengWangKac.BoltzmannFisherSymmetrization
 import FengWangKac.BoltzmannFisherWeights
 import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
