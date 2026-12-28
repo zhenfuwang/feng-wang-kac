@@ -1139,6 +1139,7 @@ import FengWangKac.BoltzmannRelaxationDrift
 import FengWangKac.BoltzmannRelaxationEntropy
 import FengWangKac.BoltzmannRelaxationEstimate
 import FengWangKac.BoltzmannRelaxationEven
+import FengWangKac.BoltzmannRelaxationGradient
 import FengWangKac.BoltzmannRelaxationIdentify
 import FengWangKac.BoltzmannRelaxationInvariance
 import FengWangKac.BoltzmannRelaxationKick
@@ -1176,6 +1177,7 @@ import FengWangKac.BoltzmannRelaxationTests
 import FengWangKac.BoltzmannRelaxationThird
 import FengWangKac.BoltzmannRelaxationTight
 import FengWangKac.BoltzmannRelaxationTimes
+import FengWangKac.BoltzmannRelaxationTranslation
 import FengWangKac.BoltzmannRelaxationVanishing
 import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRelaxationWeighted
