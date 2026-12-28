@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannAppendixBalancedDomination
 import FengWangKac.BoltzmannAppendixBalancedField
 import FengWangKac.BoltzmannAppendixBalancedTransfer
 import FengWangKac.BoltzmannAppendixBendContact
+import FengWangKac.BoltzmannAppendixBilinearGap
 import FengWangKac.BoltzmannAppendixBootstrap
 import FengWangKac.BoltzmannAppendixCauchy
 import FengWangKac.BoltzmannAppendixCeiling
@@ -143,6 +144,7 @@ import FengWangKac.BoltzmannAppendixJointGrazing
 import FengWangKac.BoltzmannAppendixJointJet
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLiftCenter
+import FengWangKac.BoltzmannAppendixLiftPrincipal
 import FengWangKac.BoltzmannAppendixLiftReduction
 import FengWangKac.BoltzmannAppendixLiftReflection
 import FengWangKac.BoltzmannAppendixLinearSites
@@ -194,6 +196,7 @@ import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixReserve
 import FengWangKac.BoltzmannAppendixRestart
+import FengWangKac.BoltzmannAppendixRotatedBend
 import FengWangKac.BoltzmannAppendixRotatingCore
 import FengWangKac.BoltzmannAppendixRotationPaths
 import FengWangKac.BoltzmannAppendixRoughDatum
