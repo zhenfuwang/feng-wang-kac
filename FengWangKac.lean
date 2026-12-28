@@ -2043,6 +2043,7 @@ import FengWangKac.KacBumpJoint
 import FengWangKac.KacCompensatedLinear
 import FengWangKac.KacCompensatedSound
 import FengWangKac.KacCostSample
+import FengWangKac.KacCoupledLinear
 import FengWangKac.KacDiagonalFatou
 import FengWangKac.KacDiagonalTime
 import FengWangKac.KacDiagonalTimeInterval
@@ -2052,6 +2053,7 @@ import FengWangKac.KacDiffusionGenerator
 import FengWangKac.KacDiffusionTrace
 import FengWangKac.KacDual
 import FengWangKac.KacDualDense
+import FengWangKac.KacEnergyRestriction
 import FengWangKac.KacEntropyDecay
 import FengWangKac.KacEntropyYoung
 import FengWangKac.KacEntropyYoungAlgebra
@@ -2284,6 +2286,7 @@ import FengWangKac.KacSampleSelection
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
+import FengWangKac.KacTestRestriction
 import FengWangKac.KacTestTime
 import FengWangKac.KacWeakUniqueness
 import FengWangKac.KacWeightedEntropy
