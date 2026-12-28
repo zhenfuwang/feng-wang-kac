@@ -3734,6 +3734,9 @@ import FengWangKac.SharpTailTilt
 import FengWangKac.SharpTailTransfer
 import FengWangKac.SharpTailWindow
 import FengWangKac.SharpTangent
+import FengWangKac.SharpTraceDeviation
+import FengWangKac.SharpTraceRenyi
+import FengWangKac.SharpTraceTransport
 import FengWangKac.SharpUniformCdf
 import FengWangKac.SharpWeakEntropy
 import FengWangKac.SharpWeightedAverage
