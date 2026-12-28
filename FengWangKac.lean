@@ -47,10 +47,12 @@ import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixApproximation
 import FengWangKac.BoltzmannAppendixDatum
+import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixTail
+import FengWangKac.BoltzmannAppendixWeight
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
