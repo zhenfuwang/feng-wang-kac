@@ -2030,6 +2030,7 @@ import FengWangKac.KacProbability
 import FengWangKac.KacProcessAnswerContent
 import FengWangKac.KacProcessAnswerLaw
 import FengWangKac.KacProcessAnswerMeasure
+import FengWangKac.KacProcessBalance
 import FengWangKac.KacProcessBits
 import FengWangKac.KacProcessCode
 import FengWangKac.KacProcessCurve
@@ -2052,11 +2053,14 @@ import FengWangKac.KacProcessRecordErase
 import FengWangKac.KacProcessRecordTime
 import FengWangKac.KacProcessSample
 import FengWangKac.KacProcessSemigroup
+import FengWangKac.KacProcessSimple
 import FengWangKac.KacProcessSums
 import FengWangKac.KacProcessTable
 import FengWangKac.KacProcessTransport
 import FengWangKac.KacProcessUnique
 import FengWangKac.KacProcessUpdate
+import FengWangKac.KacProcessWeighted
+import FengWangKac.KacProcessWeightedLimit
 import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
 import FengWangKac.KacProductUniqueness
