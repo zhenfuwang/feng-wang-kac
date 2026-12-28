@@ -73,11 +73,13 @@ import FengWangKac.BoltzmannAppendixJetFlux
 import FengWangKac.BoltzmannAppendixJetSum
 import FengWangKac.BoltzmannAppendixJetWeight
 import FengWangKac.BoltzmannAppendixKato
+import FengWangKac.BoltzmannAppendixLocalJet
 import FengWangKac.BoltzmannAppendixLogLimit
 import FengWangKac.BoltzmannAppendixLoss
 import FengWangKac.BoltzmannAppendixMajorant
 import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMixed
+import FengWangKac.BoltzmannAppendixMixedSeries
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixRecoil
