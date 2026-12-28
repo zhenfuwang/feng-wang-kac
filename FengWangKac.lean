@@ -2087,10 +2087,12 @@ import FengWangKac.LandauCutCoercivity
 import FengWangKac.LandauCutContact
 import FengWangKac.LandauCutContactScale
 import FengWangKac.LandauCutContraction
+import FengWangKac.LandauCutConvolution
 import FengWangKac.LandauCutDamping
 import FengWangKac.LandauCutDecay
 import FengWangKac.LandauCutDilation
 import FengWangKac.LandauCutEllipticity
+import FengWangKac.LandauCutEntry
 import FengWangKac.LandauCutFloor
 import FengWangKac.LandauCutFlow
 import FengWangKac.LandauCutFrame
@@ -2103,6 +2105,8 @@ import FengWangKac.LandauCutMaximum
 import FengWangKac.LandauCutModel
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutTrace
+import FengWangKac.LandauCutTransfer
+import FengWangKac.LandauCutTranslate
 import FengWangKac.LandauCutTransverse
 import FengWangKac.LandauDerivative
 import FengWangKac.LandauDerivativeAnisotropic
