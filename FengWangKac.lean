@@ -1929,6 +1929,7 @@ import FengWangKac.ItoBalanceCast
 import FengWangKac.ItoBalanceLinear
 import FengWangKac.ItoBlock
 import FengWangKac.ItoBlockField
+import FengWangKac.ItoBlockLinear
 import FengWangKac.ItoBlockProcess
 import FengWangKac.ItoBlockSound
 import FengWangKac.ItoCell
@@ -1965,6 +1966,7 @@ import FengWangKac.ItoFrequencyLimit
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
+import FengWangKac.ItoIndependentTests
 import FengWangKac.ItoIndicator
 import FengWangKac.ItoIndicatorApprox
 import FengWangKac.ItoIndicatorUnion
@@ -2120,6 +2122,7 @@ import FengWangKac.KacGridRefine
 import FengWangKac.KacGridScale
 import FengWangKac.KacGridTail
 import FengWangKac.KacGridTelescope
+import FengWangKac.KacJointTests
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
