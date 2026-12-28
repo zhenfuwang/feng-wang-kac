@@ -50,6 +50,7 @@ import FengWangKac.BoltzmannAppendixAlong
 import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngleAverage
 import FengWangKac.BoltzmannAppendixAngleDerivative
+import FengWangKac.BoltzmannAppendixAngularAbsorption
 import FengWangKac.BoltzmannAppendixAngularBudget
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
@@ -144,6 +145,7 @@ import FengWangKac.BoltzmannAppendixMixedMotion
 import FengWangKac.BoltzmannAppendixMixedSeries
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixMovingField
+import FengWangKac.BoltzmannAppendixMultiplierEnergy
 import FengWangKac.BoltzmannAppendixNodeContact
 import FengWangKac.BoltzmannAppendixOrbit
 import FengWangKac.BoltzmannAppendixOrbitExistence
@@ -205,6 +207,7 @@ import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixTailSquare
+import FengWangKac.BoltzmannAppendixTailTransfer
 import FengWangKac.BoltzmannAppendixTestMoment
 import FengWangKac.BoltzmannAppendixTilt
 import FengWangKac.BoltzmannAppendixTimeLimit
