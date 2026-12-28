@@ -335,6 +335,7 @@ import FengWangKac.BoltzmannCoerciveBudget
 import FengWangKac.BoltzmannCoerciveCancellation
 import FengWangKac.BoltzmannCoerciveChange
 import FengWangKac.BoltzmannCoerciveError
+import FengWangKac.BoltzmannCoerciveEstimate
 import FengWangKac.BoltzmannCoerciveEvent
 import FengWangKac.BoltzmannCoerciveFactor
 import FengWangKac.BoltzmannCoerciveFive
@@ -360,6 +361,7 @@ import FengWangKac.BoltzmannCoerciveRatios
 import FengWangKac.BoltzmannCoerciveRectangle
 import FengWangKac.BoltzmannCoerciveReduction
 import FengWangKac.BoltzmannCoerciveRegular
+import FengWangKac.BoltzmannCoerciveResidual
 import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSectionCost
