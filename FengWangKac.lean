@@ -2198,8 +2198,11 @@ import FengWangKac.KacNoiseDirections
 import FengWangKac.KacNoiseEnergy
 import FengWangKac.KacNoiseLinear
 import FengWangKac.KacNoiseSpace
+import FengWangKac.KacOrientedIntegral
+import FengWangKac.KacOrientedNoise
 import FengWangKac.KacPairCoefficient
 import FengWangKac.KacPairFourth
+import FengWangKac.KacPairIntegrals
 import FengWangKac.KacPairLimit
 import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
