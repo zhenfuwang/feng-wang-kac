@@ -3364,8 +3364,9 @@ $\zeta\in C_c^\infty(\R^3)$, first multiplied by a smooth energy
 cutoff. The cutoff has zero angular derivatives. Integration by parts
 in the particle density is valid with a radial hole about each
 corresponding diagonal, as in Appendix~\ref{app:master}. The hole
-contributes no derivative after contraction with $a$. The absolute
-flux of one pair is bounded by
+contributes no derivative after contraction with $a$. With
+$u_i=\nabla_i P/P$ on $\{P>0\}$ and zero elsewhere, as in
+Section~\ref{sec:master}, the absolute flux of one pair is bounded by
 \[
  C\left(\int |v_i-v_j|^{-2}P\right)^{1/2}
    \left(\int |u_i-u_j|^2P\right)^{1/2}.
@@ -3396,7 +3397,7 @@ For an interval $[a,b]$ write $\Delta g=g_b-g_a$ and likewise for
 other quantities. The two supporting planes give
 \[
  \int\chi(\xi_a\Delta g+\theta_a\Delta\rho)
- \ \le\ \int\chi\,\Delta F\
+ \ \le\ \int\chi\,\Delta F
  \le\ \int\chi(\xi_b\Delta g+\theta_b\Delta\rho).
 \]
 On both sides use the two time increment formulas with the tests
@@ -3446,9 +3447,10 @@ $i$ and $j$. Averaging gives
  \int\phi\cdot\mathcal F=
    \E_P\big[S_i\cdot T^\phi(v_i,v_j)+b(v_i,v_j)\big]_{\ne}.
 \]
-All terms are integrable by the final estimates of
-Section~\ref{sec:duality}. Subtract $J^\phi(v_i)$ from the vector
-test. For every $Y\in L^2(g)$,
+Here $S_i\in L^2(P)$ by \eqref{eq:particlefi} and the linear
+growth of $\ell$, while \eqref{eq:fixedN} gives $T^\phi\in L^2(P_2)$.
+The scalar term is integrable by \eqref{eq:tbound},
+\eqref{eq:sgau} and \eqref{eq:smder}. For every $Y\in L^2(g)$,
 \begin{equation}\label{eq:margscore}
  \E_P S_i\cdot Y(v_i)
        =\int(\nabla g-g\ell)\cdot Y=\int s\phi\cdot Y .
@@ -3456,19 +3458,30 @@ test. For every $Y\in L^2(g)$,
 Indeed the conditional expectation of $u_i$ given $v_i$ is the weak
 score of $g$, by marginalization of $\nabla_iP$. It belongs to
 $L^2(g)$ by Jensen's inequality. Thus the identity extends from
-smooth compact tests to this class. The pointwise bound on $J^\phi$
-following \eqref{eq:liftcost} gives $J^\phi\in L^2(g)$. Substituting
-$Y=J^\phi$ gives $\mathfrak A$, since $A=a*\rho$ and one can
-transpose $v,w$ in the cross term. For the scalar part use
-$b_1=\phi\cdot J$ and $\int b_2\rho=\iint b\,\rho\otimes\rho$ to get
+smooth compact tests to this class. The bound on $J^\phi$ following
+\eqref{eq:liftcost} uses only the uncut second moment in
+\eqref{eq:farenv} and gives $J^\phi\in L^2(g)$. Subtract $J^\phi(v_i)$
+from the vector test. Its contribution before subtraction is
+$\mathfrak A$ by \eqref{eq:margscore} with $Y=J^\phi$, since
+$A=a*\rho$ and we can transpose $v,w$ in the cross term. For the
+scalar part, $b_1=\phi\cdot J$ and the centered column
+$\widehat b_2=b_2-\iint b\,\rho\otimes\rho$ satisfies
+$\int\widehat b_2\rho=0$. Hence $\int g\widehat b_2=\int(g-\rho)b_2$
+and
 \[
  \E_P[b(v_i,v_j)]_{\ne}=
  \E_P[b^\circ(v_i,v_j)]_{\ne}+\int g\phi\cdot J+\int(g-\rho)b_2 .
 \]
 Combining these equalities with \eqref{eq:chainfirst} proves
 \eqref{eq:firstid}. The coefficient $1/N$ is $1-c_N$.
-All scores used here agree on the positive set with those of
-Proposition~\ref{prop:power} by uniqueness of weak derivatives.
+One can also check integrability of the sum inside $\mathfrak B$
+before integrating. Divide the particle term in \eqref{eq:chainfirst}
+by $-c_N$ and subtract the integrable contributions of $J^\phi$,
+$b_1$ and $\widehat b_2$ in its ordered pair representation.
+None of these arguments uses the sample size condition of
+Proposition~\ref{prop:dual}. All scores agree on the positive set
+with those of Proposition~\ref{prop:power} by uniqueness of weak
+derivatives.
 
 \subsection{Terms depending on a single marginal}
 From \eqref{eq:Hcomp} and \eqref{eq:sgau}, for any fixed $a\ge0$,
@@ -5179,10 +5192,11 @@ The accompanying Lean~4 development \texttt{feng-wang-kac}
 improved full entropy estimate, the marginal bounds and the examples
 of sharpness and growth. The companion index records the relevant
 declarations. The accompanying \texttt{ReviewChecks.lean} proves
-additional statements, including the exact entropy increment in
-Section~\ref{sec:first}, the time integral in
-Proposition~\ref{prop:first} and the direct argument in
-Section~\ref{sec:transfer}. This discussion draft was prepared with the assistance
+additional statements. These include the exact centered entropy
+increment for every $N\ge2$ in Section~\ref{sec:first}, the time
+integral in Proposition~\ref{prop:first}, the direct argument of
+Section~\ref{sec:transfer} and the short-time estimates of
+Sections~9 and~15 under (W). This discussion draft was prepared with the assistance
 of OpenAI Codex from the formalization, \cite{FW} and subsequent
 research notes. The presentation uses some alternative arguments, in
 particular for the analytic constructions in the appendices. The

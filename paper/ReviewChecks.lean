@@ -26,7 +26,9 @@ the weak-data block bounds by the direct route in Section 14. We also
 check the empirical estimate for Borel tests and the endpoint statements
 in Section 1. For Section 15, we keep the time factor in the moving-power
 estimate of Section 9 and prove the uniform short-time correction under
-weak initial bounds. The final command compares the full theorem types of
+weak initial bounds. Finally we check the angular trace computation and
+the centered entropy identity for every particle count at least two.
+The final command compares the full theorem types of
 the two direct block estimates with those in the original development.
 -/
 
@@ -1051,6 +1053,41 @@ private theorem choose_explicit_moment (hp : 1 < p) (hp' : p ≤ 2) :
   rw [hη]
   exact one_div_lt_one_div_of_lt (by positivity) (by linarith)
 
+/-- The fixed-count differentiability and tail inputs are common to the
+exact identity and the large-count rate estimate. -/
+private lemma sample_test_data
+    (e : Evolution hn P A g (fun t => smooth h (u t)) (refFlux h u) T)
+    (d₀ : PowerData l L G H u) (hc₀ : ∀ v, ContinuousOn (fun t => u t v) (Ici 0))
+    (hp : 1 < p) (hM : 0 < M) (ha : AllPowers u T p M)
+    (hh : 0 < h) (hh' : h ≤ 1) (hr : (N:ℝ) * h^2 ≤ 1) :
+    (∀ t ∈ Icc 0 T,
+      ∃ x : Common.TraceSample (lowerScale l L) (upperScale l L) G H (commonExponent l L p)
+        (commonTail l L M), x.now.h = h ∧ x.now.f 0 = smooth h (u t) ∧ x.g = g t) ∧
+    (∀ t ∈ Icc 0 T,
+      Common.Tail (g t + smooth h (u t)) (commonExponent l L p) (commonTail l L M) ∧
+      Tests (P t) (g t) (smooth h (u t))) := by
+  obtain ⟨hl,hL,hc,hQ⟩ := common_constants d₀.lower d₀.upper hp hM
+  obtain ⟨g',hg',hpath⟩ := Common.trace_samples d₀ hc₀ hn hh hh' hr hp ha e.scores.weak e.initial
+  have sample (t) (ht : t ∈ Icc 0 T) :
+      ∃ x : Common.TraceSample (lowerScale l L) (upperScale l L) G H (commonExponent l L p)
+        (commonTail l L M), x.now.h = h ∧ x.now.f 0 = smooth h (u t) ∧ x.g = g t := by
+    obtain ⟨x,hx,hy,hz⟩ := hpath t ht
+    exact ⟨x,hx,hy,hz.trans (Measure.eq_of_ae_eq
+      ((hg'.repr t ht.1).trans (e.regular.repr t ht.1).symm)
+      (hg'.smooth t ht.1).continuous (e.regular.smooth t ht.1).continuous)⟩
+  have data (t) (ht : t ∈ Icc 0 T) :
+      Common.Tail (g t + smooth h (u t)) (commonExponent l L p) (commonTail l L M) ∧
+      Tests (P t) (g t) (smooth h (u t)) := by
+    obtain ⟨x,_,hx,hy⟩ := sample t ht
+    have hm : Common.Tail (g t + smooth h (u t)) (commonExponent l L p) (commonTail l L M) := by
+      rw [← hy,← hx]
+      exact x.tail
+    refine ⟨hm,tests hn (e.transfer t ht.1).pair (e.positive t ht.1) (e.spatial.smooth t ht.1)
+      (e.regular.repr t ht.1) (e.regular.smooth t ht.1) (e.data t ht.1).2.1 hc hm ?_⟩
+    rw [← hy,← hx]
+    exact Trace.sample_eighth hl hL hc hQ x
+  exact ⟨sample,data⟩
+
 /-- The instantaneous inequality with the specified action in place of
 the existential variable of Balance.pointwise. -/
 private lemma flux_with_action
@@ -1077,25 +1114,7 @@ private lemma flux_with_action
         B/N * (1+√(loss (P t) (f t) (shiftScore (f t) (A t)) p)) *
           (√(Z t) + 1/(N:ℝ)^2) := by
   obtain ⟨hl,hL,hc,hQ⟩ := common_constants d₀.lower d₀.upper hp hM
-  obtain ⟨g',hg',hpath⟩ := Common.trace_samples d₀ hc₀ hn hh hh' hr hp ha e.scores.weak e.initial
-  have sample (t) (ht : t ∈ Icc 0 T) :
-      ∃ x : Common.TraceSample (lowerScale l L) (upperScale l L) G H (commonExponent l L p)
-        (commonTail l L M), x.now.h = h ∧ x.now.f 0 = smooth h (u t) ∧ x.g = g t := by
-    obtain ⟨x,hx,hy,hz⟩ := hpath t ht
-    exact ⟨x,hx,hy,hz.trans (Measure.eq_of_ae_eq
-      ((hg'.repr t ht.1).trans (e.regular.repr t ht.1).symm)
-      (hg'.smooth t ht.1).continuous (e.regular.smooth t ht.1).continuous)⟩
-  have data (t) (ht : t ∈ Icc 0 T) :
-      Common.Tail (g t + smooth h (u t)) (commonExponent l L p) (commonTail l L M) ∧
-      Tests (P t) (g t) (smooth h (u t)) := by
-    obtain ⟨x,_,hx,hy⟩ := sample t ht
-    have hm : Common.Tail (g t + smooth h (u t)) (commonExponent l L p) (commonTail l L M) := by
-      rw [← hy,← hx]
-      exact x.tail
-    refine ⟨hm,tests hn (e.transfer t ht.1).pair (e.positive t ht.1) (e.spatial.smooth t ht.1)
-      (e.regular.repr t ht.1) (e.regular.smooth t ht.1) (e.data t ht.1).2.1 hc hm ?_⟩
-    rw [← hy,← hx]
-    exact Trace.sample_eighth hl hL hc hQ x
+  obtain ⟨sample,data⟩ := sample_test_data e d₀ hc₀ hp hM ha hh hh' hr
   refine ⟨fun t ht => (data t ht).2.obs.cost_int,?_⟩
   have hz := z.regular.of_le (by simp : (1 : WithTop ℕ∞) ≤ 1+1)
   filter_upwards [ae_restrict_mem measurableSet_Ioc,e.scores.spatial,hw.spatial] with t ht hA hd
@@ -2079,6 +2098,570 @@ theorem angular_trace_eq (A B : Fin 3 → Fin 3 → ℝ) :
 
 end FengWangKac.Sharp.Manuscript
 
+namespace FengWangKac.Sharp.Manuscript.Fixed
+open Balance DualFlux Rosenthal Ghost Finset
+open scoped ContDiff InnerProductSpace
+
+/-!
+## Centering the exact entropy increment at every count (Section 12)
+
+The original Balance.identity is used with a DualFlux.Frame. This
+includes a sample size condition for inverse moments. The identity
+itself only needs two particles. Here we specialize the marginal,
+response and column arguments of SharpBalanceCompact through
+SharpBalanceIdentity to the data below. We prove integrability of
+the centered terms by subtraction from the uncentered weak pairing.
+Thus no moment estimate for an inverse random matrix is needed.
+-/
+
+variable {N : ℕ} {l L G H B D c Q C : ℝ} {f g ψ : Velocity → ℝ}
+  {P R : Configuration N → ℝ} {A : Configuration N → Configuration N}
+  {φ X Y : Velocity → Velocity}
+
+private structure State (l L G H : ℝ) (f : Velocity → ℝ)
+    (P R : Configuration N → ℝ) (A : Configuration N → Configuration N) : Prop where
+  two : 2 ≤ N
+  lower : 0 < l
+  upper : 0 < L
+  profile : GaussianProfile l L f
+  diff : Differentiable ℝ f
+  flux : FluxBounds f G H
+  pair : EntropyPair P (tensorDensity f)
+  symm : ExchangeableDensity P
+  ratio : DualFlux.Likelihood profile.toPositiveDensity P R
+  weak : HasWeakScore P A
+  meas : AEMeasurable (shiftScore f A) volume
+  fisher : ∀ i, Integrable (fun V => ‖shiftScore f A V i‖^2 * P V)
+
+private lemma State.positive (h : State l L G H f P R A) : 0 < N := by
+  have := h.two
+  omega
+
+private lemma State.int (h : State l L G H f P R A) : Integrable P :=
+  h.pair.integrable_left
+
+private lemma fixed_budget (t : Observable P f g φ D) (h : State l L G H f P R A) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    Integrable (cost φ) μ ∧ Budget (law μ N) R (fun i V => cost φ (V i)) D :=
+  h.ratio.budget h.positive h.int h.pair.nonneg h.symm t.marginal t.int
+    (cost_measurable t.cont) (fun _ => metricSq_nonneg _ _) t.pos t.cost_int t.bound
+
+private lemma fixed_compact_identity (h : State l L G H f P R A) (t : Observable P f g φ D)
+    (hs : ContDiff ℝ 1 g) (i : Fin N) (Y : Velocity → Velocity)
+    (hc : ContDiff ℝ 1 Y) (hk : HasCompactSupport Y) :
+    Integrable (fun V => ⟪Y (V i),P V • A V i⟫_ℝ) ∧
+    (∫ V, ⟪Y (V i),P V • A V i⟫_ℝ) = ∫ v, ⟪Y v,gradient g v⟫_ℝ := by
+  have it := compact_pair i (h.weak.integrable i) hc.continuous hk
+  obtain ⟨idv,hdv⟩ := First.label_moment h.positive h.int h.pair.nonneg h.symm t.marginal
+    (Cross.div_cont hc).measurable (Cross.div_int t.int hc hk) i
+  let Z (V : Configuration N) := Y (V i)
+  have hz : ContDiff ℝ 1 Z := hc.comp (contDiff_apply ℝ Velocity i)
+  have he (V : Configuration N) :
+      (particleDivergence Z i V + ⟪A V i,Z V⟫_ℝ) * P V =
+      velocityDivergence Y (V i) * P V + ⟪Y (V i),P V • A V i⟫_ℝ := by
+    have hd : particleDivergence Z i V = velocityDivergence Y (V i) := by
+      simp only [particleDivergence,particleGradient,Z,Function.update_self,velocityDivergence]
+    rw [hd,add_mul,real_inner_smul_right,real_inner_comm (Y (V i)),mul_comm (P V)]
+  have hw := Skew.ibp (Skew.weak_compact h.weak h.int i) hz
+    ((idv.add'' it).congr (ae_of_all _ fun V => (he V).symm)) (compact_radial i h.int hc.continuous hk)
+  simp_rw [he] at hw
+  rw [integral_add idv it,hdv,Cross.compact_ibp hs hc hk] at hw
+  refine ⟨it,?_⟩
+  simp_rw [real_inner_comm (Y _) (gradient g _)] at hw
+  linarith only [hw]
+
+private lemma fixed_absolute_pair (h : State l L G H f P R A) (t : Observable P f g φ D)
+    (hs : ContDiff ℝ 1 g) (i : Fin N)
+    (hy : Integrable (fun V => ⟪Y (V i),A V i⟫_ℝ * P V)) :
+    Integrable (fun v => ⟪Y v,gradient g v⟫_ℝ) ∧
+    (∫ V, ⟪Y (V i),A V i⟫_ℝ * P V) = ∫ v, ⟪Y v,gradient g v⟫_ℝ := by
+  have hg : Continuous (gradient g) :=
+    (InnerProductSpace.toDual ℝ Velocity).symm.continuous.comp (hs.continuous_fderiv le_rfl)
+  have he (V) : ⟪Y (V i),A V i⟫_ℝ * P V = ⟪Y (V i),P V • A V i⟫_ℝ := by
+    rw [real_inner_smul_right,mul_comm]
+  simp_rw [he] at hy ⊢
+  exact extend_pairing i (h.weak.integrable i) hg.locallyIntegrable
+    (fixed_compact_identity h t hs i) Y hy
+
+private lemma fixed_label_small (h : State l L G H f P R A) (t : Observable P f g φ D)
+    (hb : Integrable (fun v => bracket v^8 * g v)) {b : ℕ} (h₀ : b ≤ 8) (i : Fin N) :
+    Integrable (fun V => bracket (V i)^b * P V) := by
+  have hm : Continuous bracket := by unfold bracket; fun_prop
+  exact (First.label_moment h.positive h.int h.pair.nonneg h.symm t.marginal
+    (hm.pow b).measurable (Skew.bracket_small_power h₀ t.int t.pos hb) i).1
+
+private lemma fixed_shifted_pair (h : State l L G H f P R A)
+    (t : Observable P f g (First.phi g f) D)
+    (hs : ContDiff ℝ 1 g) (hb : Integrable (fun v => bracket v^8 * g v))
+    (hm : Measurable Y) (hy : Integrable (fun v => ‖Y v‖^2 * g v)) (i : Fin N) :
+    Integrable (fun V => ⟪shiftScore f A V i,Y (V i)⟫_ℝ * P V) ∧
+    Integrable (fun v => ⟪First.phi g f v,Y v⟫_ℝ * (g v+f v)) ∧
+    (∫ V, ⟪shiftScore f A V i,Y (V i)⟫_ℝ * P V) =
+      ∫ v, ⟪First.phi g f v,Y v⟫_ℝ * (g v+f v) := by
+  have hd := fixed_label_small h t hb (by decide : 2 ≤ 8) i
+  obtain ⟨ma,ia⟩ := Skew.absolute_score_sq h.flux i h.int h.pair.nonneg h.meas (h.fisher i) hd
+  have iy := (First.label_moment h.positive h.int h.pair.nonneg h.symm t.marginal
+    (hm.norm.pow_const _) hy i).1
+  have my := hm.comp (show Measurable (fun V : Configuration N => V i) from measurable_pi_apply _)
+  have ht := square_pair h.int h.pair.nonneg my.aemeasurable ma iy ia
+  simp only [Function.comp_def] at ht
+  obtain ⟨it,et⟩ := fixed_absolute_pair h t hs i ht
+  have iu := score_weight h.flux t.int t.pos
+    (Skew.bracket_small_power (by decide : 2 ≤ 8) t.int t.pos hb)
+  have mt : Measurable (fun v => ⟪Y v,logGradient f v⟫_ℝ) := by
+    have hc : Continuous (fun z : Velocity × Velocity => ⟪z.1,z.2⟫_ℝ) :=
+      continuous_fst.inner continuous_snd
+    exact hc.measurable.comp (hm.prodMk h.flux.diff.continuous.measurable)
+  have iv := square_pair t.int (ae_of_all volume t.pos) hm.aemeasurable
+    h.flux.diff.continuous.aemeasurable hy iu
+  obtain ⟨iw,ew⟩ := First.label_moment h.positive h.int h.pair.nonneg h.symm t.marginal mt iv i
+  have e₁ (V) : ⟪shiftScore f A V i,Y (V i)⟫_ℝ * P V =
+      ⟪Y (V i),A V i⟫_ℝ * P V - ⟪Y (V i),logGradient f (V i)⟫_ℝ * P V := by
+    rw [real_inner_comm (Y (V i)) (shiftScore f A V i),shiftScore,Pi.sub_apply,productScore,
+      inner_sub_right,sub_mul]
+  have e₂ (v) : ⟪First.phi g f v,Y v⟫_ℝ * (g v+f v) =
+      ⟪Y v,gradient g v⟫_ℝ - ⟪Y v,logGradient f v⟫_ℝ * g v := by
+    rw [real_inner_comm (Y v) (First.phi g f v),mul_comm,← real_inner_smul_right,
+      ← shifted_gradient (hs.differentiable le_rfl) h.diff t.pos h.profile.pos v,
+      inner_sub_right,real_inner_smul_right,mul_comm (g v)]
+  simp_rw [e₁,e₂]
+  refine ⟨ht.sub' iw,it.sub' iv,?_⟩
+  rw [integral_sub ht iw,integral_sub it iv,et,ew]
+
+private lemma fixed_response_second (h : State l L G H f P R A) (t : Observable P f g φ D) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    Integrable (fun v => ‖response μ φ v‖^2 * g v) := by
+  intro μ
+  haveI : IsProbabilityMeasure μ := inferInstanceAs
+    (IsProbabilityMeasure (h.profile.toPositiveDensity.law : Measure Velocity))
+  obtain ⟨hi,hb⟩ := fixed_budget t h
+  have hv := (eval_integral hi (firstIndex h.positive)).symm.trans_le (hb.plain _)
+  have hs := h.profile.toPositiveDensity
+  have hu : (∫ v, g v + f v) = 2 := by
+    rw [integral_add t.int hs.integrable,t.mass,hs.mass]; norm_num
+  have ht := (mode_moment h.lower h.upper h.profile t.cont.measurable hi hv
+    (fun v => add_nonneg (t.pos v) (hs.pos v).le) (t.int.add'' hs.integrable)
+    hu t.cost_int t.bound).1
+  have hm := (response_measurable (μ := μ) t.cont.measurable).norm.pow_const 2
+  refine ht.mono' (hm.aestronglyMeasurable.mul t.int.aestronglyMeasurable) ?_
+  filter_upwards with v
+  rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (t.pos v))]
+  refine mul_le_mul ?_ (le_add_of_nonneg_right (hs.pos v).le) (t.pos v) (sq_nonneg _)
+  rw [modeResponse,pullback_sq]
+  exact le_add_of_nonneg_right (sq_nonneg _)
+
+private lemma fixed_response_action (h : State l L G H f P R A)
+    (t : Observable P f g (First.phi g f) D)
+    (hs : ContDiff ℝ 1 g) (hb : Integrable (fun v => bracket v^8 * g v)) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    let φ := First.phi g f
+    Integrable (fun V => responseTerm μ φ (shiftScore f A) V * P V) ∧
+    (∫ V, responseTerm μ φ (shiftScore f A) V * P V) =
+      N * localForm μ (g+f) φ := by
+  intro μ φ
+  haveI : IsProbabilityMeasure μ := inferInstanceAs
+    (IsProbabilityMeasure (h.profile.toPositiveDensity.law : Measure Velocity))
+  have ht (i) := fixed_shifted_pair h t hs hb (response_measurable (μ := μ) t.cont.measurable)
+    (fixed_response_second h t) i
+  simp only [responseTerm,sum_mul]
+  refine ⟨integrable_finset_sum _ fun i _ => (ht i).1,?_⟩
+  rw [integral_finset_sum _ fun i _ => (ht i).1]
+  have he (i) : (∫ V, ⟪shiftScore f A V i,response μ φ (V i)⟫_ℝ * P V) =
+      localForm μ (g+f) φ := (ht i).2.2
+  trans ∑ _i : Fin N, localForm μ (g+f) φ
+  · exact sum_congr rfl fun i _ => he i
+  simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+
+private lemma fixed_metric_mean (h : State l L G H f P R A) (t : Observable P f g φ D) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    Integrable (fun v => ‖φ v‖) μ ∧ (∫ v, ‖φ v‖ ∂μ) ≤ √D * √(bracketCost l L 3) := by
+  intro μ
+  obtain ⟨hi,hb⟩ := fixed_budget t h
+  have hv := (eval_integral hi (firstIndex h.positive)).symm.trans_le (hb.plain _)
+  obtain ⟨hj,hk⟩ := bracket_power h.lower h.upper h.profile (by decide : 0 < 3)
+  have hw (v) : 0 ≤ cost φ v ∧ 0 ≤ bracket v ^ 3 ∧ ‖φ v‖ ^ 2 ≤ cost φ v * bracket v ^ 3 :=
+    ⟨metricSq_nonneg _ _,pow_nonneg (bracket_pos _).le _,(Cross.metric_major v _).trans_eq
+      (mul_comm _ _)⟩
+  obtain ⟨hi',he⟩ := cauchy hi t.cont.norm.aemeasurable hj hw hv hk
+  exact ⟨hi',(le_abs_self _).trans he⟩
+
+private lemma fixed_column_zero (h : State l L G H f P R A) (t : Observable P f g φ D) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    Measurable (column μ f φ) ∧ Integrable (fun w => column μ f φ w * f w) ∧
+    (∫ w, column μ f φ w * f w) = 0 := by
+  intro μ
+  haveI : IsProbabilityMeasure μ := inferInstanceAs
+    (IsProbabilityMeasure (h.profile.toPositiveDensity.law : Measure Velocity))
+  have hi := (fixed_metric_mean h t).1
+  have hj := (bracket_power h.lower h.upper h.profile (by decide : 0 < 2)).1
+  let T := Skew.transport f φ
+  let U := Skew.row μ T
+  have hm : Measurable U := Skew.measurable_row μ (Skew.measurable_transport h.flux t.cont)
+  have hu : Integrable U (μ.prod μ) := by
+    have hk := (hi.const_mul (3 * G + 5 * H)).mul_prod
+      (hj.add'' (integrable_const (μ := μ) (∫ y, bracket y^2 ∂μ)))
+    exact hk.mono' hm.aestronglyMeasurable
+      (ae_of_all _ fun z => Skew.norm_row h.flux hj φ z.1 z.2)
+  refine ⟨(hm.stronglyMeasurable.integral_prod_left' (μ := μ)).measurable,
+    (integrable_law_iff h.profile.toPositiveDensity).mp hu.integral_prod_right,?_⟩
+  rw [← h.profile.toPositiveDensity.integral_law]
+  change (∫ w, ∫ v, U (v,w) ∂μ ∂μ) = 0
+  rw [← integral_integral_swap (f := fun v w => U (v,w)) hu]
+  have he (v) : (∫ w, U (v,w) ∂μ) = 0 := by
+    simp only [U,Skew.row,T]
+    rw [integral_sub (Skew.integrable_transport (μ := μ) h.flux t.cont hj v) (integrable_const _)]
+    simp
+  simp only [he,integral_zero]
+
+private lemma fixed_column_le (h : State l L G H f P R A) (t : Observable P f g φ D) (w : Velocity) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    ‖column μ f φ w‖ ≤ colCost l L G H * √D * bracket w^2 := by
+  intro μ
+  obtain ⟨hi,ha⟩ := fixed_metric_mean h t
+  obtain ⟨hj,hb⟩ := bracket_power h.lower h.upper h.profile (by decide : 0 < 2)
+  have hp := h.flux.gradient_nonneg
+  have hq := h.flux.hessian_nonneg
+  have hk : 0 ≤ (∫ y, bracket y^2 ∂μ) := integral_nonneg fun _ => sq_nonneg _
+  have ht : bracket w^2 + (∫ y, bracket y^2 ∂μ) ≤
+      (1+bracketCost l L 2)*bracket w^2 := by
+    rw [add_mul,one_mul]
+    exact add_le_add le_rfl (hb.trans (le_mul_of_one_le_right (hk.trans hb)
+      (one_le_pow₀ (bracket_ge_one _))))
+  unfold Balance.column
+  refine (norm_integral_le_of_norm_le ((hi.const_mul (3*G+5*H)).mul_const
+    (bracket w^2 + ∫ y, bracket y^2 ∂μ)) (ae_of_all μ fun v =>
+      Skew.norm_row h.flux hj φ v w)).trans ?_
+  rw [integral_mul_const,integral_const_mul]
+  exact (mul_le_mul (mul_le_mul_of_nonneg_left ha (by positivity)) ht
+    (by positivity) (by positivity)).trans_eq (by unfold colCost; ring)
+
+private lemma fixed_drift_eq (h : State l L G H f P R A) (φ : Velocity → Velocity) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    Balance.drift μ f φ = fun v => ⟪φ v,meanFlux f v⟫_ℝ := by
+  intro μ
+  funext v
+  have hi := h.flux.weighted_integrable (h.profile.fluxWeight h.lower h.upper) v
+  have he : (∫ w, ⟪φ v,f w • collisionFlux f v w⟫_ℝ) = ⟪φ v,meanFlux f v⟫_ℝ :=
+    (innerSL ℝ (φ v)).integral_comp_comm hi
+  rw [Balance.drift,← he,h.profile.toPositiveDensity.integral_law]
+  simp only [Skew.transport,real_inner_smul_right,mul_comm]
+
+private lemma fixed_sumLabel_action (h : State l L G H f P R A) (t : Observable P f g φ D)
+    {b : Velocity → ℝ} (hm : Measurable b) (hi : Integrable (fun v => b v * g v)) :
+    Integrable (fun V => sumLabel b V * P V) ∧
+    (∫ V, sumLabel b V * P V) = N * ∫ v, b v * g v := by
+  have ht := First.label_moment h.positive h.int h.pair.nonneg h.symm t.marginal hm hi
+  simp only [sumLabel,sum_mul]
+  refine ⟨integrable_finset_sum _ fun i _ => (ht i).1,?_⟩
+  rw [integral_finset_sum _ fun i _ => (ht i).1]
+  trans ∑ _i : Fin N, ∫ v, b v * g v
+  · exact sum_congr rfl fun i _ => (ht i).2
+  simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+
+private lemma fixed_reference_identity (h : State l L G H f P R A)
+    (t : Observable P f g (First.phi g f) D)
+    (hg : ContDiff ℝ ∞ g) (hf : ContDiff ℝ ∞ f)
+    (hy : ∀ v, Y v = f v • (meanFlux f v + X v)) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    let φ := First.phi g f
+    Integrable (fun v => Balance.drift μ f φ v * g v) →
+    Integrable (fun v => ⟪φ v,X v⟫_ℝ * g v) →
+    First.referenceRate Y (First.theta g f) =
+      (∫ v, Balance.drift μ f φ v * g v) + (∫ v, ⟪φ v,X v⟫_ℝ * g v) := by
+  intro μ φ hd hx
+  have he (v) : ⟪gradient (First.theta g f) v,Y v⟫_ℝ =
+      -(Balance.drift μ f φ v * g v + ⟪φ v,X v⟫_ℝ * g v) := by
+    rw [hy,First.gradient_theta hg hf t.pos h.profile.pos,real_inner_smul_right,
+      real_inner_smul_left,inner_add_right,fixed_drift_eq h]
+    have hp := h.profile.pos v
+    unfold φ
+    field_simp
+  simp_rw [First.referenceRate,he]
+  rw [integral_neg,neg_neg,integral_add hd hx]
+
+end FengWangKac.Sharp.Manuscript.Fixed
+
+namespace FengWangKac.Sharp.Manuscript.Fixed
+open Balance DualFlux Finset
+open scoped ContDiff InnerProductSpace
+
+variable {N : ℕ} {l L G H D B : ℝ} {f g : Velocity → ℝ}
+  {P R : Configuration N → ℝ} {A : Configuration N → Configuration N}
+  {φ X Y : Velocity → Velocity}
+
+/-- The centered balance, using the product reference
+with one-particle density f. The column is centered under that law.
+The common factor (N-1)/N applies only to the first three terms. -/
+def rate (P : Configuration N → ℝ) (A : Configuration N → Configuration N)
+    (g f : Velocity → ℝ) (X : Velocity → Velocity) : ℝ :=
+  let μ := weighted volume f
+  let φ := First.phi g f
+  let Z := centeredTerms μ f φ (shiftScore f A)
+  (-Balance.scale N) * ((∫ V, Z V * P V) / N + localForm μ (g+f) φ +
+    (∫ v, column μ f φ v * (g v - f v))) +
+    (∫ v, ⟪φ v,meanFlux f v⟫_ℝ * g v) / N + (∫ v, ⟪φ v,X v⟫_ℝ * g v)
+
+/-- All spatial integrals in the rate exist as Lebesgue integrals. -/
+def AdmissibleTerms (P : Configuration N → ℝ) (A : Configuration N → Configuration N)
+    (g f : Velocity → ℝ) (X : Velocity → Velocity) : Prop :=
+  let μ := weighted volume f
+  let φ := First.phi g f
+  let Z := centeredTerms μ f φ (shiftScore f A)
+  Integrable (fun V => Z V * P V) ∧
+  Integrable (fun v => ⟪φ v,response μ φ v⟫_ℝ * (g v + f v)) ∧
+  Integrable (fun v => column μ f φ v * (g v - f v)) ∧
+  Integrable (fun v => ⟪φ v,meanFlux f v⟫_ℝ * g v) ∧
+  Integrable (fun v => ⟪φ v,X v⟫_ℝ * g v)
+
+private lemma fixed_column_int (h : State l L G H f P R A) (t : Observable P f g φ D)
+    (hb : Integrable (fun v => bracket v^8 * g v)) :
+    let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+    Integrable (fun w => column μ f φ w * g w) := by
+  intro μ
+  have hb' := Skew.bracket_small_power (by decide : 2 ≤ 8) t.int t.pos hb
+  have hc := (fixed_column_zero h t).1
+  refine (hb'.const_mul (colCost l L G H * √D)).mono'
+    (hc.aestronglyMeasurable.mul t.int.aestronglyMeasurable) ?_
+  filter_upwards with w
+  rw [norm_mul,Real.norm_of_nonneg (t.pos w),← mul_assoc]
+  exact mul_le_mul_of_nonneg_right (fixed_column_le h t w) (t.pos w)
+
+private lemma bounded_action (t : Observable P f g φ D)
+    (hm : Measurable Y) (hb : ∀ v, ‖Y v‖ ≤ B) :
+    Integrable (fun v => ⟪φ v,Y v⟫_ℝ * g v) := by
+  have hi : Integrable (fun v => ‖φ v‖^2 * g v) := by
+    refine (t.int.add'' t.fourth).mono' ((t.cont.norm.pow 2).aestronglyMeasurable.mul
+      t.int.aestronglyMeasurable) ?_
+    filter_upwards with v
+    rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (t.pos v)),← one_add_mul]
+    exact mul_le_mul_of_nonneg_right
+      (by nlinarith only [sq_nonneg (‖φ v‖^2 - 1),sq_nonneg ‖φ v‖]) (t.pos v)
+  refine square_pair t.int (ae_of_all _ t.pos) t.cont.aemeasurable hm.aemeasurable hi ?_
+  refine (t.int.const_mul (B^2)).mono'
+    ((hm.norm.pow_const 2).aestronglyMeasurable.mul t.int.aestronglyMeasurable) ?_
+  filter_upwards with v
+  rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (t.pos v))]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (hb v) _) (t.pos v)
+
+/-- At fixed count the integrable majorant for the uncentered pairing
+uses just the fourth moment and inverse-square separation. -/
+private lemma fixed_frozen (h : State l L G H f P R A)
+    (t : Observable P f g (First.phi g f) D)
+    (hg : ContDiff ℝ ∞ g) (hf : ContDiff ℝ ∞ f)
+    (hm : AEMeasurable A volume) (hd : Integrable (dissipationDensity P A))
+    (hk : ∀ i j : Fin N, i ≠ j → Integrable (fun V => ‖V i - V j‖⁻¹ ^ 2 * P V) ∧
+      (∫ V, ‖V i - V j‖⁻¹ ^ 2 * P V) ≤ B) :
+    Integrable (fun V => frozenPairing (First.weight (First.psi g f)) V (A V) * P V) := by
+  let W (v) := ‖First.phi g f v‖^4
+  have hw (v) : ‖gradient (First.psi g f) v‖^4 ≤ W v := by
+    rw [First.gradient_psi (hg.differentiable (by simp)) h.diff t.pos h.profile.pos]
+  have hi := (First.particle_moment h.positive h.int h.pair.nonneg h.symm t.marginal
+    (t.cont.norm.pow 4).measurable t.fourth le_rfl hk).1
+  refine ((hd.const_mul (N:ℝ)).add'' hi).mono' (First.frozen_measurable h.int hm
+    (First.psi_smooth hg hf t.pos h.profile.pos)) ?_
+  filter_upwards [h.pair.nonneg] with V hv
+  rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg hv]
+  refine (mul_le_mul_of_nonneg_right (First.frozen_bound hw V (A V)) hv).trans_eq ?_
+  rw [dissipationDensity,mul_div_cancel₀ _ (by exact_mod_cast h.positive.ne' : (N:ℝ) ≠ 0),add_mul]
+
+end FengWangKac.Sharp.Manuscript.Fixed
+
+namespace FengWangKac.Sharp.Manuscript.Fixed
+open Balance DualFlux Finset
+open scoped ContDiff InnerProductSpace
+
+variable {N : ℕ} {l L G H D B : ℝ} {f g : Velocity → ℝ}
+  {P R : Configuration N → ℝ} {A : Configuration N → Configuration N}
+  {X Y : Velocity → Velocity}
+
+private lemma centered_at_count (h : State l L G H f P R A)
+    (t : Observable P f g (First.phi g f) D)
+    (hg : ContDiff ℝ ∞ g) (hf : ContDiff ℝ ∞ f)
+    (hb : Integrable (fun v => bracket v^8 * g v))
+    (hy : ∀ v, Y v = f v • (meanFlux f v + X v))
+    (mx : Measurable X) (by' : ∀ v, ‖Y v‖ ≤ f v * B)
+    (hp : Integrable (fun V => frozenPairing (First.weight (First.psi g f)) V (A V) * P V)) :
+    AdmissibleTerms P A g f X ∧ First.entropyRate P A g f Y = rate P A g f X := by
+  let μ := (h.profile.toPositiveDensity.law : Measure Velocity)
+  haveI : IsProbabilityMeasure μ := inferInstanceAs
+    (IsProbabilityMeasure (h.profile.toPositiveDensity.law : Measure Velocity))
+  let φ := First.phi g f
+  let Z := centeredTerms μ f φ (shiftScore f A)
+  have h₁ := hg.of_le (by simp : (1:WithTop ℕ∞) ≤ ↑(⊤:ℕ∞))
+  have mh := (h.profile.meanFlux_regular h.lower h.upper (hf.of_le
+    (WithTop.coe_le_coe.mpr (show (1 + 1 : ℕ∞) ≤ ⊤ from le_top))) h.flux).continuous
+  have bh (v) : ‖meanFlux f v‖ ≤ meanCost l L G H :=
+    h.flux.weighted_norm (h.profile.fluxWeight h.lower h.upper) v
+  have ix := bounded_action t mx (B := B + meanCost l L G H) (fun v => by
+    have hu := by' v
+    rw [hy,norm_smul,Real.norm_of_nonneg (h.profile.pos _).le] at hu
+    have hu' := (mul_le_mul_iff_right₀ (h.profile.pos v)).mp hu
+    have hw := norm_sub_le (meanFlux f v + X v) (meanFlux f v)
+    rw [add_sub_cancel_left] at hw
+    exact hw.trans (add_le_add hu' (bh v)))
+  have md : Measurable (Balance.drift μ f φ) := by
+    rw [fixed_drift_eq h φ]
+    exact (t.cont.inner mh).measurable
+  have im := bounded_action t mh.measurable bh
+  have id : Integrable (fun v => Balance.drift μ f φ v * g v) := by
+    rw [fixed_drift_eq h φ]
+    exact im
+  obtain ⟨mc,ic₀,ec⟩ := fixed_column_zero h t
+  have ic := fixed_column_int h t hb
+  have ic' : Integrable (fun v => column μ f φ v * (g v - f v)) := by
+    simpa only [mul_sub] using ic.sub' ic₀
+  have hc : (∫ v, column μ f φ v * (g v - f v)) = ∫ v, column μ f φ v * g v := by
+    simp only [mul_sub]
+    rw [integral_sub ic ic₀,ec,sub_zero]
+  obtain ⟨ia,ea⟩ := fixed_response_action h t h₁ hb
+  have il := (fixed_shifted_pair h t h₁ hb (response_measurable (μ := μ) t.cont.measurable)
+    (fixed_response_second h t) (firstIndex h.positive)).2.1
+  obtain ⟨iy,ey⟩ := fixed_sumLabel_action h t md id
+  obtain ⟨iw,ew⟩ := fixed_sumLabel_action h t mc ic
+  have he : gradient (First.psi g f) = φ :=
+    First.gradient_psi (h₁.differentiable le_rfl) h.diff t.pos h.profile.pos
+  have hs : Balance.scale N ≠ 0 := by
+    have : 0 < N-1 := by have := h.two; omega
+    have := h.positive
+    unfold Balance.scale
+    positivity
+  have iz : Integrable (fun V => Z V * P V) := by
+    refine ((((hp.const_mul (Balance.scale N)⁻¹).sub' iw).sub' iy).sub' ia).congr ?_
+    filter_upwards with V
+    rw [decompose h.two μ f he A,mul_assoc (Balance.scale N),inv_mul_cancel_left₀ hs]
+    unfold Z
+    ring
+  refine ⟨⟨iz,il,ic',im,ix⟩,?_⟩
+  have hw : First.weakRate P A (First.psi g f) =
+      -Balance.scale N * ((∫ V, Z V * P V) / N + localForm μ (g+f) φ +
+        (∫ v, Balance.drift μ f φ v * g v) + (∫ v, column μ f φ v * g v)) := by
+    rw [First.weakRate,First.signedRate]
+    simp_rw [decompose h.two μ f he A,mul_assoc (Balance.scale N),add_mul]
+    rw [integral_const_mul,integral_add ((iz.add'' ia).add'' iy) iw,
+      integral_add (iz.add'' ia) iy,integral_add iz ia,ea,ey,ew]
+    have hn : (N:ℝ) ≠ 0 := by exact_mod_cast h.positive.ne'
+    field_simp
+    rfl
+  have hr := fixed_reference_identity h t hg hf hy id ix
+  rw [First.entropyRate,hw,hr]
+  unfold rate
+  dsimp only
+  change _ = -Balance.scale N * ((∫ V, Z V * P V) / N + localForm μ (g+f) φ +
+    (∫ v, column μ f φ v * (g v - f v))) + (∫ v, ⟪φ v,meanFlux f v⟫_ℝ * g v) / N +
+    (∫ v, ⟪φ v,X v⟫_ℝ * g v)
+  rw [hc,scale_eq h.positive,fixed_drift_eq h φ]
+  ring
+
+end FengWangKac.Sharp.Manuscript.Fixed
+
+namespace FengWangKac.Sharp.Manuscript.Fixed
+open First Cross DualFlux Balance
+open scoped ContDiff InnerProductSpace
+
+variable {N : ℕ} {hn : 1 ≤ N} {l L G H p M h T : ℝ}
+  {u g : ℝ → Velocity → ℝ} {P : ℝ → Configuration N → ℝ}
+  {A : ℝ → Configuration N → Configuration N}
+
+/-- No lower bound on the number of particles apart from the existence
+of a pair is used to center the rate. -/
+theorem centered_almost_everywhere (h₂ : 2 ≤ N)
+    (e : Evolution hn P A g (fun t => smooth h (u t)) (refFlux h u) T)
+    (d₀ : PowerData l L G H u) (hc₀ : ∀ v, ContinuousOn (fun t => u t v) (Ici 0))
+    (z : Slice (lowerScale l L) (upperScale l L) (2*G) (curvatureScale G H) (smooth h (u 0)))
+    (hp : 1 < p) (hM : 0 < M) (ha : AllPowers u T p M)
+    (hh : 0 < h) (hh' : h ≤ 1) (hr : (N:ℝ) * h^2 ≤ 1) :
+    ∀ᵐ t ∂volume.restrict (Ioc 0 T),
+      AdmissibleTerms (P t) (A t) (g t) (smooth h (u t)) (fluxError h (u t)) ∧
+      smoothedRate P A g u h t = Fixed.rate (P t) (A t) (g t) (smooth h (u t)) (fluxError h (u t)) := by
+  obtain ⟨hl,hL,_,_⟩ := common_constants d₀.lower d₀.upper hp hM
+  obtain ⟨_,data⟩ := sample_test_data e d₀ hc₀ hp hM ha hh hh' hr
+  have hz := z.regular.of_le (by simp : (1 : WithTop ℕ∞) ≤ 1+1)
+  obtain ⟨K,_,hK⟩ := First.singular_bound (lt_min z.lower zero_lt_one)
+    (envelopeCost (lowerScale l L) (upperScale l L)) N
+  filter_upwards [ae_restrict_mem measurableSet_Ioc,e.scores.spatial] with t ht hA
+  have ht' := Ioc_subset_Icc_self ht
+  have y := d₀.smoothed hh hh' t ht.1
+  have hf := e.spatial.smooth t ht'.1
+  have hg := e.regular.smooth t ht'.1
+  have he := e.regular.repr t ht'.1
+  obtain ⟨ig,hg',_⟩ := e.data t ht'.1
+  have w := e.transfer t ht'.1
+  obtain ⟨_,j⟩ := data t ht'
+  have hv := uniform_particle hl hL z.profile hz z.flux hn e.scores.weak e.initial ht'.1
+  have hb := Skew.bracket_small_power (by decide : 2 ≤ 8) ig hg' j.velocity
+  obtain ⟨R,hR⟩ := DualFlux.likelihood_exists w.pair y.profile.toPositiveDensity
+  obtain ⟨ma,ia⟩ := shifted_square w hA.1 ⟨_,sqrt_nonneg _,hv⟩ y.flux hn he hb
+  have st : State (lowerScale l L) (upperScale l L) (2*G) (curvatureScale G H)
+      (smooth h (u t)) (P t) R (A t) :=
+    ⟨h₂,hl,hL,y.profile,y.diff,y.flux,w.pair,w.exchangeable,hR,hA.1,ma,ia⟩
+  have env := solution_envelope z.lower z.upper z.profile z.diff.continuous hn
+    e.scores.weak e.initial ht'.1
+  have hp' := fixed_frozen st j.obs hg hf (env.score_measurable hA.1) hA.2 (hK env)
+  have mx := (error_estimate (d₀.slice t ht.1) hh hh' hn hr).1
+  have hY (v) : refFlux h u t v = smooth h (u t) v •
+      (meanFlux (smooth h (u t)) v + fluxError h (u t) v) := by
+    rw [smul_add,(d₀.slice t ht.1).flux_error_eq hh hh']
+    exact (add_sub_cancel _ _).symm
+  exact centered_at_count st j.obs hg hf j.velocity hY mx (weak_flux_norm d₀ h ht.1) hp'
+
+end FengWangKac.Sharp.Manuscript.Fixed
+namespace FengWangKac.Sharp.Manuscript
+open First
+
+variable {L J K T : ℝ}
+
+/-- Section 12 for the mollified Sobolev class at every count n ≥ 2.
+All five spatial pairings are integrable separately almost everywhere
+in time. The whole centered expression is integrable in time. -/
+theorem centered_chain_of_sobolev
+    (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K) (hT : 0 ≤ T) :
+    ∃ p ∈ Ioo (1:ℝ) 2, ∃ M > (0:ℝ),
+    ∀ u, SobolevData L J K (u 0) → SobolevFlow (u 0) u →
+    AllPowers u T p M ∧
+    ∀ {n : ℕ} (hn : 1 ≤ n) {h : ℝ}, 2 ≤ n → 0 < h → h ≤ 1 → (n:ℝ)*h^2 ≤ 1 →
+    ∀ {P : ℝ → Configuration n → ℝ}, IsWeakKacSolution P →
+      P 0 =ᵐ[volume] tensorDensity (smooth h (u 0)) →
+      ∃ A g, Evolution hn P A g (fun t => smooth h (u t)) (refFlux h u) T ∧
+        GlobalPowerEstimate P (fun t => tensorDensity (smooth h (u t)))
+          (fun t => shiftScore (smooth h (u t)) (A t)) T p M ∧
+        (∀ᵐ t ∂volume.restrict (Ioc 0 T), Fixed.AdmissibleTerms (P t) (A t) (g t)
+          (smooth h (u t)) (fluxError h (u t))) ∧
+        (let r := fun t => Fixed.rate (P t) (A t) (g t) (smooth h (u t)) (fluxError h (u t))
+         IntervalIntegrable r volume 0 T ∧
+         ∀ t ∈ Icc 0 T, entropy (g t) (smooth h (u t)) - entropy (g 0) (smooth h (u 0)) =
+           ∫ s in (0:ℝ)..t, r s) := by
+  obtain ⟨l,_,U,_,G,_,H,_,hd⟩ := power_data_of_control (SobolevData.bounds hL hJ hK)
+  obtain ⟨p,hp,M,hM,hchain⟩ := exact_first_chain_of_sobolev hL hJ hK hT
+  refine ⟨p,hp,M,hM,?_⟩
+  intro u hi hu
+  obtain ⟨hall,hstart⟩ := hchain u hi hu
+  refine ⟨hall,?_⟩
+  intro n hn h h₂ hh hh' hr P hw h₀
+  obtain ⟨A,g,e,hpower,hint,heq⟩ := hstart hn hh hh' hr hw h₀
+  have hv := hu.complete
+  have hf : Continuous (u 0) :=
+    hv.joint.comp_continuous (continuous_const.prodMk continuous_id) fun _ =>
+      ⟨le_refl (0:ℝ),mem_univ _⟩
+  have ht (v) : ContinuousOn (fun t => u t v) (Ici 0) :=
+    hv.joint.comp (continuous_id.prodMk continuous_const).continuousOn fun _ hz =>
+      ⟨hz,mem_univ _⟩
+  have ha₀ := hi.control hf hL hJ hK
+  have d₀ := hd u ha₀ hv.trajectory hv.smooth hv.norms
+  obtain ⟨σ,hσ⟩ := hv.trajectory.exists_frame
+  have hgrad := hσ.gradient_continuous_of_local_norms ha₀ hv.smooth hv.norms
+  have z := d₀.averaged ht hgrad hh hh' 0 le_rfl
+  have hc := Fixed.centered_almost_everywhere h₂ e d₀ ht z hp.1 hM hall hh hh' hr
+  let r := fun t => Fixed.rate (P t) (A t) (g t) (smooth h (u t)) (fluxError h (u t))
+  have hr' : smoothedRate P A g u h =ᵐ[volume.restrict (Ioc 0 T)] r :=
+    hc.mono fun _ hs => hs.2
+  refine ⟨A,g,e,hpower,hc.mono fun _ hs => hs.1,hint.congr_ae ?_,fun t ht => (heq t ht).trans ?_⟩
+  · rw [uIoc_of_le hT]
+    exact hr'
+  rw [intervalIntegral.integral_of_le ht.1,intervalIntegral.integral_of_le ht.1]
+  exact integral_congr_ae (ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2) hr')
+
+end FengWangKac.Sharp.Manuscript
+
 open Lean
 
 run_cmd do
@@ -2105,7 +2688,9 @@ run_cmd do
     ``FengWangKac.Sharp.Manuscript.control_of_sobolev,
     ``FengWangKac.Sharp.Manuscript.singular_source_of_sobolev,
     ``FengWangKac.Sharp.Manuscript.short_time_of_sobolev,
-    ``FengWangKac.Sharp.Manuscript.angular_trace_eq
+    ``FengWangKac.Sharp.Manuscript.angular_trace_eq,
+    ``FengWangKac.Sharp.Manuscript.Fixed.centered_almost_everywhere,
+    ``FengWangKac.Sharp.Manuscript.centered_chain_of_sobolev
   ]
   let env ← getEnv
   for name in names do
