@@ -2028,6 +2028,8 @@ import FengWangKac.KacBranchInputs
 import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
+import FengWangKac.KacCompensatedLinear
+import FengWangKac.KacCompensatedSound
 import FengWangKac.KacDiagonalFatou
 import FengWangKac.KacDiagonalTime
 import FengWangKac.KacDiagonalTimeInterval
@@ -2099,6 +2101,7 @@ import FengWangKac.KacFisherPropagationTotal
 import FengWangKac.KacFisherPropagationWeak
 import FengWangKac.KacFisherPropagationWeakLimit
 import FengWangKac.KacFisherPropagationWindow
+import FengWangKac.KacGeneratorLinear
 import FengWangKac.KacGridChain
 import FengWangKac.KacGridContinuity
 import FengWangKac.KacGridEdges
