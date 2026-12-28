@@ -347,6 +347,8 @@ import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannContinuationAngular
 import FengWangKac.BoltzmannContinuationAverages
 import FengWangKac.BoltzmannContinuationChange
+import FengWangKac.BoltzmannContinuationClip
+import FengWangKac.BoltzmannContinuationComparison
 import FengWangKac.BoltzmannContinuationCut
 import FengWangKac.BoltzmannContinuationDerivative
 import FengWangKac.BoltzmannContinuationExponents
@@ -359,6 +361,7 @@ import FengWangKac.BoltzmannContinuationPowers
 import FengWangKac.BoltzmannContinuationProduction
 import FengWangKac.BoltzmannContinuationSide
 import FengWangKac.BoltzmannContinuationTest
+import FengWangKac.BoltzmannContinuationVolume
 import FengWangKac.BoltzmannContinuationWeak
 import FengWangKac.BoltzmannContinuationWeights
 import FengWangKac.BoltzmannContraction
