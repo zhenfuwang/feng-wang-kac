@@ -45,6 +45,7 @@ import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
+import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixApproximation
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDissipative
@@ -54,6 +55,7 @@ import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixMixture
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixSecond
+import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixWeight
