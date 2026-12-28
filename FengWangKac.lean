@@ -550,12 +550,14 @@ import FengWangKac.BoltzmannFisherPotential
 import FengWangKac.BoltzmannFisherProduction
 import FengWangKac.BoltzmannFisherReaction
 import FengWangKac.BoltzmannFisherRemainder
+import FengWangKac.BoltzmannFisherResidual
 import FengWangKac.BoltzmannFisherResponse
 import FengWangKac.BoltzmannFisherReversal
 import FengWangKac.BoltzmannFisherRotation
 import FengWangKac.BoltzmannFisherSample
 import FengWangKac.BoltzmannFisherSandwich
 import FengWangKac.BoltzmannFisherScoreBound
+import FengWangKac.BoltzmannFisherSecant
 import FengWangKac.BoltzmannFisherShell
 import FengWangKac.BoltzmannFisherSlices
 import FengWangKac.BoltzmannFisherSmoothing
