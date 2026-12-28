@@ -64,6 +64,8 @@ import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixInterpolation
+import FengWangKac.BoltzmannAppendixJetCap
+import FengWangKac.BoltzmannAppendixJetSum
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLogLimit
 import FengWangKac.BoltzmannAppendixLoss
