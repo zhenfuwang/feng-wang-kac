@@ -2117,9 +2117,12 @@ import FengWangKac.LandauCutJetSum
 import FengWangKac.LandauCutJetYoung
 import FengWangKac.LandauCutKernel
 import FengWangKac.LandauCutLaw
+import FengWangKac.LandauCutLocalChoice
 import FengWangKac.LandauCutLocalEnergy
+import FengWangKac.LandauCutLocalPower
 import FengWangKac.LandauCutLocalProduct
 import FengWangKac.LandauCutLocalSum
+import FengWangKac.LandauCutLocalWeights
 import FengWangKac.LandauCutLocalize
 import FengWangKac.LandauCutLower
 import FengWangKac.LandauCutMajorant
