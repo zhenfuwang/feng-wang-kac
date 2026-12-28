@@ -341,10 +341,13 @@ import FengWangKac.BoltzmannCoercivePoint
 import FengWangKac.BoltzmannCoerciveRatios
 import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
+import FengWangKac.BoltzmannCoerciveSections
 import FengWangKac.BoltzmannCoerciveSigned
 import FengWangKac.BoltzmannCoerciveSmall
 import FengWangKac.BoltzmannCoerciveSplit
+import FengWangKac.BoltzmannCoerciveTail
 import FengWangKac.BoltzmannCoerciveWeight
+import FengWangKac.BoltzmannCoerciveWindow
 import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
 import FengWangKac.BoltzmannCollisionEstimate
