@@ -2083,7 +2083,10 @@ import FengWangKac.LandauBilinear
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
 import FengWangKac.LandauCutAvailable
+import FengWangKac.LandauCutBalance
 import FengWangKac.LandauCutBarrier
+import FengWangKac.LandauCutBlend
+import FengWangKac.LandauCutBlendGrowth
 import FengWangKac.LandauCutCoefficients
 import FengWangKac.LandauCutCoercivity
 import FengWangKac.LandauCutContact
