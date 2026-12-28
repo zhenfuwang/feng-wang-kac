@@ -350,7 +350,9 @@ import FengWangKac.BoltzmannContinuationChange
 import FengWangKac.BoltzmannContinuationClip
 import FengWangKac.BoltzmannContinuationComparison
 import FengWangKac.BoltzmannContinuationCut
+import FengWangKac.BoltzmannContinuationCuts
 import FengWangKac.BoltzmannContinuationDerivative
+import FengWangKac.BoltzmannContinuationDrift
 import FengWangKac.BoltzmannContinuationExponents
 import FengWangKac.BoltzmannContinuationLocal
 import FengWangKac.BoltzmannContinuationLoss
