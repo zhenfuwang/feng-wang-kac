@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannAppendixCloseVelocity
 import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
 import FengWangKac.BoltzmannAppendixColumns
+import FengWangKac.BoltzmannAppendixCompactDerivative
 import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
 import FengWangKac.BoltzmannAppendixCompression
@@ -85,6 +86,7 @@ import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
 import FengWangKac.BoltzmannAppendixFloor
+import FengWangKac.BoltzmannAppendixFramePlane
 import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixGaussianData
 import FengWangKac.BoltzmannAppendixGaussianJet
@@ -143,6 +145,7 @@ import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixRestart
+import FengWangKac.BoltzmannAppendixRotationPaths
 import FengWangKac.BoltzmannAppendixRoughDatum
 import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
