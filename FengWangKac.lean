@@ -2503,6 +2503,7 @@ import FengWangKac.LandauFluxEquivalenceFrame
 import FengWangKac.LandauFrame
 import FengWangKac.LandauGlobalSolution
 import FengWangKac.LandauHigherEstimates
+import FengWangKac.LandauHigherFlow
 import FengWangKac.LandauHigherInitial
 import FengWangKac.LandauLocalNorms
 import FengWangKac.LandauLocalRates
