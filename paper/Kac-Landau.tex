@@ -265,6 +265,9 @@ bound. At $s=(\log N)/(2B)$ this bound is still $A/\sqrt N$,
 while the one-particle entropy relative to $M$ is at most
 $C\exp(-c s^{2/5})$. The change of reference in Section~\ref{sec:global}
 makes this argument uniform for $t\ge s$.
+Under (W) the power argument of Section~\ref{sec:power} also gives
+$H_N(t)\le A_1 t e^{B_1t}/N$ with $A_1,B_1$ depending only on
+$L_0,L_1,L_2$. This estimate retains the initial value zero.
 We do not claim a uniform-in-time constant in \eqref{eq:local}.
 
 \begin{theorem}[The reference flow and its particle realization]\label{th:flow}
@@ -2531,6 +2534,36 @@ indicator with the angular score interpreted inside the energy set.
 All uses of \eqref{eq:weakscore} above precede this limit.
 \end{proof}
 
+The argument also records how the full entropy leaves its initial
+value. This will be useful in Section~\ref{sec:lower}.
+
+\begin{corollary}\label{cor:linearfull}
+Under \textup{(W)} there are $A_1,B_1>0$ depending only on
+$L_0,L_1,L_2$ such that for every $N\ge1$ and $t\ge0$,
+\begin{equation}\label{eq:linearfull}
+ D_{N,N}(t)\le A_1 t e^{B_1 t}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Set $h=0$ and take the horizon to be $t$. In the moving exponent
+inequality the constant $C>0$ is independent of the horizon. Indeed
+the Gaussian and derivative bounds are uniform in time, the error
+$e$ vanishes, and the energy threshold in \eqref{eq:tilt} is fixed.
+Since $\Psi\ge-p_0\log2$ and $q-1\le1$, integration from zero gives
+\[
+ \Psi(t,q(t))\le C(1+p_0\log2)t .
+\]
+This upper bound also holds at $p_t=(1+q(t))/2$ by convexity and
+$\Psi(t,1)\le0$. Let the outer cutoff increase to one. Applying
+Jensen's inequality under $P_t$ gives
+\[
+ (p_t-1)D_{N,N}(t)
+ \le\log\int R_t^{p_t-1}P_t\le C(1+p_0\log2)t .
+\]
+Finally $2(p_t-1)=q(t)-1\ge(1-1/p_0)e^{-Ct}$, as required.
+\end{proof}
+
 For the rest of the proof fix the exponent of
 Proposition~\ref{prop:power}. We may choose
 \begin{equation}\label{eq:scales}
@@ -3859,7 +3892,8 @@ continuous off the diagonal with $|B|\le C/|v-w|$,
 \end{equation}
 with no relation between the two limits. Equivalently one may
 replace $N$ by $N-1$, since $1\le N/(N-1)\le2$. By symmetry of
-both pair laws we may replace $B$ by its symmetrization.
+both pair laws we may replace $B$ by its symmetrization. We set it
+equal to zero on the diagonal, a null set for both densities.
 
 For probability densities $P,Q$ with $D(P\mid Q)<\infty$ and a
 test $Y\in L^2(P+Q)$ we have
@@ -3907,20 +3941,10 @@ $(4\|B\|_\infty)^{2l}$. By symmetry and the $N(N-1)$ ordered pairs,
     =\int (R_N-1)U_N f_t^{\otimes N}.
 \]
 
-The argument for \eqref{eq:finite}, retaining the initial term, gives
+By Corollary~\ref{cor:linearfull}, under \textup{(W)} we have
 \begin{equation}\label{eq:initialdrop}
- D_{N,N}(t)\le C t+C N e^{-cN},\qquad 0\le t\le1 .
+ D_{N,N}(t)\le C t,\qquad 0\le t\le1,\quad N\ge1 .
 \end{equation}
-Indeed the low-energy entropy plus one is at most
-$e^{Ct}(1+C e^{-2N})$, while the weighted high-energy entropy
-is at most $CN e^{-2N}$. These estimates apply under (W) as well.
-For clarity, apply the calculation to the shifts in the last remark
-of Section~\ref{sec:transfer}. The two-sided Gaussian and score
-bounds on the initial slices, the flux bounds on the shifted
-intervals and the initial Fisher upper bound are common to the
-shifts. These suffice in the two energy estimates of
-Section~\ref{sec:global}, with a common threshold. For fixed $N,t$
-pass to the limit by lower semicontinuity.
 Pinsker now gives $\|R_N-1\|_{L^1(f_t^{\otimes N})}\to0$ in the
 joint limit. By \eqref{eq:power} at $h=0$ the $L^p$ norm is
 uniformly bounded. Interpolation gives convergence in $L^q$ for

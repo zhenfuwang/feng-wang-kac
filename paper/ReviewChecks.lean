@@ -24,8 +24,10 @@ for the actual first marginal. We then prove the exact integrated chain
 rule, retain the first marginal action (Proposition 13.2), and recover
 the weak-data block bounds by the direct route in Section 14. We also
 check the empirical estimate for Borel tests and the endpoint statements
-in Section 1. The final command compares the full theorem types of the two
-direct block estimates with those in the original development.
+in Section 1. For Section 15, we keep the time factor in the moving-power
+estimate of Section 9 and prove the uniform short-time correction under
+weak initial bounds. The final command compares the full theorem types of
+the two direct block estimates with those in the original development.
 -/
 
 noncomputable section
@@ -1702,6 +1704,353 @@ theorem second_moment_eq {n : ℕ} {F : Configuration n → ℝ} {g : Velocity �
 
 end FengWangKac.Sharp.Manuscript
 
+namespace FengWangKac.Sharp.Manuscript
+open Filter
+open scoped ContDiff Topology
+
+/-! ## Keeping the time factor in the power argument (Sections 9 and 15) -/
+
+variable {L J K : ℝ}
+
+/-- The halfway exponent has an explicit gap at each time. -/
+theorem reciprocal_gap {C p₀ t : ℝ} (hC : 0 ≤ C) (hp : 1 < p₀) (ht : 0 ≤ t) :
+    (1 - 1 / p₀) * exp (-C*t) ≤ 2 * (fixedPower C p₀ t - 1) := by
+  let z := (1 - 1 / p₀) * exp (-C*t)
+  have hp' : 0 < p₀ := zero_lt_one.trans hp
+  have hz : z < 1 := by
+    have h := exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hC) ht)
+    exact (mul_le_of_le_one_right (sub_nonneg.mpr ((div_lt_one hp').mpr hp).le) h).trans_lt
+      (sub_lt_self _ (one_div_pos.mpr hp'))
+  have h : 1 + z ≤ movingPower C p₀ t := by
+    change 1 + z ≤ 1 / (1-z)
+    rw [le_div_iff₀ (sub_pos.mpr hz)]
+    nlinarith only [sq_nonneg z]
+  change z ≤ 2 * (fixedPower C p₀ t - 1)
+  unfold fixedPower
+  linarith only [h]
+
+/-- Apply the moving-power estimate with horizon equal to the observation
+time. The total entropy then vanishes at least linearly at the origin,
+uniformly in the number of particles. This proof uses only the initial
+weak derivative bounds. -/
+theorem entropy_with_time_factor (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K) :
+    ∃ A > (0:ℝ), ∃ B > (0:ℝ), ∀ u, SobolevData L J K (u 0) → SobolevFlow (u 0) u →
+      ∀ {n : ℕ}, 0 < n → ∀ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F →
+      F 0 =ᵐ[volume] tensorDensity (u 0) → ∀ t : ℝ, 0 ≤ t →
+      EntropyPair (F t) (tensorDensity (u t)) ∧
+      totalEntropy (F t) (tensorDensity (u t)) ≤ A * t * exp (B*t) := by
+  obtain ⟨l,hl,U,hU,G,hG,H,hH,hd⟩ := power_data_of_control (SobolevData.bounds hL hJ hK)
+  obtain ⟨C,hC,hcmp⟩ := original_power_comparison_positive hl hU hG.le hH.le
+  let a := min l 1
+  let b := envelopeCost l U
+  let p₀ := powerMax a b
+  let z := 1 - 1 / p₀
+  let D := C * (1 + p₀ * log 2)
+  have ha : 0 < a := lt_min hl one_pos
+  have hb : 0 < b := zero_lt_one.trans (envelopeCost_gt_one _ hU)
+  have hp : 1 < p₀ := powerMax_gt_one ha hb
+  have hp' := zero_lt_one.trans hp
+  have hz : 0 < z := sub_pos.mpr ((div_lt_one hp').mpr hp)
+  have hD : 0 < D := by
+    have := log_pos (show (1:ℝ) < 2 by norm_num)
+    unfold D
+    positivity
+  refine ⟨2*D/z,by positivity,C,hC,?_⟩
+  intro u hi hu n hn F hF h₀ t ht
+  have hv := hu.complete
+  have hc : Continuous (u 0) :=
+    hv.joint.comp_continuous (continuous_const.prodMk continuous_id) fun _ =>
+      ⟨le_refl (0:ℝ),mem_univ _⟩
+  have hj (v) : ContinuousOn (fun s => u s v) (Ici 0) :=
+    hv.joint.comp (continuous_id.prodMk continuous_const).continuousOn fun _ hs => ⟨hs,mem_univ _⟩
+  have d := hd u (hi.control hc hL hJ hK) hv.trajectory hv.smooth hv.norms
+  obtain ⟨S,hS⟩ := d.scores hn hF h₀
+  have hf := d.profiles hn hF h₀ t
+  have hbal := d.balance hj hv.smooth hn ht hS
+  have hm := hcmp u d hn F S h₀ hS t ht (fun R _ => hbal R)
+  have htime : t ∈ Icc 0 t := ⟨ht,le_rfl⟩
+  obtain ⟨hint,hbound⟩ := (hf.global_estimate ha hb hC.le ht hn hm).1 t htime
+  have he := (hf.envelope _ htime).entropyPair (hf.reference _ htime) ha hb hn
+  have hgap := (globalPower_mem ha hb hC.le ht).1
+  refine ⟨he,(entropy_of_power he hgap hint hbound).trans ?_⟩
+  change D*t / (fixedPower C p₀ t - 1) ≤ 2*D/z*t*exp (C*t)
+  change 1 < fixedPower C p₀ t at hgap
+  rw [div_le_iff₀ (sub_pos.mpr hgap)]
+  have hr := reciprocal_gap hC.le hp ht
+  have h : 0 ≤ D/z*t*exp (C*t) := by positivity
+  refine le_trans (le_of_eq ?_) ((mul_le_mul_of_nonneg_left hr h).trans_eq (by ring))
+  change D*t = D/z*t*exp (C*t)*(z*exp (-C*t))
+  rw [neg_mul,exp_neg]
+  field_simp
+
+end FengWangKac.Sharp.Manuscript
+
+namespace FengWangKac.Sharp.Manuscript
+open Filter Lower First
+open scoped ContDiff Topology
+
+/-! ## The short-time expansion from a weak initial trace (Section 15) -/
+
+variable {L J K : ℝ} {u : ℝ → Velocity → ℝ}
+
+/-- Uniform estimates on all particle solutions over the unit time
+interval, without requiring a classical Hessian at time zero. -/
+theorem control_of_sobolev (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K)
+    (hi : SobolevData L J K (u 0)) (hu : SobolevFlow (u 0) u) :
+    ∃ l U D p M Q, Lower.Control l U D p M Q u := by
+  have hv := hu.complete
+  have hc : Continuous (u 0) :=
+    hv.joint.comp_continuous (continuous_const.prodMk continuous_id) fun _ =>
+      ⟨le_refl (0:ℝ),mem_univ _⟩
+  have ha := hi.control hc hL hJ hK
+  obtain ⟨σ,hσ⟩ := hv.trajectory.exists_frame
+  have hm := (controlled_inputs ha hσ hv.smooth hv.norms).momentum_of_initial hi.momentum
+  obtain ⟨l,hl,U,hU,_,_,_,_,hd⟩ := power_data_of_control (SobolevData.bounds hL hJ hK)
+  have d := hd u ha hv.trajectory hv.smooth hv.norms
+  obtain ⟨D,hD,hr⟩ := direct_rates_of_sobolev hL hJ hK zero_le_one
+  obtain ⟨p,hp,M,hM,hpower⟩ := powers_of_sobolev hL hJ hK zero_le_one
+  have hw : Lower.Window l U D p M 1 u := by
+    refine ⟨hl,hU,hD,hp.1,hM,?_⟩
+    intro n hn P hP h₀ t ht
+    obtain ⟨_,_,_,h⟩ := ((hpower u hi hu).1 hn P hP).1 h₀
+    have hg := d.profile t ht.1
+    have hcont := (d.diff t ht.1).continuous
+    have he := transfer_law hl hU hn (d.profile 0 le_rfl) hc hg hcont hP h₀ ht.1
+    exact ⟨hg,hcont,hm t ht.1,he,(hr u hi hu hn P hP h₀).pointwise t ht,
+      (h.moments t ht).1,(h.moments t ht).2⟩
+  have hlog : ContDiff ℝ 1 (logDensity (u 0)) :=
+    d.initial.log (fun v => (hi.pos v).ne')
+  have hg : Continuous (logGradient (u 0)) :=
+    (InnerProductSpace.toDual ℝ Velocity).symm.continuous.comp
+      (hlog.continuous_fderiv le_rfl)
+  obtain ⟨hint,hcost⟩ := ha.toBasicData.fisher hg
+  obtain ⟨B,_,hb⟩ := First.cutoff_bound
+  let I := √(4 * (2*J)^2)
+  refine ⟨l,U,D,p,M,Lower.hardyCost I B,hw,by unfold Lower.hardyCost; positivity,?_,?_,hv.joint⟩
+  · intro s
+    have h := tensor_fisher_propagation_of_gradient hl hU (d.profile 0 le_rfl) d.initial
+      ha.gradient_bound s.pos s.weak s.initial s.t s.time.1
+    have hn : (s.n:ℝ) ≠ 0 := s.cast_pos.ne'
+    rw [Cross.tensor_cost_eq (d.profile 0 le_rfl).toPositiveDensity d.initial hint,
+      mul_div_cancel_left₀ _ hn] at h
+    have hf : ParticleFisherBound s.density I :=
+      fun i X hx hk => (h i X hx hk).trans (mul_le_mul_of_nonneg_right
+        (sqrt_le_sqrt hcost) (sqrt_nonneg _))
+    exact Lower.pair_hardy (s.weak.integrable s.time.1) (s.weak.nonneg _ s.time.1)
+      (s.weak.mass _ s.time.1) hf hb
+  obtain ⟨A,hA,B,hB,he⟩ := entropy_with_time_factor hL hJ hK
+  have he' (s : Lower.Sample u) : 0 ≤ s.entropy ∧ s.entropy ≤ A*s.t*exp (B*s.t) := by
+    obtain ⟨hw',ht⟩ := he u hi hu s.pos s.P s.weak s.initial s.t s.time.1
+    exact ⟨hw'.totalEntropy_nonneg,ht⟩
+  have ht := Lower.time_limit u
+  have h := (ht.const_mul A).mul (ht.const_mul B).rexp
+  rw [mul_zero,zero_mul] at h
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h
+    (fun s => (he' s).1) (fun s => (he' s).2)
+
+end FengWangKac.Sharp.Manuscript
+
+namespace FengWangKac.Sharp.Manuscript
+open Filter Lower First
+open scoped ContDiff Topology InnerProductSpace
+
+variable {l L D p M J t B C : ℝ} {u : ℝ → Velocity → ℝ}
+  {φ : Velocity → ℝ} {K : Velocity × Velocity → ℝ}
+
+/- The arguments of SharpLowerProductRate, SharpLowerIncrement and
+SharpLowerShortTime use the classical initial class only to supply
+particle solutions for all sample sizes. We isolate that input, keeping
+the original weak pair equation, test space and joint filter. -/
+private def Population (u : ℝ → Velocity → ℝ) : Prop :=
+  ∀ (n : ℕ), 0 < n → ∃ F : ℝ → Configuration n → ℝ,
+    IsWeakKacSolution F ∧ F 0 = tensorDensity (u 0)
+
+private theorem weak_profiles (h : Lower.Control l L D p M J u) (hi : Population u)
+    (t : ℝ) (ht : t ∈ Icc 0 1) : GaussianProfile l L (u t) ∧ Continuous (u t) := by
+  obtain ⟨P,hP,h₀⟩ := hi 2 (by decide)
+  have hd := h.window.bounds (by decide : 0 < 2) P hP (.of_eq h₀) t ht
+  exact ⟨hd.profile,hd.cont⟩
+
+private theorem weak_source_continuous (h : Lower.Control l L D p M J u) (hi : Population u)
+    (hk : SingularTest C K) : ContinuousOn (referenceSource u K) (Icc 0 1) := by
+  obtain ⟨W,hw⟩ := majorant h.window.lower h.window.upper
+  have hj := (hk.integrable (ae_of_all _ fun V => (hw.positive V).le)
+    hw.integrable hw.square).norm
+  have hc (v) : ContinuousOn (fun t => u t v) (Icc 0 1) :=
+    h.continuity.comp (continuous_id.prodMk (continuous_const (y := v))).continuousOn
+      fun t ht => ⟨ht.1,mem_univ _⟩
+  refine continuousOn_of_dominated
+    (F := fun t V => tensorDensity (u t) V * two K V) (fun t ht =>
+      (tensorDensity_integrable (weak_profiles h hi t ht).1.integrable).aestronglyMeasurable.mul
+        (two_meas hk.1).aestronglyMeasurable) ?_ hj ?_
+  · intro t ht
+    obtain ⟨hf,hd⟩ := weak_profiles h hi t ht
+    filter_upwards [hw.bound hf hd] with V hv
+    simp only [norm_mul,Real.norm_of_nonneg (tensorDensity_pos hf.pos V).le,
+      Real.norm_of_nonneg (hw.positive V).le]
+    exact mul_le_mul_of_nonneg_right hv (norm_nonneg _)
+  · filter_upwards with V
+    simp only [tensorDensity,Fin.prod_univ_two]
+    exact ((hc _).mul (hc _)).mul continuousOn_const
+
+private theorem weak_increment_bound (h : Lower.Control l L D p M J u) (hi : Population u)
+    (s : Sample u) (ha : Admissible φ) (i : Fin s.n)
+    (he : ∀ r, ∀ hr : r ∈ Ioc 0 s.t, |(s.earlier r hr).error (weakKernel φ)| ≤ B) :
+    |(s.n:ℝ) * (labelValue s.density φ i - mean (u 0) φ) -
+      ((s.n:ℝ)-1) * Lower.increment u φ s.t| ≤ B*s.t := by
+  obtain ⟨_,_,hk⟩ := ha.kernel
+  obtain ⟨hj,hj'⟩ := h.particle s ha i
+  have ht := (weak_source_continuous h hi hk.test).mono
+    (Icc_subset_Icc_right (a := 0) s.time.2)
+  have hu : IntegrableOn (referenceSource u (weakKernel φ)) (Ioc 0 s.t) :=
+    ht.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  rw [hj',Lower.increment,← integral_const_mul,← integral_sub hj (hu.const_mul _)]
+  refine integral_bound s.time.1 (fun r hr => ?_)
+  have hx := he r hr
+  rw [h.error_eq (s.earlier r hr) hk.test] at hx
+  exact hx
+
+private theorem identify_increment_limit {x y : ℝ} (h : ∀ n : ℕ, 2 ≤ n →
+    ∃ z : ℝ, |z-x| ≤ B/n ∧ |(n:ℝ) * z - ((n:ℝ)-1) * y| ≤ C) : x = y := by
+  by_contra hne
+  have hp := abs_pos.mpr (sub_ne_zero.mpr hne)
+  obtain ⟨m,hm⟩ := exists_nat_gt ((B+C+|y|) / |x-y|)
+  let n := m+2
+  have hn : 2 ≤ n := by omega
+  have hn' : 0 < (n:ℝ) := by positivity
+  have hn'' : (m:ℝ) ≤ n := by exact_mod_cast (show m ≤ n by omega)
+  obtain ⟨z,hz,he⟩ := h n hn
+  have h₁ : |(n:ℝ)*(z-x)| ≤ B := by
+    rw [abs_mul,abs_of_pos hn',mul_comm]
+    exact (le_div_iff₀ hn').mp hz
+  have h₂ := (div_lt_iff₀ hp).mp (hm.trans_le hn'')
+  rw [← abs_of_pos hn',← abs_mul] at h₂
+  rcases lt_or_ge 0 ((n:ℝ)*(x-y)) with h'|h'
+  · rw [abs_of_pos h'] at h₂
+    linarith only [abs_le.mp h₁,abs_le.mp he,h₂,neg_le_abs y]
+  · rw [abs_of_nonpos h'] at h₂
+    linarith only [abs_le.mp h₁,abs_le.mp he,h₂,le_abs_self y]
+
+private theorem weak_continuum (h : Lower.Control l L D p M J u) (hi : Population u)
+    (ha : Admissible φ) (ht : t ∈ Icc 0 1) :
+    mean (u t) φ - mean (u 0) φ = Lower.increment u φ t := by
+  obtain ⟨B,_,hb⟩ := h.endpoint ha
+  obtain ⟨_,_,hk⟩ := ha.kernel
+  obtain ⟨C,_,hc⟩ := h.error_bound hk.test
+  refine identify_increment_limit (B := B) (C := C*t) (fun n hn => ?_)
+  have hn' : 0 < n := by omega
+  obtain ⟨P,hP,h₀⟩ := hi n hn'
+  let s : Sample u := ⟨n,hn,t,ht,P,hP,.of_eq h₀⟩
+  let i : Fin s.n := ⟨0,s.pos⟩
+  refine ⟨labelValue s.density φ i - mean (u 0) φ,?_,
+    weak_increment_bound h hi s ha i (fun r hr => hc _)⟩
+  rw [sub_sub_sub_cancel_right]
+  exact hb s i
+
+private theorem weak_first_correction (h : Lower.Control l L D p M J u) (hi : Population u)
+    (s : Sample u) (ha : Admissible φ) (i : Fin s.n)
+    (he : ∀ r, ∀ hr : r ∈ Ioc 0 s.t, |(s.earlier r hr).error (weakKernel φ)| ≤ B) :
+    |(s.n:ℝ) * (labelValue s.density φ i - mean s.ref φ) +
+      (mean s.ref φ - mean (u 0) φ)| ≤ B*s.t := by
+  have ht := weak_increment_bound h hi s ha i he
+  rw [← weak_continuum h hi ha s.time] at ht
+  unfold Sample.ref
+  convert ht using 2
+  ring
+
+private theorem weak_increment_size (h : Lower.Control l L D p M J u) (hi : Population u)
+    (ha : Admissible φ) :
+    ∃ B, ∀ t ∈ Icc (0:ℝ) 1, |mean (u t) φ - mean (u 0) φ| ≤ B*t := by
+  obtain ⟨_,_,hk⟩ := ha.kernel
+  obtain ⟨B,hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (weak_source_continuous h hi hk.test)
+  refine ⟨B,fun t ht => ?_⟩
+  rw [weak_continuum h hi ha ht,Lower.increment]
+  exact integral_bound ht.1 fun r hr => by
+    simpa only [Real.norm_eq_abs] using hB r ⟨hr.1.le,hr.2.trans ht.2⟩
+
+private theorem weak_smooth_rows (h : Lower.Control l L D p M J u) (hi : Population u) :
+    SmoothRows u := by
+  intro φ hc hk
+  have ha := admissible_compact hc hk
+  obtain ⟨B,hb⟩ := weak_increment_size h hi ha
+  obtain ⟨_,_,hK⟩ := ha.kernel
+  obtain ⟨E,_,he⟩ := h.error_bound hK.test
+  have ht := (time_limit u).const_mul (E+B)
+  rw [mul_zero] at ht
+  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+  filter_upwards [ht.eventually (gt_mem_nhds hε)] with s hs
+  let i : Fin s.n := ⟨0,s.pos⟩
+  have hd := h.bounds s
+  have hv := hd.one_value ha s.pos i (h.finite s)
+    (finite_product h.window.lower h.window.upper zero_lt_one hd.profile hd.cont)
+  have hg := weak_first_correction h hi s ha i (B := E) (fun _ _ => he _)
+  rw [Real.dist_eq,sub_zero,Sample.rowError,hv,abs_mul,abs_of_nonneg (sub_nonneg.mpr s.cast_one)]
+  refine lt_of_le_of_lt ((mul_le_mul_of_nonneg_right (sub_le_self _ zero_le_one)
+    (abs_nonneg _)).trans ?_) hs
+  rw [← abs_of_pos s.cast_pos,← abs_mul]
+  have hu : |mean s.ref φ - mean (u 0) φ| ≤ B*s.t := hb s.t s.time
+  rw [abs_le]
+  constructor <;> linarith only [abs_le.mp hg,abs_le.mp hu]
+
+end FengWangKac.Sharp.Manuscript
+
+namespace FengWangKac.Sharp.Manuscript
+open Filter Lower First
+open scoped Topology
+
+variable {L J H C : ℝ} {u : ℝ → Velocity → ℝ}
+  {φ : Velocity → ℝ} {K : Velocity × Velocity → ℝ}
+
+private theorem population_of_sobolev (hL : 0 < L)
+    (hi : SobolevData L J H (u 0)) (hu : SobolevFlow (u 0) u) : Population u := by
+  have hc : Continuous (u 0) :=
+    hu.complete.joint.comp_continuous (continuous_const.prodMk continuous_id) fun _ =>
+      ⟨le_refl (0:ℝ),mem_univ _⟩
+  intro n hn
+  obtain ⟨F,hF,h₀,_⟩ := hi.exists_unique_kac hL hc hn
+  exact ⟨F,hF,h₀⟩
+
+/-- Joint limit in both normalizations. The filter ranges over all
+weak solutions, with no relation between count and time. -/
+theorem singular_source_of_sobolev (hL : 0 < L) (hJ : 0 < J) (hH : 0 < H)
+    (hi : SobolevData L J H (u 0)) (hu : SobolevFlow (u 0) u) (hk : Lower.Kernel C K) :
+    Tendsto (fun s : Lower.Sample u => s.error K) (origin u) (𝓝 0) ∧
+    Tendsto (fun s : Lower.Sample u => (s.n:ℝ) * pairGap s.size s.density s.ref K)
+      (origin u) (𝓝 0) := by
+  obtain ⟨_,_,_,_,_,_,h⟩ := control_of_sobolev hL hJ hH hi hu
+  have hp := population_of_sobolev hL hi hu
+  have hf := (weak_profiles h hp 0 ⟨le_rfl,zero_le_one⟩).1.toPositiveDensity
+  have he := h.source hf (weak_smooth_rows h hp) hk
+  refine ⟨he,Metric.tendsto_nhds.mpr fun ε hε => ?_⟩
+  filter_upwards [Metric.tendsto_nhds.mp he (ε/2) (by positivity)] with s hs
+  have ns : (2:ℝ) ≤ s.n := by exact_mod_cast s.size
+  rw [Real.dist_eq,sub_zero,Lower.Sample.error,abs_mul,
+    abs_of_nonneg (sub_nonneg.mpr s.cast_one)] at hs
+  rw [Real.dist_eq,sub_zero,abs_mul,abs_of_pos s.cast_pos]
+  have hc := mul_le_mul_of_nonneg_right (show (s.n:ℝ) ≤ 2*((s.n:ℝ)-1) by linarith)
+    (abs_nonneg (pairGap s.size s.density s.ref K))
+  linarith only [hc,hs]
+
+/-- The error in the first correction is uniformly small relative to
+time, for every label and every weak solution with the specified trace. -/
+theorem short_time_of_sobolev (hL : 0 < L) (hJ : 0 < J) (hH : 0 < H)
+    (hi : SobolevData L J H (u 0)) (hu : SobolevFlow (u 0) u) (ha : Admissible φ)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ m : ℕ, ∃ δ > (0:ℝ), ∀ s : Lower.Sample u, m ≤ s.n → s.t ≤ δ → ∀ i : Fin s.n,
+      |(s.n:ℝ) * (labelValue s.density φ i - mean s.ref φ) +
+        (mean s.ref φ - mean (u 0) φ)| ≤ ε*s.t := by
+  obtain ⟨_,_,_,_,_,_,h⟩ := control_of_sobolev hL hJ hH hi hu
+  have hp := population_of_sobolev hL hi hu
+  obtain ⟨_,_,hk⟩ := ha.kernel
+  have hl := (singular_source_of_sobolev hL hJ hH hi hu hk).1
+  have he : ∀ᶠ s in origin u, |s.error (weakKernel φ)| ≤ ε :=
+    hl.abs.eventually (ge_mem_nhds (by simpa using hε : |(0:ℝ)| < ε))
+  obtain ⟨m,δ,hδ,hb⟩ := uniform_interval he
+  exact ⟨m,δ,hδ,fun s hn ht i => weak_first_correction h hp s ha i
+    (fun r hr => hb (s.earlier r hr) hn (hr.2.trans ht))⟩
+
+end FengWangKac.Sharp.Manuscript
+
 open Lean
 
 run_cmd do
@@ -1722,7 +2071,12 @@ run_cmd do
     ``FengWangKac.Sharp.Manuscript.direct_rates_all_horizons,
     ``FengWangKac.Sharp.Manuscript.gaussian_block_lower,
     ``FengWangKac.Sharp.Manuscript.simultaneous_entropy_bounds,
-    ``FengWangKac.Sharp.Manuscript.second_moment_eq
+    ``FengWangKac.Sharp.Manuscript.second_moment_eq,
+    ``FengWangKac.Sharp.Manuscript.reciprocal_gap,
+    ``FengWangKac.Sharp.Manuscript.entropy_with_time_factor,
+    ``FengWangKac.Sharp.Manuscript.control_of_sobolev,
+    ``FengWangKac.Sharp.Manuscript.singular_source_of_sobolev,
+    ``FengWangKac.Sharp.Manuscript.short_time_of_sobolev
   ]
   let env ← getEnv
   for name in names do

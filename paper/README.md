@@ -12,7 +12,7 @@ The particle generator has factor $1/N$ on the **unordered** pair sum. The drift
 |:---|:---|:---|
 | $D_{N,k}$ | Total relative entropy of a block of $k$ velocities against $f_t^{\otimes k}$ | At most $K_T(k/N)^2$ for all $1\le k\le N$ on $[0,T]$ under (W) |
 | $d_{N,k}$ | $L^1$ distance, twice the total variation distance | At most $\sqrt{2K_T}\,k/N$ on the same interval |
-| $H_N$ | $D_{N,N}/N$, the full entropy per particle | At most $Ae^{Bt}/N$ for classical data (C), and at most $K_T/N$ under (W) on a fixed interval |
+| $H_N$ | $D_{N,N}/N$, the full entropy per particle | At most $Ae^{Bt}/N$ for classical data (C), and at most $A_1te^{B_1t}/N$ under (W) by Corollary 9.2 |
 | $E_N$ | $C\exp[-c(\log N)^{2/5}]$ | Under (C) the all-time bounds for $H_N,D_{N,k},d_{N,k}$ are $E_N,kE_N,\sqrt{2kE_N}$ |
 | $\mathcal J_G$ | Total collision dissipation against a product reference | Divide by $N$ to obtain the normalized dissipation used for the original paper |
 
@@ -55,7 +55,9 @@ Four further statements in `Sharp.Manuscript` check the formulation of Section 1
 - `empirical_bound` extends the estimate with continuous test functions to pointwise bounded Borel tests, using the measurable marginal identity.
 - `second_moment_eq` proves the equality between the second likelihood moment and one plus the chi-square divergence in the extended nonnegative reals, including the infinite case.
 
-The supplementary audit checks 17 named results and their dependencies. The type comparison checks the conclusions and all hypotheses of the two alternative proofs. It makes no claim about the equivalence of individual proof steps.
+Corollary 9.2 and Lemma 15.1 are checked under (W). Theorems `reciprocal_gap` and `entropy_with_time_factor` keep the time factor in the power estimate. Theorem `control_of_sobolev` supplies the uniform entropy, power and Hardy estimates used by the short-time proof. Theorem `singular_source_of_sobolev` gives the joint limit for symmetric kernels in both the $N$ and $N-1$ normalizations. Theorem `short_time_of_sobolev` gives the single time interval and particle threshold for all labels and all weak solutions. The original `Sharp.Lower.Control.short_time` uses the classical initial class. The supplement only needs existence of the particle solutions at each size in addition to the estimates. It identifies the continuum increment by taking the limit of the particle equation. The text also derives it directly from the continuum equation.
+
+The supplementary audit checks 22 named results and their dependencies. The type comparison checks the conclusions and all hypotheses of the two alternative proofs. It makes no claim about the equivalence of individual proof steps.
 
 [CheckPaper.lean](CheckPaper.lean) resolves all 124 theorem names in this index, checks that each was declared as a theorem and traverses their axiom dependencies. It accepts only `propext`, `Classical.choice` and `Quot.sound`. The repository-wide audit is in [Checks.lean](https://github.com/zhenfuwang/feng-wang-kac/blob/11b48b5da8a3d8418d5e9650860d2732603ef3c9/Checks.lean). To see the complete type of an individual statement, import `FengWangKac` in Lean and use, for instance, `#check FengWangKac.Sharp.rates_from_law`. The tables omit the common namespace prefix `FengWangKac.`.
 
