@@ -49,6 +49,7 @@ import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAlong
 import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngleAverage
+import FengWangKac.BoltzmannAppendixAngleDerivative
 import FengWangKac.BoltzmannAppendixAngularBudget
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
@@ -156,6 +157,7 @@ import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRatioChange
 import FengWangKac.BoltzmannAppendixRatioTaylor
 import FengWangKac.BoltzmannAppendixRayDecay
+import FengWangKac.BoltzmannAppendixRayDerivative
 import FengWangKac.BoltzmannAppendixRayEstimate
 import FengWangKac.BoltzmannAppendixRayField
 import FengWangKac.BoltzmannAppendixRayIntegral
@@ -202,6 +204,7 @@ import FengWangKac.BoltzmannAppendixTilt
 import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTimeSeries
 import FengWangKac.BoltzmannAppendixTrace
+import FengWangKac.BoltzmannAppendixTranslatedField
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTransportFactors
 import FengWangKac.BoltzmannAppendixTranspose
