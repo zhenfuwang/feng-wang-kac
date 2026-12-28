@@ -1124,6 +1124,8 @@ import FengWangKac.BoltzmannRelativeChain
 import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannRelaxationAngular
 import FengWangKac.BoltzmannRelaxationAverage
+import FengWangKac.BoltzmannRelaxationBalance
+import FengWangKac.BoltzmannRelaxationBlur
 import FengWangKac.BoltzmannRelaxationBoth
 import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationChange
@@ -1144,6 +1146,7 @@ import FengWangKac.BoltzmannRelaxationPartner
 import FengWangKac.BoltzmannRelaxationPenalty
 import FengWangKac.BoltzmannRelaxationPortion
 import FengWangKac.BoltzmannRelaxationPower
+import FengWangKac.BoltzmannRelaxationProduct
 import FengWangKac.BoltzmannRelaxationProduction
 import FengWangKac.BoltzmannRelaxationReflection
 import FengWangKac.BoltzmannRelaxationRotation
