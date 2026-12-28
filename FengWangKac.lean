@@ -500,6 +500,7 @@ import FengWangKac.BoltzmannLongSquareRoot
 import FengWangKac.BoltzmannLongTest
 import FengWangKac.BoltzmannLongThermal
 import FengWangKac.BoltzmannLongTruncation
+import FengWangKac.BoltzmannLongWeak
 import FengWangKac.BoltzmannLongWeights
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
