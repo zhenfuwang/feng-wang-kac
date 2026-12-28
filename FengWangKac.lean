@@ -349,6 +349,9 @@ import FengWangKac.BoltzmannContinuationAverages
 import FengWangKac.BoltzmannContinuationChange
 import FengWangKac.BoltzmannContinuationCut
 import FengWangKac.BoltzmannContinuationDerivative
+import FengWangKac.BoltzmannContinuationExponents
+import FengWangKac.BoltzmannContinuationLocal
+import FengWangKac.BoltzmannContinuationLoss
 import FengWangKac.BoltzmannContinuationMirror
 import FengWangKac.BoltzmannContinuationMoments
 import FengWangKac.BoltzmannContinuationPair
