@@ -525,6 +525,7 @@ import FengWangKac.BoltzmannFisherCarrier
 import FengWangKac.BoltzmannFisherDissipation
 import FengWangKac.BoltzmannFisherEnvelope
 import FengWangKac.BoltzmannFisherExchange
+import FengWangKac.BoltzmannFisherFirstVariation
 import FengWangKac.BoltzmannFisherFolding
 import FengWangKac.BoltzmannFisherGain
 import FengWangKac.BoltzmannFisherIntegratedGap
@@ -543,6 +544,7 @@ import FengWangKac.BoltzmannFisherSphere
 import FengWangKac.BoltzmannFisherSymmetrization
 import FengWangKac.BoltzmannFisherTest
 import FengWangKac.BoltzmannFisherTransfer
+import FengWangKac.BoltzmannFisherVelocity
 import FengWangKac.BoltzmannFisherWeights
 import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
