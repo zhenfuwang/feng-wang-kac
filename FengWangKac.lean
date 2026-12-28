@@ -499,9 +499,11 @@ import FengWangKac.BoltzmannLongSobolev
 import FengWangKac.BoltzmannLongSplit
 import FengWangKac.BoltzmannLongSpreading
 import FengWangKac.BoltzmannLongSquareRoot
+import FengWangKac.BoltzmannLongSymmetry
 import FengWangKac.BoltzmannLongTest
 import FengWangKac.BoltzmannLongThermal
 import FengWangKac.BoltzmannLongTruncation
+import FengWangKac.BoltzmannLongUnfold
 import FengWangKac.BoltzmannLongWeak
 import FengWangKac.BoltzmannLongWeights
 import FengWangKac.BoltzmannLossEnvelope
