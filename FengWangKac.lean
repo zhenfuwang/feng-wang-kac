@@ -2041,6 +2041,8 @@ import FengWangKac.KacProcessEvent
 import FengWangKac.KacProcessEvolution
 import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessFit
+import FengWangKac.KacProcessFourthDerivative
+import FengWangKac.KacProcessFourthMoment
 import FengWangKac.KacProcessGeneratorSplit
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessIdentity
@@ -2049,6 +2051,7 @@ import FengWangKac.KacProcessIntegral
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessMartingale
+import FengWangKac.KacProcessMeanSquare
 import FengWangKac.KacProcessMomentControl
 import FengWangKac.KacProcessNoise
 import FengWangKac.KacProcessPacket
