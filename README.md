@@ -26,6 +26,8 @@ The [local entropy guide](docs/SharpLocal.md) covers the [smoothing and comparis
 
 **Global second moment.** The [same Gaussian example](FengWangKac/SharpSquareContrast.lean) satisfies the optimal entropy bounds and has exponentially growing full likelihood second moment in $N$ at every sufficiently late fixed time. The [variance criterion](docs/SharpLocal.md#why-a-global-square-bound-can-fail) also applies to non-Gaussian data.
 
+**Uniform bound from the improved rate.** [Sharp.uniform_from_initial](FengWangKac/SharpUniformFromInitial.lean) combines the finite-time estimate with the two-time comparison at $s=(\log N)/(2C)$. For the original data, put $E_N=D\exp[-d(\log N)^{2/5}]$. The suprema over all $t\ge0$ of $H_N$, $D_k$ and $d_{N,k}$ are at most $E_N$, $kE_N$ and $\sqrt{2kE_N}$, respectively. This corollary uses the improved finite-time estimate. The [original estimates](#original-landau-estimates) below retain the exponents in arXiv v1.
+
 ### Qualifications to the original text
 
 **Scope of Proposition 3.5.** The [extended inequality](FengWangKac/ExtendedDefect.lean) covers arbitrary low-energy probability densities at every nonnegative reference time. Its [finite case](FengWangKac/DefectAllTimes.lean) uses a distributional relative score. A [two-particle counterexample](FengWangKac/DefectObstructionDissipation.lean) at the paper's energy threshold has finite entropy and finite collision cost computed from the pointwise score, yet both signs of the defect have infinite integral. The [proof guide](docs/ProofGuide.md#the-domain-of-proposition-35) explains the distinction.

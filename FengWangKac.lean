@@ -3750,6 +3750,7 @@ import FengWangKac.SharpTraceRenyi
 import FengWangKac.SharpTraceTransfer
 import FengWangKac.SharpTraceTransport
 import FengWangKac.SharpUniformCdf
+import FengWangKac.SharpUniformFromInitial
 import FengWangKac.SharpWeakEntropy
 import FengWangKac.SharpWeightedAverage
 import FengWangKac.ShortCeiling
