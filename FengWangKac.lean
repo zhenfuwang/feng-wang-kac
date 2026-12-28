@@ -80,6 +80,8 @@ import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTranspose
 import FengWangKac.BoltzmannAppendixWeight
+import FengWangKac.BoltzmannAppendixWindow
+import FengWangKac.BoltzmannAppendixWindowLimit
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
