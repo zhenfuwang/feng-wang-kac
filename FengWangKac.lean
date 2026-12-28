@@ -2032,6 +2032,7 @@ import FengWangKac.KacProcessAnswerLaw
 import FengWangKac.KacProcessAnswerMeasure
 import FengWangKac.KacProcessBalance
 import FengWangKac.KacProcessBits
+import FengWangKac.KacProcessCentered
 import FengWangKac.KacProcessCode
 import FengWangKac.KacProcessCurve
 import FengWangKac.KacProcessDensity
@@ -2043,6 +2044,7 @@ import FengWangKac.KacProcessFit
 import FengWangKac.KacProcessGeneratorSplit
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessIdentity
+import FengWangKac.KacProcessIncrement
 import FengWangKac.KacProcessIntegral
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
@@ -2052,6 +2054,7 @@ import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPairGenerator
 import FengWangKac.KacProcessPast
 import FengWangKac.KacProcessPolynomial
+import FengWangKac.KacProcessPowerBalance
 import FengWangKac.KacProcessPowers
 import FengWangKac.KacProcessProduct
 import FengWangKac.KacProcessPropagator
