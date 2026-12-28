@@ -358,6 +358,7 @@ import FengWangKac.BoltzmannContinuationCuts
 import FengWangKac.BoltzmannContinuationDerivative
 import FengWangKac.BoltzmannContinuationDrift
 import FengWangKac.BoltzmannContinuationExponents
+import FengWangKac.BoltzmannContinuationGlobal
 import FengWangKac.BoltzmannContinuationInterval
 import FengWangKac.BoltzmannContinuationLocal
 import FengWangKac.BoltzmannContinuationLoss
@@ -367,6 +368,7 @@ import FengWangKac.BoltzmannContinuationPair
 import FengWangKac.BoltzmannContinuationPeaks
 import FengWangKac.BoltzmannContinuationPowers
 import FengWangKac.BoltzmannContinuationProduction
+import FengWangKac.BoltzmannContinuationRates
 import FengWangKac.BoltzmannContinuationSide
 import FengWangKac.BoltzmannContinuationTest
 import FengWangKac.BoltzmannContinuationTime
