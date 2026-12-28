@@ -338,7 +338,9 @@ import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveMajorant
 import FengWangKac.BoltzmannCoerciveOutgoing
 import FengWangKac.BoltzmannCoercivePoint
+import FengWangKac.BoltzmannCoerciveRadius
 import FengWangKac.BoltzmannCoerciveRatios
+import FengWangKac.BoltzmannCoerciveReduction
 import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSections
