@@ -62,7 +62,9 @@ import FengWangKac.BoltzmannAppendixDiagonal
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
+import FengWangKac.BoltzmannAppendixEventSections
 import FengWangKac.BoltzmannAppendixExtract
+import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFloor
 import FengWangKac.BoltzmannAppendixGain
@@ -130,6 +132,7 @@ import FengWangKac.BoltzmannAppendixUpperAngle
 import FengWangKac.BoltzmannAppendixUpperContact
 import FengWangKac.BoltzmannAppendixUpperShift
 import FengWangKac.BoltzmannAppendixWeight
+import FengWangKac.BoltzmannAppendixWeightReversal
 import FengWangKac.BoltzmannAppendixWindow
 import FengWangKac.BoltzmannAppendixWindowLimit
 import FengWangKac.BoltzmannArcAbsorption
