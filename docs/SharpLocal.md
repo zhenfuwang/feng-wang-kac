@@ -29,10 +29,10 @@ The earlier [sharp_local_rate](../FengWangKac/SharpLocalUpper.lean) remains avai
 
 ## Static reduction
 
-[SharpLocal](../FengWangKac/SharpLocal.lean) proves that for exchangeable densities on velocity space, a positive reference density and a finite entropy pair, the bound
+The [static proposition](../FengWangKac/SharpBorelTheorem.lean) holds on **any standard Borel space**. For any probability measure $\mu$ on the space and any exchangeable law $P\ll\mu^{\otimes N}$, write $R=dP/d\mu^{\otimes N}$ and $D_k=D(P_k\mid\mu^{\otimes k})$. For $p=1+\delta>1$ the hypothesis
 
 $$
-\int f^{\otimes N}\left(F_N/f^{\otimes N}\right)^p\le M,\qquad p>1
+\int R^p\,d\mu^{\otimes N}\le M
 $$
 
 implies
@@ -41,7 +41,11 @@ $$
 0\le D_k-kD_1\le C(p,M) k(k-1)/N^2,\qquad 1\le k\le N.
 $$
 
-The constant is chosen before the density, the reference and the particle counts. The pair estimate used in the proof is itself a theorem in that file. The bound separates the contribution of correlations from that of a single marginal. For $k=1$ it is an identity, so it provides no upper bound for $D_1$.
+The constant is chosen before the space, law, reference and particle counts. [Borel.static_kl](../FengWangKac/SharpBorelTheorem.lean) uses Mathlib's KL divergence and the extended integral of the Radon–Nikodym power. [All projected divergences are finite](../FengWangKac/SharpBorelDivergence.lean), including the full one. [Borel.static_entropy](../FengWangKac/SharpBorelStatic.lean) is the equivalent likelihood formulation.
+
+The [pair bound and velocity-space inequality](../FengWangKac/SharpLocal.lean) supply the quantitative constants. To transfer them, [embed the source and target into the real line](../FengWangKac/SharpBorelTransport.lean) and apply the [probability integral transform](../FengWangKac/SharpUniformCdf.lean) followed by the [generalized inverse](../FengWangKac/SharpInverseCdf.lean). The source can be the Maxwellian. The target may have atoms. Sampling each coordinate independently pulls the likelihood back to the velocity space. [Integration over the remaining labels](../FengWangKac/SharpBorelMarginal.lean) commutes with this operation and preserves each block entropy exactly. [Multiplication by the reference product](../FengWangKac/SharpBorelIdentity.lean) gives the density formulation used by the pair bound.
+
+The estimate is uniform in the choice of probability space. The bound separates the contribution of correlations from that of a single marginal. For $k=1$ it is an identity, so it provides no upper bound for $D_1$.
 
 ## Evolution and smoothing
 

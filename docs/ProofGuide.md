@@ -183,6 +183,8 @@ The constants in Lemma 2.1 require an extra step. Up to $\tau=(64\pi L_0)^{-1}$,
 
 ### Higher derivatives through the initial time
 
+[Landau.higher_from_initial](../FengWangKac/LandauHigherFlow.lean) gives Proposition 2.6 and Lemmas 2.7 and 2.8 for the same constructed Landau flow using only the original datum and the higher initial logarithmic derivatives.
+
 [OrderedInduction](../FengWangKac/OrderedInduction.lean) couples consecutive orders. [OrderedLogBounds](../FengWangKac/OrderedLogBounds.lean) converts between logarithmic derivatives and ordinary derivatives divided by the density. [OrderedTrace](../FengWangKac/OrderedTrace.lean) supplies lower-order traces by interpolation. For the top order [OrderedInitial](../FengWangKac/OrderedInitial.lean) uses local Bernstein bounds and coupled second differences. These arguments use the initial derivatives through the prescribed finite order, with no continuity assumption on the top derivative.
 
 [`higher_density_estimates`](../FengWangKac/LandauHigherEstimates.lean) supplies the relative bounds on the ordinary density derivatives. [HigherDiffusionTensor](../FengWangKac/HigherDiffusionTensor.lean) estimates the differentiated kernel using the lower derivative bounds near the singularity and homogeneity far from it. At $t=0$ [LandauHigherInitial](../FengWangKac/LandauHigherInitial.lean) constructs the convolved coefficient from the density directly. The differential inequality for the normalized derivative square in `landau_higher_estimates` is asserted only at positive times.
