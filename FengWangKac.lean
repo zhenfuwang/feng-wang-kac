@@ -481,9 +481,11 @@ import FengWangKac.BoltzmannLongEquilibrium
 import FengWangKac.BoltzmannLongExhaust
 import FengWangKac.BoltzmannLongFisher
 import FengWangKac.BoltzmannLongFixed
+import FengWangKac.BoltzmannLongFlip
 import FengWangKac.BoltzmannLongInformation
 import FengWangKac.BoltzmannLongIntegrated
 import FengWangKac.BoltzmannLongInvariants
+import FengWangKac.BoltzmannLongKernel
 import FengWangKac.BoltzmannLongLatitude
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
