@@ -47,12 +47,15 @@ import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixApproximation
+import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDissipative
+import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixMixture
+import FengWangKac.BoltzmannAppendixPath
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
