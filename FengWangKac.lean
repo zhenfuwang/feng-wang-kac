@@ -2083,7 +2083,11 @@ import FengWangKac.LandauBilinear
 import FengWangKac.LandauBootstrapAlgebra
 import FengWangKac.LandauBootstrapCoulomb
 import FengWangKac.LandauBootstrapDomination
+import FengWangKac.LandauBootstrapJoint
 import FengWangKac.LandauBootstrapLayer
+import FengWangKac.LandauBootstrapOperator
+import FengWangKac.LandauBootstrapPotential
+import FengWangKac.LandauBootstrapPotentialTime
 import FengWangKac.LandauBootstrapProduct
 import FengWangKac.LandauBootstrapRate
 import FengWangKac.LandauBootstrapTranslate
