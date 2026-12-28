@@ -336,7 +336,9 @@ import FengWangKac.BoltzmannCoerciveBudget
 import FengWangKac.BoltzmannCoerciveCancellation
 import FengWangKac.BoltzmannCoerciveChange
 import FengWangKac.BoltzmannCoerciveCompact
+import FengWangKac.BoltzmannCoerciveConvergence
 import FengWangKac.BoltzmannCoerciveDefectLimit
+import FengWangKac.BoltzmannCoerciveEnvelope
 import FengWangKac.BoltzmannCoerciveError
 import FengWangKac.BoltzmannCoerciveEstimate
 import FengWangKac.BoltzmannCoerciveEvent
