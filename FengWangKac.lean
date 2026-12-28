@@ -355,10 +355,13 @@ import FengWangKac.BoltzmannCoerciveReduction
 import FengWangKac.BoltzmannCoerciveScalar
 import FengWangKac.BoltzmannCoerciveScale
 import FengWangKac.BoltzmannCoerciveSections
+import FengWangKac.BoltzmannCoerciveSignals
 import FengWangKac.BoltzmannCoerciveSigned
 import FengWangKac.BoltzmannCoerciveSmall
 import FengWangKac.BoltzmannCoerciveSplit
+import FengWangKac.BoltzmannCoerciveSquares
 import FengWangKac.BoltzmannCoerciveTail
+import FengWangKac.BoltzmannCoerciveViolation
 import FengWangKac.BoltzmannCoerciveWeight
 import FengWangKac.BoltzmannCoerciveWindow
 import FengWangKac.BoltzmannCollision
