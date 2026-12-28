@@ -2051,6 +2051,9 @@ import FengWangKac.KacProcessNoise
 import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPairGenerator
 import FengWangKac.KacProcessPast
+import FengWangKac.KacProcessPolynomial
+import FengWangKac.KacProcessPowers
+import FengWangKac.KacProcessProduct
 import FengWangKac.KacProcessPropagator
 import FengWangKac.KacProcessRead
 import FengWangKac.KacProcessRealization
