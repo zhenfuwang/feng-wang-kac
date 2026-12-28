@@ -2963,6 +2963,7 @@ import FengWangKac.SectionSixEquilibrium
 import FengWangKac.SectionSixReference
 import FengWangKac.SectionSixTail
 import FengWangKac.SharpAdmissible
+import FengWangKac.SharpAveragedTrace
 import FengWangKac.SharpBalanceCauchy
 import FengWangKac.SharpBalanceCentered
 import FengWangKac.SharpBalanceColumn
@@ -3259,6 +3260,7 @@ import FengWangKac.SharpGhostSwap
 import FengWangKac.SharpGhostValue
 import FengWangKac.SharpGoodCost
 import FengWangKac.SharpGoodFlux
+import FengWangKac.SharpGradientTrace
 import FengWangKac.SharpGroupBlock
 import FengWangKac.SharpGroupBudget
 import FengWangKac.SharpGroupCenter
@@ -3290,6 +3292,7 @@ import FengWangKac.SharpIntegrated
 import FengWangKac.SharpInverseCdf
 import FengWangKac.SharpInverseFromInitial
 import FengWangKac.SharpInverseParticle
+import FengWangKac.SharpKernelTrace
 import FengWangKac.SharpLabels
 import FengWangKac.SharpLabelsCoordinates
 import FengWangKac.SharpLabelsRatio
