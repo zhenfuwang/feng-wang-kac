@@ -1974,6 +1974,7 @@ import FengWangKac.ItoPaste
 import FengWangKac.ItoPhaseLimit
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPredictable
+import FengWangKac.ItoPredictableProduct
 import FengWangKac.ItoPrimitive
 import FengWangKac.ItoProcess
 import FengWangKac.ItoProductFirst
@@ -1987,6 +1988,8 @@ import FengWangKac.ItoRealLift
 import FengWangKac.ItoReplace
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
+import FengWangKac.ItoSimpleProduct
+import FengWangKac.ItoSimpleScalar
 import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoSpacetimeLimit
 import FengWangKac.ItoStep
