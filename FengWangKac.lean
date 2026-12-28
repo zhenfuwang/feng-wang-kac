@@ -86,6 +86,8 @@ import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
 import FengWangKac.BoltzmannAppendixFloor
+import FengWangKac.BoltzmannAppendixFluxBoundary
+import FengWangKac.BoltzmannAppendixFluxDerivative
 import FengWangKac.BoltzmannAppendixFrameDerivative
 import FengWangKac.BoltzmannAppendixFrameDivergence
 import FengWangKac.BoltzmannAppendixFramePlane
@@ -166,6 +168,7 @@ import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSlopeContact
 import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
+import FengWangKac.BoltzmannAppendixSpinParts
 import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
