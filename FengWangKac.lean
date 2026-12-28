@@ -529,6 +529,7 @@ import FengWangKac.BoltzmannFiniteRate
 import FengWangKac.BoltzmannFisherApproximation
 import FengWangKac.BoltzmannFisherCarrier
 import FengWangKac.BoltzmannFisherComparison
+import FengWangKac.BoltzmannFisherConsistency
 import FengWangKac.BoltzmannFisherContinuity
 import FengWangKac.BoltzmannFisherCoordinates
 import FengWangKac.BoltzmannFisherDissipation
@@ -538,6 +539,7 @@ import FengWangKac.BoltzmannFisherExchange
 import FengWangKac.BoltzmannFisherFirstVariation
 import FengWangKac.BoltzmannFisherFolding
 import FengWangKac.BoltzmannFisherGain
+import FengWangKac.BoltzmannFisherInequality
 import FengWangKac.BoltzmannFisherIntegratedGap
 import FengWangKac.BoltzmannFisherLimit
 import FengWangKac.BoltzmannFisherMeasurable
@@ -562,6 +564,7 @@ import FengWangKac.BoltzmannFisherSpeedBound
 import FengWangKac.BoltzmannFisherSphere
 import FengWangKac.BoltzmannFisherSupport
 import FengWangKac.BoltzmannFisherSymmetrization
+import FengWangKac.BoltzmannFisherTangent
 import FengWangKac.BoltzmannFisherTest
 import FengWangKac.BoltzmannFisherTime
 import FengWangKac.BoltzmannFisherTransfer
