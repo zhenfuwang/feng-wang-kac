@@ -346,8 +346,10 @@ import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannContinuationAngular
 import FengWangKac.BoltzmannContinuationAverages
+import FengWangKac.BoltzmannContinuationBand
 import FengWangKac.BoltzmannContinuationChange
 import FengWangKac.BoltzmannContinuationClip
+import FengWangKac.BoltzmannContinuationCollision
 import FengWangKac.BoltzmannContinuationComparison
 import FengWangKac.BoltzmannContinuationCut
 import FengWangKac.BoltzmannContinuationCuts
