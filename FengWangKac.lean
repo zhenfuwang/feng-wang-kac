@@ -3251,11 +3251,13 @@ import FengWangKac.SharpSobolevBounds
 import FengWangKac.SharpSobolevData
 import FengWangKac.SharpSobolevDensity
 import FengWangKac.SharpSobolevExponential
+import FengWangKac.SharpSobolevFlow
 import FengWangKac.SharpSobolevGradient
 import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevTaylor
+import FengWangKac.SharpSobolevUniqueness
 import FengWangKac.SharpSobolevWeak
 import FengWangKac.SharpSquareContrast
 import FengWangKac.SharpSquareDivergence
