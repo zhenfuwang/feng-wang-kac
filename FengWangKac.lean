@@ -1934,6 +1934,8 @@ import FengWangKac.ItoBlockField
 import FengWangKac.ItoBlockLinear
 import FengWangKac.ItoBlockProcess
 import FengWangKac.ItoBlockSound
+import FengWangKac.ItoBrownian
+import FengWangKac.ItoBrownianIndependence
 import FengWangKac.ItoCell
 import FengWangKac.ItoCentered
 import FengWangKac.ItoChainLimit
@@ -2068,6 +2070,7 @@ import FengWangKac.KacAuxiliaryColumns
 import FengWangKac.KacAuxiliaryRank
 import FengWangKac.KacBoundedUniqueness
 import FengWangKac.KacBranchInputs
+import FengWangKac.KacBrownian
 import FengWangKac.KacBump
 import FengWangKac.KacBumpBounds
 import FengWangKac.KacBumpJoint
