@@ -2245,7 +2245,9 @@ import FengWangKac.LandauSecondTransfer
 import FengWangKac.LandauSmoothTrace
 import FengWangKac.LandauStageBarrier
 import FengWangKac.LandauStageClock
+import FengWangKac.LandauStageContact
 import FengWangKac.LandauStageMass
+import FengWangKac.LandauStageParabola
 import FengWangKac.LandauStageProfile
 import FengWangKac.LandauStageSlice
 import FengWangKac.LandauStageTest
