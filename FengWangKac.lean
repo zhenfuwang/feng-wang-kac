@@ -2138,8 +2138,10 @@ import FengWangKac.LandauUpperTrace
 import FengWangKac.LandauUpperTraceLocal
 import FengWangKac.LandauUpperTraceRates
 import FengWangKac.LandauWalkBalance
+import FengWangKac.LandauWalkCentered
 import FengWangKac.LandauWalkChain
 import FengWangKac.LandauWalkCompact
+import FengWangKac.LandauWalkDirection
 import FengWangKac.LandauWalkExpansion
 import FengWangKac.LandauWalkFamily
 import FengWangKac.LandauWalkGrowth
@@ -2154,11 +2156,13 @@ import FengWangKac.LandauWalkMix
 import FengWangKac.LandauWalkProducts
 import FengWangKac.LandauWalkPullback
 import FengWangKac.LandauWalkReaction
+import FengWangKac.LandauWalkRemainder
 import FengWangKac.LandauWalkStability
 import FengWangKac.LandauWalkStep
 import FengWangKac.LandauWalkStop
 import FengWangKac.LandauWalkSupport
 import FengWangKac.LandauWalkSweep
+import FengWangKac.LandauWalkTaylor
 import FengWangKac.LandauWalkTime
 import FengWangKac.LandauWalkUniform
 import FengWangKac.LargeNumbers
