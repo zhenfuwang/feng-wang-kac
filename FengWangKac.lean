@@ -328,6 +328,7 @@ import FengWangKac.BoltzmannClosePair
 import FengWangKac.BoltzmannCloseProbability
 import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
+import FengWangKac.BoltzmannCoerciveApproximation
 import FengWangKac.BoltzmannCoerciveAxis
 import FengWangKac.BoltzmannCoerciveBudget
 import FengWangKac.BoltzmannCoerciveCancellation
@@ -341,8 +342,10 @@ import FengWangKac.BoltzmannCoerciveIntegrable
 import FengWangKac.BoltzmannCoerciveInvertible
 import FengWangKac.BoltzmannCoerciveJacobian
 import FengWangKac.BoltzmannCoerciveLarge
+import FengWangKac.BoltzmannCoerciveLocal
 import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveMajorant
+import FengWangKac.BoltzmannCoerciveMean
 import FengWangKac.BoltzmannCoerciveMeasurable
 import FengWangKac.BoltzmannCoerciveOffsets
 import FengWangKac.BoltzmannCoerciveOutgoing
