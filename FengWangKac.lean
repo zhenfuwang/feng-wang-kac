@@ -58,6 +58,7 @@ import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
 import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
+import FengWangKac.BoltzmannAppendixContactReduction
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixContinue
 import FengWangKac.BoltzmannAppendixDatum
@@ -88,6 +89,7 @@ import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixInterpolation
 import FengWangKac.BoltzmannAppendixInvariant
 import FengWangKac.BoltzmannAppendixJetBarrier
+import FengWangKac.BoltzmannAppendixJetBounds
 import FengWangKac.BoltzmannAppendixJetCap
 import FengWangKac.BoltzmannAppendixJetCollision
 import FengWangKac.BoltzmannAppendixJetExterior
@@ -96,6 +98,7 @@ import FengWangKac.BoltzmannAppendixJetSum
 import FengWangKac.BoltzmannAppendixJetTime
 import FengWangKac.BoltzmannAppendixJetTransfer
 import FengWangKac.BoltzmannAppendixJetWeight
+import FengWangKac.BoltzmannAppendixJetWindow
 import FengWangKac.BoltzmannAppendixJets
 import FengWangKac.BoltzmannAppendixJoin
 import FengWangKac.BoltzmannAppendixJointJet
