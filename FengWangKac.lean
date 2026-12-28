@@ -909,7 +909,10 @@ import FengWangKac.BoltzmannSplitJump
 import FengWangKac.BoltzmannSplitMoment
 import FengWangKac.BoltzmannSplitVariance
 import FengWangKac.BoltzmannSpreadBand
+import FengWangKac.BoltzmannSpreadBarrier
+import FengWangKac.BoltzmannSpreadCap
 import FengWangKac.BoltzmannSpreadCollision
+import FengWangKac.BoltzmannSpreadComparison
 import FengWangKac.BoltzmannSpreadContact
 import FengWangKac.BoltzmannSpreadContinuity
 import FengWangKac.BoltzmannSpreadFrame
