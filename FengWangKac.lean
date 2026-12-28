@@ -2188,6 +2188,9 @@ import FengWangKac.KacRoundGradientWeighted
 import FengWangKac.KacRoundScale
 import FengWangKac.KacRoundTime
 import FengWangKac.KacRoundTimeRate
+import FengWangKac.KacSampleFiltration
+import FengWangKac.KacSamplePath
+import FengWangKac.KacSampleSelection
 import FengWangKac.KacScoreLocalization
 import FengWangKac.KacTestLinear
 import FengWangKac.KacTestRegularity
