@@ -1125,6 +1125,7 @@ import FengWangKac.BoltzmannRelaxation
 import FengWangKac.BoltzmannRelaxationAngular
 import FengWangKac.BoltzmannRelaxationBoth
 import FengWangKac.BoltzmannRelaxationBudget
+import FengWangKac.BoltzmannRelaxationChange
 import FengWangKac.BoltzmannRelaxationDrift
 import FengWangKac.BoltzmannRelaxationEstimate
 import FengWangKac.BoltzmannRelaxationKick
@@ -1137,6 +1138,8 @@ import FengWangKac.BoltzmannRelaxationPenalty
 import FengWangKac.BoltzmannRelaxationPower
 import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
+import FengWangKac.BoltzmannRelaxationTest
+import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
