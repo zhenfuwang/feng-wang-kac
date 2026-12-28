@@ -1971,11 +1971,14 @@ import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPair
+import FengWangKac.ItoPastPoint
+import FengWangKac.ItoPastSamples
 import FengWangKac.ItoPaste
 import FengWangKac.ItoPhaseLimit
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPredictable
 import FengWangKac.ItoPredictableProduct
+import FengWangKac.ItoPredictableState
 import FengWangKac.ItoPrimitive
 import FengWangKac.ItoProcess
 import FengWangKac.ItoProductFirst
