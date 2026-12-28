@@ -46,6 +46,7 @@ import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
+import FengWangKac.BoltzmannAppendixAlong
 import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngularBudget
 import FengWangKac.BoltzmannAppendixAngularTail
@@ -170,6 +171,8 @@ import FengWangKac.BoltzmannAppendixSpatialJets
 import FengWangKac.BoltzmannAppendixSpatialSeries
 import FengWangKac.BoltzmannAppendixSpinParts
 import FengWangKac.BoltzmannAppendixSplit
+import FengWangKac.BoltzmannAppendixSpokeMotion
+import FengWangKac.BoltzmannAppendixSpokeRates
 import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
