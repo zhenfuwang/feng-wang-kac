@@ -344,10 +344,12 @@ import FengWangKac.BoltzmannConditionalProduction
 import FengWangKac.BoltzmannConditionalRegion
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
+import FengWangKac.BoltzmannContinuationAngular
 import FengWangKac.BoltzmannContinuationAverages
 import FengWangKac.BoltzmannContinuationMirror
 import FengWangKac.BoltzmannContinuationPair
 import FengWangKac.BoltzmannContinuationPowers
+import FengWangKac.BoltzmannContinuationSide
 import FengWangKac.BoltzmannContraction
 import FengWangKac.BoltzmannCorrectedBalance
 import FengWangKac.BoltzmannCorrectedInitial
