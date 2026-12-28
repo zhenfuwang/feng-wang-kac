@@ -2046,6 +2046,7 @@ import FengWangKac.KacProcessIntegral
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessMartingale
+import FengWangKac.KacProcessNoise
 import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPast
 import FengWangKac.KacProcessPropagator
@@ -2056,7 +2057,9 @@ import FengWangKac.KacProcessRecordErase
 import FengWangKac.KacProcessRecordTime
 import FengWangKac.KacProcessSample
 import FengWangKac.KacProcessSemigroup
+import FengWangKac.KacProcessSeparation
 import FengWangKac.KacProcessSimple
+import FengWangKac.KacProcessSingular
 import FengWangKac.KacProcessSums
 import FengWangKac.KacProcessTable
 import FengWangKac.KacProcessTransport
