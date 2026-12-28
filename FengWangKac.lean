@@ -470,7 +470,9 @@ import FengWangKac.BoltzmannLongCubic
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
 import FengWangKac.BoltzmannLongExhaust
+import FengWangKac.BoltzmannLongFisher
 import FengWangKac.BoltzmannLongFixed
+import FengWangKac.BoltzmannLongInformation
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
 import FengWangKac.BoltzmannLongMonotone
