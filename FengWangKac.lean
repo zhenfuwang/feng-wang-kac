@@ -2083,12 +2083,14 @@ import FengWangKac.LandauBilinear
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
 import FengWangKac.LandauCutBarrier
+import FengWangKac.LandauCutCoercivity
 import FengWangKac.LandauCutContact
 import FengWangKac.LandauCutContactScale
 import FengWangKac.LandauCutContraction
 import FengWangKac.LandauCutDamping
 import FengWangKac.LandauCutDecay
 import FengWangKac.LandauCutDilation
+import FengWangKac.LandauCutEllipticity
 import FengWangKac.LandauCutFloor
 import FengWangKac.LandauCutFlow
 import FengWangKac.LandauCutFrame
@@ -2101,6 +2103,7 @@ import FengWangKac.LandauCutMaximum
 import FengWangKac.LandauCutModel
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutTrace
+import FengWangKac.LandauCutTransverse
 import FengWangKac.LandauDerivative
 import FengWangKac.LandauDerivativeAnisotropic
 import FengWangKac.LandauDerivativeAnisotropicIntegral
