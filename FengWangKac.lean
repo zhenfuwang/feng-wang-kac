@@ -3555,6 +3555,7 @@ import FengWangKac.SharpSmoothRenyi
 import FengWangKac.SharpSmoothShift
 import FengWangKac.SharpSmoothStability
 import FengWangKac.SharpSmoothStabilityMixed
+import FengWangKac.SharpSmoothStochastic
 import FengWangKac.SharpSmoothTransfer
 import FengWangKac.SharpSmoothTransferData
 import FengWangKac.SharpSmoothTransferEstimate
@@ -3599,6 +3600,8 @@ import FengWangKac.SharpSquareRelaxation
 import FengWangKac.SharpSquareTilt
 import FengWangKac.SharpSquareVariance
 import FengWangKac.SharpStatic
+import FengWangKac.SharpStochasticFlow
+import FengWangKac.SharpStochasticRates
 import FengWangKac.SharpTailBasic
 import FengWangKac.SharpTailBounds
 import FengWangKac.SharpTailCommon
