@@ -1,10 +1,10 @@
 # Sharp propagation of chaos from Kac's diffusion to the Coulomb Landau equation
 
-[Read the manuscript](Kac-Landau.pdf) · [Download the single-file LaTeX source](Kac-Landau.tex) · [Check the Lean references](CheckPaper.lean) · [Supplementary proofs](ReviewChecks.lean) · [Mathematical review by source line](ProofReview.md)
+[Read the manuscript](Kac-Landau.pdf) · [Download the single-file LaTeX source](Kac-Landau.tex) · [Check the Lean references](CheckPaper.lean) · [Supplementary proofs](ReviewChecks.lean) · [Mathematical review by source line](ProofReview.md) · [Review PDF](ProofReview.pdf)
 
 This discussion draft develops the three-dimensional spatially homogeneous Coulomb case. It combines the main results of [Feng and Wang, arXiv:2612.05077v1](https://arxiv.org/abs/2612.05077v1), the later inverse-particle and sharp marginal arguments, and the constructions in the [Lean 4 project](https://github.com/zhenfuwang/feng-wang-kac/blob/11b48b5da8a3d8418d5e9650860d2732603ef3c9/README.md). It uses the author order of the preprint. The text was drafted with OpenAI Codex for mathematical and editorial review by the authors.
 
-The [review](ProofReview.md) records the proof corrections, the remaining differences in mathematical argument, and the scope of the Lean checks. It links 154 contiguous ranges of the original TeX to the source under review. Each section also links to the revised text. These links are pinned to the two source revisions.
+The [review](ProofReview.md) records the proof corrections, the remaining differences in mathematical argument, and the scope of the Lean checks. It links 154 contiguous ranges of the original TeX to the source under review. Each section also links to the revised text. These links are pinned to the two source revisions. The [typeset review](ProofReview.pdf) and its [standalone source](ProofReview.tex) contain the same notes for offline reading. To compile the review, use the three commands below with `ProofReview.tex` in place of `Kac-Landau.tex`.
 
 ## Reading the estimates
 
