@@ -45,6 +45,7 @@ import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
+import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
