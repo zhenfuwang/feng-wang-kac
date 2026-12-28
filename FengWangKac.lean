@@ -129,6 +129,8 @@ import FengWangKac.BoltzmannAppendixPhysicalStop
 import FengWangKac.BoltzmannAppendixPositive
 import FengWangKac.BoltzmannAppendixPrincipalBudget
 import FengWangKac.BoltzmannAppendixRatio
+import FengWangKac.BoltzmannAppendixRatioChange
+import FengWangKac.BoltzmannAppendixRatioTaylor
 import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
@@ -136,6 +138,7 @@ import FengWangKac.BoltzmannAppendixRestart
 import FengWangKac.BoltzmannAppendixRoughDatum
 import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
+import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSimultaneous
