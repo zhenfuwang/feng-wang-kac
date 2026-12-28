@@ -507,6 +507,8 @@ import FengWangKac.BoltzmannEuler
 import FengWangKac.BoltzmannEventCut
 import FengWangKac.BoltzmannEventLoss
 import FengWangKac.BoltzmannEveryRow
+import FengWangKac.BoltzmannExamplesPotential
+import FengWangKac.BoltzmannExamplesQuadratic
 import FengWangKac.BoltzmannExchangeAverage
 import FengWangKac.BoltzmannExchangePairs
 import FengWangKac.BoltzmannExhaustion
