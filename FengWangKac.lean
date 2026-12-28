@@ -345,6 +345,8 @@ import FengWangKac.BoltzmannConditionalRegion
 import FengWangKac.BoltzmannConfiguration
 import FengWangKac.BoltzmannConservation
 import FengWangKac.BoltzmannContinuationAverages
+import FengWangKac.BoltzmannContinuationMirror
+import FengWangKac.BoltzmannContinuationPair
 import FengWangKac.BoltzmannContinuationPowers
 import FengWangKac.BoltzmannContraction
 import FengWangKac.BoltzmannCorrectedBalance
