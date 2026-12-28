@@ -3402,12 +3402,14 @@ import FengWangKac.SharpPowerBalance
 import FengWangKac.SharpPowerConvergence
 import FengWangKac.SharpPowerCurve
 import FengWangKac.SharpPowerCutoff
+import FengWangKac.SharpPowerData
 import FengWangKac.SharpPowerDiagonal
 import FengWangKac.SharpPowerDynamics
 import FengWangKac.SharpPowerEntropy
 import FengWangKac.SharpPowerEvolution
 import FengWangKac.SharpPowerFixed
 import FengWangKac.SharpPowerGlobal
+import FengWangKac.SharpPowerInitial
 import FengWangKac.SharpPowerLaw
 import FengWangKac.SharpPowerLimit
 import FengWangKac.SharpPowerLocal
