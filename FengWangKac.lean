@@ -330,10 +330,12 @@ import FengWangKac.BoltzmannClusterScale
 import FengWangKac.BoltzmannCoarseStatistic
 import FengWangKac.BoltzmannCoerciveAxis
 import FengWangKac.BoltzmannCoerciveBudget
+import FengWangKac.BoltzmannCoerciveChange
 import FengWangKac.BoltzmannCoerciveError
 import FengWangKac.BoltzmannCoerciveEvent
 import FengWangKac.BoltzmannCoerciveGaussians
 import FengWangKac.BoltzmannCoerciveIntegrable
+import FengWangKac.BoltzmannCoerciveJacobian
 import FengWangKac.BoltzmannCoerciveLarge
 import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveMajorant
