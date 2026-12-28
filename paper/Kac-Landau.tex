@@ -2477,14 +2477,14 @@ $\eta$ is small compared to $p-1$.
 \section{Common translations and estimates at small separation}\label{sec:geometry}
 
 Let $g=P_1$ be the first marginal of the smoothed evolution
-\eqref{eq:smdefs}. In this and the next three sections put
+\eqref{eq:smdefs}, $h>0$. In this and the next three sections put
 \begin{equation}\label{eq:shift}
  r=g/\rho,\qquad s=g+\rho,\qquad
  \phi=\nabla\log(s/\rho),\qquad
  Z^2=\int s|\phi|_{L}^2,\qquad U=Z+N^{-2},
 \end{equation}
-where $|\xi|_L^2=L(v)[\xi]$ as in \eqref{eq:anis}. We will estimate
-two-particle observables to order $U/N$. The small term $N^{-2}$
+where $Z\ge0$ and $|\xi|_L^2=L(v)[\xi]$ as in \eqref{eq:anis}.
+We will estimate two-particle observables to order $U/N$. The small term $N^{-2}$
 allows estimates on regions of very small density without a comparison
 of $g$ and $\rho$. Constants in these estimates may depend on $T$ and
 the fixed power $p$.
@@ -2506,8 +2506,9 @@ These bounds hold for every $h>0$ with $Nh^2\le1$.
 
 \begin{proof}
 The marginal likelihood is the conditional mean of $R$ under $G$.
-Thus $\int r^p\rho\le C_T$ by \eqref{eq:power}. H\"older and the
-Gaussian upper bound give \eqref{eq:sgau}. For $j\ge2$, put two
+Thus $\int r^p\rho\le C_T$ by \eqref{eq:power}. H\"older with
+conjugate exponent $p/(p-1)$ gives \eqref{eq:sgau} for $c_T$ small
+enough in the Gaussian upper bound. For $j\ge2$, put two
 derivatives on $f$ and $j-2$ on the convolution kernel, obtaining
 \[
  |\nabla^j\rho|/\rho\le C_j h^{2-j}x^2 e^{Chx},\qquad
@@ -2515,13 +2516,15 @@ derivatives on $f$ and $j-2$ on the convolution kernel, obtaining
 \]
 This holds also at zero with distributional derivatives of $f_0$.
 Every term of $\nabla^j\log\rho$ is a product of ordinary derivative
-ratios of total order $j$. Hence its $L^a(s)$ norm is bounded by
-$C_{j,a,T}h^{-(j-2)_+}$.
+ratios of orders $d_l\ge1$ with $\sum_l d_l=j$. Since
+$\sum_l(d_l-2)_+\le(j-2)_+$, \eqref{eq:sgau} bounds its $L^a(s)$
+norm by $C_{j,a,T}h^{-(j-2)_+}$.
 
 Let $D_c=\sum_{i=1}^N\nabla_i$ denote differentiation in a common
 translation. For $P^0=\rho_0^{\otimes N}$ the vectors
-$\nabla\log\rho_0(v_i)$ are independent and centered under $P^0$. By
-\eqref{eq:ros} at an even exponent at least $a$,
+$\nabla\log\rho_0(v_i)$ are independent and centered under $P^0$,
+since $\int\nabla\rho_0=0$. By \eqref{eq:ros} at an even exponent
+at least $\max(4,a)$,
 \[
  \|D_c\log P^0\|_{L^a(P^0)}\le C_a\sqrt N,\qquad
  \|D_c^j\log P^0\|_{L^a(P^0)}
@@ -2531,21 +2534,30 @@ The second estimate just sums the one-coordinate bounds. Since
 $\sqrt N\le h^{-1}$, the product rule and H\"older give
 $\|D_c^jP^0/P^0\|_{L^a(P^0)}\le C_{j,a}h^{-j}$.
 
+All the common derivatives of $P^0$ therefore belong to $L^1$.
 By Proposition~\ref{prop:master} the evolution commutes with common
-translations. A common translation before taking the first marginal
-translates this marginal by the same vector. Differentiating in $L^1$
-therefore gives
+translations. A common translation before projection translates the
+first marginal by the same vector. Both maps are $L^1$ contractions,
+so the iterated translation difference quotients converge in $L^1$
+and give, initially as weak derivatives,
 \begin{equation}\label{eq:common}
  \nabla^j g=(S_t D_c^jP^0)_1,\qquad
  \int g\,|\nabla^j g/g|^a\le \int P^0\,|D_c^jP^0/P^0|^a .
 \end{equation}
-The inequality is conditional Jensen for evolution followed by
-projection. The right side of the identity is continuous in $L^1$
-in time for every $j$. Sobolev embedding at successively higher orders
-gives the stated representative. Adding $\rho$ to $g$ preserves the
-bound on derivative ratios by convexity of the perspective
-$(z,u)\mapsto |z|^a/u^{a-1}$. Expand the logarithmic derivatives
-of $s$ and use H\"older once more.
+For the inequality, sample $V_0$ under $P^0$ and run the particle
+transition to time $t$. Testing against bounded functions of $V_t^1$
+identifies $\nabla^jg/g$ with the conditional mean of
+$(D_c^jP^0/P^0)(V_0)$ given $V_t^1$. Apply Jensen. By strong continuity,
+$t\mapsto g$ is continuous in $W^{j+4,1}(\R^3)$ for each $j$.
+Embedding into $C^j$ gives compatible representatives, hence joint
+continuity of all spatial derivatives. For example Fourier inversion
+bounds their suprema through order $j$ by the $W^{j+4,1}$ norm,
+since $(1+|\xi|)^{-4}$ is integrable. The lower Gaussian in
+\eqref{eq:particlebounds}, integrated over the other coordinates,
+gives strict positivity everywhere by continuity, for each fixed $N$.
+Adding $\rho$ preserves the derivative ratio bounds by convexity of
+$(z,u)\mapsto |z|^a/u^{a-1}$ for $u>0$. Expand the logarithmic
+derivatives of $s$ and use H\"older once more.
 \end{proof}
 
 \subsection{A weighted estimate for differences}
@@ -2557,8 +2569,8 @@ small fractional power of $s$ is large enough.
 
 \begin{lemma}\label{lem:difference}
 Take \eqref{eq:scales} and $m=\lceil(p-1)^{-1}\rceil$.
-For all sufficiently large $N$ there is a nonnegative measurable $W$
-such that
+For all sufficiently large $N$ and each $t\in[0,T]$ there is
+a nonnegative measurable $W$ such that
 \begin{equation}\label{eq:shortdiff}
  |\phi(v)-\phi(w)|\le |v-w|\,(W(v)+W(w)),\qquad
  \|W\|_{L^2(s)}\le C N^{1/2+3\eta} U .
@@ -2567,8 +2579,9 @@ In particular $N^{-1-1/(2m)}\int s W^2\le C U^2$.
 \end{lemma}
 
 \begin{proof}
-Put $X=N^{\eta/4}$, $\delta=hX^{-4}$, and fix an integer $q\ge4$
-so large that $X^q\ge N^6 X^4$. Write $\alpha(v)=s(v)^{1/(4q)}$.
+Put $X=N^{\eta/4}$, $\delta=hX^{-4}$, and choose an integer
+$q\ge4+24/\eta$ before choosing $N$. Then $h^{-1}\le N$ and
+$X^q\ge N^6 X^4$. Write $\alpha(v)=s(v)^{1/(4q)}$.
 The following pointwise estimates follow from \eqref{eq:smder},
 \begin{equation}\label{eq:pointwisecommon}
  |\nabla\alpha|\le C X/h,\qquad
@@ -2576,9 +2589,12 @@ The following pointwise estimates follow from \eqref{eq:smder},
 \end{equation}
 Indeed for $F=h^{j+1}\nabla^j\phi$ or $h\nabla\log s$,
 $\|\alpha F\|_{4q}+h\|\nabla(\alpha F)\|_{4q}\le C_q$ in ordinary
-Lebesgue norms. This uses $\nabla\alpha=\alpha\nabla\log s/(4q)$
-and H\"older with \eqref{eq:smder}. Sobolev embedding after scaling by
-$h$ gives a supremum bound $C_q h^{-3/(4q)}\le C_q X$.
+Lebesgue norms. Indeed $\alpha^{4q}=s$ and
+$\nabla\alpha=\alpha\nabla\log s/(4q)$. H\"older controls the product
+with $F$ by the two $L^{8q}(s)$ bounds after multiplication by $h$.
+The derivative of $F$ uses \eqref{eq:smder} through order $q+2$.
+The embedding $W^{1,4q}\hookrightarrow L^\infty$ after scaling by
+$h$ now gives a supremum bound $C_q h^{-3/(4q)}\le C_q X$.
 In particular the first inequality in \eqref{eq:pointwisecommon}
 holds with a fixed constant $C_0$.
 
@@ -2595,7 +2611,7 @@ Define
  \left(\frac1{s(v)|B(0,2\delta)|}
        \int_{B(v,2\delta)}s(y)|\phi(y)|^2\dd y\right)^{1/2}.
 \]
-For $|w-v|\le\delta$ we obtain
+When $X\alpha(v)\ge1$ and $|w-v|\le\delta$ we obtain
 \[
  |\phi(v)-\phi(w)|\le
        C_q\,|v-w|\,\delta^{-1}\big(A_\delta(v)+N^{-2}\big).
@@ -2615,10 +2631,11 @@ $\alpha(v)/2$ on the segment, and \eqref{eq:pointwisecommon} bounds
 the difference quotient by $C X h^{-2}\alpha(v)^{-1}$. If the
 corresponding condition holds at $w$ use that endpoint. Otherwise
 $|\phi(v)|/|v-w|\le C X^2 h^{-2}\alpha(v)^{-2}$ and the analogous
-bound holds at $w$. At either such endpoint $y$ both bounds are at
-most $C N^{-2}\alpha(y)^{-q}=C N^{-2}s(y)^{-1/4}$ by our choice of
-$q$. The squared $L^2(s)$ norm of this last function is $O(N^{-4})$
-since $\int\sqrt s\le C$ by \eqref{eq:sgau}.
+bound holds at $w$. Both forms of the estimate at a small endpoint
+$y$ are bounded by $C N^{-2}\alpha(y)^{-q}=C N^{-2}s(y)^{-1/4}$.
+Indeed $X^2 h^{-2}\alpha(y)^{q-2}\le N^2 X^{4-q}\le N^{-4}$.
+The squared $L^2(s)$ norm of this last majorant is $O(N^{-4})$
+since $\int\sqrt s\le C$ by Cauchy--Schwarz with \eqref{eq:sgau}.
 
 For distances greater than $\delta$ use
 $\delta^{-1}(|\phi(v)|+|\phi(w)|)$. These cases prove the first
@@ -2628,64 +2645,87 @@ assertion with
 \]
 To estimate $\int s|\phi|^2$, on $x\le X^2$ use
 $|\phi|^2\le X^6|\phi|_L^2$. On the complement use
-\eqref{eq:sgau} and \eqref{eq:smder} at order four in integrability.
+\eqref{eq:sgau} and \eqref{eq:smder} in $L^4(s)$.
 The cost is $C h^{-2}e^{-c X^4}\le C N^{-4}$. Consequently
-$\|W\|_{L^2(s)}\le C\delta^{-1} X^3 U\le C N^{1/2+3\eta}U$.
+\[
+ \|W\|_{L^2(s)}
+   \le C\delta^{-1} X^3 U\le C h^{-1}X^8 U=C N^{1/2+3\eta}U .
+\]
 Finally $m\le2/(p-1)$ implies $6\eta\le 1/(2m)$.
+All thresholds are independent of time.
 \end{proof}
 
 \subsection{The geometry of a sample}
-For a set of labels $S$ let
+For a nonempty set of labels $S$ let
 \begin{equation}\label{eq:gram}
  H_S=\frac1{|S|}\sum_{i\in S}\eta_i(1,v_i)^{\otimes2},\quad
  \lambda_S=\lambda_{\min}(H_S),\qquad
  M_S=\frac1{|S|}\sum_{i\in S}\eta_i B_i\T B_i .
 \end{equation}
 Here $\eta_i=x_i^{-3}$ and $B_i(b,d)=b+d v_i$ as before. We use
-$\lambda=\lambda_{\{1,\ldots,N\}}$. Each component of $B_i(b,d)$
-is an affine function, hence $M_S\ge\lambda_S\Id$.
-Also the covariance $C_V$ in Section~\ref{sec:flux} is bounded below
-by $\lambda\Id$ by minimizing the corresponding affine square over
-the constant term. The weighted mean of the velocities has norm at
-most $C/\lambda$ when $\lambda>0$. It follows from
-\eqref{eq:projection} that for every field $a_i$, with the same
-weighted residual,
+$\lambda=\lambda_{\{1,\ldots,N\}}$. For each component of the affine
+field the first quadratic form in \eqref{eq:gram} bounds its weighted
+square from below. Summing the components gives
+\[
+ M_S[(b,d)]\ge\lambda_S(|b|^2+3d^2)\ge\lambda_S(|b|^2+d^2).
+\]
+Also the covariance $C_V$ in Section~\ref{sec:flux} satisfies
+$C_V[e]=\min_a N^{-1}\sum_i\eta_i(a+v_i\cdot e)^2\ge\lambda|e|^2$.
+The weighted mean of the velocities has norm at most $1/\lambda$
+when $\lambda>0$, since $|n|\le1$ and $\overline\eta\ge\lambda$
+in the notation of that section. It follows from \eqref{eq:projection}
+that for every field $a_i$, with the same weighted residual,
 \begin{equation}\label{eq:quantcoerc}
  \mathfrak q_V(a)\ge c\lambda^3\sum_i |a_i^\perp|_{L_i}^2,
                     \qquad L_i=L(v_i).
 \end{equation}
-Indeed $m=\overline\eta\ge\lambda$ and
-$|v_i\times a_i^\perp|^2\le
-2|(v_i-\bar v_\eta)\times a_i^\perp|^2+C\lambda^{-2}|a_i^\perp|^2$.
+Indeed $\kappa_V\ge2\lambda$, $\overline\eta\ge\lambda$ and
+\[
+ |v_i\times a_i^\perp|^2\le
+ 2|(v_i-\bar v_\eta)\times a_i^\perp|^2+2\lambda^{-2}|a_i^\perp|^2 .
+\]
+Multiply by $\lambda^3\eta_i$, use $\lambda\le1$, and sum.
 A zero $\lambda$ gives the trivial estimate.
 
 \begin{lemma}\label{lem:inverse}
-Under $G$, if $|S|\ge8(b+4)$ and $b>0$, then
+Under $G$, for any fixed $S$ with $|S|\ge8(b+4)$ and $b>0$,
 $\lambda_S>0$ almost surely and $\E_G\lambda_S^{-b}\le C_b$.
+The bound is uniform over all deterministic choices of $S$.
 \end{lemma}
 
 \begin{proof}
-On four labels the trace of $H_S$ is bounded by one. Its determinant
-is $4^{-4}\prod_i\eta_i$ times the squared determinant of the matrix
-with rows $(1,v_i\T)$. The absolute determinant of this latter matrix
-is the product of three distances, from the next point to the affine
-span of its predecessors. Conditional on the preceding velocities
-each such distance is below $u\in(0,1)$ with probability at most $Cu$.
-Indeed projection onto a unit normal has bounded density by the Gaussian
-upper bound. By successive conditioning the product has finite inverse
-moments of every order less than one. Gaussian moments and H\"older's
-inequality now imply $\E_G\lambda_{\rm block}^{-a}\le C_a$ for
-$a<1/2$, since $\lambda_{\min}\ge\det H_S/(\tr H_S)^3$.
-Split $S$ into $j=\lfloor|S|/4\rfloor$ disjoint blocks, discarding
-at most three labels. Then $\lambda_S$ dominates half the mean of
-the block minima. Choose $a<1/2$ depending only on $b$ with
-$b/j\le a$ for the indicated sample sizes. By arithmetic-geometric
-mean and independence,
+Write $\mathcal A=\{\xi\in\R^4:1/2\le|\xi|\le2\}$ and, for
+$\xi=(a,u)\in\mathcal A$, put $X_\xi(v)=x(v)^{-3}(a+u\cdot v)^2$.
+We first check that
 \[
- \E_G\lambda_S^{-b}\le 2^b
-  \big(\E_G\lambda_{\rm block}^{-b/j}\big)^j
- \le 2^b\big(\E_G\lambda_{\rm block}^{-a}\big)^{b/a} .
+ \sup_{\xi\in\mathcal A}\int X_\xi^{-1/8}\rho\le C.
 \]
+For $u\ne0$ the density of $a+u\cdot v$ under $\rho$ is at most
+$C|u|^{-1}e^{-c(y-a)^2/|u|^2}$ at $y$ by the upper Gaussian.
+This is uniformly bounded for $|y|\le1/8$. Indeed $|u|\le1/4$
+forces $|a|\ge\sqrt3/4$. When $u=0$ the affine function is bounded
+away from zero. Thus the negative half moment of $|a+u\cdot v|$
+is bounded uniformly. Cauchy--Schwarz and the Gaussian moments prove
+the claim.
+
+Let $d=b+4$ and $n=|S|$. By the arithmetic-geometric mean inequality,
+independence, and concavity of $t^{8d/n}$,
+\[
+ \E_G H_S[\xi]^{-d}
+ \le \left(\int X_\xi^{-d/n}\rho\right)^n
+ \le \left(\int X_\xi^{-1/8}\rho\right)^{8d}\le C_b .
+\]
+To recover the minimum, take a unit eigenvector $\xi_0$ for
+$\lambda_S$. Since $\tr H_S=n^{-1}\sum_{i\in S}x_i^{-1}\le1$,
+on $B(\xi_0,t/2)\subset\mathcal A$ for $\lambda_S\le t\le1$, $t>0$,
+\[
+ H_S[\xi]\le2\lambda_S+2|\xi-\xi_0|^2\le3t.
+\]
+This ball has four-dimensional volume $c t^4$. Thus
+$\int_{\mathcal A}H_S[\xi]^{-d}\dd\xi\ge c_b t^{-b}$.
+The integral has bounded expectation by Tonelli, with the inverse
+power assigned $+\infty$ at zero. Letting $t$ decrease to $\lambda_S$
+rules out a zero eigenvalue almost surely and proves the moment bound.
 \end{proof}
 
 Two simple consequences will be used frequently. For $S$ of size
@@ -2695,8 +2735,12 @@ comparable to $N$, $\lambda\ge (|S|/N)\lambda_S$. Moreover
  Y(v)=\rho^{-1}\Div_v(\rho\,x^{-3}B(v))
 \end{equation}
 defines a bounded four-vector $Y$ of zero $\rho$-mean, taking divergence
-columnwise. The norm bounds use the radial eigenvalues, and the
-assertion on $Y$ follows by \eqref{eq:profile} and integration by parts.
+columnwise. Indeed $B B\T=\Id+v\otimes v$ and
+$L^{1/2} B B\T L^{1/2}=x^{-1}\Id$. Also
+$\|L^{-1/2}\eta B\|\le x^{3/2} x^{-3}x$.
+The first three entries of $Y$ are $\nabla\eta+\eta\ell$ and the last
+is $3\eta+v\cdot(\nabla\eta+\eta\ell)$, with $\eta(v)=x(v)^{-3}$
+here. Use \eqref{eq:profile} and integration by parts.
 
 \section{Dual estimates for centered pair observables}\label{sec:duality}
 
