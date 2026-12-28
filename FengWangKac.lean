@@ -1916,6 +1916,7 @@ import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
+import FengWangKac.ItoAdaptedLimit
 import FengWangKac.ItoAgreement
 import FengWangKac.ItoApproximation
 import FengWangKac.ItoBalance
@@ -1944,6 +1945,7 @@ import FengWangKac.ItoFastBound
 import FengWangKac.ItoFastLimit
 import FengWangKac.ItoFastSequence
 import FengWangKac.ItoField
+import FengWangKac.ItoFieldLimit
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
 import FengWangKac.ItoIndependent
@@ -1971,6 +1973,7 @@ import FengWangKac.ItoReplace
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoSineQuotient
+import FengWangKac.ItoSpacetimeLimit
 import FengWangKac.ItoStep
 import FengWangKac.ItoStepJoin
 import FengWangKac.ItoStepSum
