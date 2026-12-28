@@ -2126,6 +2126,9 @@ import FengWangKac.KacGridScale
 import FengWangKac.KacGridTail
 import FengWangKac.KacGridTelescope
 import FengWangKac.KacJointTests
+import FengWangKac.KacLinearDrift
+import FengWangKac.KacLinearNoise
+import FengWangKac.KacLinearRate
 import FengWangKac.KacLocalCost
 import FengWangKac.KacLocalLaw
 import FengWangKac.KacLocalLimit
