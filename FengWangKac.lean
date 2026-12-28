@@ -484,10 +484,12 @@ import FengWangKac.BoltzmannLongFixed
 import FengWangKac.BoltzmannLongInformation
 import FengWangKac.BoltzmannLongIntegrated
 import FengWangKac.BoltzmannLongInvariants
+import FengWangKac.BoltzmannLongLatitude
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
 import FengWangKac.BoltzmannLongMonotone
 import FengWangKac.BoltzmannLongOrder
+import FengWangKac.BoltzmannLongPolarNull
 import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRelaxation
 import FengWangKac.BoltzmannLongRenyi
