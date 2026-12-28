@@ -2140,6 +2140,7 @@ import FengWangKac.LandauUpperTraceRates
 import FengWangKac.LandauWalkBalance
 import FengWangKac.LandauWalkCentered
 import FengWangKac.LandauWalkChain
+import FengWangKac.LandauWalkCluster
 import FengWangKac.LandauWalkCompact
 import FengWangKac.LandauWalkCompactness
 import FengWangKac.LandauWalkConsistency
@@ -2151,6 +2152,8 @@ import FengWangKac.LandauWalkField
 import FengWangKac.LandauWalkGenerator
 import FengWangKac.LandauWalkGrowth
 import FengWangKac.LandauWalkJet
+import FengWangKac.LandauWalkJetLimit
+import FengWangKac.LandauWalkJoint
 import FengWangKac.LandauWalkKernel
 import FengWangKac.LandauWalkLaw
 import FengWangKac.LandauWalkLimit
@@ -2166,6 +2169,7 @@ import FengWangKac.LandauWalkRate
 import FengWangKac.LandauWalkRateBound
 import FengWangKac.LandauWalkReaction
 import FengWangKac.LandauWalkRemainder
+import FengWangKac.LandauWalkSpatialLimit
 import FengWangKac.LandauWalkStability
 import FengWangKac.LandauWalkStep
 import FengWangKac.LandauWalkStop
