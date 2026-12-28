@@ -73,6 +73,7 @@ import FengWangKac.BoltzmannAppendixGuardTail
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixInterpolation
+import FengWangKac.BoltzmannAppendixInvariant
 import FengWangKac.BoltzmannAppendixJetCap
 import FengWangKac.BoltzmannAppendixJetCollision
 import FengWangKac.BoltzmannAppendixJetFlux
@@ -107,6 +108,7 @@ import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixTailSquare
+import FengWangKac.BoltzmannAppendixTestMoment
 import FengWangKac.BoltzmannAppendixTilt
 import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTimeSeries
