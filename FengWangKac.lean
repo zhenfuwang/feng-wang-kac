@@ -2246,6 +2246,7 @@ import FengWangKac.LandauSmoothTrace
 import FengWangKac.LandauStageBarrier
 import FengWangKac.LandauStageBernstein
 import FengWangKac.LandauStageClock
+import FengWangKac.LandauStageCoefficients
 import FengWangKac.LandauStageCommutator
 import FengWangKac.LandauStageContact
 import FengWangKac.LandauStageCoupled
@@ -2258,6 +2259,7 @@ import FengWangKac.LandauStageFisherContinuity
 import FengWangKac.LandauStageFisherVariation
 import FengWangKac.LandauStageFlux
 import FengWangKac.LandauStageGradient
+import FengWangKac.LandauStageHardy
 import FengWangKac.LandauStageHessian
 import FengWangKac.LandauStageInvariants
 import FengWangKac.LandauStageLocalizedHessian
