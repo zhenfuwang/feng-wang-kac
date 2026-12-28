@@ -464,6 +464,7 @@ import FengWangKac.BoltzmannLogarithmicRate
 import FengWangKac.BoltzmannLongCompact
 import FengWangKac.BoltzmannLongComparison
 import FengWangKac.BoltzmannLongContraction
+import FengWangKac.BoltzmannLongCubic
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
 import FengWangKac.BoltzmannLongFixed
@@ -477,6 +478,7 @@ import FengWangKac.BoltzmannLongRenyi
 import FengWangKac.BoltzmannLongSigned
 import FengWangKac.BoltzmannLongSplit
 import FengWangKac.BoltzmannLongSquareRoot
+import FengWangKac.BoltzmannLongTruncation
 import FengWangKac.BoltzmannLongWeights
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
