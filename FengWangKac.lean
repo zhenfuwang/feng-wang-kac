@@ -3141,6 +3141,9 @@ import FengWangKac.SharpCommonSpace
 import FengWangKac.SharpCommonTaylor
 import FengWangKac.SharpCommonTensor
 import FengWangKac.SharpCommonTime
+import FengWangKac.SharpCommonTrace
+import FengWangKac.SharpCommonTraceLog
+import FengWangKac.SharpCommonTraceProduct
 import FengWangKac.SharpCommonTrial
 import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
