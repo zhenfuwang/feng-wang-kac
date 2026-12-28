@@ -1930,6 +1930,9 @@ import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
+import FengWangKac.ItoIndependent
+import FengWangKac.ItoIndependentEndpoints
+import FengWangKac.ItoIndependentPhase
 import FengWangKac.ItoLocal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
