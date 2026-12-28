@@ -3049,6 +3049,7 @@ import FengWangKac.SharpContinuousCdf
 import FengWangKac.SharpControlFlow
 import FengWangKac.SharpControlGaussian
 import FengWangKac.SharpControlSlices
+import FengWangKac.SharpControlledPowers
 import FengWangKac.SharpCrossCoercive
 import FengWangKac.SharpCrossCut
 import FengWangKac.SharpCrossFarColumn
@@ -3293,6 +3294,7 @@ import FengWangKac.SharpLabels
 import FengWangKac.SharpLabelsCoordinates
 import FengWangKac.SharpLabelsRatio
 import FengWangKac.SharpLabelsSymmetry
+import FengWangKac.SharpLawPowers
 import FengWangKac.SharpLocal
 import FengWangKac.SharpLocalAverage
 import FengWangKac.SharpLocalBlock
@@ -3568,6 +3570,7 @@ import FengWangKac.SharpSobolevKac
 import FengWangKac.SharpSobolevKernel
 import FengWangKac.SharpSobolevLaw
 import FengWangKac.SharpSobolevLawRate
+import FengWangKac.SharpSobolevPowers
 import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevRepresentative
 import FengWangKac.SharpSobolevTaylor
