@@ -916,7 +916,9 @@ import FengWangKac.BoltzmannSpreadComparison
 import FengWangKac.BoltzmannSpreadContact
 import FengWangKac.BoltzmannSpreadContinuity
 import FengWangKac.BoltzmannSpreadDilation
+import FengWangKac.BoltzmannSpreadExpansion
 import FengWangKac.BoltzmannSpreadFrame
+import FengWangKac.BoltzmannSpreadLargeGain
 import FengWangKac.BoltzmannSpreadMoment
 import FengWangKac.BoltzmannSpreadSeed
 import FengWangKac.BoltzmannSpreadSeedGain
