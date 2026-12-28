@@ -1915,8 +1915,11 @@ import FengWangKac.InitialVectorDifferenceTest
 import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.ItoBalance
+import FengWangKac.ItoCell
 import FengWangKac.ItoLocal
+import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
+import FengWangKac.ItoTelescope
 import FengWangKac.ItoUnit
 import FengWangKac.ItoWeight
 import FengWangKac.ItoWindow
