@@ -3445,6 +3445,7 @@ import FengWangKac.SharpProjectedCost
 import FengWangKac.SharpRadialFixed
 import FengWangKac.SharpRadialFlux
 import FengWangKac.SharpRadialPivot
+import FengWangKac.SharpRatioTrace
 import FengWangKac.SharpRealTransport
 import FengWangKac.SharpRemoved
 import FengWangKac.SharpRetained
@@ -3528,6 +3529,7 @@ import FengWangKac.SharpSmoothLocalRates
 import FengWangKac.SharpSmoothMarginalPower
 import FengWangKac.SharpSmoothMixed
 import FengWangKac.SharpSmoothMoment
+import FengWangKac.SharpSmoothMomentTrace
 import FengWangKac.SharpSmoothOscillation
 import FengWangKac.SharpSmoothPowerError
 import FengWangKac.SharpSmoothPowerSwitch
@@ -3576,6 +3578,7 @@ import FengWangKac.SharpSobolevLawRate
 import FengWangKac.SharpSobolevPowers
 import FengWangKac.SharpSobolevRate
 import FengWangKac.SharpSobolevRepresentative
+import FengWangKac.SharpSobolevSmoothing
 import FengWangKac.SharpSobolevTaylor
 import FengWangKac.SharpSobolevUniqueness
 import FengWangKac.SharpSobolevWeak
