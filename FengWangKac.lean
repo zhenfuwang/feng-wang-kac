@@ -49,7 +49,9 @@ import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
+import FengWangKac.BoltzmannAppendixBootstrap
 import FengWangKac.BoltzmannAppendixCauchy
+import FengWangKac.BoltzmannAppendixCeiling
 import FengWangKac.BoltzmannAppendixClassical
 import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
@@ -63,6 +65,7 @@ import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixEventSections
+import FengWangKac.BoltzmannAppendixExponential
 import FengWangKac.BoltzmannAppendixExtract
 import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
