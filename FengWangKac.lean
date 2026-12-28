@@ -59,6 +59,7 @@ import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
 import FengWangKac.BoltzmannAppendixKato
+import FengWangKac.BoltzmannAppendixLogLimit
 import FengWangKac.BoltzmannAppendixLoss
 import FengWangKac.BoltzmannAppendixMask
 import FengWangKac.BoltzmannAppendixMixed
@@ -69,6 +70,7 @@ import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
+import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixTail
