@@ -53,6 +53,7 @@ import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixDatum
+import FengWangKac.BoltzmannAppendixDiagonal
 import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraw
@@ -80,6 +81,7 @@ import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
+import FengWangKac.BoltzmannAppendixTilt
 import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
