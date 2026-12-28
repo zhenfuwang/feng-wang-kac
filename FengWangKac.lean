@@ -1126,10 +1126,13 @@ import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationDrift
 import FengWangKac.BoltzmannRelaxationEstimate
 import FengWangKac.BoltzmannRelaxationKick
+import FengWangKac.BoltzmannRelaxationMixed
 import FengWangKac.BoltzmannRelaxationOffset
 import FengWangKac.BoltzmannRelaxationOrdering
 import FengWangKac.BoltzmannRelaxationPair
+import FengWangKac.BoltzmannRelaxationPartner
 import FengWangKac.BoltzmannRelaxationPower
+import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
