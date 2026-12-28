@@ -915,10 +915,12 @@ import FengWangKac.BoltzmannSpreadCollision
 import FengWangKac.BoltzmannSpreadComparison
 import FengWangKac.BoltzmannSpreadContact
 import FengWangKac.BoltzmannSpreadContinuity
+import FengWangKac.BoltzmannSpreadDilation
 import FengWangKac.BoltzmannSpreadFrame
 import FengWangKac.BoltzmannSpreadMoment
 import FengWangKac.BoltzmannSpreadSurplus
 import FengWangKac.BoltzmannSpreadTime
+import FengWangKac.BoltzmannSpreadVolume
 import FengWangKac.BoltzmannSquarePair
 import FengWangKac.BoltzmannStaticAbsorb
 import FengWangKac.BoltzmannStaticCharge
