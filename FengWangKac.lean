@@ -1427,10 +1427,13 @@ import FengWangKac.BoltzmannSphereBalance
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereChain
 import FengWangKac.BoltzmannSphereChange
+import FengWangKac.BoltzmannSphereCoerciveDecay
 import FengWangKac.BoltzmannSphereConvexChain
 import FengWangKac.BoltzmannSphereDissipation
 import FengWangKac.BoltzmannSphereEntropy
+import FengWangKac.BoltzmannSphereExponential
 import FengWangKac.BoltzmannSphereFlux
+import FengWangKac.BoltzmannSphereGronwall
 import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSphereMoments
