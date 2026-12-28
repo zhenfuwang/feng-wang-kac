@@ -469,6 +469,7 @@ import FengWangKac.BoltzmannLongContraction
 import FengWangKac.BoltzmannLongCubic
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
+import FengWangKac.BoltzmannLongExhaust
 import FengWangKac.BoltzmannLongFixed
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
@@ -477,7 +478,9 @@ import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongQuadratic
 import FengWangKac.BoltzmannLongRelaxation
 import FengWangKac.BoltzmannLongRenyi
+import FengWangKac.BoltzmannLongRoot
 import FengWangKac.BoltzmannLongSigned
+import FengWangKac.BoltzmannLongSobolev
 import FengWangKac.BoltzmannLongSplit
 import FengWangKac.BoltzmannLongSpreading
 import FengWangKac.BoltzmannLongSquareRoot
