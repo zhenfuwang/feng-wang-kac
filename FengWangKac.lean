@@ -1916,6 +1916,7 @@ import FengWangKac.IteratedComparison
 import FengWangKac.IteratedIntegral
 import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
+import FengWangKac.ItoAgreement
 import FengWangKac.ItoBalance
 import FengWangKac.ItoBalanceCast
 import FengWangKac.ItoBalanceLinear
@@ -1937,6 +1938,7 @@ import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
 import FengWangKac.ItoLocal
+import FengWangKac.ItoMaximal
 import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPair
@@ -1951,6 +1953,7 @@ import FengWangKac.ItoProductSwap
 import FengWangKac.ItoProductWindow
 import FengWangKac.ItoProgressive
 import FengWangKac.ItoRealLift
+import FengWangKac.ItoReplace
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoTelescope
