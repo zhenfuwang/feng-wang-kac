@@ -56,8 +56,10 @@ import FengWangKac.BoltzmannAppendixCeiling
 import FengWangKac.BoltzmannAppendixClassical
 import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
+import FengWangKac.BoltzmannAppendixColumns
 import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
+import FengWangKac.BoltzmannAppendixCompression
 import FengWangKac.BoltzmannAppendixContactReduction
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixContinue
@@ -129,6 +131,7 @@ import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSimultaneous
+import FengWangKac.BoltzmannAppendixSkew
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSlopeContact
