@@ -164,6 +164,7 @@ import FengWangKac.BoltzmannAppendixProductDecay
 import FengWangKac.BoltzmannAppendixProjectedMotion
 import FengWangKac.BoltzmannAppendixProjectedSites
 import FengWangKac.BoltzmannAppendixRadialFactors
+import FengWangKac.BoltzmannAppendixRadialPayment
 import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRatioChange
 import FengWangKac.BoltzmannAppendixRatioTaylor
@@ -199,6 +200,8 @@ import FengWangKac.BoltzmannAppendixSeparateBudget
 import FengWangKac.BoltzmannAppendixSeparateErrors
 import FengWangKac.BoltzmannAppendixSeparateForms
 import FengWangKac.BoltzmannAppendixSeparated
+import FengWangKac.BoltzmannAppendixShiftAbsorption
+import FengWangKac.BoltzmannAppendixShiftComparison
 import FengWangKac.BoltzmannAppendixShiftedAverage
 import FengWangKac.BoltzmannAppendixShiftedTest
 import FengWangKac.BoltzmannAppendixSign
