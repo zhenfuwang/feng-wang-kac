@@ -1423,6 +1423,7 @@ import FengWangKac.BoltzmannSparseStatistic
 import FengWangKac.BoltzmannSpeedProduction
 import FengWangKac.BoltzmannSpeedRate
 import FengWangKac.BoltzmannSphere
+import FengWangKac.BoltzmannSphereBalance
 import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereChain
 import FengWangKac.BoltzmannSphereChange
@@ -1432,10 +1433,12 @@ import FengWangKac.BoltzmannSphereEntropy
 import FengWangKac.BoltzmannSphereFlux
 import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
+import FengWangKac.BoltzmannSphereMoments
 import FengWangKac.BoltzmannSpherePartition
 import FengWangKac.BoltzmannSpherePower
 import FengWangKac.BoltzmannSphereTest
 import FengWangKac.BoltzmannSphereTheorem
+import FengWangKac.BoltzmannSphereTimeTest
 import FengWangKac.BoltzmannSpin
 import FengWangKac.BoltzmannSpinFlux
 import FengWangKac.BoltzmannSpinLinear
