@@ -1960,6 +1960,9 @@ import FengWangKac.ItoFrequencyLimit
 import FengWangKac.ItoIndependent
 import FengWangKac.ItoIndependentEndpoints
 import FengWangKac.ItoIndependentPhase
+import FengWangKac.ItoIndicator
+import FengWangKac.ItoIndicatorApprox
+import FengWangKac.ItoIndicatorUnion
 import FengWangKac.ItoIsometry
 import FengWangKac.ItoLimitBalance
 import FengWangKac.ItoLocal
