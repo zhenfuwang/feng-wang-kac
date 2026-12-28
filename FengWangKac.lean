@@ -2091,6 +2091,7 @@ import FengWangKac.LandauCutBlendGrowth
 import FengWangKac.LandauCutBlendTime
 import FengWangKac.LandauCutCoefficients
 import FengWangKac.LandauCutCoercivity
+import FengWangKac.LandauCutCompact
 import FengWangKac.LandauCutContact
 import FengWangKac.LandauCutContactScale
 import FengWangKac.LandauCutContractWord
@@ -2113,6 +2114,7 @@ import FengWangKac.LandauCutFirst
 import FengWangKac.LandauCutFloor
 import FengWangKac.LandauCutFlow
 import FengWangKac.LandauCutFrame
+import FengWangKac.LandauCutFrozen
 import FengWangKac.LandauCutGain
 import FengWangKac.LandauCutGainStep
 import FengWangKac.LandauCutGaussian
@@ -2163,6 +2165,7 @@ import FengWangKac.LandauCutSmoothing
 import FengWangKac.LandauCutSpatial
 import FengWangKac.LandauCutSpatialProducts
 import FengWangKac.LandauCutSpatialRhs
+import FengWangKac.LandauCutSpeed
 import FengWangKac.LandauCutSphere
 import FengWangKac.LandauCutSquareWeight
 import FengWangKac.LandauCutTimeJet
