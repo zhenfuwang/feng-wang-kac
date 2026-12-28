@@ -18,7 +18,7 @@ The particle generator has factor $1/N$ on the **unordered** pair sum. The drift
 
 The original estimates in arXiv v1 have a factor $\exp(Ct\sqrt{\log N})$ and uniform exponent $1/5$. The estimate with exponent $2/5$ is a separate consequence of the later $Ae^{Bt}/N$ bound and the two-time comparison. Its Lean proof is in [SharpUniformFromInitial.lean](https://github.com/zhenfuwang/feng-wang-kac/blob/11b48b5da8a3d8418d5e9650860d2732603ef3c9/FengWangKac/SharpUniformFromInitial.lean). The sharp block estimate has a horizon-dependent constant. No uniform-in-time sharp block bound is asserted.
 
-For any centered non-isotropic Gaussian of energy three, one time in $(0,T]$ works for the lower bounds on every block and all sufficiently large particle counts. For an isotropic Gaussian the law is stationary. In the example with variances $5/2,1/4,1/4$, the full likelihood second moment can grow exponentially in the particle count at late times despite the optimal marginal estimates.
+For any nondegenerate centered non-isotropic Gaussian of energy three, one time in $(0,T]$ works for the lower bounds on every block and all sufficiently large particle counts. For an isotropic Gaussian the law is stationary. In the example with variances $5/2,1/4,1/4$, the full likelihood second moment can grow exponentially in the particle count at late times despite the optimal marginal estimates.
 
 ## How to reproduce the checks
 
@@ -46,7 +46,16 @@ lake env lean paper/ReviewChecks.lean
 
 For Proposition 13.2, `Sharp.Manuscript.smoothed_action_of_sobolev` gives the bound for the marginal entropy at each time plus the integral of the anisotropic action through the full horizon. It uses the explicit exponent $\eta=(p-1)/200$ and the project's fixed smoothing kernel. The text allows a fixed even smooth compactly supported probability kernel in the unit ball. The supplementary proof uses `Trace.differences`, `measurable_action` and `comparison_with_action`. Its spatial and temporal integrability statements make both integrals meaningful. The earlier `Sharp.smoothed_first_rate` drops the action and states the smoothed entropy bound for regular reference data.
 
-The direct proof in Section 14 is checked by `Sharp.Manuscript.direct_rates_of_sobolev` and `direct_rates_from_law`. It combines the smoothed action estimate, transfer, the static theorem and Pinsker's inequality at the original time origin. The conclusion includes the pointwise and supremum forms of the entropy and distance bounds. For an initial law, the representative is fixed up to a null set. The original proof via positive time shifts is described in the last remark of the section.
+The direct proof in Section 14 is checked by `Sharp.Manuscript.direct_rates_of_sobolev` and `direct_rates_from_law`. It combines the smoothed action estimate, transfer, the static theorem and Pinsker's inequality at the original time origin. The conclusion includes the pointwise and supremum forms of the entropy and distance bounds. For an initial law, the representative is fixed up to a null set. The original proof via positive time shifts is described in the last remark of the section. Theorem `direct_rates_all_horizons` chooses the constants before the initial law, then fixes one trajectory for all horizons. The check compares the entire types of `direct_rates_from_law` and `direct_rates_all_horizons` with `Sharp.local_from_law` and `Sharp.rates_from_law`, respectively.
+
+Four further statements in `Sharp.Manuscript` check the formulation of Section 1.
+
+- `gaussian_block_lower` extracts the common time, positive constant and threshold before quantifying over all larger particle numbers and all blocks.
+- `simultaneous_entropy_bounds` proves both entropy upper bounds at each nonnegative time, together with the resulting block bounds. It uses the two-time comparison and logarithmic switch directly.
+- `empirical_bound` extends the estimate with continuous test functions to pointwise bounded Borel tests, using the measurable marginal identity.
+- `second_moment_eq` proves the equality between the second likelihood moment and one plus the chi-square divergence in the extended nonnegative reals, including the infinite case.
+
+The supplementary audit checks 17 named results and their dependencies. The type comparison checks the conclusions and all hypotheses of the two alternative proofs. It makes no claim about the equivalence of individual proof steps.
 
 [CheckPaper.lean](CheckPaper.lean) resolves all 124 theorem names in this index, checks that each was declared as a theorem and traverses their axiom dependencies. It accepts only `propext`, `Classical.choice` and `Quot.sound`. The repository-wide audit is in [Checks.lean](https://github.com/zhenfuwang/feng-wang-kac/blob/11b48b5da8a3d8418d5e9650860d2732603ef3c9/Checks.lean). To see the complete type of an individual statement, import `FengWangKac` in Lean and use, for instance, `#check FengWangKac.Sharp.rates_from_law`. The tables omit the common namespace prefix `FengWangKac.`.
 

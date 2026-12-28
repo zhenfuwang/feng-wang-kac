@@ -5,6 +5,10 @@ import FengWangKac.SharpSobolevSmoothing
 import FengWangKac.SharpSmoothedRate
 import FengWangKac.SharpSmoothLocalRates
 import FengWangKac.SharpSobolevLaw
+import FengWangKac.EmpiricalRate
+import FengWangKac.SharpSobolevFullRate
+import FengWangKac.SharpUniformFromInitial
+import FengWangKac.SharpOptimalFromInitial
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Lean.Util.CollectAxioms
@@ -18,7 +22,10 @@ manuscript compares the original and shifted entropies with factor four.
 Here the comparison includes the zero-density endpoint and is integrated
 for the actual first marginal. We then prove the exact integrated chain
 rule, retain the first marginal action (Proposition 13.2), and recover
-the weak-data block bounds by the direct route in Section 14.
+the weak-data block bounds by the direct route in Section 14. We also
+check the empirical estimate for Borel tests and the endpoint statements
+in Section 1. The final command compares the full theorem types of the two
+direct block estimates with those in the original development.
 -/
 
 noncomputable section
@@ -1320,6 +1327,381 @@ theorem direct_rates_from_law (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K) (hT : 0 ≤
 
 end FengWangKac.Sharp.Manuscript
 
+namespace FengWangKac.Sharp.Manuscript
+
+/-! ## Empirical fluctuations for bounded Borel tests (Corollary 1.4)
+
+EmpiricalExchange and EmpiricalVariance work with continuous tests.
+Here we use the measurable marginal identity in the same argument. -/
+
+namespace BorelTests
+open Finset
+open Empirical (abs_mean_le bounded_product average_diff_le)
+
+variable {N k : ℕ} {D : Configuration N → ℝ} {φ : Velocity → ℝ} {a ε : ℝ}
+
+theorem measurable_tensor {ψ : Fin k → Velocity → ℝ} (hc : ∀ i, Measurable (ψ i)) :
+    Measurable (tensorTest ψ) :=
+  Finset.measurable_prod _ fun i _ => (hc i).comp (measurable_pi_apply i)
+
+theorem measurable_average (hc : Measurable φ) :
+    Measurable (fun V : Configuration N => empiricalAverage φ V) :=
+  (Finset.measurable_sum _ fun i _ => hc.comp (measurable_pi_apply i)).div_const _
+
+theorem integrable_test (hi : Integrable D) {u : Configuration N → ℝ}
+    (hc : Measurable u) (hb : ∀ V, |u V| ≤ 1) :
+    Integrable (fun V => u V * D V) :=
+  hi.bdd_mul hc.aestronglyMeasurable ⟨1,fun V => by rw [Real.norm_eq_abs]; exact hb V⟩
+
+theorem integral_average_mul (hi : Integrable D) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1)
+    {W : Configuration N → ℝ} (hw : Measurable W) (hu : ∀ V, |W V| ≤ 1) :
+    (∫ V, empiricalAverage φ V * W V * D V) =
+      (∑ j, ∫ V, φ (V j) * W V * D V) / N := by
+  have hterm (j : Fin N) : Integrable (fun V => φ (V j) * W V * D V) :=
+    integrable_test hi ((hc.comp (measurable_pi_apply j)).mul hw)
+      (bounded_product (fun V => hb (V j)) hu)
+  simp only [empiricalAverage,div_mul_eq_mul_div,sum_mul,integral_div]
+  rw [integral_finset_sum _ (fun i _ => hterm i)]
+
+private theorem average_diff (hN : 0 < N) (a : Fin N → ℝ) (b : ℝ) :
+    |(∑ i, a i) / N - b| ≤ (∑ i, |a i - b|) / N := by
+  have he : (∑ i, a i) / N - b = (∑ i, (a i - b)) / N := by
+    have hn : (N:ℝ) ≠ 0 := by positivity
+    rw [sum_sub_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
+    field_simp
+  rw [he,abs_div,Nat.abs_cast]
+  exact div_le_div_of_nonneg_right (abs_sum_le_sum_abs _ _) (Nat.cast_nonneg _)
+
+private theorem average_off_range (hN : 0 < N) {a : Fin N → ℝ} {b : ℝ}
+    (ι : Fin k ↪ Fin N) (ha : ∀ i, |a i| ≤ 1) (hb : |b| ≤ 1)
+    (he : ∀ i, i ∉ Set.range ι → a i = b) :
+    |(∑ i, a i) / N - b| ≤ 2 * k / N := by
+  refine (average_diff hN a b).trans (div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _))
+  let s := univ.map ι
+  have hsum : ∑ i, |a i - b| = ∑ i ∈ s, |a i - b| := by
+    refine (sum_subset (subset_univ s) ?_).symm
+    intro i _ hi
+    have hr : i ∉ Set.range ι := by
+      rintro ⟨j,rfl⟩
+      exact hi (mem_map.mpr ⟨j,mem_univ _,rfl⟩)
+    rw [he i hr,sub_self,abs_zero]
+  rw [hsum]
+  have hu (i : Fin N) : |a i - b| ≤ 2 :=
+    (abs_sub _ _).trans ((add_le_add (ha i) hb).trans_eq (by norm_num))
+  refine (sum_le_sum (s := s) fun i _ => hu i).trans_eq ?_
+  simp [s,mul_comm]
+
+theorem coordinate_test (hx : ExchangeableDensity D) (hi : Integrable D)
+    (hk : k ≤ N) (ι : Fin k ↪ Fin N) {ψ : Fin k → Velocity → ℝ}
+    (hc : ∀ i, Measurable (ψ i)) (hb : ∀ i v, |ψ i v| ≤ 1) :
+    (∫ V, tensorTest ψ (V ∘ ι) * D V) =
+      ∫ W, tensorTest ψ W * marginalDensity hk D W :=
+  hx.marginal_of_integrable hi hk ι _ (measurable_tensor hc)
+    fun W => by rw [Real.norm_eq_abs]; exact abs_tensorTest_le hb W
+
+/-- Every one-coordinate mean agrees with the first marginal. -/
+theorem coordinate_one (hx : ExchangeableDensity D) (hi : Integrable D)
+    (hN : 1 ≤ N) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) (j : Fin N) :
+    (∫ V, φ (V j) * D V) =
+      ∫ W, tensorTest (fun _ : Fin 1 => φ) W * marginalDensity hN D W := by
+  let ι : Fin 1 ↪ Fin N := ⟨fun _ => j,fun _ _ _ => Subsingleton.elim _ _⟩
+  have h := coordinate_test hx hi hN ι (ψ := fun _ => φ) (fun _ => hc) (fun _ => hb)
+  have he (V : Configuration N) : tensorTest (fun _ : Fin 1 => φ) (V ∘ ι) = φ (V j) := by
+    simp [tensorTest,ι]
+  simp only [he] at h
+  exact h
+
+theorem mean_eq (hx : ExchangeableDensity D) (hi : Integrable D)
+    (hN : 1 ≤ N) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) :
+    (∫ V, empiricalAverage φ V * D V) =
+      ∫ W, tensorTest (fun _ : Fin 1 => φ) W * marginalDensity hN D W := by
+  have h := integral_average_mul hi hc hb (W := fun _ => 1) measurable_const (by simp)
+  simp only [mul_one, coordinate_one hx hi hN hc hb,sum_const,card_univ,Fintype.card_fin,
+    nsmul_eq_mul] at h
+  rw [h]
+  have hn : (N:ℝ) ≠ 0 := by positivity
+  field_simp
+
+theorem measurable_coordinates {ψ : Fin k → Velocity → ℝ}
+    (hc : ∀ i, Measurable (ψ i)) (ι : Fin k ↪ Fin N) :
+    Measurable (fun V : Configuration N => tensorTest ψ (V ∘ ι)) :=
+  (measurable_tensor hc).comp (measurable_pi_lambda _ fun i => measurable_pi_apply (ι i))
+
+/-- The cost of replacing one distinct coordinate by the empirical mean
+is at most twice the fraction of labels already in use. -/
+theorem fresh_label (hx : ExchangeableDensity D) (hn : 0 ≤ᵐ[volume] D) (hm : (∫ V, D V) = 1)
+    (hk : k+1 ≤ N) (ι : Fin k ↪ Fin N) {ψ : Fin (k+1) → Velocity → ℝ}
+    (hc : ∀ i, Measurable (ψ i)) (hb : ∀ i v, |ψ i v| ≤ 1) :
+    |(∫ V, empiricalAverage (ψ 0) V * tensorTest (fun i : Fin k => ψ i.succ) (V ∘ ι) * D V) -
+      (∫ W, tensorTest ψ W * marginalDensity hk D W)| ≤ 2 * k / N := by
+  have hi := Integrable.of_integral_ne_zero (hm.trans_ne one_ne_zero)
+  let W (V : Configuration N) := tensorTest (fun i : Fin k => ψ i.succ) (V ∘ ι)
+  have hw : Measurable W := measurable_coordinates (fun i => hc i.succ) ι
+  have hu : ∀ V, |W V| ≤ 1 := fun V => abs_tensorTest_le (fun i => hb i.succ) _
+  rw [integral_average_mul hi (hc 0) (hb 0) hw hu]
+  refine average_off_range (by omega) ι (fun i =>
+    abs_mean_le hn hm (bounded_product (fun V => hb 0 (V i)) hu)) ?_ ?_
+  · rw [← coordinate_test hx hi hk (Fin.castLEEmb hk) hc hb]
+    exact abs_mean_le hn hm fun V => abs_tensorTest_le hb _
+  intro j hj
+  let η : Fin (k+1) ↪ Fin N := ⟨Fin.cons j ι,
+    Fin.cons_injective_iff.mpr ⟨hj,ι.injective⟩⟩
+  rw [← coordinate_test hx hi hk η hc hb]
+  apply integral_congr_ae
+  filter_upwards with V
+  simp only [W,tensorTest,Function.comp_apply,Fin.prod_univ_succ,η,
+    Function.Embedding.coeFn_mk,Fin.cons_zero,Fin.cons_succ]
+
+theorem moment_two (hx : ExchangeableDensity D) (hn : 0 ≤ᵐ[volume] D) (hm : (∫ V, D V) = 1)
+    (hN : 2 ≤ N) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) :
+    |(∫ V, (empiricalAverage φ V)^2 * D V) -
+      (∫ W, tensorTest (fun _ : Fin 2 => φ) W * marginalDensity hN D W)| ≤ 2 / N := by
+  have hi := Integrable.of_integral_ne_zero (hm.trans_ne one_ne_zero)
+  simp_rw [sq]
+  rw [integral_average_mul hi hc hb (measurable_average hc) (abs_empiricalAverage_le hb)]
+  apply average_diff_le (by omega)
+  intro i
+  let ι : Fin 1 ↪ Fin N := ⟨fun _ => i, fun _ _ _ => Subsingleton.elim _ _⟩
+  have h := fresh_label hx hn hm hN ι (ψ := fun _ => φ) (fun _ => hc) (fun _ => hb)
+  have he (V : Configuration N) : tensorTest (fun _ : Fin 1 => φ) (V ∘ ι) = φ (V i) := by
+    simp [tensorTest,ι]
+  simp only [he,Nat.cast_one,mul_one] at h
+  simp_rw [show ∀ V : Configuration N, φ (V i) * empiricalAverage φ V = empiricalAverage φ V * φ (V i) from fun V => mul_comm _ _]
+  exact h
+
+private theorem integrable_two (hi : Integrable D) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) :
+    Integrable (fun V => (empiricalAverage φ V)^2 * D V) := by
+  simp_rw [sq]
+  exact integrable_test hi ((measurable_average hc).mul (measurable_average hc))
+    (bounded_product (abs_empiricalAverage_le hb) (abs_empiricalAverage_le hb))
+
+theorem integrable_variance (hi : Integrable D) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1)
+    (a : ℝ) : Integrable (fun V => (empiricalAverage φ V - a)^2 * D V) := by
+  have h₁ := integrable_test hi (measurable_average hc) (abs_empiricalAverage_le hb)
+  have h₂ := integrable_two hi hc hb
+  refine ((h₂.sub (h₁.const_mul (2*a))).add (hi.const_mul (a^2))).congr ?_
+  filter_upwards with V
+  simp only [Pi.add_apply,Pi.sub_apply]
+  ring
+
+/-- Uniform bound at a fixed count and arbitrary target in the unit interval. -/
+theorem variance_le (hx : ExchangeableDensity D) (hn : 0 ≤ᵐ[volume] D) (hm : (∫ V, D V) = 1)
+    (hN : 2 ≤ N) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) (ha : |a| ≤ 1) :
+    (∫ V, (empiricalAverage φ V - a)^2 * D V) ≤ 2 / N +
+      |(∫ W, tensorTest (fun _ : Fin 2 => φ) W * marginalDensity hN D W) - a^2| +
+      2 * |(∫ W, tensorTest (fun _ : Fin 1 => φ) W * marginalDensity (by omega : 1 ≤ N) D W) - a| := by
+  have hi := Integrable.of_integral_ne_zero (hm.trans_ne one_ne_zero)
+  have h₁ := integrable_test hi (measurable_average hc) (abs_empiricalAverage_le hb)
+  have h₂ := integrable_two hi hc hb
+  have he (V : Configuration N) : (empiricalAverage φ V - a)^2 * D V =
+      (empiricalAverage φ V)^2 * D V - 2*a * (empiricalAverage φ V * D V) + a^2 * D V := by
+    ring
+  simp_rw [he]
+  rw [integral_add (h₂.sub' (h₁.const_mul (2*a))) (hi.const_mul (a^2)),
+    integral_sub h₂ (h₁.const_mul (2*a)),integral_const_mul,integral_const_mul,hm,
+    ← mean_eq hx hi (by omega : 1 ≤ N) hc hb]
+  have hu : -a * ((∫ V, empiricalAverage φ V * D V) - a) ≤
+      |(∫ V, empiricalAverage φ V * D V) - a| := by
+    refine (le_abs_self _).trans ?_
+    rw [abs_mul,abs_neg]
+    exact mul_le_of_le_one_left (abs_nonneg _) ha
+  linarith only [(abs_le.mp (moment_two hx hn hm hN hc hb)).2,hu,
+    le_abs_self ((∫ W, tensorTest (fun _ : Fin 2 => φ) W * marginalDensity hN D W) - a^2)]
+
+/-- Chebyshev's inequality in the density convention of the paper. -/
+theorem probability_le (hn : 0 ≤ᵐ[volume] D) (hi : Integrable D)
+    (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) (a : ℝ) (hε : 0 < ε) :
+    (∫ V in {V : Configuration N | ε ≤ |empiricalAverage φ V - a|}, D V) ≤
+      (∫ V, (empiricalAverage φ V - a)^2 * D V) / ε^2 := by
+  let s := {V : Configuration N | ε ≤ |empiricalAverage φ V - a|}
+  have hs : MeasurableSet s := measurableSet_le measurable_const
+    ((measurable_average hc).sub measurable_const).abs
+  rw [le_div_iff₀ (by positivity),mul_comm,← integral_const_mul]
+  refine le_trans (b := ∫ V in s, (empiricalAverage φ V - a)^2 * D V) ?_
+    (setIntegral_le_integral (integrable_variance hi hc hb a) ?_)
+  · refine integral_mono_ae (hi.const_mul _).integrableOn
+      (integrable_variance hi hc hb a).integrableOn ?_
+    filter_upwards [ae_restrict_mem hs,ae_restrict_of_ae hn] with V hv hd
+    exact mul_le_mul_of_nonneg_right
+      ((pow_le_pow_left₀ hε.le (show ε ≤ |empiricalAverage φ V - a| from hv) 2).trans_eq
+        (sq_abs _)) hd
+  · filter_upwards [hn] with V hv
+    exact mul_nonneg (sq_nonneg _) hv
+
+end BorelTests
+
+/-- Finite-count empirical estimate for a real Borel test. The left
+side uses the density of the event, with the same normalization as
+the L¹ distances on the right. -/
+theorem empirical_bound {n : ℕ} {F : Configuration n → ℝ} {f φ : Velocity → ℝ} {ε : ℝ}
+    (hn : 2 ≤ n) (hx : ExchangeableDensity F) (h : EntropyPair F (tensorDensity f))
+    (hf : PositiveDensity f) (hc : Measurable φ) (hb : ∀ v, |φ v| ≤ 1) (hε : 0 < ε) :
+    ε^2 * (∫ V in {V : Configuration n | ε ≤ |empiricalAverage φ V - ∫ v, φ v * f v|}, F V) ≤
+      2/n + 2 * (∫ W, |marginalDensity (by omega : 1 ≤ n) F W - tensorDensity f W|) +
+        (∫ W, |marginalDensity hn F W - tensorDensity f W|) := by
+  let a := ∫ v, φ v * f v
+  have htest (k : ℕ) (hkn : k ≤ n) :
+      |(∫ W, tensorTest (fun _ : Fin k => φ) W * marginalDensity hkn F W) - a ^ k| ≤
+        ∫ W, |marginalDensity hkn F W - tensorDensity f W| := by
+    have hm := h.marginal hf hkn
+    have hu := bounded_observation hm.integrable_left hm.integrable_right
+      (BorelTests.measurable_tensor (ψ := fun _ : Fin k => φ) (fun _ => hc))
+      (B := 1) (fun V => by rw [Real.norm_eq_abs]; exact abs_tensorTest_le (fun _ => hb) V)
+    rw [integral_tensorTest,Finset.prod_const,Finset.card_univ,Fintype.card_fin,one_mul] at hu
+    exact hu
+  have h₁ := htest 1 (by omega)
+  rw [pow_one] at h₁
+  rw [mul_comm,← le_div_iff₀ (by positivity : 0 < ε^2)]
+  refine (BorelTests.probability_le h.nonneg h.integrable_left hc hb a hε).trans ?_
+  apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+  refine (BorelTests.variance_le hx h.nonneg h.mass hn hc hb (Empirical.abs_target_le hf hb)).trans ?_
+  rw [add_right_comm]
+  exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left h₁ zero_le_two)) (htest 2 hn)
+
+end FengWangKac.Sharp.Manuscript
+
+namespace FengWangKac.Sharp.Manuscript
+open Filter
+open scoped ContDiff
+
+/-! ## Quantifiers and normalizations of the main statements -/
+
+variable {L J K : ℝ}
+
+/-- Theorem 1.1. Choose the constants before the law and use one
+trajectory for all horizons. The proof uses the direct reduction. -/
+theorem direct_rates_all_horizons (hL : 0 < L) (hJ : 0 < J) (hK : 0 < K) :
+    ∃ C : ℝ → ℝ, (∀ T, 0 ≤ T → 0 < C T) ∧
+    ∀ {f : Velocity → ℝ}, SobolevLaw L J K f →
+      ∃ u, u 0 =ᵐ[volume] f ∧ SobolevFlow (u 0) u ∧
+      ∀ {n : ℕ}, 0 < n →
+        (∃ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F ∧
+          F 0 =ᵐ[volume] tensorDensity f ∧ UniqueWeakKacFrom F) ∧
+        ∀ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F →
+          F 0 =ᵐ[volume] tensorDensity f →
+          ∀ T, 0 ≤ T → FiniteRate (C T) T u F ∧ LocalRates (C T) T F u := by
+  choose B hB hr using fun T : ℝ =>
+    direct_rates_of_sobolev hL hJ hK (le_max_left 0 T)
+  refine ⟨B,fun T _ => hB T,?_⟩
+  intro f hi
+  obtain ⟨g,hg,he,hg'⟩ := hi.representative hJ.le
+  obtain ⟨u,hu⟩ := hg'.flow hg hL hJ hK
+  have h₀ := hu.reference.initial
+  have he' := (EventuallyEq.of_eq h₀).trans he
+  refine ⟨u,he',by rwa [h₀],?_⟩
+  intro n hn
+  obtain ⟨F,hF,hinit,huniq⟩ := hg'.exists_unique_kac hL hg hn
+  refine ⟨⟨F,hF,(EventuallyEq.of_eq hinit).trans (tensorDensity_congr_ae he),huniq⟩,?_⟩
+  intro G hG hG₀ T hT
+  have h : SobolevFlow (u 0) u := by rwa [h₀]
+  have hi' : SobolevData L J K (u 0) := by rwa [h₀]
+  have hx := hr T u hi' h hn G hG
+    (hG₀.trans (tensorDensity_congr_ae he'.symm))
+  rw [max_eq_right hT] at hx
+  exact ⟨hx.finite (hB T).le hT hn,hx⟩
+
+/-- The lower inequalities of Theorem 1.1, expanded from Matching.
+Both the time and the particle threshold precede every block size. -/
+theorem gaussian_block_lower {A : Velocity →L[ℝ] Velocity} {f : Velocity → ℝ}
+    (hg : Lower.Anisotropic A f) :
+    ∃ u, Landau.Reference f u ∧ ∀ T : ℝ, 0 < T →
+      ∃ t ∈ Ioc 0 T, ∃ b > (0:ℝ), ∃ n₀ : ℕ, ∀ {n : ℕ}, 0 < n → n₀ ≤ n →
+      ∀ P : ℝ → Configuration n → ℝ, IsWeakKacSolution P →
+        P 0 =ᵐ[volume] tensorDensity f →
+        ∀ {k : ℕ}, 0 < k → ∀ hkn : k ≤ n,
+          b * ((k:ℝ)/n) ≤ (∫ V, |marginalDensity hkn (P t) V - tensorDensity (u t) V|) ∧
+          b^2 / 2 * ((k:ℝ)/n)^2 ≤ totalEntropy (marginalDensity hkn (P t)) (tensorDensity (u t)) := by
+  obtain ⟨u,hu,ho⟩ := optimal_from_initial hg
+  refine ⟨u,hu,fun T ht => ?_⟩
+  obtain ⟨_,_,b,hb,t,hT,n₀,h⟩ := ho T ht
+  refine ⟨t,hT,b,hb,n₀,?_⟩
+  intro n hn hlarge P hP h₀
+  rw [← hu.initial] at h₀
+  exact ((h hn).2 P hP h₀).2 hlarge
+
+/-- Theorem 1.2 with the two bounds combined pointwise. We use the
+two-time comparison directly, so this proof never infers a pointwise
+bound from an unqualified real supremum. -/
+theorem simultaneous_entropy_bounds (a : InitialBounds) :
+    ∃ A > (0:ℝ), ∃ B > (0:ℝ), ∃ C > (0:ℝ), ∃ c > (0:ℝ),
+    ∀ {f : Velocity → ℝ} (hi : InitialDensity a f) {n : ℕ}, 0 < n →
+    ∀ F : ℝ → Configuration n → ℝ, IsWeakKacSolution F →
+      F 0 =ᵐ[volume] tensorDensity f → ∀ t : ℝ, 0 ≤ t →
+      let u := Landau.flow hi
+      let E := min (A * exp (B*t) / n) (C * exp (-c * (log n) ^ (2 / 5 : ℝ)))
+      EntropyPair (F t) (tensorDensity (u t)) ∧
+      normalizedEntropy (F t) (tensorDensity (u t)) ≤ E ∧
+      ∀ {k : ℕ}, 0 < k → ∀ hkn : k ≤ n,
+        totalEntropy (marginalDensity hkn (F t)) (tensorDensity (u t)) ≤ k * E ∧
+        (∫ x, |marginalDensity hkn (F t) x - tensorDensity (u t) x|) ≤ √(2*k*E) := by
+  obtain ⟨A,hA,B,hB,hr⟩ := inverse_from_initial a
+  obtain ⟨_,_,_,_,_,_,_,_,C,hC,c,hc,hcmp⟩ :=
+    SectionSix.comparison a.H₀ a.I₀ a.gaussian_pos a.gradient_pos
+  obtain ⟨D,hD,d,hd,h⟩ := logarithmic_switch hA hB hC hc
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,horig⟩ := original_from_initial a
+  refine ⟨A,hA,B,hB,D,hD,d,hd,?_⟩
+  intro f hi n hn F hF h₀ t ht u E
+  have hu := Landau.reference hi
+  have hstart : F 0 =ᵐ[volume] tensorDensity (u 0) := by
+    unfold u
+    rwa [hu.initial]
+  have htime := ((hcmp (a := a) rfl rfl rfl rfl u (hu.density hi) hu.solution hu.smooth
+    (fun t ht => hu.mass t ht.le) hu.fisher).2 hn F hF hstart).time
+  have hfull : normalizedEntropy (F t) (tensorDensity (u t)) ≤ E := by
+    refine le_min (((hr hi hn).2 F hF h₀ t ht).full t ⟨ht,le_rfl⟩) ?_
+    exact h hn (fun t => normalizedEntropy (F t) (tensorDensity (u t)))
+      (fun s hs => ((hr hi hn).2 F hF h₀ s hs).full s ⟨hs,le_rfl⟩) htime t ht
+  have ho := ((horig hi).2.2.2 hn).2 F hF h₀
+  refine ⟨ho.entropy_pair t ht,hfull,?_⟩
+  intro k hk hkn
+  have hchain := ho.chain t ht hk hkn
+  constructor
+  · rw [totalEntropy_eq hk]
+    exact mul_le_mul_of_nonneg_left (hchain.1.trans hfull) (Nat.cast_nonneg _)
+  exact (hchain.2.1.trans hchain.2.2.1).trans
+    (sqrt_le_sqrt (mul_le_mul_of_nonneg_left hfull (by positivity)))
+
+/-- The extended identity of Proposition 1.5 includes an infinite
+second moment. The original Square.second_le supplies one direction. -/
+theorem second_moment_eq {n : ℕ} {F : Configuration n → ℝ} {g : Velocity → ℝ}
+    (hf : Integrable F) (h₁ : (∫ V, F V) = 1) (hg : PositiveDensity g) :
+    Square.secondMoment F g = Square.chiSquare F g + 1 := by
+  by_cases hc : Square.secondMoment F g = ⊤
+  · exact le_antisymm (Square.second_le hf h₁ hg) (hc.symm ▸ le_top)
+  let G := tensorDensity (N := n) g
+  let R := fun V => (F V - G V)^2 / G V
+  let Q := fun V => F V^2 / G V
+  have hi : Integrable G := tensorDensity_integrable hg.integrable
+  have hp (V : Configuration n) : 0 < G V := tensorDensity_pos hg.pos _
+  have hm : (∫ V, G V) = 1 := tensorDensity_mass_one hg.mass
+  have hR : 0 ≤ᵐ[volume] R := ae_of_all _ fun V => div_nonneg (sq_nonneg _) (hp V).le
+  have hQ : 0 ≤ᵐ[volume] Q := ae_of_all _ fun V => div_nonneg (sq_nonneg _) (hp V).le
+  have hmQ : AEStronglyMeasurable Q volume :=
+    ((hf.aemeasurable.pow_const 2).div hi.aemeasurable).aestronglyMeasurable
+  have hq : Integrable Q := (lintegral_ofReal_ne_top_iff_integrable hmQ hQ).mp hc
+  have he : Q = fun V => R V + 2 * F V - G V := by
+    funext V
+    unfold Q R
+    have hh := hp V
+    field_simp
+    ring
+  have hr : Integrable R := by
+    have he' : R = fun V => Q V + G V - 2 * F V := by
+      rw [he]
+      funext V
+      ring
+    rw [he']
+    exact (hq.add hi).sub (hf.const_mul _)
+  have h : (∫ V, Q V) = (∫ V, R V) + 1 := by
+    rw [he,integral_sub (hr.add'' (hf.const_mul _)) hi,integral_add hr (hf.const_mul _),
+      integral_const_mul,hm,h₁]
+    ring
+  change (∫⁻ V, ENNReal.ofReal (Q V)) = (∫⁻ V, ENNReal.ofReal (R V)) + 1
+  rw [← ofReal_integral_eq_lintegral_ofReal hq hQ,← ofReal_integral_eq_lintegral_ofReal hr hR,
+    h,ENNReal.ofReal_add (integral_nonneg_of_ae hR) zero_le_one,ENNReal.ofReal_one]
+
+end FengWangKac.Sharp.Manuscript
+
 open Lean
 
 run_cmd do
@@ -1335,7 +1717,12 @@ run_cmd do
     ``FengWangKac.Sharp.Manuscript.comparison_with_action,
     ``FengWangKac.Sharp.Manuscript.smoothed_action_of_sobolev,
     ``FengWangKac.Sharp.Manuscript.direct_rates_of_sobolev,
-    ``FengWangKac.Sharp.Manuscript.direct_rates_from_law
+    ``FengWangKac.Sharp.Manuscript.direct_rates_from_law,
+    ``FengWangKac.Sharp.Manuscript.empirical_bound,
+    ``FengWangKac.Sharp.Manuscript.direct_rates_all_horizons,
+    ``FengWangKac.Sharp.Manuscript.gaussian_block_lower,
+    ``FengWangKac.Sharp.Manuscript.simultaneous_entropy_bounds,
+    ``FengWangKac.Sharp.Manuscript.second_moment_eq
   ]
   let env ← getEnv
   for name in names do
@@ -1343,6 +1730,16 @@ run_cmd do
       throwError "Unexpected namespace for {name}"
     unless wasOriginallyTheorem env name do
       throwError "The expected theorem {name} was not found"
+  let endpoints := #[
+    (``FengWangKac.Sharp.Manuscript.direct_rates_from_law, ``FengWangKac.Sharp.local_from_law),
+    (``FengWangKac.Sharp.Manuscript.direct_rates_all_horizons, ``FengWangKac.Sharp.rates_from_law)
+  ]
+  for (direct, original) in endpoints do
+    let a ← getConstInfo direct
+    let b ← getConstInfo original
+    unless a.type == b.type do
+      throwError "Statement mismatch between {direct} and {original}"
+  logInfo m!"Matched both direct proofs to the original theorem types"
   let visit : CollectAxioms.M Unit := names.forM CollectAxioms.collect
   let (_, result) := (visit.run env).run {}
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

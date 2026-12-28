@@ -1,6 +1,7 @@
 % Manuscript for discussion. Compile with pdfLaTeX, three passes.
 % The bibliography is embedded. No external figures or nonstandard class files.
-% Formal development: feng-wang-kac, revision 11b48b5, Lean 4.24.0.
+% Lean 4.24.0. The main development is pinned at 11b48b5.
+% The accompanying ReviewChecks.lean contains supplementary proofs.
 % This is an AI-assisted research draft for review by the authors.
 \newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,reqno]{amsart}
@@ -69,23 +70,24 @@
   propagation of chaos, kinetic theory}
 
 \begin{abstract}
-We study the conservative $N$-particle diffusion for the spatially homogeneous
-Landau equation in three dimensions with Coulomb interaction. For product
-initial data with a Gaussian upper bound and weighted bounds on two weak
-logarithmic derivatives, the relative entropy of the first $k$ velocities
-with respect to the Landau product is at most $C_T(k/N)^2$ on $[0,T]$.
-The corresponding $L^1$ error is of order $k/N$. For every centered
-anisotropic Gaussian of energy three, matching lower bounds hold at one
-positive time for all $k$ and all sufficiently large $N$.
-For classical data the full entropy per particle is bounded by
-$Ae^{Bt}/N$ and, uniformly in time, by $C\exp[-c(\log N)^{2/5}]$.
-We isolate a static estimate for exchangeable laws which reduces the
-marginal problem to a moment of the likelihood ratio and a one-particle
-bias. A uniform bound on a single moment of order $p>1$ suffices,
-even when the second moment grows exponentially in $N$.
-The bias estimate uses
-common translations of the particle system and a cancellation in the
-radial component of the Coulomb flux.
+We study the conservative $N$-particle diffusion associated with the
+spatially homogeneous Landau equation in three dimensions with Coulomb
+interaction. The initial velocities are independent with a common
+density of mean zero and energy three. Under a Gaussian upper bound
+and weighted bounds on the first two weak logarithmic derivatives, the
+relative entropy of the first $k$ velocities with respect to the Landau
+product is at most $C_T(k/N)^2$ on $[0,T]$. The corresponding $L^1$
+error is at most $\sqrt{2C_T}\,k/N$. For every nondegenerate anisotropic
+Gaussian in this class and every $T>0$, matching lower bounds hold
+at a single time in $(0,T]$ for all $k$ and all sufficiently large $N$.
+Under pointwise differentiability assumptions the full entropy per
+particle is bounded by $Ae^{Bt}/N$ and, uniformly in time, by
+$C\exp[-c(\log N)^{2/5}]$.
+A static inequality for exchangeable laws controls the dependence
+within a block by a single bounded likelihood moment of order $p>1$,
+even when the second moment grows exponentially in $N$. The separate
+estimate of the one-particle bias uses common translations of the
+particle system and a cancellation in the radial Coulomb flux.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -98,15 +100,16 @@ The diffusion becomes very fast when two velocities nearly agree. At a
 later time, how many of the velocities can one observe jointly before
 the dependence created by these collisions becomes detectable?
 
-For the Coulomb law the answer, in $L^1$ on compact time intervals, is
-any $o(N)$ velocities. The error for $k$ observations is of order $k/N$.
-There are two effects of the same size. Even one velocity can have a bias of
+For the Coulomb law and the data specified below, any $o(N)$ velocities
+become asymptotically independent, uniformly on compact time intervals.
+The $L^1$ error for $k$ observations is at most $C_T k/N$.
+Two effects enter this estimate. Even one velocity can have a bias of
 order $1/N$, since it interacts with $N-1$ partners at rate $1/N$.
-Conservation of momentum creates correlations between distinct velocities.
-For an anisotropic Gaussian both effects can be detected at the same
-time. The upper bound requires a distinction between them. We estimate
-correlations by a static inequality for exchangeable laws and the bias
-by a dissipative estimate for a single marginal.
+Conservation of momentum creates correlations between distinct velocities
+when the one-particle covariance changes. For an anisotropic Gaussian
+both effects can be detected at the same time, and the scale $k/N$ is
+sharp. We estimate dependence by a static inequality for exchangeable
+laws and the bias by a dissipative estimate for a single marginal.
 
 \subsection{The two evolutions}
 For $z\in\R^3\setminus\{0\}$ set
@@ -115,10 +118,14 @@ For $z\in\R^3\setminus\{0\}$ set
  a(z)=\frac{\Pi_z}{|z|},\qquad b(z)=-\frac{2z}{|z|^3},
  \qquad \sigma(z)=\frac{\Pi_z}{|z|^{1/2}}.
 \]
-We set all four functions equal to zero at the origin.
-In distributions, $\Div a=b$ and $\Div b=-8\pi\delta_0$. For a density
-$f$ let $A_f=a*f$, $b_f=b*f$. The spatially homogeneous Landau equation
-with Coulomb interaction is
+We set all four functions equal to zero at the origin. Direct
+differentiation away from zero gives $\Div a=b$ and $\Div b=0$ there.
+The normal trace of $a$ vanishes on spheres about the origin, while the
+outward flux of $b$ through each such sphere is $-8\pi$. Excision of a
+ball and passage to the limit therefore give $\Div a=b$ and
+$\Div b=-8\pi\delta_0$ in distributions. For a density $f$ write
+$A_f=a*f$, $b_f=b*f$. The spatially homogeneous Landau equation
+with Coulomb interaction reads, for smooth solutions,
 \begin{equation}\label{eq:landau}
  \partial_t f=Q(f):=\Div(A_f\nabla f-b_f f)
               = A_f:\nabla^2f+8\pi f^2 .
@@ -135,20 +142,23 @@ particle is $2N^{-1}\sum_{j\ne i} b(z_{ij})$. All the statements below
 use the normalization in \eqref{eq:kac}, including the empty generator for
 $N=1$.
 
-A weak solution of \eqref{eq:kac} is a probability density at every time
-such that, for every $\psi\in C^\infty_c((\R^3)^N)$,
+A weak solution of \eqref{eq:kac} is a probability density at every
+$t\ge0$ such that for every $\psi\in C^\infty_c((\R^3)^N)$ and every
+$t\ge0$,
 \begin{equation}\label{eq:weak}
  \int\psi F_N(t)-\int\psi F_N(0)=
  \int_0^t\int (\cL_N\psi)F_N(s)\dd V\dd s .
 \end{equation}
-We require integrability in $V$ at almost every time and local
-integrability of the resulting scalar in time. The generator is evaluated
-off the pair diagonals. All initial identities for densities are
-understood almost everywhere. Neither symmetry nor a dissipation inequality
-is imposed. For \eqref{eq:landau} we use nonnegative solutions jointly
-continuous through time zero, smooth for positive times, satisfying the
-scalar equation in \eqref{eq:landau} pointwise for $t>0$. Local boundedness of a time-dependent norm means boundedness on
-$0<t\le T$ for every finite $T$.
+For each test we require $(\cL_N\psi)F_N(s)\in L^1(\dd V)$ for almost
+every $s$ and local integrability in time of the resulting scalar
+integral. The generator is evaluated off the pair diagonals. All
+initial identities for densities are understood almost everywhere.
+Neither symmetry nor a dissipation inequality is imposed.
+For \eqref{eq:landau} we use nonnegative solutions jointly continuous
+through time zero, smooth for positive times, satisfying the scalar
+equation in \eqref{eq:landau} pointwise for $t>0$.
+Local boundedness of a time-dependent norm means boundedness on
+$0<t\le T$ for every finite $T>0$.
 
 \subsection{Data and conventions}
 Put $x(v)=\av v=(1+|v|^2)^{1/2}$. Throughout, $f_0$ is a probability
@@ -181,10 +191,13 @@ of the logarithm when pointwise values are needed. Condition (C) implies
   I(f)=\int |\nabla\log f|^2 f.
 \]
 For a general density we use $I(f)=4\int|\nabla\sqrt f|^2$, taking
-$+\infty$ if $\sqrt f\notin H^1$. The initial quantities are finite. Indeed, a fixed ball carries at least
-half the mass by \eqref{eq:normal}. Integrating the gradient bound from
-a point of positive density in that ball gives
+$+\infty$ if $\sqrt f\notin H^1$. The initial quantities are finite.
+Indeed, $I_0\le4L_1^2$ by \eqref{eq:normal}. The ball $B_3$ about zero
+carries at least $2/3$ of the mass. Choose $w\in B_3$ with
+$f_0(w)\ge1/(2|B_3|)$ and integrate the gradient bound along $[w,v]$.
+This gives $\log f_0(v)\ge-\log(2|B_3|)-L_1(|v|+3)(4+|v|)$, hence
 $f_0(v)\ge c\exp(-C|v|^2)$ with constants depending only on $L_1$.
+The upper and lower bounds give $f_0|\log f_0|\in L^1$.
 
 For probability measures $P,Q$ we write $D(P\mid Q)=\int \log(\dd P/\dd Q)\dd P$,
 with the value $+\infty$ if $P\not\ll Q$. Use the same notation for
@@ -204,7 +217,7 @@ is twice the total variation distance.
 
 \begin{theorem}[Optimal marginal rates]\label{th:local}
 Assume \textup{(W)}. The two Cauchy problems have the solutions specified
-in Theorem~\ref{th:flow}. For every $T<\infty$ there exists
+in Theorem~\ref{th:flow}. For every $0\le T<\infty$ there exists
 $K_T=K(T,L_0,L_1,L_2)$ such that, for $1\le k\le N$,
 \begin{equation}\label{eq:local}
  \sup_{0\le t\le T}D_{N,k}(t)\le K_T\Big(\frac{k}{N}\Big)^2,\qquad
@@ -221,11 +234,11 @@ such that for all $N\ge N_0$, simultaneously for $1\le k\le N$,
 
 The time $t_*$ in \eqref{eq:matching} can depend on the Gaussian and on
 $T$. A claim of sharpness for every datum is impossible, since $M^{\otimes N}$
-is stationary. If $k/N$ stays away from zero along a subsequence, the
-second assertion already precludes chaos in $L^1$ along that subsequence
-at the one time $t_*$. Taking $k=N$ in \eqref{eq:local} bounds the full
-relative entropy on every compact interval. Our next estimate specifies
-its growth with the length of that interval.
+is stationary. For the anisotropic Gaussians, if $k/N$ stays away from
+zero along a subsequence, \eqref{eq:matching} precludes chaos in $L^1$
+along that subsequence at the single time $t_*$. Taking $k=N$ in
+\eqref{eq:local} bounds the full relative entropy on every compact interval.
+Our next estimate specifies its growth with the length of that interval.
 
 \begin{theorem}[Full entropy and uniform chaos]\label{th:global}
 Under \textup{(C)} there are $A,B,C,c>0$, depending only on
@@ -243,12 +256,15 @@ The estimates in \cite{FW} have the form
  H_N(t)\le\frac{C}{N}\exp(Ct\sqrt{\log N}),\qquad
  \sup_{t\ge0} H_N(t)\le C\exp[-c(\log N)^{1/5}].
 \end{equation}
-Both follow from \eqref{eq:global} after changing constants. The second
-improvement is a consequence of the first. At the time
-$s=(\log N)/(2B)$ the finite-time bound is still $A/\sqrt N$, whereas the
-one-particle entropy relative to $M$ has already decayed by a factor of
-order $\exp(-c s^{2/5})$. The change of reference in
-Section~\ref{sec:global} makes this argument uniform for $t\ge s$.
+Both follow from \eqref{eq:global}. For the first bound use
+$\sqrt{\log N}\ge\sqrt{\log2}$ for $N\ge2$ and the uniform estimate
+for $N=1$. For the second use $(\log N)^{2/5}\ge(\log N)^{1/5}$ for
+$N\ge3$ and enlarge the constant for $N=1,2$.
+The improved uniform exponent comes from the improved finite-time
+bound. At $s=(\log N)/(2B)$ this bound is still $A/\sqrt N$,
+while the one-particle entropy relative to $M$ is at most
+$C\exp(-c s^{2/5})$. The change of reference in Section~\ref{sec:global}
+makes this argument uniform for $t\ge s$.
 We do not claim a uniform-in-time constant in \eqref{eq:local}.
 
 \begin{theorem}[The reference flow and its particle realization]\label{th:flow}
@@ -265,14 +281,18 @@ Entropy and Fisher information are nonincreasing. Uniformly for $t>0$,
 \end{equation}
 Under \textup{(C)}, unit mass and locally bounded Fisher information
 also suffice for uniqueness, and the estimates extend pointwise to zero.
-If, in addition to \textup{(C)}, the logarithm has derivatives
-through order $m\ge1$ initially,
-bounded at order $j$ by $L_j x^j$, then, for $1\le j\le m$ and $t\ge0$,
+Fix $m\ge1$. In addition to \textup{(C)}, suppose that each ordered
+spatial derivative of $\log f_0$ of order $<m$ is differentiable and
+that $|\nabla^j\log f_0|\le L_j x^j$ for $1\le j\le m$.
+Then, for $1\le j\le m$ and $t\ge0$,
 \begin{equation}\label{eq:higher}
  |\nabla^j\log f_t(v)|\le C_m x(v)^j,\qquad
  |\nabla^j A_{f_t}(v)|\le C_m x(v)^{-j-1}.
 \end{equation}
+Here we use the Euclidean norm of the array of ordered derivatives.
 The constant may also depend on $m$ and the bounds through order $m$.
+Changing between the operator and Euclidean matrix norms in these
+estimates costs only a dimensional factor.
 \item For each $N$ there is a unique solution of \eqref{eq:weak}, up to
 equality almost everywhere at each time. It is exchangeable. Its one-time
 laws are realized by a continuous Markov process with i.i.d.\ initial
@@ -282,10 +302,10 @@ equations
  \dd V_t^i=\frac2N\sum_{j\ne i} b(V_t^i-V_t^j)\dd t+
  \sqrt{\frac2N}\sum_{j\ne i}\sigma(V_t^i-V_t^j)\dd Z_t^{ij}.
 \end{equation}
-Here $(Z^{ij})_{i<j}$ are independent three-dimensional Brownian motions
-and $Z^{ji}=-Z^{ij}$. Almost surely, $\sum_i V_t^i$ and
-$\sum_i|V_t^i|^2$ are constant simultaneously for all $t\ge0$.
-Uniqueness is asserted for the one-time densities in
+Here $(Z^{ij})_{i<j}$ are independent standard three-dimensional Brownian
+motions and $Z^{ji}=-Z^{ij}$. For $N=1$ the path is constant. Almost
+surely, $\sum_i V_t^i$ and $\sum_i|V_t^i|^2$ are constant simultaneously
+for all $t\ge0$. Uniqueness is asserted for the one-time densities in
 \eqref{eq:weak}.
 \end{enumerate}
 \end{theorem}
@@ -298,9 +318,9 @@ A subscript $T$ permits dependence on the time horizon. All rate constants
 are independent of $N$ and $k$.
 
 \begin{corollary}[Empirical measures]\label{cor:empirical}
-Set $\mu_N(t)=N^{-1}\sum_i\delta_{V_t^i}$. For real measurable
-$\psi$ with $\|\psi\|_\infty\le1$,
-$N\ge2$ and $\lambda>0$,
+Assume \textup{(W)} and set $\mu_N(t)=N^{-1}\sum_i\delta_{V_t^i}$.
+For every real Borel function $\psi$ with $|\psi|\le1$ everywhere,
+$N\ge2$, $t\ge0$ and $\lambda>0$,
 \begin{equation}\label{eq:empirical}
  \lambda^2\Prob\left(\left|\int\psi\dd\mu_N(t)-\int\psi f_t\right|
              \ge\lambda\right)
@@ -310,21 +330,35 @@ For each fixed $\lambda>0$ this is $O_T(N^{-1})$ on compact intervals
 under \textup{(W)} and tends to zero uniformly in $t\ge0$ under \textup{(C)}.
 \end{corollary}
 \begin{proof}
-Expand the square in Chebyshev's inequality, writing
-$m=\int\psi f_t$. In the second moment of the empirical average the
-diagonal has weight $1/N$ and the distinct pairs have weight $1-1/N$.
-Subtract $m^2$ and estimate the two errors by $2/N$ and $d_{N,2}$.
-The first moment contributes at most $2|m|d_{N,1}$.
+Write $Y_i=\psi(V_t^i)$, $\bar Y=N^{-1}\sum_iY_i$ and $m=\int\psi f_t$.
+By exchangeability,
+\[
+ \E(\bar Y-m)^2
+ =\frac{\E Y_1^2-m^2}{N}
+  +\left(1-\frac1N\right)(\E Y_1Y_2-m^2)
+  -2m(\E Y_1-m).
+\]
+The three terms are bounded above by $2/N$, $d_{N,2}(t)$ and
+$2|m|d_{N,1}(t)$, respectively. Apply Chebyshev's inequality and
+then Theorems~\ref{th:local} and \ref{th:global}.
 \end{proof}
 
-In particular the empirical measures converge in probability for
-the topology of weak convergence. Indeed take a countable
-convergence-determining family of continuous compactly supported tests
-bounded by one. Form a metric by summing the absolute differences of
-their integrals with weights $2^{-j}$, $j\ge1$. Jensen's inequality
-gives \eqref{eq:empirical} for that metric with the same right side.
-Uniformity in time here refers to a supremum of one-time probabilities.
-We make no assertion about the maximum along a sample path.
+In particular the empirical measures converge in probability for the
+topology of weak convergence. Choose $(\psi_j)_{j\ge1}$ in $C_c(\R^3)$
+dense in the unit ball of $C_0(\R^3)$ for the uniform norm, with
+$|\psi_j|\le1$. For probabilities $\nu,\rho$ put
+\[
+ d(\nu,\rho)=\sum_{j\ge1}2^{-j}\left|\int\psi_j\dd(\nu-\rho)\right|.
+\]
+This metric induces weak convergence. Indeed, convergence in $d$
+gives convergence against $C_c$ by approximation. Testing by compact
+cutoffs that capture arbitrarily much of the limiting probability gives
+tightness and hence convergence against all bounded continuous functions.
+The converse follows by dominated convergence. Jensen's inequality
+and Tonelli bound $\E d(\mu_N(t),f_t\dd v)^2$ by the right side of
+\eqref{eq:empirical}. Thus the same probability estimate holds for
+$d$. Uniformity means that one takes the supremum of the one-time
+probabilities. We make no assertion about the maximum along a sample path.
 
 This weak convergence in probability at a fixed time is equivalent,
 for exchangeable laws, to weak convergence of every fixed block to
@@ -333,18 +367,20 @@ suffices to repeat the variance argument with bounded continuous tests,
 using weak convergence for just the first two blocks. Conversely, the
 product of $k$ empirical integrals of continuous tests bounded by one
 differs in expectation from the corresponding $k$-particle tensor test
-by at most $k(k-1)/N$. Indeed the discrepancy comes only from a repeated
-label in sampling with replacement. Boundedness and convergence in
+by at most $k(k-1)/N$. Conditional on distinct labels, uniform sampling
+with replacement gives the block expectation by exchangeability.
+The probability of a repeat is at most $\binom{k}{2}/N$ and the absolute
+difference of the tests is at most two. Boundedness and convergence in
 probability give convergence of those products in mean. Tightness of
-the first marginal implies tightness of every fixed block, and tensor
-tests determine its limit.
+the first marginal implies tightness of every fixed block by a union
+bound, and tensor tests determine its limit.
 
 \subsection{The information carried by the first marginal}
 Let $G_N=f_t^{\otimes N}$ and $R_N=F_N/G_N$. A central step in the
 proof is the existence, on each compact time interval, of some $p>1$
 such that
 \begin{equation}\label{eq:intropower}
- \sup_N\,\sup_{t\le T}\int R_N^p G_N <\infty .
+ \sup_{N\ge1}\,\sup_{0\le t\le T}\int R_N^p G_N <\infty .
 \end{equation}
 This is more than a bound on relative entropy. On the other hand one
 cannot in general prescribe $p=2$.
@@ -352,7 +388,7 @@ cannot in general prescribe $p=2$.
 \begin{proposition}[Failure of a global square bound]\label{prop:square}
 Suppose \textup{(C)} holds and
 $\int (e\cdot v)^2 f_0(v)\dd v>2$ for some unit vector $e$. There exist
-$q>1$ and $T_*<\infty$ such that
+$q>1$ and $0<T_*<\infty$ such that
 \[
  1+\chi^2(F_N(t)\mid G_N(t))=\int R_N(t)^2G_N(t)\dd V
                  \ge q^N \qquad(t\ge T_*,\ N\ge1).
@@ -368,12 +404,15 @@ on the dependence of a block. Theorem~\ref{th:static} below gives
  0\le D_{N,k}-kD_{N,1}\le C_T\,k(k-1)/N^2.
 \]
 It applies to exchangeable laws on arbitrary standard Borel spaces.
-An independent sample from a density displaced by $N^{-1/2}$ already
-shows why this estimate cannot bound the one-particle term. For instance,
-translate a standard Gaussian by $e/\sqrt N$. The likelihood ratio of
-the resulting product has bounded moments of every fixed order, while
-$D_{N,1}=1/(2N)$. The gain of a further factor $1/N$ in $D_{N,1}$ is
-a statement about the dynamics.
+A shifted product shows why this estimate cannot bound the one-particle
+term. Translate a standard Gaussian by $e/\sqrt N$ for a unit vector
+$e$ and compare its $N$-fold product with $M^{\otimes N}$. Then
+\[
+ R_N=\exp\left(N^{-1/2}\sum_i e\cdot v_i-\tfrac12\right),\qquad
+ \int R_N^p M^{\otimes N}=\exp\big(p(p-1)/2\big).
+\]
+All fixed moments are bounded, yet $D_{N,1}=1/(2N)$. The gain of
+a further factor $1/N$ in $D_{N,1}$ comes from the dynamics.
 
 \subsection{Background}
 Kac \cite{Kac} proposed to study a nonlinear kinetic equation by
@@ -428,13 +467,16 @@ obtained the scale in \eqref{eq:local} for mean field diffusions by
 estimating a hierarchy of local entropies. For developments in time
 uniformity and for singular drifts see Lacker and Le Flem \cite{LLF}
 and Wang \cite{Wang}. In \eqref{eq:kac} the second-order part itself
-couples the particles. It has a radial null direction for each pair and
-four common infinitesimal invariances for a generic configuration.
-Even after averaging against the limiting density there is a substantial
-loss of ellipticity. At a large velocity $v$, the radial and tangential
-eigenvalues of $A_f$ have orders $x^{-3}$ and $x^{-1}$, respectively.
-Replacing both by the smaller one loses two powers of $x$, enough to
-invalidate the exponential moment estimate used below.
+couples the particles. Each pair has a radial null direction. For
+$N\ge2$ and velocities not all equal, the fields $(b+\lambda v_i)_i$,
+$b\in\R^3$, $\lambda\in\R$, span a four-dimensional subspace annihilated
+by every collision. Even after averaging against the limiting density
+there is a substantial loss of ellipticity. For large $v$ the quadratic
+form of $A_f(v)$ on radial and tangential unit vectors has size $x^{-3}$
+and $x^{-1}$, respectively, by \eqref{eq:anider}. These directions
+need not be eigenvectors. Using only the smaller weight loses two
+powers of $x$ in the tangential estimate, which are needed for the
+exponential moment argument below.
 
 The present paper gives a unified account of \cite{FW}, the subsequent
 inverse-particle and sharp marginal estimates, and the analytic
@@ -464,15 +506,20 @@ $S_i=\nabla_i\log R_N$ and $g=\nabla\log f_t$, one has
        \int F_N\big|\sigma(z_{ij})(S_i-S_j)\big|^2
              -\int F_N\sum_i S_i\cdot C_i ,
 \]
-where $C_i$ is the empirical average of
-$a(v_i-w)(g(v_i)-g(w))$ minus its mean in $w$ under $f_t$.
+where, with $T(v,w)=a(v-w)(g(v)-g(w))$,
+\[
+ C_i=\frac1N\sum_{j\ne i} T(v_i,v_j)-J(v_i),\qquad
+ J(v)=\int T(v,w) f_t(w)\dd w .
+\]
+In particular the conditional mean of $C_i$ given $v_i$ under the
+product is $-J(v_i)/N$.
 Sections~\ref{sec:master} and \ref{sec:reference} supply the analytic
 facts behind this formula. The constructions are in
 Appendices~\ref{app:master} and \ref{app:landau}.
 If the dissipation controlled all the $S_i$ and the $C_i$ were bounded
 centered averages, a sum of $N$ variances of order $1/N$ would give
 the desired bound. Neither simplification is available.
-Section~\ref{sec:flux} separates the four fields $b+\lambda v_i$ killed
+Section~\ref{sec:flux} separates the fields $(b+\lambda v_i)_i$ killed
 by every collision. For the remaining score the correct cost of the
 flux is $x_i(|C_i|^2+|v_i\cdot C_i|^2)$, $x_i=x(v_i)$. In the radial
 component a single summand can be cubic in the partner's velocity.
@@ -484,10 +531,12 @@ Section~\ref{sec:global} gives \eqref{eq:global}. Appendix~\ref{app:high}
 sharpens the dependence of the discarded entropy on the initial data.
 
 The last step is to gain another factor $1/N$ in the first marginal.
-Sections~\ref{sec:smooth} and \ref{sec:power} apply the same spatial
-estimate to a law proportional to $R_N^p G_N$, allowing $p$ to
-decrease in time. The result controls both a moment and the integral
-of a dissipation $\cD_p$. At the first marginal the relevant estimate
+Sections~\ref{sec:smooth} and \ref{sec:power} apply the spatial
+estimate to an energy localization of a law proportional to $R^q G$,
+where $R$ and $G$ now refer to the smoothed system. We let $q$ decrease
+in time, then return to a fixed $p>1$. The result controls both a
+moment and the integral of a dissipation $\cD_p$. At the first marginal
+the relevant estimate
 will have the form
 \[
  \cH'+c Z^2\le C\cH+\frac C N(1+\sqrt{\cD_p})(Z+N^{-2}),
