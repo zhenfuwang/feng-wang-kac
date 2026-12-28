@@ -1918,6 +1918,7 @@ import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoAdaptedLimit
 import FengWangKac.ItoAgreement
+import FengWangKac.ItoAgrees
 import FengWangKac.ItoApproxClosure
 import FengWangKac.ItoApproxLinear
 import FengWangKac.ItoApproximation
@@ -2004,6 +2005,8 @@ import FengWangKac.ItoStepSum
 import FengWangKac.ItoSuccessive
 import FengWangKac.ItoSummable
 import FengWangKac.ItoTelescope
+import FengWangKac.ItoTestExtension
+import FengWangKac.ItoTestSpace
 import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
 import FengWangKac.ItoUnitField
