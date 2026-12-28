@@ -1981,6 +1981,7 @@ import FengWangKac.ItoFourthInequality
 import FengWangKac.ItoFourthLimit
 import FengWangKac.ItoFourthModulus
 import FengWangKac.ItoFourthPeak
+import FengWangKac.ItoFourthSlices
 import FengWangKac.ItoFourthYoung
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
@@ -2197,6 +2198,8 @@ import FengWangKac.KacNoiseDirections
 import FengWangKac.KacNoiseEnergy
 import FengWangKac.KacNoiseLinear
 import FengWangKac.KacNoiseSpace
+import FengWangKac.KacPairCoefficient
+import FengWangKac.KacPairFourth
 import FengWangKac.KacPairLimit
 import FengWangKac.KacPairLimitAdd
 import FengWangKac.KacPairLimitIdentity
