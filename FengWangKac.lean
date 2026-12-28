@@ -400,7 +400,9 @@ import FengWangKac.BoltzmannCubicRelaxation
 import FengWangKac.BoltzmannCubicScale
 import FengWangKac.BoltzmannCurvatureAverages
 import FengWangKac.BoltzmannCurvatureDifference
+import FengWangKac.BoltzmannCurvatureNormal
 import FengWangKac.BoltzmannCurvatureOrbit
+import FengWangKac.BoltzmannCurvatureProjection
 import FengWangKac.BoltzmannCurveAE
 import FengWangKac.BoltzmannCutoff
 import FengWangKac.BoltzmannCutoffFlow
