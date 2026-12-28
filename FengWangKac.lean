@@ -86,6 +86,8 @@ import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
 import FengWangKac.BoltzmannAppendixFloor
+import FengWangKac.BoltzmannAppendixFrameDerivative
+import FengWangKac.BoltzmannAppendixFrameDivergence
 import FengWangKac.BoltzmannAppendixFramePlane
 import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixGaussianData
@@ -141,6 +143,7 @@ import FengWangKac.BoltzmannAppendixRadialFactors
 import FengWangKac.BoltzmannAppendixRatio
 import FengWangKac.BoltzmannAppendixRatioChange
 import FengWangKac.BoltzmannAppendixRatioTaylor
+import FengWangKac.BoltzmannAppendixRayField
 import FengWangKac.BoltzmannAppendixRecoil
 import FengWangKac.BoltzmannAppendixRegularPath
 import FengWangKac.BoltzmannAppendixRelative
