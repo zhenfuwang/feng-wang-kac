@@ -1168,10 +1168,13 @@ import FengWangKac.BoltzmannRelaxationSlope
 import FengWangKac.BoltzmannRelaxationSpeed
 import FengWangKac.BoltzmannRelaxationSpending
 import FengWangKac.BoltzmannRelaxationTest
+import FengWangKac.BoltzmannRelaxationTests
 import FengWangKac.BoltzmannRelaxationThird
+import FengWangKac.BoltzmannRelaxationTight
 import FengWangKac.BoltzmannRelaxationTimes
 import FengWangKac.BoltzmannRelaxationVanishing
 import FengWangKac.BoltzmannRelaxationWeak
+import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestrictedProduct
