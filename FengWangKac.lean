@@ -82,6 +82,8 @@ import FengWangKac.BoltzmannAppendixDissipative
 import FengWangKac.BoltzmannAppendixDistance
 import FengWangKac.BoltzmannAppendixDraftJet
 import FengWangKac.BoltzmannAppendixDraw
+import FengWangKac.BoltzmannAppendixDualGap
+import FengWangKac.BoltzmannAppendixEntropyPayment
 import FengWangKac.BoltzmannAppendixEventSections
 import FengWangKac.BoltzmannAppendixExponential
 import FengWangKac.BoltzmannAppendixExtract
@@ -186,6 +188,7 @@ import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
 import FengWangKac.BoltzmannAppendixScatteringFamily
 import FengWangKac.BoltzmannAppendixScatteringMotion
+import FengWangKac.BoltzmannAppendixScoreDamping
 import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSecondMajorant
