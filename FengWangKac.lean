@@ -358,7 +358,9 @@ import FengWangKac.BoltzmannCoerciveMajorant
 import FengWangKac.BoltzmannCoerciveMass
 import FengWangKac.BoltzmannCoerciveMean
 import FengWangKac.BoltzmannCoerciveMeasurable
+import FengWangKac.BoltzmannCoerciveMoments
 import FengWangKac.BoltzmannCoerciveOffsets
+import FengWangKac.BoltzmannCoerciveOrthogonality
 import FengWangKac.BoltzmannCoerciveOutgoing
 import FengWangKac.BoltzmannCoercivePairs
 import FengWangKac.BoltzmannCoercivePoint
@@ -386,6 +388,7 @@ import FengWangKac.BoltzmannCoerciveSquares
 import FengWangKac.BoltzmannCoerciveSummable
 import FengWangKac.BoltzmannCoerciveTail
 import FengWangKac.BoltzmannCoerciveTent
+import FengWangKac.BoltzmannCoerciveTests
 import FengWangKac.BoltzmannCoerciveTranslate
 import FengWangKac.BoltzmannCoerciveViolation
 import FengWangKac.BoltzmannCoerciveWeight
