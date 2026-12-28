@@ -16,7 +16,7 @@ $$
 
 Both the divergence operator and the diffusion generator with the original antisymmetric pair coefficients satisfy this identity.
 The identity here integrates expectations in time. The proof does not assume the existence of a stochastic integral.
-The construction of explicit independent Brownian drivers is a separate step.
+The [stochastic integral construction](StochasticIntegrals.md) continues from this identity.
 
 ## A Markov family on dominated measures
 
