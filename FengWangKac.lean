@@ -333,11 +333,14 @@ import FengWangKac.BoltzmannCoerciveBudget
 import FengWangKac.BoltzmannCoerciveError
 import FengWangKac.BoltzmannCoerciveEvent
 import FengWangKac.BoltzmannCoerciveGaussians
+import FengWangKac.BoltzmannCoerciveIntegrable
 import FengWangKac.BoltzmannCoerciveLarge
 import FengWangKac.BoltzmannCoerciveLogs
 import FengWangKac.BoltzmannCoerciveMajorant
+import FengWangKac.BoltzmannCoerciveMeasurable
 import FengWangKac.BoltzmannCoerciveOutgoing
 import FengWangKac.BoltzmannCoercivePoint
+import FengWangKac.BoltzmannCoercivePolynomial
 import FengWangKac.BoltzmannCoerciveRadius
 import FengWangKac.BoltzmannCoerciveRatios
 import FengWangKac.BoltzmannCoerciveReduction
