@@ -1,6 +1,6 @@
 # Sharp propagation of chaos from Kac's diffusion to the Coulomb Landau equation
 
-[Read the manuscript](Kac-Landau.pdf) · [Download the single-file LaTeX source](Kac-Landau.tex) · [Check the Lean references](CheckPaper.lean)
+[Read the manuscript](Kac-Landau.pdf) · [Download the single-file LaTeX source](Kac-Landau.tex) · [Check the Lean references](CheckPaper.lean) · [Supplementary proofs](ReviewChecks.lean)
 
 This discussion draft develops the three-dimensional spatially homogeneous Coulomb case. It combines the main results of [Feng and Wang, arXiv:2612.05077v1](https://arxiv.org/abs/2612.05077v1), the later inverse-particle and sharp marginal arguments, and the constructions in the [Lean 4 project](https://github.com/zhenfuwang/feng-wang-kac/blob/11b48b5da8a3d8418d5e9650860d2732603ef3c9/README.md). It uses the author order of the preprint. The text was drafted with OpenAI Codex for mathematical and editorial review by the authors.
 
@@ -39,7 +39,10 @@ lake exe cache get
 lake build
 lake test
 lake env lean paper/CheckPaper.lean
+lake env lean paper/ReviewChecks.lean
 ```
+
+[ReviewChecks.lean](ReviewChecks.lean) uses the same project definitions and the same axiom allowlist. In Section 12 the manuscript uses a factor of four in the entropy comparison and an equality for the entropy increment. The original declarations `Sharp.First.compare` and `Sharp.First.Evolution.chain` give weaker bounds. The supplementary theorems `Sharp.Manuscript.shifted_bounds` and `first_entropy_comparison` verify the improved constants. Theorems `compact_chain_eq`, `first_chain_eq` and `first_chain_from_solution` give the two-sided increment for compact tests and for the smoothed system. Theorem `exact_first_chain_of_sobolev` proves the latter equality for the weak initial class, on the same first marginal and with the same particle score as the power estimate. This equality is stated with `First.smoothedRate`. Its decomposition into centered terms uses `Sharp.Balance.identity` under the integrability hypotheses listed there.
 
 [CheckPaper.lean](CheckPaper.lean) resolves all 124 theorem names in this index, checks that each was declared as a theorem and traverses their axiom dependencies. It accepts only `propext`, `Classical.choice` and `Quot.sound`. The repository-wide audit is in [Checks.lean](https://github.com/zhenfuwang/feng-wang-kac/blob/11b48b5da8a3d8418d5e9650860d2732603ef3c9/Checks.lean). To see the complete type of an individual statement, import `FengWangKac` in Lean and use, for instance, `#check FengWangKac.Sharp.rates_from_law`. The tables omit the common namespace prefix `FengWangKac.`.
 

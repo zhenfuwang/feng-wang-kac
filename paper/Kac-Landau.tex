@@ -3215,14 +3215,24 @@ We use the convex function
 \begin{equation}\label{eq:shiftH}
  H(r)=(1+r)\log((1+r)/2)-(r-1),\qquad \cH=\int\rho H(g/\rho).
 \end{equation}
-Since $H''(r)=1/(1+r)$ and $H(1)=H'(1)=0$,
+For $r\ge0$ we have
 \begin{equation}\label{eq:Hcomp}
  \frac{(r-1)^2}{4(1+r)}\le H(r),\qquad
  \tfrac14\Lambda(r,1)\le H(r)\le\Lambda(r,1).
 \end{equation}
-For $r\ge1$ use $H''\ge1/(2r)$ and for $r\le1$ use
-$H''\ge1/2$ and $\Lambda(r,1)\le(r-1)^2$. The derivatives of the
-integrand in the two densities have spatial gradients
+Indeed $H(r)=2\Lambda((1+r)/2,1)$, so the upper bound is convexity.
+On $[0,1]$ the derivative of $4H-(r-1)^2$ is
+$4\log((1+r)/2)-2(r-1)\le0$. Its value at one is zero, and
+$\Lambda(r,1)\le(r-1)^2$, including at zero. On $[1,\infty)$ the
+derivative of $2H-\Lambda(\cdot,1)$ is
+$\log((1+r)^2/(4r))\ge0$. Now use
+$(r-1)^2\le2(1+r)(\sqrt r-1)^2\le2(1+r)\Lambda(r,1)$.
+The last inequality follows by subtracting $(\sqrt r-1)^2$ from
+$\Lambda(r,1)$ to obtain $2\sqrt r\,\Lambda(\sqrt r,1)$.
+
+The derivatives of $(g,\rho)\mapsto\rho H(g/\rho)$ with respect to
+its two arguments are $\xi=H'(r)$ and $\theta=H(r)-rH'(r)$. Their
+spatial gradients satisfy
 \begin{equation}\label{eq:twoder}
  \nabla H'(r)=\phi,\qquad
  \nabla\big(H(r)-r H'(r)\big)=-r\phi,\qquad
@@ -3240,79 +3250,143 @@ Section~\ref{sec:duality} with $b(v,w)=\phi(v)\cdot T(v,w)$. Define
  \mathfrak A&=\int s|\phi|_A^2-
    \iint\rho(v)s(w)\,\phi(v)\cdot a(v-w)\phi(w)\dd v\dd w .\label{eq:response}
 \end{align}
-For the smoothed pair of evolutions, in integrated form from time zero,
+For the smoothed pair of evolutions with $0<h\le1$ and $Nh^2\le1$,
+$\cH$ is absolutely continuous on $[0,T]$. Its derivative satisfies,
+in integrated form from zero,
 \begin{equation}\label{eq:firstid}
  \cH'=-c_N\left(\mathfrak B+\mathfrak A+\int(g-\rho)b_2\right)
                     +\int g\phi\cdot(J/N+E).
 \end{equation}
 
-To derive this, first test the particle equation in a single variable.
-For $D=\nabla_v-\nabla_w$ it gives
+\smallskip
+\noindent\emph{The two weak fluxes.}
+Test the weak equation with $N^{-1}\sum_i\zeta(v_i)$,
+$\zeta\in C_c^\infty(\R^3)$, first multiplied by a smooth energy
+cutoff. The cutoff has zero angular derivatives. Integration by parts
+in the particle density is valid with a radial hole about each
+corresponding diagonal, as in Appendix~\ref{app:master}. The hole
+contributes no derivative after contraction with $a$. The absolute
+flux of one pair is bounded by
+\[
+ C\left(\int |v_i-v_j|^{-2}P\right)^{1/2}
+   \left(\int |u_i-u_j|^2P\right)^{1/2}.
+\]
+This is bounded uniformly in time by \eqref{eq:particlefi} and
+\eqref{eq:hardyparticle}. Thus both cutoffs can be removed. Weak
+derivatives commute with marginalization since $P\in W^{1,1}$, by
+testing first with cutoffs in the unused variables. The two
+orientations of each unordered pair give equal contributions after
+interchange of the labels. We obtain, with $D=\nabla_v-\nabla_w$,
 \begin{equation}\label{eq:firstflux}
  \partial_t g=c_N\Div\mathcal F,\qquad
  \mathcal F(v)=\int a(v-w)D P_2(v,w)\dd w .
 \end{equation}
-Both derivatives of the two-particle density must be retained.
-Indeed one may first multiply the one-coordinate test by an energy
-cutoff, whose angular derivatives vanish, and remove it using the
-Fisher and inverse-square bounds. By \eqref{eq:twoder} and
-\eqref{eq:smerr}, $\cH'=-c_N\int\phi\cdot\mathcal F+
-\int g\phi\cdot(J+E)$. Expanding the absolute particle score as
-$S_i+\ell(v_i)$ and averaging over labels gives
+In particular the time increments of $\int g\zeta$ are obtained by
+integrating $-c_N\int\nabla\zeta\cdot\mathcal F$ between the endpoints.
+For $\rho$ the corresponding flux is $\rho(J+E)$ by \eqref{eq:smerr}.
+Its norm is at most $C\rho$, since it is the convolution of the
+original mass flux and \eqref{eq:jbound} bounds the original $J$.
+These time increment formulas include zero by continuity and the
+integrable bounds on both fluxes.
+
+\smallskip
+\noindent\emph{The chain rule at the initial trace.}
+Take $0\le\chi\le1$ smooth with compact support. Convexity of $H$
+implies joint convexity of its perspective $F(g,\rho)=\rho H(g/\rho)$.
+For an interval $[a,b]$ write $\Delta g=g_b-g_a$ and likewise for
+other quantities. The two supporting planes give
+\[
+ \int\chi(\xi_a\Delta g+\theta_a\Delta\rho)
+ \ \le\ \int\chi\,\Delta F\
+ \le\ \int\chi(\xi_b\Delta g+\theta_b\Delta\rho).
+\]
+On both sides use the two time increment formulas with the tests
+frozen at the indicated endpoint. These are smooth spatial tests,
+also at time zero. By Lemma~\ref{lem:common} and the convolution
+formula for $\rho$, the densities and their first spatial derivatives
+are jointly continuous on $[0,T]$ times the compact support. Here
+$\rho$ is bounded below by a positive constant. Hence both families
+of frozen tests vary continuously in $C^1$. Summing over a partition
+of $[0,t]$ and letting its mesh go to zero gives the same limit on
+the two sides, by the integrable flux bounds. Thus
+\[
+ \int\chi(F_t-F_0)=
+ -\int_0^t\!\int\left(c_N\nabla(\chi\xi)\cdot\mathcal F+
+                 \nabla(\chi\theta)\cdot\rho(J+E)\right).
+\]
+This argument differentiates neither the particle score nor the
+test functions in time.
+
+To exhaust velocity space use cutoffs tending to one with uniformly
+bounded gradients tending to zero. At fixed $N,h$,
+$|\xi|\le C_{N,h}(1+|v|^2)$ by \eqref{eq:particlebounds} and the
+Gaussian lower bound on $\rho$, and $\rho|\theta|\le C(g+\rho)$.
+The entropy integrands at the two endpoints are integrable by
+\eqref{eq:Hcomp} and the same bounds. For the particle boundary
+term, Cauchy--Schwarz as above applies with
+$\iint P_2(v,w)(1+|v|^2)^2|v-w|^{-2}\dd v\dd w<\infty$
+uniformly in time by the fixed-$N$ Gaussian envelope. For the main
+pairing use the same estimate with $|\phi(v)|^2$ in place of
+$(1+|v|^2)^2$, justified by \eqref{eq:fixedN} and the calculation
+following it. On the reference side the two majorants are $Cs$
+and $Cg|\phi|$, both integrable in space and time by
+\eqref{eq:smder}. Dominated convergence and \eqref{eq:twoder} give
+\begin{equation}\label{eq:chainfirst}
+ \cH'=-c_N\int\phi\cdot\mathcal F+\int g\phi\cdot(J+E)
+ \quad\text{in }L^1(0,T)
+\end{equation}
+with the asserted trace. None of the constants used just to pass
+to this limit need be uniform in $N,h$.
+
+\smallskip
+\noindent\emph{Centering the rate.}
+Expand the absolute score as $u_i=S_i+\ell(v_i)$, with
+$\ell=\nabla\log\rho$. In the term involving $S_j$ interchange
+$i$ and $j$. Averaging gives
 \[
  \int\phi\cdot\mathcal F=
    \E_P\big[S_i\cdot T^\phi(v_i,v_j)+b(v_i,v_j)\big]_{\ne}.
 \]
-In the first term interchange the two orientations of the part
-containing $S_j$. Subtract its average in the partner coordinate.
-For any suitable vector test $Y$,
+All terms are integrable by the final estimates of
+Section~\ref{sec:duality}. Subtract $J^\phi(v_i)$ from the vector
+test. For every $Y\in L^2(g)$,
 \begin{equation}\label{eq:margscore}
  \E_P S_i\cdot Y(v_i)
        =\int(\nabla g-g\ell)\cdot Y=\int s\phi\cdot Y .
 \end{equation}
-This follows by weak differentiation of the marginal, first for compact
-tests and then by approximation. With $Y=J^\phi$ the right side equals
-$\mathfrak A$ by transposing the cross term. For the scalar part,
+Indeed the conditional expectation of $u_i$ given $v_i$ is the weak
+score of $g$, by marginalization of $\nabla_iP$. It belongs to
+$L^2(g)$ by Jensen's inequality. Thus the identity extends from
+smooth compact tests to this class. The pointwise bound on $J^\phi$
+following \eqref{eq:liftcost} gives $J^\phi\in L^2(g)$. Substituting
+$Y=J^\phi$ gives $\mathfrak A$, since $A=a*\rho$ and one can
+transpose $v,w$ in the cross term. For the scalar part use
+$b_1=\phi\cdot J$ and $\int b_2\rho=\iint b\,\rho\otimes\rho$ to get
 \[
  \E_P[b(v_i,v_j)]_{\ne}=
  \E_P[b^\circ(v_i,v_j)]_{\ne}+\int g\phi\cdot J+\int(g-\rho)b_2 .
 \]
-Combining these equalities proves \eqref{eq:firstid}. The remaining
-factor $1/N$ is $1-c_N$.
-
-We justify the time and space tests. For each fixed $N,h$,
-$\int P_2(v,w)|v-w|^{-2}\dd w\le C_N e^{-c_N'|v|^2}$ by the particle
-envelope. Thus $\mathcal F$ is bounded in $L^2_v$ by Cauchy--Schwarz
-and the bound on Fisher information of $P_2$, which follows by
-marginalization. Also $g$ is bounded in $H^1$ and
-$\partial_tg\in L^2(0,T;H^{-1})$. On compact sets $\rho$ is bounded
-below, and the scalar derivatives of the integrand in \eqref{eq:shiftH}
-are smooth on the attained range. Use time convolution in the weak
-equation and the ordinary chain rule with a compact spatial cutoff.
-On passing to the limit the gradients of the scalar tests converge
-locally in $L^2$ by the Sobolev chain rule and local bounds, and the
-time traces are given by $L^1$ continuity and Lemma~\ref{lem:common}.
-For exhaustion, $|H'(r)|\le C_N(1+|v|^2)$ by the Gaussian bounds.
-The boundary term with $\mathcal F$ tends to zero by its preceding
-weighted Cauchy--Schwarz estimate. The main pairing is integrable
-by \eqref{eq:fixedN}, \eqref{eq:smder} and the Fisher bound.
-For the reference boundary term,
-$\rho |H-rH'|\le C(g+\rho)$, and \eqref{eq:smerrbound} and
-\eqref{eq:sgau} apply. These bounds also justify the integrated
-identity with either endpoint. In \eqref{eq:margscore} the test
-$J^\phi$ is square integrable against $g$ by \eqref{eq:liftcost}.
-All the scores used here are those of the solution in
-Proposition~\ref{prop:power}.
+Combining these equalities with \eqref{eq:chainfirst} proves
+\eqref{eq:firstid}. The coefficient $1/N$ is $1-c_N$.
+All scores used here agree on the positive set with those of
+Proposition~\ref{prop:power} by uniqueness of weak derivatives.
 
 \subsection{Terms depending on a single marginal}
 From \eqref{eq:Hcomp} and \eqref{eq:sgau}, for any fixed $a\ge0$,
 \begin{equation}\label{eq:weightedL1}
  \int x^a|g-\rho|\le C_a\sqrt{\cH}.
 \end{equation}
-Also $\int\rho|\phi|x^a\le C_a Z$ by the inverse metric in
-\eqref{eq:goodnorm}. Thus \eqref{eq:tbound} gives
-$|b_2(w)|\le C x(w)^2 Z$. Since $h^2\le N^{-1}$, the vector error
-bound and \eqref{eq:jbound} yield
+Indeed $\int(g-\rho)^2/s\le4\cH$, so Cauchy--Schwarz applies
+with the $2a$-moment of $s$. Also
+\[
+ \int s|\phi|x^a\le Z\left(\int s x^{2a+3}\right)^{1/2}
+                                                        \le C_a Z
+\]
+by \eqref{eq:goodnorm}. The estimate holds with an extra factor
+$e^{C h x}$ on the left by \eqref{eq:sgau}. In particular
+\eqref{eq:tbound} gives $|b_2(w)|\le C x(w)^2 Z$.
+Since $h^2\le N^{-1}$, \eqref{eq:smerrbound} and \eqref{eq:jbound}
+now yield
 \begin{equation}\label{eq:firstlower}
  \left|\int(g-\rho)b_2\right|\le C\sqrt{\cH}\,Z,\qquad
  \left|\int g\phi\cdot(J/N+E)\right|\le C Z/N .
@@ -3331,9 +3405,10 @@ zero above $2d$, with $0<d<1/4$. We have
 \begin{equation}\label{eq:nearhardy}
  \sup_v\int_{|v-w|\le 2d} s(w)x(v)^3 |v-w|^{-1}\dd w\le C\sqrt d .
 \end{equation}
-Indeed $\int s(w)|v-w|^{-2}\dd w\le C$ uniformly by
-\eqref{eq:hardyparticle} and the Fisher bound for $\rho$. The mass in
-the ball is therefore at most $C d^2$, and is also at most
+Indeed $\int s(w)|v-w|^{-2}\dd w\le C$ uniformly by the fixed-center
+version of \eqref{eq:hardyparticle} and
+$I(\rho_t)\le I(f_t)\le I_0$. The mass in the ball is therefore
+at most $C d^2$, and is also at most
 $C e^{-c x(v)^2}$ by \eqref{eq:sgau}. Use their geometric mean and
 Cauchy--Schwarz with the inverse-square bound. This proves
 \eqref{eq:nearhardy}. For $|v-w|\le2d$ the brackets are comparable,
@@ -3345,12 +3420,20 @@ so the integrand of the cross term is bounded in absolute value by
 Interchange the variables for the second summand and use $\rho\le s$.
 The whole near contribution is bounded by $C\sqrt d\,Z^2$.
 
-For the rest write $s(w)\phi(w)=\rho(w)\nabla_w(r(w)-1)$
-and integrate in $w$ by parts. The differentiated cutoff vanishes
-after contraction with $a(v-w)$. The remaining kernel and its first
-derivatives are bounded by $C_d$, while $|\ell(w)|\le Cx(w)$.
-Equation \eqref{eq:weightedL1} bounds this part by
-$C_d\sqrt{\cH}\, Z$. An outer cutoff is removed by Gaussian moments.
+For the rest let $\beta$ be one minus the radial cutoff. Use
+$s(w)\phi(w)=\rho(w)\nabla_w(r(w)-1)$ and integrate in $w$ by parts.
+Writing $z=v-w$, the inner integral becomes
+\[
+ \int \beta(z)a(z)s(w)\phi(w)\dd w
+  =\int\beta(z)(g-\rho)(w)
+               \big[b(z)-a(z)\ell(w)\big]\dd w ,
+\]
+where $b(z)=\Div_z a(z)$ is the collision drift. In fact
+$\Div_w a(v-w)=-b(v-w)$ and $a\nabla\beta=0$. An outer cutoff at
+radius $R$ gives an error bounded by $C_d\|g-\rho\|_1/R$.
+The bracket on the support of $\beta$ is bounded by $C_d x(w)$.
+By \eqref{eq:weightedL1} and $\int\rho|\phi|\le C Z$ the far term
+is bounded by $C_d\sqrt{\cH}\,Z$.
 Take $d$ small enough that $C\sqrt d\le c_0/2$.
 \end{proof}
 

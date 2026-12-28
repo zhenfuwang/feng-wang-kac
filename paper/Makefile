@@ -16,4 +16,4 @@ pdf:
 	@grep 'Output written on' .build/run-3.log
 
 check:
-	cd .. && lake build && lake test && lake env lean paper/CheckPaper.lean
+	cd .. && lake build && lake test && lake env lean paper/CheckPaper.lean && lake env lean paper/ReviewChecks.lean
