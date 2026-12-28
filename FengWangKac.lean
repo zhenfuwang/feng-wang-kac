@@ -126,6 +126,9 @@ import FengWangKac.BoltzmannAppendixTrace
 import FengWangKac.BoltzmannAppendixTranslation
 import FengWangKac.BoltzmannAppendixTranspose
 import FengWangKac.BoltzmannAppendixUniform
+import FengWangKac.BoltzmannAppendixUpperAngle
+import FengWangKac.BoltzmannAppendixUpperContact
+import FengWangKac.BoltzmannAppendixUpperShift
 import FengWangKac.BoltzmannAppendixWeight
 import FengWangKac.BoltzmannAppendixWindow
 import FengWangKac.BoltzmannAppendixWindowLimit
