@@ -46,6 +46,7 @@ import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
+import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
 import FengWangKac.BoltzmannAppendixClassical
 import FengWangKac.BoltzmannAppendixCollisionLimit
@@ -81,6 +82,7 @@ import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
+import FengWangKac.BoltzmannAppendixTailSquare
 import FengWangKac.BoltzmannAppendixTilt
 import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTrace
