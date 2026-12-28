@@ -1920,6 +1920,9 @@ import FengWangKac.ItoBalance
 import FengWangKac.ItoCell
 import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
+import FengWangKac.ItoDrift
+import FengWangKac.ItoDriftPaths
+import FengWangKac.ItoDriftPhase
 import FengWangKac.ItoEndpoint
 import FengWangKac.ItoEndpointLimit
 import FengWangKac.ItoFactor
@@ -1929,6 +1932,7 @@ import FengWangKac.ItoMesh
 import FengWangKac.ItoObservable
 import FengWangKac.ItoPhaseSlope
 import FengWangKac.ItoPrimitive
+import FengWangKac.ItoProgressive
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
 import FengWangKac.ItoTelescope
