@@ -2055,12 +2055,14 @@ import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessFit
 import FengWangKac.KacProcessFourthDerivative
 import FengWangKac.KacProcessFourthMoment
+import FengWangKac.KacProcessFromInitial
 import FengWangKac.KacProcessGeneratorSplit
 import FengWangKac.KacProcessGridEnergy
 import FengWangKac.KacProcessGridRegular
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessIdentity
 import FengWangKac.KacProcessIncrement
+import FengWangKac.KacProcessInitial
 import FengWangKac.KacProcessIntegral
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessMarkov
@@ -2078,6 +2080,7 @@ import FengWangKac.KacProcessPowers
 import FengWangKac.KacProcessProbe
 import FengWangKac.KacProcessProbeDist
 import FengWangKac.KacProcessProduct
+import FengWangKac.KacProcessProductLaw
 import FengWangKac.KacProcessPropagator
 import FengWangKac.KacProcessRateBound
 import FengWangKac.KacProcessRateSplit
