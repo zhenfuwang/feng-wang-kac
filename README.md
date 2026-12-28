@@ -4,7 +4,7 @@ A Lean 4 formalization of work by Xuanrui Feng and Zhenfu Wang. The first paper 
 [*Quantitative Kac's particle approximation for the Landau equation with Coulomb interactions*](https://arxiv.org/abs/2612.05077v1).
 Section and result numbers for the original paper refer to arXiv v1.
 
-The English discussion draft [*Sharp propagation of chaos from Kac's diffusion to the Coulomb Landau equation*](paper/Kac-Landau.pdf) brings the original results, the improved full entropy estimate, the optimal marginal rates and the matching lower bounds together in one article. The [single-file LaTeX source](paper/Kac-Landau.tex) builds independently. The [proof index](paper/README.md) links the arguments to the corresponding Lean statements and explains where the proofs differ.
+The English discussion draft [*Sharp propagation of chaos from Kac's diffusion to the Coulomb Landau equation*](paper/Kac-Landau.pdf) brings the original results, the improved full entropy estimate, the optimal marginal rates and the matching lower bounds together in one article. The [single-file LaTeX source](paper/Kac-Landau.tex) builds independently. The [proof index](paper/README.md) links the arguments to the corresponding Lean statements and explains where the proofs differ. The [mathematical review](paper/ProofReview.md) records corrections by source line and links to the [supplementary Lean proofs](paper/ReviewChecks.lean).
 
 [Landau results](#landau-results) · [Qualifications](#qualifications-to-the-original-text) · [Open Boltzmann results](#boltzmann-results-still-open-in-lean) · [Build and verify](#build-and-verify)
 
