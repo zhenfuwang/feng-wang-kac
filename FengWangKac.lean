@@ -2083,6 +2083,7 @@ import FengWangKac.LandauBilinear
 import FengWangKac.LandauCoefficients
 import FengWangKac.LandauCoercivity
 import FengWangKac.LandauCutBarrier
+import FengWangKac.LandauCutCoefficients
 import FengWangKac.LandauCutCoercivity
 import FengWangKac.LandauCutContact
 import FengWangKac.LandauCutContactScale
@@ -2117,6 +2118,8 @@ import FengWangKac.LandauCutLocalize
 import FengWangKac.LandauCutLower
 import FengWangKac.LandauCutMajorant
 import FengWangKac.LandauCutMatrix
+import FengWangKac.LandauCutMatrixFirst
+import FengWangKac.LandauCutMatrixHigh
 import FengWangKac.LandauCutMaximum
 import FengWangKac.LandauCutModel
 import FengWangKac.LandauCutMultiplier
