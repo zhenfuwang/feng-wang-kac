@@ -2038,7 +2038,9 @@ import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessFit
 import FengWangKac.KacProcessHistory
 import FengWangKac.KacProcessLinear
+import FengWangKac.KacProcessMarkov
 import FengWangKac.KacProcessPacket
+import FengWangKac.KacProcessPast
 import FengWangKac.KacProcessPropagator
 import FengWangKac.KacProcessRead
 import FengWangKac.KacProcessRealization
@@ -2047,6 +2049,7 @@ import FengWangKac.KacProcessRecordErase
 import FengWangKac.KacProcessRecordTime
 import FengWangKac.KacProcessSample
 import FengWangKac.KacProcessSemigroup
+import FengWangKac.KacProcessSums
 import FengWangKac.KacProcessTable
 import FengWangKac.KacProcessTransport
 import FengWangKac.KacProcessUnique
