@@ -1939,6 +1939,7 @@ import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
 import FengWangKac.ItoClosed
 import FengWangKac.ItoCompensation
+import FengWangKac.ItoCompleteField
 import FengWangKac.ItoCompletion
 import FengWangKac.ItoCosine
 import FengWangKac.ItoCut
@@ -1988,6 +1989,7 @@ import FengWangKac.ItoMesh
 import FengWangKac.ItoNormalize
 import FengWangKac.ItoObservable
 import FengWangKac.ItoOrthogonalSum
+import FengWangKac.ItoOrthonormalField
 import FengWangKac.ItoPair
 import FengWangKac.ItoPairLimit
 import FengWangKac.ItoPastPoint
@@ -2010,6 +2012,7 @@ import FengWangKac.ItoProgressive
 import FengWangKac.ItoProjection
 import FengWangKac.ItoRealLift
 import FengWangKac.ItoReplace
+import FengWangKac.ItoResidual
 import FengWangKac.ItoRowProjection
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
