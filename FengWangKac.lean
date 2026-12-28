@@ -2032,6 +2032,9 @@ import FengWangKac.KacProcessDensity
 import FengWangKac.KacProcessExistence
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessPacket
+import FengWangKac.KacProcessPropagator
+import FengWangKac.KacProcessSemigroup
+import FengWangKac.KacProcessTransport
 import FengWangKac.KacProcessUnique
 import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
