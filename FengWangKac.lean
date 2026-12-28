@@ -549,6 +549,8 @@ import FengWangKac.BoltzmannFisherParts
 import FengWangKac.BoltzmannFisherPotential
 import FengWangKac.BoltzmannFisherProduction
 import FengWangKac.BoltzmannFisherReaction
+import FengWangKac.BoltzmannFisherRegular
+import FengWangKac.BoltzmannFisherRegularRates
 import FengWangKac.BoltzmannFisherRemainder
 import FengWangKac.BoltzmannFisherResidual
 import FengWangKac.BoltzmannFisherResponse
