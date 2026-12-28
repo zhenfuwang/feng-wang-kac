@@ -49,6 +49,7 @@ import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
 import FengWangKac.BoltzmannAppendixClassical
+import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
 import FengWangKac.BoltzmannAppendixComparison
 import FengWangKac.BoltzmannAppendixCompletion
@@ -83,6 +84,7 @@ import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
+import FengWangKac.BoltzmannAppendixSpatialSeries
 import FengWangKac.BoltzmannAppendixSplit
 import FengWangKac.BoltzmannAppendixStopping
 import FengWangKac.BoltzmannAppendixStrong
