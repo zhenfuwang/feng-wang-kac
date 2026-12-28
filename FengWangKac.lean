@@ -60,6 +60,7 @@ import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixInitialBudget
 import FengWangKac.BoltzmannAppendixInput
+import FengWangKac.BoltzmannAppendixInterpolation
 import FengWangKac.BoltzmannAppendixKato
 import FengWangKac.BoltzmannAppendixLogLimit
 import FengWangKac.BoltzmannAppendixLoss
@@ -75,6 +76,7 @@ import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSplit
+import FengWangKac.BoltzmannAppendixStrong
 import FengWangKac.BoltzmannAppendixTail
 import FengWangKac.BoltzmannAppendixTimeLimit
 import FengWangKac.BoltzmannAppendixTrace
