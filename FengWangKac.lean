@@ -487,6 +487,7 @@ import FengWangKac.BoltzmannLongIntegrated
 import FengWangKac.BoltzmannLongInvariants
 import FengWangKac.BoltzmannLongKernel
 import FengWangKac.BoltzmannLongLatitude
+import FengWangKac.BoltzmannLongLogMass
 import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMoments
 import FengWangKac.BoltzmannLongMonotone
@@ -510,7 +511,9 @@ import FengWangKac.BoltzmannLongTest
 import FengWangKac.BoltzmannLongThermal
 import FengWangKac.BoltzmannLongTruncation
 import FengWangKac.BoltzmannLongUnfold
+import FengWangKac.BoltzmannLongUnfoldedFlow
 import FengWangKac.BoltzmannLongWeak
+import FengWangKac.BoltzmannLongWeakClass
 import FengWangKac.BoltzmannLongWeights
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
