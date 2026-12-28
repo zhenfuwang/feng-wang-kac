@@ -53,17 +53,23 @@ theorem scores_of_fisher (hn : 0 < N) (hF : IsWeakKacSolution F)
   · exact ae_restrict_of_ae_restrict_of_subset Ioc_subset_Ioi_self
       ((hA.and hi).mono fun _ ht => ⟨ht.1.1,ht.2⟩)
 
-theorem tensor_scores (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
-    (hc : ContDiff ℝ 1 f) (hb : FluxBounds f U H) (hn : 0 < N)
+theorem tensor_scores_of_gradient (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
+    (hc : ContDiff ℝ 1 f) (hb : ∀ v, ‖logGradient f v‖ ≤ U * bracket v) (hn : 0 < N)
     (hF : IsWeakKacSolution F) (h₀ : F 0 =ᵐ[volume] tensorDensity f) :
     ∃ A, PowerScores F A (min l 1) (envelopeCost l L) := by
   have hI : UniformParticleFisher F := by
     refine ⟨_,sqrt_nonneg ((∫ V : Configuration N,
       KacFisherPropagation.totalCost (tensorDensity f) V) / N),?_⟩
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-    exact tensor_fisher_propagation hl hL hf hc hb hn hF h₀ t (le_of_lt ht)
+    exact tensor_fisher_propagation_of_gradient hl hL hf hc hb hn hF h₀ t (le_of_lt ht)
   exact scores_of_fisher hn hF (lt_min hl zero_lt_one)
     (zero_lt_one.trans (envelopeCost_gt_one l hL))
     (fun _ ht => solution_envelope hl hL hf hc.continuous hn hF h₀ ht) hI
+
+theorem tensor_scores (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
+    (hc : ContDiff ℝ 1 f) (hb : FluxBounds f U H) (hn : 0 < N)
+    (hF : IsWeakKacSolution F) (h₀ : F 0 =ᵐ[volume] tensorDensity f) :
+    ∃ A, PowerScores F A (min l 1) (envelopeCost l L) :=
+  tensor_scores_of_gradient hl hL hf hc hb.gradient hn hF h₀
 
 end FengWangKac.Sharp

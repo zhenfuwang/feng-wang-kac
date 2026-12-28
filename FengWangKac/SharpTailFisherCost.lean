@@ -33,8 +33,8 @@ theorem tensor_regular (hc : ContDiff ℝ 1 f) :
   contDiff_prod (t := univ) (f := fun (j : Fin N) (V : Configuration N) => f (V j))
     fun j _ => hc.comp (contDiff_apply ℝ Velocity j)
 
-theorem tensor_fisher_cost (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
-    (hc : ContDiff ℝ 1 f) (hb : FluxBounds f U H) (hn : 0 < N) :
+theorem tensor_fisher_cost_of_gradient (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
+    (hc : ContDiff ℝ 1 f) (hb : ∀ v, ‖logGradient f v‖ ≤ U * bracket v) (hn : 0 < N) :
     Integrable (totalCost (tensorDensity (N := N) f)) := by
   have hv := product_envelope hl hL hf hc.continuous N
   have hi := hv.energy_integrable (lt_min hl zero_lt_one)
@@ -55,6 +55,11 @@ theorem tensor_fisher_cost (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f
     rfl
   rw [cost,hg,← mul_pow]
   exact mul_le_mul_of_nonneg_right
-    (pow_le_pow_left₀ (norm_nonneg _) (hb.gradient (V i)) 2) (hp V).le
+    (pow_le_pow_left₀ (norm_nonneg _) (hb (V i)) 2) (hp V).le
+
+theorem tensor_fisher_cost (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
+    (hc : ContDiff ℝ 1 f) (hb : FluxBounds f U H) (hn : 0 < N) :
+    Integrable (totalCost (tensorDensity (N := N) f)) :=
+  tensor_fisher_cost_of_gradient hl hL hf hc hb.gradient hn
 
 end FengWangKac.Sharp

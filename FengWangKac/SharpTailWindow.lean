@@ -48,8 +48,8 @@ theorem tensor_window (N : ℕ) (hl : 0 < l) (hL : 0 < L)
     · exact le_of_eq (by ring)
     · linarith only [(hb V).1,(hb V).2,mul_pos hC (exp_pos (-c * energy V))]
 
-theorem tensor_fisher_propagation (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
-    (hc : ContDiff ℝ 1 f) (hb : FluxBounds f U H) (hn : 0 < N)
+theorem tensor_fisher_propagation_of_gradient (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
+    (hc : ContDiff ℝ 1 f) (hb : ∀ v, ‖logGradient f v‖ ≤ U * bracket v) (hn : 0 < N)
     (hF : IsWeakKacSolution F) (h₀ : F 0 =ᵐ[volume] tensorDensity f) :
     ∀ t, 0 ≤ t → ParticleFisherBound (F t)
       (√((∫ V : Configuration N, totalCost (tensorDensity f) V) / N)) := by
@@ -71,6 +71,13 @@ theorem tensor_fisher_propagation (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfil
   have eq := unique_of_reciprocal_contraction (fun _ h => h.reciprocal_contraction hn)
     hF hG hg.energy_bounded (h₀.trans h₁.symm)
   exact endpoint_fisher (e.congr (fun t h => (eq t h).symm)) p ht hp
-    (tensor_fisher_cost hl hL hf hc hb hn)
+    (tensor_fisher_cost_of_gradient hl hL hf hc hb hn)
+
+theorem tensor_fisher_propagation (hl : 0 < l) (hL : 0 < L) (hf : GaussianProfile l L f)
+    (hc : ContDiff ℝ 1 f) (hb : FluxBounds f U H) (hn : 0 < N)
+    (hF : IsWeakKacSolution F) (h₀ : F 0 =ᵐ[volume] tensorDensity f) :
+    ∀ t, 0 ≤ t → ParticleFisherBound (F t)
+      (√((∫ V : Configuration N, totalCost (tensorDensity f) V) / N)) :=
+  tensor_fisher_propagation_of_gradient hl hL hf hc hb.gradient hn hF h₀
 
 end FengWangKac.Sharp
