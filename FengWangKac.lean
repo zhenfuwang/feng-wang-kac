@@ -1126,7 +1126,9 @@ import FengWangKac.BoltzmannRelaxationAngular
 import FengWangKac.BoltzmannRelaxationBoth
 import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationChange
+import FengWangKac.BoltzmannRelaxationDerivative
 import FengWangKac.BoltzmannRelaxationDrift
+import FengWangKac.BoltzmannRelaxationEntropy
 import FengWangKac.BoltzmannRelaxationEstimate
 import FengWangKac.BoltzmannRelaxationKick
 import FengWangKac.BoltzmannRelaxationMixed
@@ -1141,6 +1143,7 @@ import FengWangKac.BoltzmannRelaxationProduction
 import FengWangKac.BoltzmannRelaxationReflection
 import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
+import FengWangKac.BoltzmannRelaxationSlope
 import FengWangKac.BoltzmannRelaxationTest
 import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRepresentative
