@@ -47,6 +47,7 @@ import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAnalyticFlow
+import FengWangKac.BoltzmannAppendixAngularBudget
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
 import FengWangKac.BoltzmannAppendixBendContact
@@ -63,6 +64,7 @@ import FengWangKac.BoltzmannAppendixCompression
 import FengWangKac.BoltzmannAppendixContactReduction
 import FengWangKac.BoltzmannAppendixContinuation
 import FengWangKac.BoltzmannAppendixContinue
+import FengWangKac.BoltzmannAppendixConvolution
 import FengWangKac.BoltzmannAppendixDatum
 import FengWangKac.BoltzmannAppendixDiagonal
 import FengWangKac.BoltzmannAppendixDirections
