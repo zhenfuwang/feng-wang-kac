@@ -1942,6 +1942,7 @@ import FengWangKac.ItoClosed
 import FengWangKac.ItoCompensation
 import FengWangKac.ItoCompleteField
 import FengWangKac.ItoCompletion
+import FengWangKac.ItoConditionalPhase
 import FengWangKac.ItoCosine
 import FengWangKac.ItoCut
 import FengWangKac.ItoCutEnergy
@@ -1982,7 +1983,9 @@ import FengWangKac.ItoIndicatorApprox
 import FengWangKac.ItoIndicatorUnion
 import FengWangKac.ItoIntegrates
 import FengWangKac.ItoIsometry
+import FengWangKac.ItoJointPhase
 import FengWangKac.ItoLimitBalance
+import FengWangKac.ItoLinearNoise
 import FengWangKac.ItoLocal
 import FengWangKac.ItoLocalization
 import FengWangKac.ItoMaximal
