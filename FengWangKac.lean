@@ -101,6 +101,8 @@ import FengWangKac.BoltzmannAppendixFarForms
 import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
+import FengWangKac.BoltzmannAppendixFixedProfile
+import FengWangKac.BoltzmannAppendixFixedTail
 import FengWangKac.BoltzmannAppendixFloor
 import FengWangKac.BoltzmannAppendixFluxBoundary
 import FengWangKac.BoltzmannAppendixFluxDerivative
