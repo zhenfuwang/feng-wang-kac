@@ -731,7 +731,7 @@ $$
 
 The statement includes finiteness of entropy for every $N\ge2$ and $t\ge0$, relaxation of the reference density and a time-independent Gaussian lower bound. The [marginal statement](../FengWangKac/BoltzmannLongMarginal.lean) uses the first $k$ coordinates. The particle law is exchangeable.
 
-The following inputs are explicit hypotheses of this result.
+The [direct proof](#direct-relaxation-from-a-fisher-bound) uses a uniform Fisher bound on a regular solution. For comparison, the proof following the manuscript takes the following inputs.
 
 * [Regular](../FengWangKac/BoltzmannLongCompact.lean) requires the integrated equation, positivity, mass one, Gaussian bounds and logarithmic derivative estimates on each compact time interval. The constants can depend on the interval.
 * [FisherMonotone](../FengWangKac/BoltzmannLongInformation.lean) requires monotonicity of $\int |\nabla\sqrt{f_t}|^2$ for $t\ge1$. [The classical case](#fisher-information-under-the-angular-hypothesis) now derives it directly.
@@ -849,7 +849,7 @@ The proof fixes an arbitrary $0<s<a_0$ before choosing the interval. [The tail d
 
 ## Fisher information under the angular hypothesis
 
-[The global theorem](../FengWangKac/BoltzmannFisherUniform.lean) proves that $I(f_t)=4\int |\nabla\sqrt{f_t}|^2$ is nonincreasing for **all** $t\ge0$. It starts with a bounded global classical solution, the initial bounds, the angular law, the [sphere inequality](../FengWangKac/BoltzmannFisherSphere.lean) of [Imbert, Silvestre and Villani, (1.4)](https://arxiv.org/abs/2409.01183) for the unfolded kernel and $\gamma^2\le4\Lambda$. Any admissible constant suffices. The theorem **Fisher.uniform** feeds this conclusion into the long-time proof. It still takes the averaging theorem as a hypothesis.
+[The global theorem](../FengWangKac/BoltzmannFisherUniform.lean) proves that $I(f_t)=4\int |\nabla\sqrt{f_t}|^2$ is nonincreasing for **all** $t\ge0$. It starts with a bounded global classical solution, the initial bounds, the angular law, the [sphere inequality](../FengWangKac/BoltzmannFisherSphere.lean) of [Imbert, Silvestre and Villani, (1.4)](https://arxiv.org/abs/2409.01183) for the unfolded kernel and $\gamma^2\le4\Lambda$. Any admissible constant suffices. The theorem **Fisher.uniform** feeds this conclusion into the long-time proof. The [direct proof](#direct-relaxation-from-a-fisher-bound) then removes the averaging hypothesis.
 
 1. For an even log profile $g$ the angular derivative is $e\times\nabla g(e)$. The [folding identity](../FengWangKac/BoltzmannFisherFolding.lean) uses evenness in the second direction. On each [collision sphere](../FengWangKac/BoltzmannFisherPair.lean) use the logarithm of the two-particle product. [Integration over the center and speed](../FengWangKac/BoltzmannFisherIntegratedGap.lean) controls the radial remainder by the angular dissipation. The [near-diagonal estimates](../FengWangKac/BoltzmannFisherRemainder.lean) retain the cancellation that compensates for the inverse square of the speed.
 2. [Transport of the two score vectors](../FengWangKac/BoltzmannFisherCarrier.lean) splits the variation into center, radial and rotation terms. [Reversing collisions and completing the radial square](../FengWangKac/BoltzmannFisherReversal.lean) gives a [signed bound](../FengWangKac/BoltzmannFisherSymmetrization.lean). For angular cutoffs, [the derivative of the collision operator](../FengWangKac/BoltzmannFisherTransfer.lean) realizes this variation.
@@ -862,4 +862,39 @@ The proof fixes an arbitrary $0<s<a_0$ before choosing the interval. [The tail d
 
 The [initial weight estimate](../FengWangKac/BoltzmannISVWeights.lean) works for every real exponent. For $\alpha(r)=(2r)^\gamma$ the [radial derivative ratio](../FengWangKac/BoltzmannISVPower.lean) is $|\gamma|$. We take $s=\nu/2$ and impose the stated two-sided comparison with $|\sin\theta|^{-2-\nu}$ and the sphere criterion on the unfolded kernel. [Folding the reflected collision integral](../FengWangKac/BoltzmannISVFolding.lean) transfers the solution to the equation used throughout this project.
 
-The conclusions include uniqueness in the interior class, bounds on each finite interval, the short-time inverse rate when the initial exponents allow it, and Fisher monotonicity. [ISV.uniform](../FengWangKac/BoltzmannISVCorollary.lean) also assumes the normalized averaging theorem and gives uniform entropic chaos for the same particle family.
+The conclusions include uniqueness in the interior class, bounds on each finite interval, the short-time inverse rate when the initial exponents allow it, and Fisher monotonicity. [ISV.uniform](../FengWangKac/BoltzmannISVCorollary.lean) uses the normalized averaging theorem. [Relaxation.corollary](../FengWangKac/BoltzmannRelaxationUniform.lean) gives uniform entropic chaos for the same particle family without this additional input.
+
+## Direct relaxation from a Fisher bound
+
+[Relaxation.uniform](../FengWangKac/BoltzmannRelaxationUniform.lean) proves the Section 16 conclusions from a regular solution and a uniform bound on $\int|\nabla\sqrt{f_t}|^2$ for $t\ge1$. **Relaxation.classical** supplies this bound from the sphere criterion for a bounded global classical solution. **Relaxation.corollary** starts from the initial datum and uses the global existence and smoothing input described above. All three results dispense with the normalized averaging hypothesis. The argument works in the original coordinates for the class used in the paper. It does not cover the full class of weak solutions in the theorem of Carlen, Carvalho and Lu.
+
+### Selecting late times with control of the tails
+
+Write $M_j(f)=\int\langle v\rangle^j f(v)\,dv$, $X=\langle v\rangle$, $Y=\langle w\rangle$, $r=|v-w|$ and $c=\cos\theta$. For the two outgoing directions reflected across the incoming axis, the [sum of the two changes](../FengWangKac/BoltzmannRelaxationSixth.lean) in $X^6+Y^6$ equals
+
+$$
+\tfrac32(X^2+Y^2)\left(q^2-(X^2-Y^2)^2(1-c^2)\right),
+\qquad q=r(v+w)\cdot(\sigma-c e).
+$$
+
+When $X\ge8Y$, [the expression after removing the factor $3/2$](../FengWangKac/BoltzmannRelaxationDrift.lean) is at most $-X^6(1-c^2)/2$. Since $\gamma+3>0$, the [negative term after multiplying by $r^\gamma$](../FengWangKac/BoltzmannRelaxationPower.lean) can absorb any prescribed multiple of $X^3(1-c^2)$ at sufficiently large $X$. The [remaining singular factor](../FengWangKac/BoltzmannRelaxationSingular.lean) is controlled by local integrability of $r^\gamma$, mass and the uniform cubic integral supplied by Sobolev. [Truncation of the test](../FengWangKac/BoltzmannRelaxationWeak.lean) and [removal of the cutoffs](../FengWangKac/BoltzmannRelaxationProduction.lean) give
+
+$$
+\frac{d}{dt} M_6(f_t) \le \tfrac34 \beta_2 (K-M_3(f_t)),\qquad t\ge1.
+$$
+
+Apply the [mean value theorem](../FengWangKac/BoltzmannRelaxationSlope.lean) to entropy plus $\varepsilon M_6$. Its lower bound yields arbitrarily late times with derivative at least $-3\varepsilon\beta_2/4$. Sending $\varepsilon$ to zero gives [a single sequence](../FengWangKac/BoltzmannRelaxationSamples.lean) with $M_3\le K+1$ and vanishing entropy dissipation.
+
+### Identifying the limiting density
+
+1. For $F=f(v)f(w)$ the [unweighted integral of $|F'-F|$](../FengWangKac/BoltzmannRelaxationVanishing.lean) tends to zero along the sequence. The [pointwise comparison](../FengWangKac/BoltzmannRelaxationScalar.lean) uses the entropy dissipation, the integrable weight $1+r^3$ against both products, and the omitted angular fraction $1-\min(1,n b)$. The last contribution tends to zero by positivity almost everywhere of the unfolded angular kernel.
+2. [Rotation of the relative velocity](../FengWangKac/BoltzmannRelaxationInvariance.lean) and [Gaussian convolution](../FengWangKac/BoltzmannRelaxationBalance.lean) convert this integral into pointwise control of every collision defect of the smoothed density. At fixed variance the smoothed sequence has [positive continuous equilibrium limits](../FengWangKac/BoltzmannRelaxationLimit.lean) along subsequences.
+3. The [classification proof](../FengWangKac/BoltzmannRelaxationClassification.lean) splits a continuous collision invariant into an additive odd part and a radial even part affine in squared radius. The smoothed third moments control [energy-weighted convergence](../FengWangKac/BoltzmannRelaxationWeighted.lean). Consequently the limit and the smoothed target Maxwellian have the same mass, mean and energy. Their log ratio is a collision invariant, so [strict monotonicity of the logarithm](../FengWangKac/BoltzmannRelaxationIdentify.lean) proves equality.
+4. If $\int|\nabla\sqrt f|^2\le B$, [integration along a segment](../FengWangKac/BoltzmannRelaxationTranslation.lean) bounds the $L^1$ translation error by $(1+B)|z|$. [Averaging the shifts](../FengWangKac/BoltzmannRelaxationApproximation.lean) bounds the error for variance $a$ by $2(1+B)\sqrt a$. This [removes the smoothing](../FengWangKac/BoltzmannRelaxationRecovery.lean) uniformly along the sequence.
+5. The [relative entropy argument](../FengWangKac/BoltzmannRelaxationConvergence.lean) yields convergence at all large times. If $g$ is the equilibrium, mass and energy conservation allow one to use only the deficit $(g-f)_+$ in the [weighted estimate](../FengWangKac/BoltzmannRelaxationDeficit.lean),
+
+$$
+\int (1+|v|^2)|f-g|\,dv\ \le\ \sqrt{2 M_4(g)\|f-g\|_1}.
+$$
+
+This proves [energy-weighted convergence and its time average](../FengWangKac/BoltzmannRelaxationFull.lean). Only the equilibrium needs a fourth moment in this last step.
