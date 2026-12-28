@@ -1428,13 +1428,16 @@ import FengWangKac.BoltzmannSphereBounds
 import FengWangKac.BoltzmannSphereChain
 import FengWangKac.BoltzmannSphereChange
 import FengWangKac.BoltzmannSphereCoerciveDecay
+import FengWangKac.BoltzmannSphereContinuum
 import FengWangKac.BoltzmannSphereConvexChain
 import FengWangKac.BoltzmannSphereDissipation
 import FengWangKac.BoltzmannSphereEnlarge
 import FengWangKac.BoltzmannSphereEntropy
 import FengWangKac.BoltzmannSphereExponential
 import FengWangKac.BoltzmannSphereFlux
+import FengWangKac.BoltzmannSphereGaussianRates
 import FengWangKac.BoltzmannSphereGronwall
+import FengWangKac.BoltzmannSphereLimitAE
 import FengWangKac.BoltzmannSphereLoss
 import FengWangKac.BoltzmannSphereMarginal
 import FengWangKac.BoltzmannSphereMaxwellian
