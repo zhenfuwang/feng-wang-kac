@@ -2030,6 +2030,8 @@ import FengWangKac.KacProbability
 import FengWangKac.KacProcessAnswerContent
 import FengWangKac.KacProcessAnswerLaw
 import FengWangKac.KacProcessAnswerMeasure
+import FengWangKac.KacProcessBits
+import FengWangKac.KacProcessCode
 import FengWangKac.KacProcessCurve
 import FengWangKac.KacProcessDensity
 import FengWangKac.KacProcessExistence
@@ -2037,6 +2039,7 @@ import FengWangKac.KacProcessFit
 import FengWangKac.KacProcessLinear
 import FengWangKac.KacProcessPacket
 import FengWangKac.KacProcessPropagator
+import FengWangKac.KacProcessRead
 import FengWangKac.KacProcessRecord
 import FengWangKac.KacProcessRecordErase
 import FengWangKac.KacProcessRecordTime
