@@ -1963,6 +1963,7 @@ import FengWangKac.ItoIndependentPhase
 import FengWangKac.ItoIndicator
 import FengWangKac.ItoIndicatorApprox
 import FengWangKac.ItoIndicatorUnion
+import FengWangKac.ItoIntegrates
 import FengWangKac.ItoIsometry
 import FengWangKac.ItoLimitBalance
 import FengWangKac.ItoLocal
@@ -1988,11 +1989,13 @@ import FengWangKac.ItoRealLift
 import FengWangKac.ItoReplace
 import FengWangKac.ItoSampling
 import FengWangKac.ItoScalarMesh
+import FengWangKac.ItoScalarSteps
 import FengWangKac.ItoSimpleProduct
 import FengWangKac.ItoSimpleScalar
 import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoSpacetimeLimit
 import FengWangKac.ItoStep
+import FengWangKac.ItoStepError
 import FengWangKac.ItoStepJoin
 import FengWangKac.ItoStepSum
 import FengWangKac.ItoSuccessive
@@ -2000,6 +2003,7 @@ import FengWangKac.ItoSummable
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUniqueness
 import FengWangKac.ItoUnit
+import FengWangKac.ItoUnitField
 import FengWangKac.ItoWeight
 import FengWangKac.ItoWindow
 import FengWangKac.KacAngularBasic
