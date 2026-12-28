@@ -75,6 +75,9 @@ import FengWangKac.BoltzmannAppendixDraw
 import FengWangKac.BoltzmannAppendixEventSections
 import FengWangKac.BoltzmannAppendixExponential
 import FengWangKac.BoltzmannAppendixExtract
+import FengWangKac.BoltzmannAppendixFaint
+import FengWangKac.BoltzmannAppendixFaintBudget
+import FengWangKac.BoltzmannAppendixFaintRegions
 import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
 import FengWangKac.BoltzmannAppendixFirstHit
@@ -142,6 +145,7 @@ import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSaving
 import FengWangKac.BoltzmannAppendixScoreSize
 import FengWangKac.BoltzmannAppendixSecond
+import FengWangKac.BoltzmannAppendixSeparateBudget
 import FengWangKac.BoltzmannAppendixSeparateErrors
 import FengWangKac.BoltzmannAppendixSeparateForms
 import FengWangKac.BoltzmannAppendixSeparated
