@@ -898,3 +898,11 @@ $$
 $$
 
 This proves [energy-weighted convergence and its time average](../FengWangKac/BoltzmannRelaxationFull.lean). Only the equilibrium needs a fourth moment in this last step.
+
+## Examples of initial data
+
+[Normalization](../FengWangKac/BoltzmannExamplesPotential.lean) turns a potential $V$ with $V(v)\ge a|v|^2-c$, $a>0$, and the stated derivative bounds into a probability density proportional to $e^{-V}$. The [Gaussian example](../FengWangKac/BoltzmannExamplesQuadratic.lean) takes $V(v)=P(v-w,v-w)$ for an arbitrary positive definite bilinear form. Compactness of the unit sphere supplies a positive lower bound for this individual form, with no restriction on its condition number.
+
+[Finite mixtures](../FengWangKac/BoltzmannExamplesMixture.lean) allow different means and quadratic forms. The weights are nonnegative and sum to one. The proof uses closure of the derivative bounds relative to the density under convex combination. [Examples.Admissible.rates](../FengWangKac/BoltzmannExamplesRates.lean) applies the local existence and entropy estimates to this class.
+
+For $V(v)=|v|^2+\langle v\rangle$, the [pointwise bounds](../FengWangKac/BoltzmannExamplesRadial.lean) give the exponents $a=1$, $A=3/2$ since $\langle v\rangle\le1+|v|^2/2$. [Examples.radial_inverse](../FengWangKac/BoltzmannExamplesRates.lean) constructs the local conservative solution and proves the inverse-particle rate for this non-Gaussian example.
