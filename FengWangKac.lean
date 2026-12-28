@@ -66,6 +66,7 @@ import FengWangKac.BoltzmannAppendixEventSections
 import FengWangKac.BoltzmannAppendixExtract
 import FengWangKac.BoltzmannAppendixFiniteProduct
 import FengWangKac.BoltzmannAppendixFirst
+import FengWangKac.BoltzmannAppendixFirstHit
 import FengWangKac.BoltzmannAppendixFloor
 import FengWangKac.BoltzmannAppendixGain
 import FengWangKac.BoltzmannAppendixGaussianJet
@@ -112,6 +113,7 @@ import FengWangKac.BoltzmannAppendixRoughDatum
 import FengWangKac.BoltzmannAppendixRoughLog
 import FengWangKac.BoltzmannAppendixSecond
 import FengWangKac.BoltzmannAppendixSign
+import FengWangKac.BoltzmannAppendixSimultaneous
 import FengWangKac.BoltzmannAppendixSliceLimit
 import FengWangKac.BoltzmannAppendixSlope
 import FengWangKac.BoltzmannAppendixSpatialSeries
