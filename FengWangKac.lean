@@ -2086,7 +2086,9 @@ import FengWangKac.LandauCutAvailable
 import FengWangKac.LandauCutBalance
 import FengWangKac.LandauCutBarrier
 import FengWangKac.LandauCutBlend
+import FengWangKac.LandauCutBlendEstimate
 import FengWangKac.LandauCutBlendGrowth
+import FengWangKac.LandauCutBlendTime
 import FengWangKac.LandauCutCoefficients
 import FengWangKac.LandauCutCoercivity
 import FengWangKac.LandauCutContact
@@ -2113,6 +2115,7 @@ import FengWangKac.LandauCutGrowth
 import FengWangKac.LandauCutGrowthWindow
 import FengWangKac.LandauCutHomogeneous
 import FengWangKac.LandauCutInterior
+import FengWangKac.LandauCutInteriorPair
 import FengWangKac.LandauCutJetInequality
 import FengWangKac.LandauCutJetPairs
 import FengWangKac.LandauCutJetSize
