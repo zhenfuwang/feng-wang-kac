@@ -516,6 +516,7 @@ import FengWangKac.BoltzmannLongSpreading
 import FengWangKac.BoltzmannLongSquareRoot
 import FengWangKac.BoltzmannLongSymmetry
 import FengWangKac.BoltzmannLongTest
+import FengWangKac.BoltzmannLongTheorem
 import FengWangKac.BoltzmannLongThermal
 import FengWangKac.BoltzmannLongTruncation
 import FengWangKac.BoltzmannLongUnfold
