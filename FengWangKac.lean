@@ -2115,6 +2115,9 @@ import FengWangKac.LandauCutOrderBound
 import FengWangKac.LandauCutPotential
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutSecond
+import FengWangKac.LandauCutSpatial
+import FengWangKac.LandauCutSpatialProducts
+import FengWangKac.LandauCutSpatialRhs
 import FengWangKac.LandauCutSphere
 import FengWangKac.LandauCutTrace
 import FengWangKac.LandauCutTransfer
