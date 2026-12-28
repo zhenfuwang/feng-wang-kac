@@ -1917,6 +1917,7 @@ import FengWangKac.IteratedIntegral
 import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoAgreement
+import FengWangKac.ItoApproximation
 import FengWangKac.ItoBalance
 import FengWangKac.ItoBalanceCast
 import FengWangKac.ItoBalanceLinear
@@ -1941,6 +1942,7 @@ import FengWangKac.ItoFactor
 import FengWangKac.ItoFactorEndpoints
 import FengWangKac.ItoFastBound
 import FengWangKac.ItoFastLimit
+import FengWangKac.ItoFastSequence
 import FengWangKac.ItoField
 import FengWangKac.ItoFrequency
 import FengWangKac.ItoFrequencyLimit
@@ -1972,6 +1974,7 @@ import FengWangKac.ItoSineQuotient
 import FengWangKac.ItoStep
 import FengWangKac.ItoStepJoin
 import FengWangKac.ItoStepSum
+import FengWangKac.ItoSuccessive
 import FengWangKac.ItoSummable
 import FengWangKac.ItoTelescope
 import FengWangKac.ItoUniqueness
