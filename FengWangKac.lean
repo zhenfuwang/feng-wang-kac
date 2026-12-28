@@ -2137,6 +2137,10 @@ import FengWangKac.LandauUpper
 import FengWangKac.LandauUpperTrace
 import FengWangKac.LandauUpperTraceLocal
 import FengWangKac.LandauUpperTraceRates
+import FengWangKac.LandauWalkChain
+import FengWangKac.LandauWalkExpansion
+import FengWangKac.LandauWalkJet
+import FengWangKac.LandauWalkPullback
 import FengWangKac.LargeNumbers
 import FengWangKac.LargeNumbersFixed
 import FengWangKac.LargeNumbersFlux
