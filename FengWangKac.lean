@@ -105,6 +105,7 @@ import FengWangKac.BoltzmannAppendixGuardDatum
 import FengWangKac.BoltzmannAppendixGuardLog
 import FengWangKac.BoltzmannAppendixGuardProfile
 import FengWangKac.BoltzmannAppendixGuardTail
+import FengWangKac.BoltzmannAppendixHalfShift
 import FengWangKac.BoltzmannAppendixHeight
 import FengWangKac.BoltzmannAppendixImpactSite
 import FengWangKac.BoltzmannAppendixInitialBudget
@@ -185,6 +186,8 @@ import FengWangKac.BoltzmannAppendixSeparateBudget
 import FengWangKac.BoltzmannAppendixSeparateErrors
 import FengWangKac.BoltzmannAppendixSeparateForms
 import FengWangKac.BoltzmannAppendixSeparated
+import FengWangKac.BoltzmannAppendixShiftedAverage
+import FengWangKac.BoltzmannAppendixShiftedTest
 import FengWangKac.BoltzmannAppendixSign
 import FengWangKac.BoltzmannAppendixSimultaneous
 import FengWangKac.BoltzmannAppendixSkew
