@@ -1919,6 +1919,8 @@ import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoAdaptedLimit
 import FengWangKac.ItoAgreement
 import FengWangKac.ItoApproximation
+import FengWangKac.ItoAttained
+import FengWangKac.ItoAttainedLimit
 import FengWangKac.ItoBalance
 import FengWangKac.ItoBalanceCast
 import FengWangKac.ItoBalanceLinear
@@ -1926,6 +1928,7 @@ import FengWangKac.ItoCell
 import FengWangKac.ItoCentered
 import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
+import FengWangKac.ItoClosed
 import FengWangKac.ItoCompensation
 import FengWangKac.ItoCosine
 import FengWangKac.ItoCut
