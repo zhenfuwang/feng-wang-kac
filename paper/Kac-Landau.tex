@@ -2760,8 +2760,8 @@ the average before integration. For a scalar function $b(v,w)$ let
  b_2(w)=\int b(v,w)\rho(v)\dd v,\quad
  b^\circ=b-b_1-b_2+\iint b\,\rho\otimes\rho .
 \]
-The two conditional means of $b^\circ$ vanish. For a vector or matrix
-$K(v,w)$ put $\Delta_2 K=K-\int K(v,y)\rho(y)\dd y$.
+The two conditional means of $b^\circ$ vanish. For a scalar, vector
+or matrix $K(v,w)$ put $\Delta_2 K=K-\int K(v,y)\rho(y)\dd y$.
 Define
 \begin{equation}\label{eq:tphi}
  \begin{split}
@@ -2779,8 +2779,8 @@ For all sufficiently large $N$,
  \left|\E_P\frac1N\sum_i S_i\cdot C_i^\phi\right|
        \le \frac C N(1+\sqrt{\cD_p})\,U .
 \end{equation}
-Suppose that a vector $B(v,w)$ and a matrix $K(v,w)$ satisfy, for
-some fixed $a_0$,
+Suppose that a measurable vector $B(v,w)$ and a measurable matrix
+$K(v,w)$ satisfy, for some fixed $a_0\ge0$,
 \begin{equation}\label{eq:envelope}
  |B(v,w)|_{L(v)^{-1}}+
  \|L(v)^{-1/2}K(v,w)L(v)^{-1/2}\|\le C x(w)^{a_0}.
@@ -2795,18 +2795,32 @@ All the pairings are integrable. Constants may additionally depend on
 the bounds in \eqref{eq:envelope}.
 \end{proposition}
 
-Two independent averages enter these estimates. One is over the
-partners of a given label. The other comes from the dissipation or
-from an average with zero conditional mean. A direct use of H\"older
-against $R$ would replace the norm $Z$ by a high moment of $\phi$.
-We first prove an inequality that keeps the second moment under $s$.
+Here $B(v,w)$ is a two-variable test, while $B_i=B(v_i)$ continues
+to denote the affine map of \eqref{eq:gram}. We have stated the last
+two estimates for general measurable kernels with the indicated bounds.
+Section~\ref{sec:cancel} uses only specific kernels obtained from the
+collision flux.
+
+There are two averages in the argument. One is over the partners of
+a given label. The other comes from the dissipation or from an average
+with zero conditional mean. A direct use of H\"older against $R$ would
+replace $Z$ by a high moment of $\phi$. We first prove an inequality
+that keeps the second moment under $s$.
 
 \subsection{An estimate with a random denominator}\label{sub:denom}
-Let $m=\lceil(p-1)^{-1}\rceil$, so $2-p\le1-1/m$. Let $I$ be $n$
-independent labels under $G$. Auxiliary randomness independent of $I$
-may be shared. Suppose $Y_i$ takes values in a Hilbert space and depends
-on $v_i$ and the auxiliary variables only. Let $W_i=W(v_i)\ge0$ and
-assume
+Let $m=\lceil(p-1)^{-1}\rceil\ge2$, so $2-p\le1-1/m$.
+Use $N$ large enough for Lemma~\ref{lem:difference} and
+$\lfloor N/3\rfloor\ge8(8m+4)$. Groups in partitions below have
+sizes differing by at most one, chosen independently of the velocities.
+In particular every group used for inverse moments has at least
+$\lfloor N/3\rfloor$ members. Lemma~\ref{lem:inverse} applies through
+order $8m$.
+
+Let $I$ consist of $n$ independent labels under $G$. Auxiliary variables
+independent of $I$ may be shared. Suppose $Y_i$ is a measurable function
+of $v_i$ and the auxiliary variables only, with values in a separable
+Hilbert space. For measurable $W\ge0$ with $\int sW<\infty$ write
+$W_i=W(v_i)$ and assume
 \begin{equation}\label{eq:ymoment}
  \E[|Y_i|^{2m}\mid v_i]\le B_0^{2m} W_i^m .
 \end{equation}
@@ -2817,17 +2831,23 @@ $A=\sum_{i\in I} W_i+n\int W\rho$ we have
           \label{eq:denomfirst}\\
  \E R^{2-p}|Y|^2&\le C_m n B_0^2\int W s .\label{eq:denom}
 \end{align}
-Quotients with both entries zero are set to zero.
+We set $0/0=0$ in these inequalities. In fact $Y_i=0$ almost surely
+on $\{W_i=0\}$, and $\E |Y_i|^2\le B_0^2\int W\rho<\infty$.
+If $\int W\rho=0$ both conclusions are immediate.
 
 Introduce independent copies of the labels in $I$ with the same
 auxiliary variables, denoting corresponding quantities by primes.
-The map $(y,a)\mapsto |y|^{2m}/a^{m-1}$ is convex for $a>0$, by the
-perspective inequality applied to $(|y|^2,a)$. Conditional Jensen
-bounds the first expectation by the one with numerator
-$|\sum_i(Y_i-Y_i')|^{2m}$ and denominator
-$(\sum_i(W_i+W_i'))^{m-1}$. Swap each pair independently. This
-randomizes the signs in the numerator and leaves the denominator
-fixed. Averaging signs bounds the numerator by
+The map $(y,a)\mapsto |y|^{2m}/a^{m-1}$ is convex for $a>0$.
+Indeed $a(|y|^2/a)^m$ is the perspective of the increasing convex
+power on $[0,\infty)$ evaluated at $(|y|^2,a)$. Extend it by zero
+at $(0,0)$ and $+\infty$ at $(y,0)$ for $y\ne0$. Given the original
+labels and the shared variables, the means of
+$\sum_i(Y_i-Y_i')$ and $\sum_i(W_i+W_i')$ are $Y$ and $A$.
+Conditional Jensen therefore bounds the first expectation by
+the one with numerator $|\sum_i(Y_i-Y_i')|^{2m}$ and denominator
+$(\sum_i(W_i+W_i'))^{m-1}$. Under the product reference, swapping
+each pair independently randomizes the signs in the numerator and
+leaves the denominator fixed. Averaging signs bounds the numerator by
 $C_m(\sum_i(|Y_i|^2+|Y_i'|^2))^m$, by expanding the power of the
 squared norm and retaining only even multiplicities. Weighted Jensen
 bounds the resulting quotient by
@@ -2835,26 +2855,33 @@ bounds the resulting quotient by
  C_m\sum_{i\in I}\left(\frac{|Y_i|^{2m}}{W_i^{m-1}}
                 +\frac{|Y_i'|^{2m}}{(W_i')^{m-1}}\right).
 \]
-This gives \eqref{eq:denomfirst}. For \eqref{eq:denom} use
+Conditional expectation in each summand gives
+\eqref{eq:denomfirst}. For \eqref{eq:denom} use
 $R^{2-p}\le(1+R)^{1-1/m}$ and H\"older on
 \[
  ((1+R)A)^{1-1/m}
        \left(\frac{|Y|^{2m}}{A^{m-1}}\right)^{1/m},
  \qquad \E(1+R)A\le 3n\int sW .
 \]
-A single-coordinate form of the same argument is
+Indeed $\E(1+R)A=n\int sW+2n\int W\rho$ by the marginal law.
+All swaps have taken place under $G$ before introducing the weight
+in $R$. A single-coordinate form of the same argument is
 \begin{equation}\label{eq:oneanchor}
  \E[|Y|^{2m}\mid v_i]\le B_0^{2m}W_i^m
         \quad\Longrightarrow\quad
  \E R^{2-p}|Y|^2\le B_0^2\int sW .
 \end{equation}
-This follows by conditional H\"older since $\E[R\mid v_i]=r(v_i)$.
-Independent factors can be included in $Y_i$ before applying these
-estimates, at the cost of their $2m$-moments.
+In fact conditional H\"older bounds $\E[R^{2-p}|Y|^2\mid v_i]$
+by $B_0^2(1+r(v_i))^{1-1/m}W_i$, since
+$\E[R\mid v_i]=r(v_i)$. This is at most $B_0^2(1+r(v_i))W_i$.
+A factor independent under $G$ of the kernel and its conditioning label
+can be included in the conditional moment at the cost of its
+$2m$-moment.
 
 \subsection{Group averages of a kernel}
-Divide the labels into three disjoint sets $I,J,S$ of comparable
-sizes. For a vector kernel $F_{ji}=F(v_j,v_i)$ suppose
+Divide the labels into three groups $I,J,S$. For a measurable vector
+kernel $F_{ji}=F(v_j,v_i)$ suppose one of the following bounds holds
+throughout,
 \[
  |F_{ji}|\le d_{ji}\sqrt{W(v_i)}
        \quad\text{or}\quad
@@ -2879,14 +2906,24 @@ conditional on $v_i$,
  \E\left[\left(\frac1{|J|}\sum_{j\in J}d_{ji}^2\right)^m
                       \,\middle|\, v_i\right]\le C_m D_0^{2m}.
 \]
-In the expansion, $l$ distinct labels give $O(N^l)$ choices and the
-moments cost $O(N^{m-l}D_0^{2m})$ by \eqref{eq:dcond}.
-Lemma~\ref{lem:inverse} handles the independent factor from $S$.
-Normalization in \eqref{eq:group} now contributes $|J|/|I|$.
-In the second case condition on $v_j$. Symmetrize in $I$ with independent
-copies and signs as in \eqref{eq:denomfirst}. The same moment expansion
-bounds the conditional $2m$-moment of the centered average by
-$C |I|^{-m} D_0^{2m} W(v_j)^m$. Include $\lambda_S^{-3/2}$,
+In the expansion, $l$ distinct labels with multiplicities
+$a_1+\cdots+a_l=m$ give $O(N^l)$ choices and moments of size at most
+$C_m\prod_{k=1}^l N^{a_k-1}D_0^{2a_k}=C_m N^{m-l}D_0^{2m}$
+by \eqref{eq:dcond}. Divide by $|J|^m$. Lemma~\ref{lem:inverse}
+handles the independent factor $\lambda_S^{-3m}$. Normalization in
+\eqref{eq:group} now contributes $|J|/|I|$.
+
+In the second case condition on $v_j$. The centered summands
+are independent in $i$ and have conditional second and $2m$-th
+moments bounded respectively by $C D_0^2 W(v_j)$ and
+$C_m N^{m-1}D_0^{2m} W(v_j)^m$. Applying \eqref{eq:ros} and dividing
+by $|I|$ gives a conditional $L^{2m}$ norm at most
+\[
+ C_m D_0\sqrt{W(v_j)}
+  \left(|I|^{-1/2}+|I|^{1/(2m)-1}N^{(m-1)/(2m)}\right)
+ \le C_m' |I|^{-1/2}D_0\sqrt{W(v_j)}.
+\]
+Include $\lambda_S^{-3/2}$ by independence under the reference law,
 apply \eqref{eq:oneanchor}, and sum over $j$.
 
 \subsection{Application to the collision field}
@@ -2901,7 +2938,9 @@ average of
  \frac N{|J|}\one_{\{j\in J\}}\frac1{|I|}
  \sum_{i\in I}\big[T^\phi(v_j,v_i)-\E_i T^\phi(v_j,v_i)\big]
 \]
-where the sum is used only for $j\in J$. Jensen's inequality and
+where the sum is used only for $j\in J$. Indeed the probability of
+$j\in J$ is $|J|/N$ and then each $i\ne j$ belongs to $I$ with
+probability $|I|/(N-1)$. Jensen's inequality and
 $\lambda\ge c\lambda_S$ reduce the claim to \eqref{eq:group} for
 pieces of $L_j^{-1/2}T^\phi(v_j,v_i)$, centered after splitting.
 
@@ -2914,24 +2953,30 @@ The two envelopes can be bounded by the same $d$ with
  &\le C\one_{\{|z|\ge N^{-1/2}\}}
                   \frac{(x+y)^2\min(x,y)^4}{|z|^2} .\label{eq:farenv}
 \end{align}
-Indeed $\Pi_z v=\Pi_z w$, so the projected inverse metrics have
-norms at most $x\min(x,y)^2$ and $y\min(x,y)^2$, respectively.
-For integration in $w$ the displayed bound is at most $C N y^6$.
-Its first moment, even multiplied by any fixed polynomial in $y$,
-is uniformly bounded in $v$. For $|z|<1$ use $x\le y+1$, Gaussian
-decay and integrability of $|z|^{-2}$. For $|z|\ge1$ use
-$(x+y)/|z|\le1+2y$. The same holds in the other variable. Applying
-the pointwise bound to $l-1$ factors proves \eqref{eq:dcond} with
-$D_0=1$.
+To see this, insert the projection twice in $a(z)=|z|^{-1}\Pi_z^2$.
+By \eqref{eq:goodnorm},
+$\|\Pi_z L(v)^{-1/2}\|^2=x(1+|\Pi_z v|^2)\le x\min(x,y)^2$
+since $\Pi_z v=\Pi_z w$. Use the analogous bound at $w$.
+For integration in $w$, $d^2\le C N y^6$ by $x\le y+|z|$.
+Also $\int d^2 y^a\rho(w)\dd w\le C_a$ uniformly in $v$ for
+each fixed $a\ge0$, even without the distance cutoff. For $|z|<1$
+use $x\le y+1$, Gaussian decay and integrability of $|z|^{-2}$.
+For $|z|\ge1$ use $(x+y)/|z|\le1+2y$. The symmetric right side of
+\eqref{eq:farenv} gives the same estimates in the other variable.
+Applying the pointwise bound to $l-1$ factors proves
+\eqref{eq:dcond} with $D_0=1$.
 
-If $|z|<N^{-1/2}$, split the vector in the proportions $W(v)$ and
-$W(w)$ of Lemma~\ref{lem:difference}, using zero when both vanish.
-The two pieces have envelopes $d W(v)$ and $d W(w)$ with
-$d^2=C x^3\one_{\{|z|<N^{-1/2}\}}$. Each conditional $2l$-moment
-of $d$ is bounded by $C_l N^{-3/2}$ by the volume of the ball and
-Gaussian decay. Thus \eqref{eq:dcond} holds with
+If $|z|<N^{-1/2}$, denote the majorant of Lemma~\ref{lem:difference}
+by $W_*$. Since $\|L(v)^{-1/2}\|\le x^{3/2}$, the norm of the
+transformed vector is at most $x^{3/2}(W_*(v)+W_*(w))$. Split this
+vector in the proportions $W_*(v)$ and $W_*(w)$, using zero when
+both vanish. The two pieces have envelopes $d W_*(v)$ and $d W_*(w)$
+with $d^2=x^3\one_{\{|z|<N^{-1/2}\}}$. Each conditional $2l$-moment
+of $d$ is bounded by $C_l N^{-3/2}$ since $x,y$ are comparable on
+the ball, its volume is $O(N^{-3/2})$ and the integrated variable
+has Gaussian decay. Thus \eqref{eq:dcond} holds with
 $D_0^2=N^{-1-1/(2m)}$, since $N^{-1-l/(2m)}\ge N^{-3/2}$.
-Use \eqref{eq:group} with the square of the difference majorant.
+Use \eqref{eq:group} with $W=W_*^2$.
 The last assertion of Lemma~\ref{lem:difference} proves
 \eqref{eq:pairnorm}. This is where the volume of a three-dimensional
 ball compensates for the derivative introduced by smoothing.
@@ -2942,13 +2987,17 @@ The chain rule for $R^{p/2}$ and \eqref{eq:quantcoerc} give
  \E R^p\lambda^3\sum_i |S_i^\perp|_{L_i}^2
   \le C\E R^p\mathfrak q_V(S)=\frac{4C}{p^2}\cD_p .
 \end{equation}
-For later use define, for a four-vector $q$ depending only on
-coordinates outside a set $J$ with $|J|\asymp N$,
+Let $J$ be a group with $|J|\ge\lfloor N/3\rfloor$ and let the
+four-vector $q$ be measurable in the coordinates outside $J$.
+For the integration by parts below suppose $q$ has all finite moments
+under $G$ at fixed $N$. Define
 \begin{equation}\label{eq:comp}
  D_j(q)=\frac1{|J|}\eta_j B_j M_J^{-1}q,\quad j\in J .
 \end{equation}
-Almost surely $\sum_{j\in J}B_j\T D_j(q)=q$. By
-\eqref{eq:matrixfield} and $\lambda\ge c\lambda_J$,
+The inverse exists almost surely under $G$, hence under $P$, and we
+set the field to zero on the null exceptional set. Then
+$\sum_{j\in J}B_j\T D_j(q)=M_J M_J^{-1}q=q$ almost surely.
+By \eqref{eq:matrixfield} and $\lambda\ge c\lambda_J$,
 \begin{equation}\label{eq:compcost}
  \lambda^{-3}\sum_{j\in J}|D_j(q)|_{L_j^{-1}}^2
                  \le C |J|^{-1}\lambda_J^{-5}|q|^2 .
@@ -2959,28 +3008,37 @@ Integration by parts in $J$ alone gives
  Z_J=M_J^{-1}\frac1{|J|}\sum_{j\in J}Y(v_j)+E_J,
  \quad |E_J|\le C |J|^{-1}\lambda_J^{-2}.
 \end{equation}
-Indeed on the support of $P$, $P S_j=\nabla_j P-P\ell(v_j)$.
-The derivative of $M_J^{-1}$ is
-$-M_J^{-1}(\nabla_j M_J)M_J^{-1}$ with
-$|\nabla_j M_J|\le C/|J|$, giving the stated remainder.
-No derivative falls on $q$. Since $Y$ in \eqref{eq:matrixfield} is
-bounded and centered, \eqref{eq:ros} and Lemma~\ref{lem:inverse} give
+Indeed $P S_j=\nabla_j P-P\ell(v_j)$. Thus $Z_J\cdot q$ is the sum
+of $\Div_j D_j(q)+\ell(v_j)\cdot D_j(q)$. The terms without a
+derivative of the inverse yield the average of $Y$ in
+\eqref{eq:compibp}. For a coordinate direction $a$ the remaining
+matrix derivative is
+\[
+ \partial_{j,a}M_J^{-1}
+   =-M_J^{-1}(\partial_{j,a}M_J)M_J^{-1},\qquad
+ \|\partial_{j,a}M_J\|\le C/|J| .
+\]
+Since $\eta_j B_j$ is bounded, each of these terms before summation
+has size $C |J|^{-2}\lambda_J^{-2}|q|$. No derivative falls on $q$.
+We justify the weak test at the end of this section. By H\"older,
+\eqref{eq:ros} for the centered $Y$ in \eqref{eq:matrixfield}, and
+Lemma~\ref{lem:inverse},
 \begin{equation}\label{eq:compZ}
  \|Z_J\|_{L^{2m}(G)}\le C_m |J|^{-1/2}.
 \end{equation}
-In these estimates and below choose $N$ large enough for all required
-inverse moments, which have fixed order once $p$ is fixed.
+Indeed apply H\"older with the $4m$-norms of $\lambda_J^{-1}$ and
+$|J|^{-1}\sum_{j\in J}Y(v_j)$. The latter is $O(|J|^{-1/2})$ and
+the remainder costs $O(|J|^{-1})$ in $L^{2m}$. Independence of
+the inverse and this average is unnecessary.
 
 \begin{proof}[Proof of \eqref{eq:primary}]
-The part with $S_i^\perp$ follows by Cauchy--Schwarz with
-\eqref{eq:projecteddual} and \eqref{eq:pairnorm}, using
-$R=R^{p/2}R^{(2-p)/2}$. We still have to pair the affine component of the score. A compensating
-field as in Section~\ref{sec:flux} would normally involve differentiating
-the empirical moment of the test itself. This would lose a derivative of
-$\phi$. Instead we place a copy of each moment on a disjoint set of labels,
-so that only the smooth matrix in \eqref{eq:comp} gets differentiated.
-Put
-$L^\phi(v)=B(v)\T J^\phi(v)$. By antisymmetry and tangency,
+In applying \eqref{eq:projecteddual} we must arrange for the
+test field to have zero affine moment. Integrating by parts on
+the full empirical moment could cost a derivative of $\phi$.
+We realize each moment on a disjoint set of labels using
+\eqref{eq:comp}. Put $L^\phi(v)=B(v)\T J^\phi(v)$.
+The sum of $B(v)\T T^\phi(v,w)$ and $B(w)\T T^\phi(w,v)$ vanishes
+since $T^\phi$ is antisymmetric and perpendicular to $v-w$. Thus
 \[
  \sum_i B_i\T C_i^\phi=-\sum_i L^\phi(v_i),\qquad
  \int L^\phi\rho=0 .
@@ -2990,10 +3048,14 @@ We have
  |L^\phi(v)|\le C\big(|\phi(v)|_{L(v)}+Z\big),\qquad
                     \int s|L^\phi|^2\le C Z^2 .
 \end{equation}
-Indeed use $\|B\T L^{1/2}\|\le C$ and the conditional second
-moment from \eqref{eq:farenv}, which holds without the distance
-cutoff for the second moment. Apply Cauchy--Schwarz in $w$ for
-the term containing $\phi(w)$.
+Indeed the uncut second moment following \eqref{eq:farenv} and
+Cauchy--Schwarz in $w$ give
+\[
+ |J^\phi(v)|_{L(v)^{-1}}\le
+ C\left(|\phi(v)|_{L(v)}+
+       \Big(\int|\phi(w)|_{L(w)}^2\rho(w)\dd w\Big)^{1/2}\right).
+\]
+Now use $\|B\T L^{1/2}\|\le C$ and $\rho\le s$.
 
 Split the labels into two comparable groups $I,J$. For $j\in J$ put
 $C_j^\parallel=D_j(-\sum_{i\in I}L^\phi(v_i))$, and interchange
@@ -3004,13 +3066,20 @@ affine moment. Thus
    =\sum_i S_i^\perp\cdot(C_i^\phi-C_i^\parallel)
                         +\sum_i S_i\cdot C_i^\parallel .
 \]
-By \eqref{eq:compcost}, \eqref{eq:denom} applied to
-$\lambda_J^{-5/2} L^\phi(v_i)$ and \eqref{eq:liftcost},
+Apply \eqref{eq:denom} to
+$Y_i=\lambda_J^{-5/2}L^\phi(v_i)$, $i\in I$, and
+$W_i=|L^\phi(v_i)|^2$. The centering in $i$ is exact and the
+conditional moment uses only $\E\lambda_J^{-5m}$. By
+\eqref{eq:compcost} and \eqref{eq:liftcost},
 \[
  \E R^{2-p}\lambda^{-3}\sum_{j\in J}
-                    |C_j^\parallel|_{L_j^{-1}}^2\le C Z^2 .
+  |C_j^\parallel|_{L_j^{-1}}^2\le C\frac{|I|}{|J|} Z^2\le C' Z^2 .
 \]
-This handles the other projected term. For the last sum use
+The other group has the same bound. Pair the first sum in the
+decomposition with $R=R^{p/2}R^{(2-p)/2}$. Cauchy--Schwarz with
+\eqref{eq:projecteddual} and \eqref{eq:pairnorm} bounds its absolute
+expectation under $P$ by $C\sqrt{\cD_p}(U+Z)$.
+For the last sum use
 \eqref{eq:compibp}, then Cauchy--Schwarz in the form
 \begin{equation}\label{eq:powercs}
  |\E R A|\le(\E R^p)^{1/2}(\E R^{2-p}|A|^2)^{1/2}.
@@ -3024,7 +3093,7 @@ After adding the other half and dividing by $N$, we obtain
 \end{proof}
 
 \begin{proof}[Proof of \eqref{eq:secondary} and \eqref{eq:tertiary}]
-For \eqref{eq:secondary} put
+For \eqref{eq:secondary} split the labels into two groups $I,J$ and put
 $Y_i=|J|^{-1}\sum_{j\in J}(\Delta_2 b)(v_i,v_j)$, $i\in I$.
 Then the centered average over $I\times J$ is
 $|I|^{-1}\sum_{i\in I}(Y_i-\E_i Y_i)$. Conditional on $v_i$,
@@ -3034,8 +3103,9 @@ give
  \E[|Y_i|^{2m}\mid v_i]\le C|J|^{-m}|\phi(v_i)|_{L_i}^{2m}.
 \]
 Equations \eqref{eq:denom} and \eqref{eq:powercs} bound the expectation
-of the centered average by $C Z/\sqrt{|I||J|}$. Averaging over the
-partitions gives the distinct-label average.
+of the centered average by $C Z/\sqrt{|I||J|}$. Each ordered pair
+belongs to $I\times J$ with probability $|I||J|/(N(N-1))$ under
+the uniform split. Averaging recovers the distinct-label average.
 
 For \eqref{eq:tertiary} fix a label $i$ and split the remaining
 labels into comparable groups $I,J$. Let
@@ -3049,25 +3119,39 @@ Then $B_i\T\Phi_i+\sum_{j\in J}B_j\T D_j=0$. Consequently
  S_i\cdot\Phi_i=S_i^\perp\cdot\Phi_i+
              \sum_{j\in J} S_j^\perp\cdot D_j-\sum_{j\in J}S_j\cdot D_j.
 \end{equation}
-Again by \eqref{eq:envelope} and \eqref{eq:ros},
+By \eqref{eq:envelope}, with $v=v_i$,
+\[
+ |K(v,w)\T\phi(v)|_{L(v)^{-1}}\le C x(w)^{a_0}|\phi(v)|_{L(v)} .
+\]
+Thus \eqref{eq:ros} conditional on $v_i$ gives
 $\E[|\Phi_i|_{L_i^{-1}}^{2m}\mid v_i]\le
- C N^{-m}|\phi(v_i)|_{L_i}^{2m}$. Also $|q|\le C|\Phi_i|_{L_i^{-1}}$.
-Use independence of $J$, \eqref{eq:oneanchor}, and
-\eqref{eq:compcost} to get
+ C N^{-m}|\phi(v_i)|_{L_i}^{2m}$. Also $|q|\le C|\Phi_i|_{L_i^{-1}}$
+by \eqref{eq:matrixfield}. Under $G$ the group $J$ is independent
+of $(v_i,\Phi_i)$. Use \eqref{eq:oneanchor} first with
+$\lambda_J^{-3/2}|\Phi_i|_{L_i^{-1}}$, then with
+$\lambda_J^{-5/2}|q|$. Since $\lambda\ge c\lambda_J$,
+\eqref{eq:compcost} gives
 \begin{align*}
  \E R^{2-p}\lambda^{-3}|\Phi_i|_{L_i^{-1}}^2&\le C Z^2/N,\\
  \E R^{2-p}\lambda^{-3}\sum_{j\in J}|D_j|_{L_j^{-1}}^2&\le C Z^2/N^2 .
 \end{align*}
 Average \eqref{eq:thirdsplit} uniformly over $i$ and over the splits.
-In the first projected term the average of the score squares in
-\eqref{eq:projecteddual} contributes an additional $1/N$. In the
-second term use the whole bound \eqref{eq:projecteddual}. Both
-pairings therefore cost at most $C\sqrt{\cD_p}\,Z/N$. Finally
-\eqref{eq:compibp} gives the expectation of $R Z_J\cdot q$ up to
-sign. Use \eqref{eq:powercs} and \eqref{eq:oneanchor} with
-\eqref{eq:compZ} and the preceding conditional bound for $q$.
-It costs $C Z/N$. Averaging over the labels yields precisely
-\eqref{eq:tertiary}. This argument does not require choosing
+In the first projected term Cauchy--Schwarz in the joint average uses
+\[
+ \frac1N\sum_i \E R^p\lambda^3|S_i^\perp|_{L_i}^2
+ \le C\cD_p/N
+\]
+by \eqref{eq:projecteddual}. In the second term use the entire
+score bound. Both pairings therefore cost at most
+$C\sqrt{\cD_p}\,Z/N$. Finally \eqref{eq:compibp} turns the last
+term into $\E R\,Z_J\cdot q$. By conditional independence and
+\eqref{eq:compZ},
+\[
+ \E[|Z_J\cdot q|^{2m}\mid v_i]\le C N^{-2m}|\phi(v_i)|_{L_i}^{2m}.
+\]
+Equations \eqref{eq:oneanchor} and \eqref{eq:powercs} give $CZ/N$.
+Each partner of $i$ has the same inclusion probability $|I|/(N-1)$.
+Averaging therefore gives exactly \eqref{eq:tertiary}, without choosing
 pointwise permutation-equivariant versions of weak gradients.
 \end{proof}
 
@@ -3085,21 +3169,43 @@ gives
  \int\frac{P_2(v,w)}{|v-w|^2}\dd w\le C_N g(v)^{1/3}.
 \end{equation}
 Use boundedness of $P_2$ inside and the marginal identity outside.
-The integral of $g^{1/3}|\phi|^2$ is finite. For instance factor out
-$(s|\phi|^8)^{1/4}$ and use $g\le s$ and the fixed-$N$ Gaussian upper
-bound for the remaining power. Symmetry gives the assertion for the
-other test value. For the compensating fields, $L^\phi(v_i)$ and
-$\Phi_i$ have all fixed finite moments under $G$ by \eqref{eq:smder},
-\eqref{eq:liftcost} and polynomial growth of the coefficients.
-H\"older, \eqref{eq:power} and Lemma~\ref{lem:inverse} give the finite
-moments used against $P$ for sufficiently large $N$. For
-\eqref{eq:compibp} first use $(M_J+\epsilon\Id)^{-1}$, compact cutoffs
-in $J$ and bounded simple approximations of the exterior variables.
-The inverse and its derivative have the same integrable majorants as
-in \eqref{eq:compcost}--\eqref{eq:compibp}. Remove the cutoffs by
-Cauchy--Schwarz and the finite Fisher information, then let
-$\epsilon\downarrow0$. This proves Proposition~\ref{prop:dual} for
-the weak solution.
+By symmetry the remaining integral to bound is
+\[
+ \int g^{1/3}|\phi|^2\le
+ \left(\int s|\phi|^8\right)^{1/4}\left(\int s^{1/9}\right)^{3/4}
+ <\infty
+\]
+by \eqref{eq:smder} and the fixed-$N$ Gaussian upper bound. This
+proves square integrability of the singular pair test. Its mean is
+handled by the estimate for $J^\phi$ above. Pairings with $S_i$ now
+use Cauchy--Schwarz since \eqref{eq:particlefi} and the score bound
+for $\rho$ imply $S_i\in L^2(P)$.
+
+The quantities $L^\phi(v_i)$, $\Phi_i$ and their prescribed moments
+$q$ have all finite moments under $G$ at fixed $N$ by
+\eqref{eq:smder}, \eqref{eq:liftcost}, \eqref{eq:envelope} and
+Gaussian decay. This also handles the centered scalar tests under
+$P$ by \eqref{eq:power}. For \eqref{eq:compibp} use
+$(M_J+\epsilon\Id)^{-1}$ first and a smooth compact cutoff in $J$.
+The weak derivative identity in these variables holds on almost every
+section in the exterior variables by Fubini and the slicing property
+of $W^{1,1}$. Thus $q$ is constant in each test. Equivalently, at
+fixed regularization and cutoff one can multiply each component
+identity by bounded simple functions of the exterior variables.
+
+For $p'=p/(p-1)\le m+1$ the majorant
+$(1+\lambda_J^{-2})|q|$ belongs to $L^2(P)$. Indeed H\"older with
+$R\in L^p(G)$ reduces this to integrability of its $2p'$ power under
+$G$. The factors are independent under $G$ and $4p'\le8m$.
+The regularized fields, their divergences and their products with
+$\ell(v_j)$ obey this majorant up to constants, by the inverse
+derivative formula, boundedness of $\eta B$ and
+$|\ell|\,\|\eta B\|\le C$. The extra term from the spatial cutoff
+tends to zero for cutoffs with uniformly bounded derivatives. We may
+therefore remove the cutoffs and then let $\epsilon\downarrow0$ by
+dominated convergence, using $S_j\in L^2(P)$. This proves
+\eqref{eq:compibp} and completes the proof of
+Proposition~\ref{prop:dual}.
 
 \section{The first marginal entropy balance}\label{sec:first}
 
