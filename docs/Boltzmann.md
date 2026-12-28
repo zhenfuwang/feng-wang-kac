@@ -718,3 +718,37 @@ with $d>0$ independent of $N$. In the cutoff statement the times $t_N$ are chose
 * [Retained dynamics](../FengWangKac/BoltzmannDynamicRetained.lean) use the same fixed threshold $\tau>0$ in both equations, including $\tau=1$. The [exact balance](../FengWangKac/BoltzmannDynamicExact.lean) gives $\int_0^s J=H(s)-H(0)$. This result applies directly to the globally constructed reference density without a regularity assumption on the evolution.
 
 For the second assertion, [detailed balance](../FengWangKac/BoltzmannLocalDetailedBalance.lean) identifies the density after a binary update. The upper envelope of generation $j$ grows [at most geometrically](../FengWangKac/BoltzmannLocalTree.lean). On a common positive time interval the [Wild expansion](../FengWangKac/BoltzmannLocalExpansion.lean) converges with a Gaussian upper bound, and the zeroth generation gives the Gaussian lower bound. Testing the measure equation on arbitrary measurable sets gives the density equation at each fixed time. Continuity and a countable dense set of times give [one full-measure set of velocities](../FengWangKac/BoltzmannLocalWildSolution.lean) on which it holds at every time. Finally, [invariance of production under changes of representative](../FengWangKac/BoltzmannDynamicRepresentative.lean) transfers the conclusion to the global density.
+
+## Uniform entropic chaos for very soft potentials
+
+[LongTime.uniform_in_time](../FengWangKac/BoltzmannLongTheorem.lean) proves the transfer in Section 16 for $-3<\gamma\le -2$ and the two-sided power law on $(0,\pi/2]$. It gives one family of weak master equation solutions with the finite-time fourth-power bound, the short-time cubic bound, and
+
+$$
+\lim_{N\to\infty}\sup_{t\ge 0} H_N(t)=0,\qquad
+\lim_{N\to\infty}\sup_{t\ge 0} \|F_{N,k}(t)-f_t^{\otimes k}\|_1=0
+\quad\text{for each fixed } k\ge1.
+$$
+
+The statement includes finiteness of entropy for every $N\ge2$ and $t\ge0$, relaxation of the reference density and a time-independent Gaussian lower bound. The [marginal statement](../FengWangKac/BoltzmannLongMarginal.lean) uses the first $k$ coordinates. The particle law is exchangeable.
+
+The following inputs are explicit hypotheses of this result.
+
+* [Regular](../FengWangKac/BoltzmannLongCompact.lean) requires the integrated equation, positivity, mass one, Gaussian bounds and logarithmic derivative estimates on each compact time interval. The constants can depend on the interval.
+* [FisherMonotone](../FengWangKac/BoltzmannLongInformation.lean) requires monotonicity of $\int |\nabla\sqrt{f_t}|^2$ for $t\ge1$. This is the consequence of Imbert, Silvestre and Villani used here.
+* [AveragingTheorem](../FengWangKac/BoltzmannLongNormalizedAverage.lean) states the input from [Carlen, Carvalho and Lu, Theorem 1(II)](https://arxiv.org/abs/0808.1064) for normalized three-dimensional solutions with initial moment six. The conclusion is convergence of the time average of the energy-weighted $L^1$ distance. The two cited results are parameters of the proof. No project axiom asserts either of them.
+
+### Verifying the one-particle hypotheses
+
+[Conservation](../FengWangKac/BoltzmannLongInvariants.lean) identifies the [equilibrium](../FengWangKac/BoltzmannLongEquilibrium.lean) from the initial mean and strictly positive temperature. Cutting off the angular and relative velocity singularities, reversing the collision, and exhausting the event space give [entropy balance](../FengWangKac/BoltzmannLongBalance.lean). The [weak solution proof](../FengWangKac/BoltzmannLongWeakClass.lean) includes uniform absolute logarithmic integrability, the test identity for functions with bounded Hessian, and the signed pair identity. [Unfolding](../FengWangKac/BoltzmannLongUnfold.lean) preserves the even collision integrals and yields positivity almost everywhere and the two angular moment bounds.
+
+[Centering and rescaling](../FengWangKac/BoltzmannLongNormalize.lean) send the equilibrium to the unit Maxwellian. The change of velocity $v\mapsto w+rv$ multiplies the angular intensity by $r^\gamma$ and leaves time unchanged. The [transformed equation](../FengWangKac/BoltzmannLongCovariance.lean) has the same regularity on each compact interval. [Weighted convergence](../FengWangKac/BoltzmannLongWeighted.lean) therefore gives ordinary averaged convergence in the original coordinates.
+
+### Relaxation and the uniform Gaussian lower bound
+
+A [Sobolev estimate](../FengWangKac/BoltzmannLongSobolev.lean) for compactly supported approximations to $\sqrt{f_t}$ and Fisher monotonicity bound $\int f_t^3$ uniformly after time one. [The entropy comparison](../FengWangKac/BoltzmannLongCubic.lean) uses equal moments and bounds entropy by a constant times the square root of the $L^1$ distance. [Monotonicity](../FengWangKac/BoltzmannLongMonotone.lean) and Pinsker's inequality upgrade convergence along a sequence to [full relaxation](../FengWangKac/BoltzmannLongContinuum.lean).
+
+The [spreading argument](../FengWangKac/BoltzmannSpreadFloor.lean) first obtains a permanent lower bound on the unit ball by retaining collisions whose two outgoing velocities lie in a region of positive density. Successive quadratic barriers then enlarge the ball. The radii are comparable to $2^{j/2}$, the logarithmic loss is bounded by a constant times $2^j$, and the elapsed times have finite sum. The compact-time estimate covers the remaining initial interval.
+
+### Transfer from a fixed time to all later times
+
+For $J_N(t)=N^{-1}D(F_N(t)\mid\mathcal M^{\otimes N})$, [contraction](../FengWangKac/BoltzmannLongContraction.lean) passes from the cut semigroups to the full particle flow. The [fixed-time comparison](../FengWangKac/BoltzmannLongFixed.lean) bounds the error in $J_N(s)-H_N(s)-D(f_s\mid\mathcal M)$ by $K_s\sqrt{H_N(s)}$ when $H_N(s)\le1$. The [uniform comparison](../FengWangKac/BoltzmannLongComparison.lean) uses the Gaussian lower bound to control the change of reference at every $t\ge s$. Taking $N$ large at fixed $s$ and then taking $s$ large completes the estimate. The compact-time rate handles $[0,s]$.
