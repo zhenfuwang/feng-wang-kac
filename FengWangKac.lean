@@ -46,8 +46,10 @@ import FengWangKac.BoltzmannAngularTriangle
 import FengWangKac.BoltzmannAngularVariance
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
+import FengWangKac.BoltzmannAppendixAnalyticFlow
 import FengWangKac.BoltzmannAppendixAngularTail
 import FengWangKac.BoltzmannAppendixApproximation
+import FengWangKac.BoltzmannAppendixCauchy
 import FengWangKac.BoltzmannAppendixClassical
 import FengWangKac.BoltzmannAppendixCoefficients
 import FengWangKac.BoltzmannAppendixCollisionLimit
