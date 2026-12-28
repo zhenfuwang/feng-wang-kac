@@ -2093,6 +2093,7 @@ import FengWangKac.LandauCutDecay
 import FengWangKac.LandauCutDilation
 import FengWangKac.LandauCutEllipticity
 import FengWangKac.LandauCutEntry
+import FengWangKac.LandauCutEvolution
 import FengWangKac.LandauCutFar
 import FengWangKac.LandauCutFirst
 import FengWangKac.LandauCutFloor
@@ -2113,12 +2114,15 @@ import FengWangKac.LandauCutMultiplier
 import FengWangKac.LandauCutOrder
 import FengWangKac.LandauCutOrderBound
 import FengWangKac.LandauCutPotential
+import FengWangKac.LandauCutPrimitive
+import FengWangKac.LandauCutPrimitiveJet
 import FengWangKac.LandauCutResolution
 import FengWangKac.LandauCutSecond
 import FengWangKac.LandauCutSpatial
 import FengWangKac.LandauCutSpatialProducts
 import FengWangKac.LandauCutSpatialRhs
 import FengWangKac.LandauCutSphere
+import FengWangKac.LandauCutTimeJet
 import FengWangKac.LandauCutTrace
 import FengWangKac.LandauCutTransfer
 import FengWangKac.LandauCutTranslate
