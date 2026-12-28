@@ -1133,6 +1133,7 @@ import FengWangKac.BoltzmannRelaxationBudget
 import FengWangKac.BoltzmannRelaxationChange
 import FengWangKac.BoltzmannRelaxationClassification
 import FengWangKac.BoltzmannRelaxationCompact
+import FengWangKac.BoltzmannRelaxationConvergence
 import FengWangKac.BoltzmannRelaxationConvolution
 import FengWangKac.BoltzmannRelaxationDefect
 import FengWangKac.BoltzmannRelaxationDerivative
@@ -1161,6 +1162,7 @@ import FengWangKac.BoltzmannRelaxationPositive
 import FengWangKac.BoltzmannRelaxationPower
 import FengWangKac.BoltzmannRelaxationProduct
 import FengWangKac.BoltzmannRelaxationProduction
+import FengWangKac.BoltzmannRelaxationRecovery
 import FengWangKac.BoltzmannRelaxationReflection
 import FengWangKac.BoltzmannRelaxationRotation
 import FengWangKac.BoltzmannRelaxationSamples
