@@ -508,7 +508,10 @@ short-time bias and, eventually, the lower bounds for every block.
 
 In this section there is no evolution. Write $\mu^j$ for the product
 of $j$ copies of a probability measure $\mu$ on a standard Borel space
-$S$. Subscripts on a law designate marginals.
+$S$, with $\mu^0$ a unit point mass. Subscripts on a law designate
+marginals. We may symmetrize exchangeable densities by averaging over
+the finite permutation group. Statements about their sections hold
+almost everywhere for the indicated marginal.
 
 \begin{theorem}\label{th:static}
 For every $\delta>0$ and $M_*>0$ there is a constant $C$ with the
@@ -522,19 +525,24 @@ $D_j=D(P_j\mid\mu^j)$ are finite and
 The same $C$ works for every $S$ and $\mu$, including purely atomic laws.
 \end{theorem}
 
-Set $D_0=0$. The key observation, also used in \cite{FB}, is the identity
+Set $D_0=0$. For any exchangeable $P\ll\mu^N$ with $D_N<\infty$,
+data processing gives $D_j<\infty$. We shall use the identity
 \begin{equation}\label{eq:chain}
  D_{j+2}-2D_{j+1}+D_j
     =\int D(Q_2^x\mid(Q_1^x)^{\otimes 2})\dd P_j(x),
        \qquad j\le N-2 ,
 \end{equation}
 where $Q^x$ is the conditional law of the last $N-j$ coordinates given
-the first $j$. Indeed the chain rule gives $D_{j+i}-D_j$ as the mean
-of $D(Q_i^x\mid\mu^i)$ for $i=1,2$. Exchangeability of the remaining
-coordinates yields \eqref{eq:chain}. We will bound each of these
-increments by $C/(N-j)^2$. There are two issues. The conditional density
-need not have a uniformly bounded moment, and the entropy of a pair
-can be concentrated on a very small set of rows. We deal with the
+the first $j$. See also \cite{FB}. The chain rule gives $D_{j+i}-D_j$
+as the mean of $D(Q_i^x\mid\mu^i)$ for $i=1,2$. These conditional
+entropies are therefore finite for $P_j$-almost every $x$.
+Exchangeability of the remaining coordinates gives the same marginal
+$Q_1^x$ in both positions. The density of $Q_2^x$ vanishes where
+either marginal density vanishes, up to a $\mu^2$-null set. Subtracting
+the two integrable marginal logarithms gives \eqref{eq:chain}.
+We will bound these second differences by $C/(N-j)^2$. The conditional
+density need not have a uniformly bounded moment, and the entropy of a
+pair can be concentrated on a very small set of rows. We deal with the
 second issue first.
 
 \subsection{Testing a pair under a product law}
@@ -549,7 +557,8 @@ unless specified, are taken with respect to the appropriate product
 of $\mu$.
 
 \begin{lemma}\label{lem:pairtest}
-Suppose $|h|\le1$, $u=\int h^2\dd\mu^2$ and
+Suppose $h$ is symmetric and measurable, $|h|\le1$,
+$u=\int h^2\dd\mu^2$ and
 $\int h(x,y)^2\dd\mu(y)\le K/m$ for almost every $x$, with $K\ge1$.
 For independent $X_i$ of law $\mu$,
 \begin{equation}\label{eq:pairtest}
@@ -568,11 +577,13 @@ centered Hilbert space random variable $Y$,
 To see this, expand the $q/2$ power of the squared norm. Every index
 occurring just once gives zero. A pattern with $\ell$ distinct indices
 of multiplicities $d_1,\ldots,d_\ell\ge2$ contributes in absolute value
-at most $C_q n^\ell\prod_i\E |Y|^{d_i}$. Interpolation of each moment
-between $2$ and $q$ bounds this by $C_q$ times
+at most $C_q n^\ell\prod_i\E \|Y\|^{d_i}$. Use
+$\E\|Y\|^{d_i}\le
+(\E\|Y\|^2)^{(q-d_i)/(q-2)}(\E\|Y\|^q)^{(d_i-2)/(q-2)}$.
+Since $\sum_i d_i=q$, the bound is $C_q$ times
 \[
- \big((n\E|Y|^2)^{q/2}\big)^\theta
- \big(n\E|Y|^q\big)^{1-\theta},\qquad
+ \big((n\E\|Y\|^2)^{q/2}\big)^\theta
+ \big(n\E\|Y\|^q\big)^{1-\theta},\qquad
  \theta=\frac{2(\ell-1)}{q-2}.
 \]
 This proves \eqref{eq:ros}.
@@ -589,14 +600,23 @@ is bounded after averaging by
        +m^{1/q}\big\|\|Z\|_{q}\big\|_{L^q(\mu^J)}\right].
 \]
 Use \eqref{eq:ros} again, first with values in $L^2(\mu)$ and then at
-fixed $x$. Writing $v(x)=\int H(x,y)^2\dd\mu(y)$, we obtain
+fixed $x$. The Hilbert-valued variable $H(\cdot,X_j)$ is strongly
+measurable since $L^2(\mu)$ is separable and scalar pairings are
+measurable by Fubini. By symmetry its squared norm has the law of
+$v(X_j)$ with $v(x)=\int H(x,y)^2\dd\mu(y)$. We obtain
 \[
  C_q\big[m\|H\|_2+m^{1/2+1/q}\|\sqrt v\|_q+m^{2/q}\|H\|_q\big].
 \]
 The two conditional centerings are commuting orthogonal projections.
 Thus $\|H\|_2^2\le u$. Also $\|H\|_\infty\le4$ and
-$\|v\|_\infty\le16K/m$. Interpolate the last two norms in the display
-between $2$ and $\infty$ to conclude.
+$\|v\|_\infty\le16K/m$ by the row hypothesis and Jensen's inequality.
+In particular
+\[
+ m^{1/2+1/q}\|\sqrt v\|_q
+ \le C K^{1/2-1/q}(m^2u)^{1/q},\qquad
+ m^{2/q}\|H\|_q\le C(m^2u)^{1/q}.
+\]
+These imply \eqref{eq:pairtest}.
 \end{proof}
 
 \subsection{Entropy localized to rows}
@@ -607,9 +627,12 @@ For this section only write $a=a_1$, $b=a_2$. Define
  A=1+\|r\|_{q'}+\|r\log_+r\|_{q'} ,
 \]
 where $\Lambda(0,t)=t$ and $\Lambda(s,0)=+\infty$ for $s>0$.
-We may assume $A<\infty$. Write $L(x)$ for the relative entropy of
-the conditional law of $X_2$ given $X_1=x$ with respect to $\mu$,
-taking it to be zero when $a(x)=0$. In particular,
+Use the continuous value zero for $r\log_+r$ at zero.
+We may assume $A<\infty$. In particular all the block entropies
+against the appropriate products of $\mu$ are finite. Write $L(x)$
+for the relative entropy of the conditional law of $X_2$ given
+$X_1=x$ with respect to $\mu$, taking it to be zero when $a(x)=0$.
+Where $a(x)>0$ this law has density $b(x,\cdot)/a(x)$. Thus
 \[
  \int\Lambda(b(x,y),a(x))\dd\mu(y)=a(x)L(x).
 \]
@@ -621,10 +644,15 @@ $z=m\mu(U)$. We claim that
  \le C_q A(z+z^{1/q}).
 \end{equation}
 Condition on the first coordinate. The entropy of the remaining labels
-relative to $\mu^{m-1}$ dominates $(m-1)L(x)$ by superadditivity. Integrate
-over $U$ and sum over the choice of the conditioning coordinate. This
-gives the first inequality. For the second use $-s\log s\le1/e$ and
-H\"older's inequality. The binomial moment bound
+relative to $\mu^{m-1}$ dominates $(m-1)L(x)$ by superadditivity.
+On $a(x)>0$ its defining logarithm is $\log r-\log a(x)$ almost
+surely for this conditional law. Integrate over $U$ and sum over
+the choice of the conditioning coordinate. This gives the first
+inequality. For the second, $-m\int_U a\log a\dd\mu\le z/e$, and
+\[
+ \E_Q[Z_U\log r]\le\|r\log_+r\|_{q'}\|Z_U\|_{L^q(\mu^m)} .
+\]
+Under $\mu^m$ the binomial moment bound
 $\|Z_U\|_l\le C_l(z+z^{1/l})$ for positive integers $l$ follows by
 counting the distinct labels in the expansion of $Z_U^l$.
 
@@ -636,10 +664,15 @@ With the preceding notation,
 \end{lemma}
 
 \begin{proof}
-The integrand with respect to $\mu^2$ is $\Lambda(b,a(x)a(y))$.
-Null sets of a marginal can be ignored in terms integrated against $Q_2$.
+Because both measures have mass one we can use
+$\Lambda(b,a(x)a(y))$ as the nonnegative integrand with respect
+to $\mu^2$. We set logarithms of zero to zero only in terms
+integrated against laws giving that set zero mass. In particular
+$\int b|\log a(y)|\dd\mu^2=\int a|\log a|\dd\mu<\infty$.
 Put $H=\{1/2\le a\le2\}$, $E=S\setminus H$. Since
-$mD(Q_1\mid\mu)\le D(Q\mid\mu^m)\le A$, scalar bounds for $\Lambda$ give
+$mD(Q_1\mid\mu)\le D(Q\mid\mu^m)\le A$, the bounds
+$\Lambda(t,1)\ge c(t-1)^2$ on $[1/2,2]$ and
+$\Lambda(t,1)\ge c(1+t)$ outside this interval give
 \begin{equation}\label{eq:exc}
  m\left[\mu(E)+Q_1(E)+\int_H(a-1)^2\dd\mu\right]\le C A .
 \end{equation}
@@ -652,24 +685,31 @@ The integral on $E\times S$ is
 \end{equation}
 By \eqref{eq:row} and \eqref{eq:exc} the first term is at most
 $C_q A^2/m^2$. Test the conditional law of $X_2$ by
-$Y=-\one_{\{a\ge1/2\}}\log a$. Its expectation is at most
-$L(x)+\log\int e^Y\dd\mu$, and
+$Y=-\log a$ on $\{a\ge1/2\}$ and $Y=0$ elsewhere.
+The entropy inequality, obtained
+by comparison with $e^Y\mu/\int e^Y\dd\mu$, bounds its expectation by
+$L(x)+\log\int e^Y\dd\mu$. Taylor expansion near one and the preceding
+scalar bounds give
 \[
  e^Y\le 1-(a-1)+C\Lambda(a,1),\qquad
  \log\int e^Y\dd\mu\le C A/m .
 \]
-After integration over $E$ this gives another $C_q A^2/m^2$.
-It remains to control $a(y)<1/2$. With $\log^-s=\max(0,-\log s)$,
+Integration against $\one_E a\dd\mu$ and $Q_1(E)\le CA/m$
+give another $C_q A^2/m^2$. It remains to control $a(y)<1/2$.
+With $\log^-s=\max(0,-\log s)$ for $s>0$,
 the remaining cost times $m(m-1)$ is at most
-\[
- \E_Q\left[Z_E\sum_{i:X_i\in E}\log^-a(X_i)\right]
- \le(\E_Q Z_E^3)^{1/2}
-       \left(m\int_E a(\log^-a)^2\dd\mu\right)^{1/2}.
-\]
-The first factor is at most $C_q A^2$, by H\"older and the binomial
-moment of order $3q$. The second is at most $C A^{1/2}$ by
-\eqref{eq:exc}. Symmetry and nonnegativity now control all of
-$(H\times H)^c$.
+\begin{align*}
+ &\E_Q\left[Z_E\sum_{i:X_i\in E}\log^-a(X_i)\right]\\
+ &\qquad\le(\E_Q Z_E^3)^{1/2}
+        \left(m\int_E a(\log^-a)^2\dd\mu\right)^{1/2}.
+\end{align*}
+Here we counted all ordered pairs in $E$, even allowing equal
+labels, and used Cauchy--Schwarz first in the sum and then under $Q$.
+The first factor is at most $C_q A^2$ since
+$\E_Q Z_E^3\le A\|Z_E\|_{L^{3q}(\mu^m)}^3\le C_q A^4$.
+The second is at most $C A^{1/2}$ by boundedness of
+$t(\log^- t)^2$ extended by zero at zero and \eqref{eq:exc}. Symmetry and nonnegativity now
+control all of $(H\times H)^c$.
 
 \smallskip
 \noindent\emph{Truncating the difference on $H^2$.}
@@ -686,24 +726,36 @@ Here $K\ge1$ and $z=m\mu(U)\le X/K$. On $H^2$,
 \]
 For $b\le8$ this follows by writing $s=b-a(x)+a(x)(1-a(y))$
 and using $\Lambda(b,a(x))\ge c(b-a(x))^2$. For $b>8$ use
-$\Lambda(b,a(x))\ge c b$. Thus \eqref{eq:row} and \eqref{eq:exc}
-bound $m^2\int s(h-\wt h)\dd\mu^2$ by $C_q A(z+z^{1/q})$.
+$\Lambda(b,a(x))\ge c b$. The term with $\Lambda$ on the deleted
+rows, multiplied by $m^2$, costs $C_qA(z+z^{1/q})$ by \eqref{eq:row}.
+The remaining term costs at most $Cm^2\mu(U) A/m$ by \eqref{eq:exc}.
+Counting columns as well gives
+$m^2\int s(h-\wt h)\dd\mu^2\le C_q A(z+z^{1/q})$.
 For the rest, centering yields
 \[
  \int s\wt h\dd\mu^2
    =\E_{Q_2}\wt h^\circ
       -\int \wt h(x,y)(a(x)-1)(a(y)-1)\dd\mu^2 .
 \]
-The second term times $m^2$ costs at most $CA\sqrt X$ by Cauchy--Schwarz.
-For the first term average over distinct ordered labels, apply H\"older
-against $r$ and use \eqref{eq:pairtest} with $u\le X/m^2$. In total,
+The second term times $m^2$ costs at most $CA\sqrt X$ since
+$\|\wt h\|_2\le\sqrt X/m$ and $\int_H(a-1)^2\dd\mu\le CA/m$.
+For the first term, exchangeability gives
+\[
+ m^2\E_{Q_2}\wt h^\circ=
+ \frac m{m-1}\int r\sum_{i\ne j}\wt h^\circ(X_i,X_j)\dd\mu^m.
+\]
+Apply H\"older and \eqref{eq:pairtest} with $u\le X/m^2$.
+The row restriction holds because $\wt h$ vanishes on $U$ in both
+coordinates. In total,
 \[
  X\le C_q A\big[\sqrt X+\sqrt K\,X^{1/q}+X/K+(X/K)^{1/q}\big].
 \]
 Choose $K=C_q' A$ with $C_q'$ sufficiently large to absorb the linear
-term. Since $3q/(2(q-1))\le2$, Young's inequality gives $X\le C_q A^2$.
-On $H^2\cap\{b\le16\}$ the entropy integrand is at most $C sh$,
-as follows by a Taylor bound for $|s|\le1$ and boundedness otherwise.
+term. Young's inequality costs $C_q(A^2+A^{3q/(2(q-1))})\le C_q'A^2$
+since $q\ge4$. Thus $X\le C_q A^2$. To pass to entropy use
+$\Lambda(b,t)\le (b-t)^2/t$ for $t>0$, by $\log u\le u-1$ and
+continuity at $b=0$. On $H^2\cap\{b\le16\}$ we have $t=a(x)a(y)\ge1/4$
+and $s^2\le16sh$. This controls the integrand even at $b=0$.
 
 \smallskip
 \noindent\emph{Large joint density.}
@@ -711,7 +763,8 @@ For $l\ge16$ take instead $h=\one_{H^2\cap\{b>l\}}$,
 $X=m^2\int bh\dd\mu^2$. Now $\int h^2\dd\mu^2\le X/(m^2 l)$.
 With the same definition of $U$ we have $z\le X/(Kl)$.
 The lost contribution is bounded as above since $bh\le C\Lambda(b,a(x))$
-on the support. For the retained part use
+on the support. For the retained part expand the centering. The
+correction is $\int(a(x)+a(y)-1)\wt h\dd\mu^2$, so
 \[
  \int b\wt h\dd\mu^2\le \E_{Q_2}\wt h^\circ+4\int\wt h\dd\mu^2 .
 \]
@@ -720,46 +773,61 @@ It follows that
  X\le C_q A\big[(X/l)^{1/2}+\sqrt K\,(X/l)^{1/q}
                 +X/(Kl)+(X/(Kl))^{1/q}\big]+4X/l .
 \]
-Keeping the same $K$, absorption and Young's inequality give
-$X\le C_q A^2 l^{-1/(q-1)}$. On $H^2\cap\{2^j<b\le2^{j+1}\}$,
-$j\ge4$, the entropy integrand is at most $C(j+1)b$. The series
-$\sum_{j\ge4}(j+1)2^{-j/(q-1)}$ converges. Adding \eqref{eq:rowbad}
-and its transpose proves the lemma.
+Keeping the same $K$, absorb the linear terms including $4X/l\le X/4$.
+Young's inequality gives
+\[
+ X\le C_q\left(A^2/l+A^{3q/(2(q-1))}l^{-1/(q-1)}\right)
+   \le C_q' A^2 l^{-1/(q-1)} .
+\]
+On $H^2\cap\{2^j<b\le2^{j+1}\}$, $j\ge4$, the entropy integrand
+is at most $C(j+1)b$. The series
+$\sum_{j\ge4}(j+1)2^{-j/(q-1)}$ converges. Adding the bound for
+\eqref{eq:rowbad} and its transpose, using $A\ge1$ and
+$m(m-1)\ge m^2/2$, proves the lemma.
 \end{proof}
 
 \subsection{Conditioning and summation}
 \begin{proof}[Proof of Theorem~\ref{th:static}]
-By data processing and Jensen's inequality,
-$D_j\le D_N\le\delta^{-1}\log M_*$. Choose $q$ even so large that
-$s=2q'-1$ satisfies
+By data processing and Jensen's inequality applied under $P$,
+$D_j\le D_N\le\delta^{-1}\log M_*$. Write $p=1+\delta$ and
+choose an even $q\ge4$ so large that $q'<s=1+(p-1)/(4p)$.
+Then $(t\log_+t)^{q'}+t^{q'}\le C_p(1+t^s)$ for $t\ge0$.
+For any density $r$ as in Lemma~\ref{lem:pairinfo},
+interpolation with $\int r\dd\mu^m=1$ gives
 \[
- 0<\alpha=4(s-1)/\delta\le 1/(1+\delta).
+ A^4\le C_p\left[1+\left(\int r^s\dd\mu^m\right)^4\right]
+ \le C_p'\left[1+\left(\int r^p\dd\mu^m\right)^{1/p}\right],
 \]
-Fix $j\le N-2$ and $m=N-j$. From $R(x,\cdot)$ form the functions
+since $4(s-1)/(p-1)=1/p$. This form of the bound is linear in
+the $L^p$ norm of the conditional likelihood.
+
+Fix $0\le j\le N-2$ and $m=N-j$. Put
 \[
  R_j(x)=\int R(x,y)\dd\mu^m(y),\qquad
- B(x)=\int R(x,y)^{1+\delta}\dd\mu^m(y).
+ B(x)=\int R(x,y)^p\dd\mu^m(y).
 \]
-The density of $Q^x$ is $r_x=R(x,\cdot)/R_j(x)$ on $\{R_j>0\}$.
-For the quantity $A(x)$ of Lemma~\ref{lem:pairinfo}, use
-$(t\log_+t)^{q'}+t^{q'}\le C_q(1+t^s)$ and interpolate to get
+For $P_j$-almost every $x$ we have $0<R_j(x)<\infty$, $B(x)<\infty$,
+and the density of $Q^x$ is $r_x=R(x,\cdot)/R_j(x)$.
+The denominator cancels exactly in the average,
 \[
- A(x)^4\le C_q\left[1+\left(\int r_x^s\dd\mu^m\right)^4\right]
- \le C_q\left[1+\left(\frac{B(x)}{R_j(x)^{1+\delta}}\right)^\alpha\right].
+ \int \|r_x\|_{L^p(\mu^m)}\dd P_j(x)
+ =\int_{\{R_j>0\}} B(x)^{1/p}\dd\mu^j(x)\le M_*^{1/p}.
 \]
-The denominator here is the reason for allowing arbitrarily large $q$.
-In fact
+Thus Lemma~\ref{lem:pairinfo} bounds \eqref{eq:chain} by
+$C_{\delta,M_*}/(N-j)^2$. For $2\le k\le N/2$ sum with weights
+$k-1-j$ over $0\le j\le k-2$ to obtain
 \[
- \int_{\{R_j>0\}} B^\alpha R_j^{1-(1+\delta)\alpha}\dd\mu^j
- \le M_*^\alpha .
+ D_k-kD_1\le C_{\delta,M_*}
+  \sum_{j=0}^{k-2}\frac{k-1-j}{(N-j)^2}
+  \le 2 C_{\delta,M_*}k(k-1)/N^2 .
 \]
-Both powers are nonnegative and their sum is at most one. Thus
-\eqref{eq:chain} is bounded above by $C_{\delta,M_*}/(N-j)^2$.
-For $2\le k\le N/2$ sum with weights $k-1-j$ over $0\le j\le k-2$.
 For $k>N/2$, $k\ge2$, use the bound on $D_N$ and
 $k(k-1)/N^2\ge1/8$. For $k=1$ the assertion is an identity.
-The equality in \eqref{eq:static} follows by integrating
-$\sum_{i\le k}\log(\dd P_1/\dd\mu)(X_i)$ under $P_k$.
+Finally $P_k$ is supported on the set where every coordinate has
+positive marginal density and is absolutely continuous with respect
+to $P_1^{\otimes k}$. Integrating the sum of the $k$ integrable
+marginal logarithms under $P_k$ gives the equality in
+\eqref{eq:static}.
 \end{proof}
 
 One other consequence of \eqref{eq:chain} will be used independently of
