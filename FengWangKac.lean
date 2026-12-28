@@ -2537,6 +2537,7 @@ import FengWangKac.OrderedTraceInterpolation
 import FengWangKac.OrderedTracePropagation
 import FengWangKac.OrderedTraceSmooth
 import FengWangKac.OriginalFromInitial
+import FengWangKac.OriginalLimitFromInitial
 import FengWangKac.OriginalPaper
 import FengWangKac.OriginalPaperTopology
 import FengWangKac.OriginalPropagation
@@ -2978,6 +2979,7 @@ import FengWangKac.SharpGroupTest
 import FengWangKac.SharpIMS
 import FengWangKac.SharpInitialData
 import FengWangKac.SharpIntegrated
+import FengWangKac.SharpInverseFromInitial
 import FengWangKac.SharpInverseParticle
 import FengWangKac.SharpLabels
 import FengWangKac.SharpLabelsCoordinates
