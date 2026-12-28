@@ -2027,6 +2027,9 @@ import FengWangKac.KacPathProduct
 import FengWangKac.KacPerturbation
 import FengWangKac.KacPerturbationWeight
 import FengWangKac.KacProbability
+import FengWangKac.KacProcessCurve
+import FengWangKac.KacProcessDensity
+import FengWangKac.KacProcessPacket
 import FengWangKac.KacProductComparison
 import FengWangKac.KacProductExistence
 import FengWangKac.KacProductUniqueness
