@@ -1428,6 +1428,7 @@ import FengWangKac.BoltzmannUniformization
 import FengWangKac.BoltzmannVarianceObstruction
 import FengWangKac.BoltzmannVelocityPolynomial
 import FengWangKac.BoltzmannVelocitySlices
+import FengWangKac.BoltzmannVerySoftInitialInverse
 import FengWangKac.BoltzmannVerySoftInverse
 import FengWangKac.BoltzmannVerySoftRates
 import FengWangKac.BoltzmannVerySoftTheorem
