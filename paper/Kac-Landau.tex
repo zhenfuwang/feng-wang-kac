@@ -808,9 +808,10 @@ the same upper bound,
 The weak score $u_i=\nabla_i P_t/P_t$ on the positive set, extended by
 zero, satisfies $\nabla_iP_t=P_tu_i$ and
 $\sum_i\int|u_i|^2 P_t=I(P_t)$. One can use jointly measurable versions.
-For product initial data $I(P_0)=N I(P_{0,1})$.
-\item Relative entropy contracts under simultaneous evolution of the two
-laws. In particular $D(P_t\mid M^{\otimes N})$ is nonincreasing. Under
+For i.i.d.\ initial data $I(P_0)=N I(P_{0,1})$.
+\item Relative entropy contracts under simultaneous evolution of two
+probability densities. In particular $D(P_t\mid M^{\otimes N})$ is
+nonincreasing. Under
 \eqref{eq:particlebounds} and the hypotheses of \textup{(ii)},
 \begin{equation}\label{eq:absdrop}
  \int P_t\log P_t+\int_s^t\int P_r\Gamma_N(\log P_r)\dd V\dd r
@@ -827,9 +828,10 @@ three-dimensional Hardy inequality at fixed $v_j$ imply
  \le 4\int|\nabla_i\sqrt{P_t}|^2\dd V
  \le I(P_0)/N,\qquad i\ne j.
 \end{equation}
-The first inequality also bounds the inverse-square potential of the
-first marginal, uniformly over the center of the potential. This
-estimate and \eqref{eq:absdrop} play different roles. The former
+The same proof with an arbitrary fixed center in place of $v_j$
+bounds the inverse-square potential of the first marginal uniformly
+over that center, also when $N=1$. This estimate and
+\eqref{eq:absdrop} play different roles. The former
 controls the approach of a pair to the diagonal. The latter controls
 a derivative tangent to the spheres of constant separation.
 
@@ -845,7 +847,7 @@ density $\rho$. Write
    = A_\rho:(\nabla g+g\otimes g)(v)+8\pi\rho(v).
  \end{split}
 \end{equation}
-For a probability density $Q$ with a weak score put
+For a probability density $Q$ with a weak score, write
 \begin{equation}\label{eq:defect}
  \begin{split}
  \cJ_G(Q)&=\int Q\,\Gamma_N(\log(Q/G))\dd V,\\
@@ -853,14 +855,17 @@ For a probability density $Q$ with a weak score put
                                     +\sum_i\psi(v_i)\right]\dd V .
  \end{split}
 \end{equation}
-Here and below we integrate score expressions only over the positive
-set of the density. We use $\cI_G$ for the defect, to distinguish it
-from Fisher information $I$. In this notation both quantities are
-\emph{total}, with no further division by $N$.
+The first expression is nonnegative, possibly infinite. The second
+is used when the displayed integrand is integrable. For the precise
+weak derivative convention and an extension to all low-energy laws see
+Section~\ref{sec:flux}. Integrals of scores are over the positive set
+of the density. We use $\cI_G$ for the defect, to distinguish it from
+Fisher information $I$. Both quantities are \emph{total}, with no
+further division by $N$.
 
-Let $\rho=\rho_t$ satisfy the bounds \eqref{eq:profile},
-$|\partial_t\log\rho_t|\le C x$ for $t>0$, and continuity through time
-zero. Define the error
+Let $\rho_t$ be such a reference, smooth for positive times, continuous
+through time zero, satisfying \eqref{eq:profile} and
+$|\partial_t\log\rho_t|\le C x$ for $t>0$. Define the error
 \begin{equation}\label{eq:remainder}
  e_t=\partial_t\log\rho_t-\psi_t .
 \end{equation}
@@ -890,17 +895,21 @@ the Gaussian bounds. In particular the cross term is integrable by
  \le C\min\big\{|v-w|\,X^4,\ |v-w|^{-1} X^2\big\}\le C X^3,
  \qquad X=\max(x(v),x(w)).
 \end{equation}
-The two estimates follow respectively from the Hessian and gradient
-bounds.
+The two estimates off the diagonal follow respectively from the
+Hessian and gradient bounds, and the last inequality from their
+geometric mean. On the diagonal the left side is zero.
 
 \subsection{A time-dependent power}
 There is a useful second form of \eqref{eq:reldrop}. Put $R=P_t/G_t$.
-Let $p=p(t)>1$ be differentiable and $\omega=\omega(\cE_N)$ be a
-fixed compactly supported nonnegative squared cutoff. Define
+Let $p=p(t)>1$ be $C^1$ and $\omega=\omega(\cE_N)$ a fixed smooth
+compactly supported squared cutoff, positive on a set of positive
+volume. Define
 \[
  Z=\int\omega G_t R^p,\qquad Q=\omega G_t R^p/Z .
 \]
-Whenever $Z>0$ we have, almost everywhere in time,
+Then $Z$ is bounded away from zero on finite time intervals by the
+lower envelopes on the support of $\omega$. The function $\log Z$
+is locally absolutely continuous up to time zero, with
 \begin{align}
  (\log Z)'={}&p'\int Q\log R
  + (p-1)\left[-\frac1p\cJ_{G_t}(Q)+\cI_{G_t}(Q)
@@ -3262,21 +3271,38 @@ For smooth tests the divergence identity holds distributionally across
 $\Delta$. The flux of the pair through $|z|=\eta$ vanishes identically,
 and $|z|^{-1}+|z|^{-2}$ is locally integrable in the relative variable.
 
-The quadratic form $\int\Gamma_N(U)$ on $C_c^\infty$ is closable in
-$L^2(\dd V)$. Indeed the limit of each weighted derivative of a form
-Cauchy sequence converging to zero vanishes distributionally off $\Delta$.
-Normal contractions decrease its closure, by the scalar chain rule and
-approximation. The representation theorem for closed symmetric forms
-therefore gives a self-adjoint Markov contraction semigroup $S_t$
-\cite{FOT}. All smooth compactly supported functions of $\cE_N$ have
-zero form, and their exhaustion of one gives conservativity.
-The same calculation, followed by bounded approximation, shows that
-multiplication by functions of $\cE_N,\cP_N$ commutes with $S_t$.
-Permutations and simultaneous translations act by form isometries.
-These facts give the envelopes by positivity. They give also the full
-law of the two conserved quantities. Strong continuity in $L^1$ on
-the dominated class follows by cutting off the energy and using strong
-continuity in $L^2$ there.
+Let $\mathfrak a$ denote the closure of the form
+$(U,W)\mapsto\int\Gamma_N(U,W)$ on $C_c^\infty$ in $L^2(\dd V)$.
+To see closability, consider a form Cauchy sequence converging to zero
+in $L^2$. Each limit of the weighted derivatives $\sqrt\lambda\,XU$
+vanishes distributionally off $\Delta$, hence in $L^2$, since
+$\Delta$ has measure zero. In particular for a form-domain function
+the weighted derivatives agree there with distributional derivatives.
+Smooth normal contractions fixing zero decrease the form by the
+ordinary chain rule. Approximation of the scalar truncation and lower
+semicontinuity give the Markov property on the closure. The
+representation theorem for closed symmetric forms \cite{FOT} gives
+a nonnegative self-adjoint operator $H$ and a positivity preserving
+semigroup $S_t=e^{-tH}$, contractive on $L^\infty$ and $L^1$.
+
+Every smooth compactly supported function of $\cE_N$ has zero form
+and is fixed by $S_t$. Exhausting one by such functions gives
+conservativity, using the normal extension to $L^\infty$ dual to the
+$L^1$ contraction. For a smooth bounded function $\theta$ of
+$(\cP_N,\cE_N)$, $X\theta=0$ for every rotation, so multiplication
+by $\theta$ preserves the form domain and
+$\mathfrak a(\theta U,W)=\mathfrak a(U,\theta W)$. This holds first
+on the core and then by the bound in the form norm. The variational
+equation for the resolvent gives commutation with the resolvent,
+hence with $S_t$. Bounded monotone approximation extends commutation
+to Borel multipliers. It follows that these multipliers are fixed by
+$S_t$. This proves the envelope assertion by positivity, and the
+invariance of the joint law of the two conserved quantities.
+Permutations and common translations act by form isometries and
+commute with $S_t$. Strong continuity in $L^1$ for a density dominated
+by a radial Gaussian follows by cutting off the energy and using
+strong continuity in $L^2$ on the resulting ball. The assertion extends
+to all of $L^1$ by density and contraction.
 
 Here is an estimate on the capacity of $\Delta$ which we use repeatedly.
 Take $\zeta_\eta$ equal to the product over pairs of smooth functions
@@ -3292,39 +3318,61 @@ $C_N\eta^{-2}\one_{\{|v_i-v_j|\le2\eta\}}|v_i-v_l|^{-1}$
 with distinct labels, proving the estimate by integration in two
 independent relative coordinates.
 
-For a dominated initial density $P_0$ the semigroup solution satisfies
-the weak form identity by the spectral theorem. To identify its
-right side with \eqref{eq:weak}, integrate in the angular variables
-of each pair at fixed positive radius. One can first restrict that
-radius to be above $\eta$, since its derivative in the corresponding
-form is zero. The generator on a smooth test is dominated on its
-support by $C\sum_{i<j}(|z_{ij}|^{-1}+|z_{ij}|^{-2})$, and the form
-pairing converges by Cauchy--Schwarz. This proves the required identity
-at every endpoint.
+For a dominated initial density $P_0$ and $\psi\in C_c^\infty$ the
+spectral theorem gives
+\[
+ \langle P_t-P_s,\psi\rangle_2=-\int_s^t\mathfrak a(P_r,\psi)\dd r,
+ \qquad \int_0^t\mathfrak a(P_r,P_r)\dd r\le\tfrac12\|P_0\|_2^2 .
+\]
+Here $P_r=S_rP_0$. We cannot simply apply the $L^2$ generator to
+$\psi$, since a drift of size $|z|^{-2}$ need not be locally square
+integrable. In each summand of the form insert a smooth cutoff of
+that pair's radius, zero for $|z|\le\eta$ and one above $2\eta$.
+Integration by parts in $X$ is legitimate by form approximation,
+and gives no cutoff derivative. On removing the cutoff the form
+pairing converges in time integral by Cauchy--Schwarz and the energy
+estimate above. On the other side the differentiated test is
+dominated on its support by $C_\psi\sum_{i<j}(|z_{ij}|^{-1}+|z_{ij}|^{-2})$.
+The propagated upper envelope gives integrable domination, also in
+time. This proves \eqref{eq:weak} at every endpoint.
 
-For clarity, the nonlinear tests in Section~\ref{sec:master} can be
-taken directly in the closed form. On a bounded energy set the two
-bounds in \eqref{eq:particlebounds} confine $P_t$ to a positive compact
-interval. Extend the relevant scalar functions smoothly outside this
-interval with bounded first derivatives. The chain and product rules
-follow by approximating in the form norm, taking a subsequence converging
-pointwise and applying dominated convergence to the factors multiplying
-the limiting form gradient. For $t\ge s>0$, $S_tP_0$ is differentiable
-in $L^2$, so the chain rule for the integral follows by Taylor's formula
-with bounded second derivative. This proves \eqref{eq:absdrop} first
-with an energy cutoff, and the two relative identities with their
-stated cutoffs. At $s=0$ use strong continuity, and the finiteness of
-$\int_0^t\int\Gamma_N(P_r)$ from the spectral theorem. For
-\eqref{eq:absdrop} exhaust the energy axis using monotone cutoffs. The
-endpoint integrals converge by the Gaussian bounds. Contraction of
-relative entropy for simultaneous evolution is the integral form of
-Jensen's inequality for a Markov kernel.
+The nonlinear tests in Section~\ref{sec:master} use the same form.
+On the support of an energy cutoff, $P_r$ and $G_r$ lie in a compact
+subinterval of $(0,\infty)$ by the two-sided bounds, uniformly on a
+finite time interval. For a test $\chi(\cE_N)\Phi(P_r,G_r)$ extend
+$\Phi$ smoothly off this range with bounded derivatives. Approximate
+$P_r$ by core functions converging in the form norm and almost
+everywhere along a subsequence. The factor multiplying the form
+gradient of $P_r$ passes to the limit by bounded convergence against
+its squared norm. The term from differentiating $G_r$ passes in the
+same way since its local form energy is finite by
+\eqref{eq:tangentpoint}. This proves membership and the chain rule.
+For positive times $P_r$ is differentiable in $L^2$ and the reference
+is differentiable locally in $L^2$. Taylor's formula with bounded
+second derivatives gives the chain rule for the localized integrals.
+In particular testing by $\chi(1+\log P_r)$ gives \eqref{eq:absdrop}
+with the cutoff. Testing as in Section~\ref{sec:master} gives the two
+relative identities. Every resulting integrand on the compact set
+is bounded after space integration by
+$C(1+\mathfrak a(P_r,P_r))$, also for a varying $C^1$ power in a compact
+interval of $(1,\infty)$. This majorant and strong continuity give
+the integrated identities from time zero. Exhaust the energy axis
+in \eqref{eq:absdrop} by monotone cutoffs. The endpoint entropies
+converge by the two Gaussian bounds and the form gradient agrees
+with the weak score multiplied by the density and the rotation
+coefficients, by \eqref{eq:squares} and part~\textup{(ii)} proved
+below. Contraction of relative entropy for two evolving densities
+follows from conditional Jensen for the Markov kernel constructed
+in the last subsection.
 
 \subsection{Uniqueness without an a priori density bound}
 Let $U_t$ be any nonnegative probability solution of \eqref{eq:weak}.
-The test formulation gives narrow continuity and the constancy of
-the law of $\cE_N$. Densities can be chosen jointly measurable by
-spatial convolution and differentiation of measures. The function
+Testing by smooth compactly supported functions of $\cE_N$ gives
+constancy of its law, hence uniform tightness. The weak formulation
+gives continuity against compact smooth tests and therefore narrow
+continuity. Taking limits of spatial convolutions provides a jointly
+measurable density, agreeing at each time almost everywhere with
+the given one. The function
 \[
  B(u)=(1+u)^{-1}-1
 \]
@@ -3339,11 +3387,14 @@ each $X$ since its flow is orthogonal. If $u=j_\eps*U$, then locally
  \partial_t u=\sum_X X(\lambda Xu+E_X),\qquad
  E_X(V)=\int [\lambda(W)-\lambda(V)]X_V j_\eps(V-W)U(W)\dd W .
 \end{equation}
-Here $\lambda$ belongs to $X$. This follows from $X\lambda=0$ and the
-weak equation tested against translates of the mollifier. On this set,
-for sufficiently small $\eps$, the tests and generators are uniformly
-bounded for each fixed $\eps$. This justifies the time integrations in
-\eqref{eq:comm} with the original endpoint densities.
+Here $\lambda$ belongs to $X$. Indeed
+$X_V j_\eps(V-W)=-X_W j_\eps(V-W)$, and $X_W\lambda(W)=0$
+on the support of the test. Two uses of the rotation identity in
+the weak equation give \eqref{eq:comm}. For a fixed sufficiently
+small $\eps$ the translates of the mollifier and their generators
+are uniformly bounded on this compact set. The identity therefore
+holds in time-integrated form for the given endpoints, with an
+absolutely continuous left side at each spatial point.
 
 The kernel in $E_X$ integrates to zero in $W$, again by $X\lambda=0$.
 Its absolute value is bounded by $C\eps^{-3N}$ on the ball of radius
@@ -3356,9 +3407,12 @@ space-time point $E_X\to0$, and
  |E_X|^2\le C u(\bar j_\eps*U),\qquad
  B''(u)|E_X|^2\le C(\bar j_\eps*U).
 \]
-The majorants converge in local space-time $L^1$. This gives
-$B''(u)|E_X|^2\to0$ in $L^1$ on the fixed set. No square integrability
-of $U$ has been used.
+Only the bound in the second inequality is needed for convergence.
+Its right side tends to $CU$ locally in space-time $L^1$, hence is
+uniformly integrable along any sequence $\eps\downarrow0$. Vitali's
+theorem gives $B''(u)|E_X|^2\to0$ locally in $L^1$. For the unweighted
+square the product in the first inequality need not be uniformly
+integrable.
 
 Test \eqref{eq:comm} by $\xi(\cE_N)\zeta_\eta^2 B'(u)$, with $\xi$ a
 nonnegative smooth energy cutoff. For fixed $\eta$ this operation
@@ -3369,11 +3423,19 @@ mixed terms at the cost of
  C\xi\Gamma_N(\zeta_\eta)+
  C\xi\zeta_\eta^2 B''(u)\sum_X |E_X|^2/\lambda .
 \]
-Indeed the factors differentiated on the cutoff use
-$B'^2/B''\le1/2$. First let $\eps\downarrow0$, using the preceding
-$L^1$ convergence and the Lipschitz bound for $B$ at both endpoints.
-Then \eqref{eq:cap} allows $\eta\downarrow0$. Finally exhaust the energy
-axis to prove the contraction.
+In detail, in absolute value the three errors are bounded by
+$2ab+ac+2bc$ for each field, after factoring out $\xi$, where
+\[
+ a=\zeta_\eta\sqrt{\lambda B''}\,|Xu|,\quad
+ b=\sqrt\lambda\,|X\zeta_\eta|\,|B'|/\sqrt{B''},\quad
+ c=\zeta_\eta\sqrt{B''/\lambda}\,|E_X|.
+\]
+Use $\tfrac12a^2+C(b^2+c^2)$ and $B'^2/B''\le1/2$.
+First let $\eps\downarrow0$ with $\eta$ fixed. The reciprocals of the
+rates are bounded on the energy ball, and the endpoint integrals
+converge by the Lipschitz bound for $B$. Equation~\eqref{eq:cap} then
+allows $\eta\downarrow0$. Finally exhaust the energy axis, using
+$|B(U_t)|\le U_t$ at each endpoint. This proves the contraction.
 
 If $U_0=M^{\otimes N}=M_N$, conservation of the expectation of
 $B'(M_N)$ and the identity
@@ -3388,8 +3450,8 @@ for all $t$. The function $M_N+\theta(U_t-P_t)$ is a nonnegative
 weak solution of mass one starting from $M_N$. The last assertion uses
 $\cL_N(\theta\psi)=\theta\cL_N\psi$ and the conserved energy law.
 Rigidity gives equality of $U_t$ and $P_t$ on the ball. Exhaustion
-proves uniqueness. In particular permutation symmetry follows from
-the initial data alone.
+proves uniqueness. In particular the solution inherits every
+permutation symmetry of its initial law.
 
 \subsection{Angular Fisher information}\label{app:angular}
 We give the even-function argument for the angular inequality underlying
@@ -3400,17 +3462,17 @@ $X_i=(e_i\times z)\cdot\nabla_z$. If $F>0$ is smooth and even, then
  \sum_{i,j}\int_{\ang} F|X_iX_j\log F|^2
  \ \ge\ \frac{12}{5}\sum_j\int_{\ang}F|X_j\log F|^2 .
 \end{equation}
-Here the order of the two derivatives is retained. To verify the
-constant, put $u=\sqrt F$, $B_{ij}=X_iX_j u$,
-$A_{ij}=uX_iX_j\log F$. Direct differentiation gives
+Here the order of the two derivatives is retained. Put $u=\sqrt F$,
+$B_{ij}=X_iX_j u$ and $A_{ij}=uX_iX_j\log F$.
+Substituting $A_{ij}=2B_{ij}-2(X_i u)(X_j u)/u$ gives
 \[
  8 B_{ij}^2=2 A_{ij}^2+
   4 X_i\big[(X_i u)(X_j u)X_j\log F\big]
           -4 B_{ii}(2 B_{jj}-A_{jj}).
 \]
-After summation the last term is at most
-$(\tr A)^2\le3\sum A_{ij}^2$ and the angular divergence integrates to
-zero. Each $X_j u$ is even and has mean zero. The first positive even
+After summation the last term is
+$(\tr A)^2-(2\tr B-\tr A)^2\le3\sum A_{ij}^2$. The divergence integrates
+to zero. Each $X_j u$ is even and has mean zero.
 eigenvalue of $-\Delta_{\ang}$ is six, by the spherical harmonic
 expansion. Hence
 \[
@@ -3419,22 +3481,26 @@ expansion. Hence
 \]
 which proves \eqref{eq:angulargap}.
 
-Freeze the midpoint, the other labels and $r=|z|$. Run the heat flow
-on this sphere at a smooth positive rate $\lambda(r)$ with
-$|r\lambda'|\le3\lambda$. The derivative of the Fisher contribution
-in the relative variable, divided by $-2$, is
+With the midpoint and the other labels fixed, evolve all the spheres
+$r=|z|>0$ by heat flow at rate $\lambda(r)$, where $\lambda$ is smooth,
+positive and $|r\lambda'|\le3\lambda$. Differentiate in $z$ before
+restricting to a sphere. At each fixed $r$ the time derivative of
+$\int_{\ang} F|\nabla_z\log F|^2$, divided by $-2$, is
 \begin{equation}\label{eq:angularfisher}
  \sum_j\int F\big[\lambda|\nabla_z Y_j|^2+
                    \lambda'Y_j\partial_rY_j\big],
        \qquad Y_j=X_j\log F .
 \end{equation}
-To check this, insert $\partial_t F=\sum_j X_j(\lambda F Y_j)$ in
-the variation $2\nabla\log F\cdot\nabla\partial_t F-
-|\nabla\log F|^2\partial_t F$. Integrate only in angle. In moving
-$X_j$ past the gradient, its constant skew matrix cancels between
-the two differentiated factors, by invariance of the Euclidean
-inner product under the rotations. The remaining integrand is
-$-2F\nabla Y_j\cdot\nabla(\lambda Y_j)$. Derivatives in the other
+To check this let $p=\nabla_z\log F$, and let $J_j$ be the matrix
+$z\mapsto e_j\times z$. For a single summand put $w=\lambda F Y_j$.
+Use $\nabla_z X_j w=X_j\nabla_z w+J_j\T\nabla_z w$ and integrate
+only in angle. The variation in the direction $X_j w$ is
+\[
+ \int_{\ang}(2p\cdot\nabla_z X_j w-|p|^2 X_j w)
+   =-2\int_{\ang}\nabla_zY_j\cdot(\nabla_z w-pw).
+\]
+Indeed $\nabla_zY_j=X_jp+J_j\T p$ and $J_j$ is skew.
+Now $\nabla_z w-pw=F\nabla_z(\lambda Y_j)$. Derivatives in the other
 variables give the same formula without $\lambda'$. The two particle
 gradients have squared norm sum
 $2|\nabla_z|^2+\tfrac12|\nabla_{\rm midpoint}|^2$ in these coordinates.
@@ -3460,58 +3526,89 @@ each step the input is even for every pair. By convexity of
 $(p,\xi)\mapsto|\xi|^2/p$ and \eqref{eq:angularfisher}, total Fisher
 information cannot increase. For nonsmooth input, approximate its
 square root in $H^1$ by positive smooth functions, symmetrize and
-use lower semicontinuity under $L^1$ convergence. For the smooth
-calculation one can work on compact energy balls and positive radii,
-then exhaust. The heat operator is smooth away from $r=0$. The resulting
-weak $H^1$ estimate for the square root extends across $r=0$ by a
-radial cutoff, first for bounded truncations and then by taking their
-limit. This uses the ordinary zero $H^1$ capacity of a codimension
-three subspace.
+normalize their squares. Convergence of the inputs in $L^1$ passes
+through a heat step by contraction. Lower semicontinuity of Fisher
+information gives the desired conclusion. For the smooth calculation
+one works first on compact energy balls and positive radii, then
+exhausts. In extending the $H^1$ bound for the square root across
+$r=0$, a cutoff from $\eta$ to $2\eta$ has squared gradient integral
+$O(\eta)$ on every compact set. Apply it first to a bounded truncation
+of the square root, use weak compactness and then let the truncation
+increase. No derivative measure on $r=0$ is introduced.
 
-At fixed $a$ the difference quotient of the averaged step on a smooth
-compact test converges uniformly to $\sum_{i<j}\lambda_a\Delta_{\ang,ij}$
-applied to that test. The remainder after division by $\tau$ is bounded
-by $C_{a,N,\psi}\tau$ from the second generator iterate. The increments
-against a fixed test are bounded by $C_{N,\psi}\tau$ independently of
-$a$, since the angular Laplacian is $O(r+r^2)$ on its support and
-the density is dominated by the same radial Gaussian at every step.
-Interpolate in time and use compactness on a countable dense family
-of tests, with tightness from the envelope. First send $\tau\downarrow0$,
-then $a\downarrow0$. For the second limit truncate the generator near
-$\Delta$. The error is uniformly small by domination by
-$C_{N,\psi}\sum_{i<j}(r_{ij}^{-2}+r_{ij}^{-1})$ on a compact set,
-where $r_{ij}=|z_{ij}|$. This gives \eqref{eq:weak} and thus $P_t$
-by uniqueness. The variational formula
-\[
- I(P)=\sup_{\Phi\in C_c^\infty(\R^{3N},\R^{3N})}
-       \int (-2\Div\Phi-|\Phi|^2)P
-\]
-passes the Fisher bound to every time. For $N=1$ the statement is
-immediate. Weak scores are obtained by the chain rule for
-$P=(\sqrt P)^2$. Jointly measurable versions follow, for example, by
-taking limits of the spatially mollified weak derivatives at Lebesgue
-points.
+For fixed $a$, the difference quotient of the averaged step on a smooth
+compact test $\psi$ converges uniformly to
+$\sum_{i<j}\lambda_a\Delta_{\ang,ij}\psi$. The remainder is
+$O_{a,N,\psi}(\tau)$ by applying the angular generator twice.
+The increments of its integral against the iterated law are bounded
+by $C_{N,\psi}\tau$ independently of $a$. Indeed on the energy ball
+meeting the support, $\Delta_{\ang,ij}\psi=O(r+r^2)$, and during
+each individual heat step the same radial Gaussian dominates the
+intermediate law. The sphere heat operator is self-adjoint at fixed
+radius, so integrating its generator against these intermediate laws
+gives the bound.
 
-\subsection{From the semigroup to the Brownian motions}
-We include the realization since a square root of the full covariance
-alone does not specify the antisymmetric pair noises. The semigroup on
-bounded densities dominated by a radial Gaussian determines consistent
-finite-dimensional laws. More explicitly one can use a normalized
-stationary radial Gaussian $\nu$ dominating $P_0$ up to a constant.
-Disintegrate $\nu(\dd V)S_t(V,\dd W)$, defined on rectangles by
-$\int_A S_t\one_B\dd\nu$, with respect to the first coordinate. The
-measure on the product exists by the kernel representation of positive
-normal Markov operators on standard Borel spaces, or by first defining
-the functionals on a countable dense algebra of $C_0$ and exhausting
-the energy axis. Transition kernels are required only $\nu$-almost
-everywhere, as all intermediate laws, even when restricted to past
-events, are dominated by a multiple of $\nu$. The semigroup identity
-gives consistency. Extension gives a Markov process $V_t$. For any
-smooth compact test $u$ and bounded variable $H$ measurable up to time
-$s$, the weak equation for the restricted law gives
+Interpolate consecutive laws linearly. On every bounded time interval
+the test estimates, tightness from the envelope and a countable dense
+family of tests give a subsequence converging narrowly at every
+time, uniformly in time for each bounded continuous test. At fixed
+$a$ sum the difference quotient formula and pass to the limit. The
+left-step laws have the same limit as the interpolation, and the
+regularized generator of $\psi$ extends continuously at zero radius
+with compact support. Then send $a\downarrow0$ by the same compactness
+argument. Away from $\Delta$ the generators converge locally uniformly.
+On a neighborhood of $\Delta$ the error tends to zero with the size of
+the neighborhood by the uniform envelope and the integrable majorant
+$C_{N,\psi}\sum_{i<j}(r_{ij}^{-2}+r_{ij}^{-1})$ on an energy ball,
+where $r_{ij}=|z_{ij}|$. The limiting laws retain the envelope.
+This gives \eqref{eq:weak} and thus $P_t$ by uniqueness.
+
+For clarity, the Fisher bound survives both limits at each fixed
+time. The interpolated densities have the bound by convexity.
+Their square roots are bounded in $H^1$ and hence precompact in
+$L^2$ on every ball. A local strong limit is nonnegative and its
+square is the narrow limit. Weak lower semicontinuity gives
+\eqref{eq:particlefi}. For $N=1$ the statement is immediate.
+Use $\nabla P=2\sqrt P\,\nabla\sqrt P$ and the vanishing of the
+Sobolev gradient on the zero set of $\sqrt P$ for the weak score
+identities. Taking spatial derivatives of mollifications of the jointly
+measurable densities and passing to Lebesgue points gives jointly
+measurable versions, valid almost everywhere in space at each time.
+
+\subsection{From the semigroup to the Brownian motions}\label{app:noise}
+A square root of the full covariance alone does not specify the
+antisymmetric pair noises. We first construct a continuous realization
+of the semigroup and then recover these noises from its martingales.
+
+Fix a probability $\nu$ with stationary radial Gaussian density
+dominating $P_0$ up to a constant. For each $t$, positivity and the
+supremum norm bound give a transition kernel for $S_t$ as follows.
+On a countable dense rational vector lattice in $C_0$, including an
+increasing sequence of smooth energy cutoffs exhausting one, choose
+versions of the images under $S_t$. Outside a single $\nu$-null set
+all rational linear relations, positivity and the norm bound hold.
+Extend by continuity and apply the Riesz representation theorem.
+Since the cutoffs are fixed, the representing measures have mass one.
+Measurability and agreement with $S_t$ extend to bounded Borel tests by
+monotone classes and normality. On the exceptional set one may assign
+any fixed transition probability. Self-adjointness, followed by
+$L^1$ approximation, identifies the action on densities with $S_t$.
+
+No simultaneous exceptional set for all $t$ is needed. The law at
+each fixed time, even after restriction to a past event, is dominated
+by a constant times $\nu$. Hence the semigroup identity almost
+everywhere gives consistent finite-dimensional laws, with a Markov
+process $V_t$ by the extension theorem. For bounded $H$ measurable up
+to time $s$, the signed law weighted by $H$ at $s$ has density bounded
+in absolute value by a multiple of $\dd\nu/\dd V$. Its subsequent
+evolution is by $S_{r-s}$, first for cylinder events and then by a
+monotone class argument. Applying the weak equation to the two signs
+gives, for smooth compact $u$,
 \begin{equation}\label{eq:past}
  \E H[u(V_t)-u(V_s)]=\int_s^t \E[H\cL_Nu(V_r)]\dd r .
 \end{equation}
+At this stage the time integral is of scalar expectations. We have
+not used joint measurability of the sample paths.
 
 Here is a continuity estimate which avoids any path assumption at this
 stage. Put $Y_r=u(V_r)$. Expanding the square in \eqref{eq:past} gives
@@ -3531,41 +3628,73 @@ Consequently
  \E|Y_t-Y_s|^4\le C_u\big[\delta^{-3}(t-s)^2+\delta(t-s)\big]
        \le 2C_u(t-s)^{5/4}
 \]
-for $t-s\le1$ on choosing $\delta=(t-s)^{1/4}$. Apply Kolmogorov's
-continuity criterion to coordinate functions cut off on increasing
-energy balls. At rational times the conserved quantities agree with
-their initial values simultaneously, by the two-time laws. Thus the
-continuous versions on the balls are consistent and yield a continuous
-modification of the whole process. The same argument extends both
-conservation laws to every real time on a single event. The Markov
-property and \eqref{eq:past} pass to the modification, first for finite
-histories and then by the monotone class theorem.
+for $0<t-s\le1$ on choosing $\delta=(t-s)^{1/4}$. Apply Kolmogorov's
+continuity criterion to each coordinate multiplied by smooth energy
+cutoffs equal to one on $\{\cE_N\le m\}$, $m$ a positive integer.
+At all rational times simultaneously the two conserved quantities
+agree with their initial values, by the two-time laws. On
+$\{\cE_N(V_0)\le m\}$ the continuous versions with cutoffs of indices
+at least $m$ agree at the rationals, hence everywhere. Patching gives
+continuous paths. At any additional fixed time the two-time law
+again gives conservation, so the patched process is a modification
+of $V$. Continuity extends both conservation laws to every real time
+on one event of probability one. The Markov property at deterministic
+times and \eqref{eq:past} pass to the modification by finite-dimensional
+distributions and the monotone class theorem.
 
-Write $\beta_i(V)=2N^{-1}\sum_{j\ne i} b(z_{ij})$. Let $B(V)$ be the
+Let $d=\binom N2$. For $d=0$ take the constant process. Otherwise
+write $\beta_i=2N^{-1}\sum_{j\ne i} b(z_{ij})$ and let $B$ be the
 $3N$ by $3d$ matrix with block column $ij$, $i<j$, equal to
 $\sqrt{2/N}\,\sigma(z_{ij})$ at $i$, its negative at $j$, and zero
-elsewhere. Testing \eqref{eq:past} by localized coordinates and their
-products gives the continuous local martingale
+elsewhere. On compact tests
+$\cL_N u=\beta\cdot\nabla u+\tfrac12 BB\T:\nabla^2 u$ off $\Delta$.
+On each finite horizon the expected integral of
+$|\beta|+\|B\|_{\HS}^2$ is finite by the Gaussian envelope and polar
+integration. The process spends zero Lebesgue time on $\Delta$
+almost surely, by absolute continuity of the one-time laws and Fubini.
+
+Use coordinates and their products with energy cutoffs in
+\eqref{eq:past}. On $\{\cE_N(V_0)\le m\}$ one can drop the cutoff
+equal to one on a larger ball, since this event is initial and the
+energy is constant. Thus, with respect to the natural filtration,
 \[
  L_t=V_t-V_0-\int_0^t\beta(V_r)\dd r,\qquad
- [L]_t=\int_0^t B B\T(V_r)\dd r .
+ [L]_t=\int_0^t (B B\T)(V_r)\dd r
 \]
-All coefficients are integrable in the requisite first or second
-power by the Gaussian envelope and polar integration. Localization
-can be removed on each event of bounded initial energy. On an
-independent extension let $W$ be a standard Brownian motion of
-dimension $3d$. With the Borel Moore--Penrose inverse $B^+$ define
+define a continuous local martingale and its matrix bracket. Indeed,
+subtracting the product formula for the coordinate semimartingales
+from the identity for their products leaves the bracket difference,
+a continuous local martingale of finite variation. Localization here
+can use the stopping times equal to $m$ on $\{\cE_N(V_0)\le m\}$
+and zero elsewhere. The martingale identities for stopped compact
+tests persist under the usual augmentation by right continuity and
+$L^1$ convergence. In particular no square integrability of the
+drift is needed.
+
+On an independent product extension take a standard $3d$-dimensional
+Brownian motion $W$ with its natural filtration. The process $L$
+remains a local martingale with $[L,W]=0$ by independence. Denote
+the Moore--Penrose inverse by $B^+$, a Borel function of $B$ by
+the limit of $(B\T B+\epsilon\Id)^{-1}B\T$ as $\epsilon\downarrow0$.
+Use the predictable matrices at $V_r$ to define
 \[
  Z_t=\int_0^t B^+(V_r)\dd L_r+
            \int_0^t(\Id-B^+ B)(V_r)\dd W_r .
 \]
-The first integrand has bracket density $B^+B$, an orthogonal
-projection, so no inverse moment is required. The complementary
-projection and orthogonality give $[Z]_t=t\Id$. L\'evy's
-characterization gives independent Brownian coordinates. Finally
-$L-\int B\dd Z$ has zero bracket, proving \eqref{eq:sde}. When
-$d=0$ use the constant process. This construction makes no assertion
-of pathwise uniqueness at a prescribed Brownian noise.
+The first integral is a matrix integral in the bracket norm. More
+explicitly, replace $B^+$ by $\one_{\{\|B^+\|\le m\}}B^+$ and use
+\[
+ B^+ BB\T (B^+)\T=B^+B=:P,\qquad P^2=P=P\T .
+\]
+It\^o's isometry and dominated convergence give convergence of the
+truncations in mean square, uniformly on bounded time intervals by
+Doob's inequality. The second integral has bracket density $\Id-P$
+and zero cross bracket with the first. Thus $[Z]_t=t\Id$. L\'evy's
+characterization gives independent Brownian coordinates in the
+enlarged filtration, independent of the initial velocities. Since
+$BB^+B=B$ and $B(\Id-P)=0$, $L-\int B\dd Z$ has zero bracket and
+vanishes identically. This proves \eqref{eq:sde} simultaneously for
+all times, without asserting pathwise uniqueness.
 
 Conversely, any process satisfying the integrated martingale identity
 \eqref{eq:past} with absolutely continuous one-time laws and the stated
