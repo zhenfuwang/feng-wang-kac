@@ -1141,10 +1141,12 @@ import FengWangKac.BoltzmannRelaxationPortion
 import FengWangKac.BoltzmannRelaxationPower
 import FengWangKac.BoltzmannRelaxationProduction
 import FengWangKac.BoltzmannRelaxationReflection
+import FengWangKac.BoltzmannRelaxationSamples
 import FengWangKac.BoltzmannRelaxationSingular
 import FengWangKac.BoltzmannRelaxationSixth
 import FengWangKac.BoltzmannRelaxationSlope
 import FengWangKac.BoltzmannRelaxationTest
+import FengWangKac.BoltzmannRelaxationTimes
 import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
