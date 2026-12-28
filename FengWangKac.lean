@@ -1918,8 +1918,11 @@ import FengWangKac.ItoAccumulation
 import FengWangKac.ItoAccumulationChain
 import FengWangKac.ItoBalance
 import FengWangKac.ItoCell
+import FengWangKac.ItoCentered
 import FengWangKac.ItoChainLimit
 import FengWangKac.ItoChainSample
+import FengWangKac.ItoCompensation
+import FengWangKac.ItoDamping
 import FengWangKac.ItoDrift
 import FengWangKac.ItoDriftPaths
 import FengWangKac.ItoDriftPhase
