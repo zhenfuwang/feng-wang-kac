@@ -467,11 +467,14 @@ import FengWangKac.BoltzmannLongContraction
 import FengWangKac.BoltzmannLongCutoff
 import FengWangKac.BoltzmannLongDominated
 import FengWangKac.BoltzmannLongFixed
+import FengWangKac.BoltzmannLongMarginal
 import FengWangKac.BoltzmannLongMonotone
 import FengWangKac.BoltzmannLongOrder
 import FengWangKac.BoltzmannLongQuadratic
+import FengWangKac.BoltzmannLongRelaxation
 import FengWangKac.BoltzmannLongRenyi
 import FengWangKac.BoltzmannLongSigned
+import FengWangKac.BoltzmannLongSplit
 import FengWangKac.BoltzmannLongSquareRoot
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
