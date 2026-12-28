@@ -2990,11 +2990,14 @@ import FengWangKac.SharpBalanceTrajectory
 import FengWangKac.SharpBalanceVariation
 import FengWangKac.SharpBalanceWeak
 import FengWangKac.SharpBorelBlocks
+import FengWangKac.SharpBorelDivergence
 import FengWangKac.SharpBorelEntropy
 import FengWangKac.SharpBorelIdentity
 import FengWangKac.SharpBorelLift
 import FengWangKac.SharpBorelMarginal
 import FengWangKac.SharpBorelPermutation
+import FengWangKac.SharpBorelPower
+import FengWangKac.SharpBorelProjectedLaw
 import FengWangKac.SharpBorelProjection
 import FengWangKac.SharpBorelRadon
 import FengWangKac.SharpBorelReduction
