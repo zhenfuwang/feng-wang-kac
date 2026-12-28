@@ -3142,11 +3142,13 @@ import FengWangKac.SharpCommonTaylor
 import FengWangKac.SharpCommonTensor
 import FengWangKac.SharpCommonTime
 import FengWangKac.SharpCommonTrace
+import FengWangKac.SharpCommonTraceEstimates
 import FengWangKac.SharpCommonTraceGrowth
 import FengWangKac.SharpCommonTraceLog
 import FengWangKac.SharpCommonTraceMoment
 import FengWangKac.SharpCommonTraceProduct
 import FengWangKac.SharpCommonTraceRegular
+import FengWangKac.SharpCommonTraceSample
 import FengWangKac.SharpCommonTrial
 import FengWangKac.SharpCommonUniform
 import FengWangKac.SharpCommonWeight
