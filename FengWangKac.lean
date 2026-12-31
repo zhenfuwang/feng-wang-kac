@@ -3014,6 +3014,7 @@ import FengWangKac.BoltzmannRightPeakDrop
 import FengWangKac.BoltzmannRightPeakFlux
 import FengWangKac.BoltzmannRightPeakHardy
 import FengWangKac.BoltzmannRightPeakHigh
+import FengWangKac.BoltzmannRightPeakImprovement
 import FengWangKac.BoltzmannRightPeakIntegral
 import FengWangKac.BoltzmannRightPeakInterpolation
 import FengWangKac.BoltzmannRightPeakLayers
@@ -3024,8 +3025,10 @@ import FengWangKac.BoltzmannRightPeakRatio
 import FengWangKac.BoltzmannRightPeakRoom
 import FengWangKac.BoltzmannRightPeakScale
 import FengWangKac.BoltzmannRightPeakSelect
+import FengWangKac.BoltzmannRightPeakSelection
 import FengWangKac.BoltzmannRightPeakTime
 import FengWangKac.BoltzmannRightPeakVelocity
+import FengWangKac.BoltzmannRightPeakWeak
 import FengWangKac.BoltzmannRightPeakWindow
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannRootProduction
