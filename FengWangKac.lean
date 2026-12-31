@@ -1053,6 +1053,13 @@ import FengWangKac.BoltzmannHSEbtBudget
 import FengWangKac.BoltzmannHSEbtCompact
 import FengWangKac.BoltzmannHSEbtLocal
 import FengWangKac.BoltzmannHSEbtScale
+import FengWangKac.BoltzmannHSEbuExterior
+import FengWangKac.BoltzmannHSEbuJoin
+import FengWangKac.BoltzmannHSEbuMask
+import FengWangKac.BoltzmannHSEbuMove
+import FengWangKac.BoltzmannHSEbvDrift
+import FengWangKac.BoltzmannHSEbvGrazing
+import FengWangKac.BoltzmannHSEbvResponse
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
