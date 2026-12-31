@@ -972,6 +972,7 @@ import FengWangKac.BoltzmannHardSpheres
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHessianApproximation
+import FengWangKac.BoltzmannHessianCriterion
 import FengWangKac.BoltzmannHessianGrowth
 import FengWangKac.BoltzmannHessianLimit
 import FengWangKac.BoltzmannHessianLinear
