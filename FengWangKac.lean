@@ -914,6 +914,8 @@ import FengWangKac.BoltzmannHSEarDual
 import FengWangKac.BoltzmannHSEarHeight
 import FengWangKac.BoltzmannHSEasComparison
 import FengWangKac.BoltzmannHSEasDamped
+import FengWangKac.BoltzmannHSEatKind
+import FengWangKac.BoltzmannHSEatSetup
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
