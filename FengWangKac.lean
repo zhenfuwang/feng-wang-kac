@@ -893,6 +893,9 @@ import FengWangKac.BoltzmannHSUUpper
 import FengWangKac.BoltzmannHSUVelocity
 import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
+import FengWangKac.BoltzmannHSUcDifferences
+import FengWangKac.BoltzmannHSUcInitial
+import FengWangKac.BoltzmannHSUcMean
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
