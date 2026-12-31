@@ -2530,10 +2530,14 @@ import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannPredictDual
 import FengWangKac.BoltzmannPredictFisher
+import FengWangKac.BoltzmannPredictIncrement
 import FengWangKac.BoltzmannPredictProfile
 import FengWangKac.BoltzmannPredictRotate
+import FengWangKac.BoltzmannPredictRow
+import FengWangKac.BoltzmannPredictSafe
 import FengWangKac.BoltzmannPredictSection
 import FengWangKac.BoltzmannPredictSite
+import FengWangKac.BoltzmannPredictTelescope
 import FengWangKac.BoltzmannPredictTest
 import FengWangKac.BoltzmannProductBarriers
 import FengWangKac.BoltzmannProductEnvelope
