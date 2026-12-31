@@ -219,6 +219,12 @@ If some subsequential marginal at a positive time differs from the corresponding
 
 Consequently [ConservativeUniqueness.chaos](../FengWangKac/BoltzmannTransportConservative.lean) gives uniform entropic chaos if every such conservative solution equals $u$ almost everywhere in time and velocity. This uniqueness statement remains open in the general supercritical case.
 
+For data in the manuscript, one can further restrict uniqueness to solutions with **all polynomial moments locally bounded in time**. [Equation.moments](../FengWangKac/BoltzmannTransportMoments.lean) obtains these bounds on one full-measure set of times. For $n\ge0$, test with $(|v|^2/(1+\delta |v|^2))^{n+1}$. The absolute value of the [combined increment](../FengWangKac/BoltzmannTransportPowerCost.lean) is at most
+$$
+ C_n (|v|^2+|w|^2)^n |v-w|\,|v'-v|.
+$$
+The [collision integral](../FengWangKac/BoltzmannTransportMomentFlow.lean) is bounded by a constant times $(1+J(t))\int |v|^{2n}g_t(v)\,dv$, with $J$ the integrable Fisher majorant. [Induction and Fatou's lemma](../FengWangKac/BoltzmannTransportMomentStep.lean) give the next moment from the preceding one. [MomentUniqueness.chaos](../FengWangKac/BoltzmannTransportMomentChaos.lean) uses this smaller uniqueness class.
+
 ### A sufficient stability condition on the reference solution
 
 For $0<\nu<1$, [Rows.chaos](../FengWangKac/BoltzmannHSUbdChaos.lean) gives uniform entropic chaos from a time-integrable bound uniform in the fixed partner velocity, for all sufficiently fine collision cutoffs at almost every time. One [sufficient potential estimate](../FengWangKac/BoltzmannHSUbhCriterion.lean) takes $A=-2-\gamma>0$, $A\le b_0\le 2A$ and $\nu<2-2A/b_0$. On each finite time interval one needs $K<\infty$ and a positive function $Z$ with $Z^A$ integrable such that for almost every $t$,
@@ -226,6 +232,21 @@ $$
  \sup_w\int |z|^{-2-b_0} f_t(w-z)\,dz\le K Z(t)^{b_0}.
 $$
 In particular, when $\nu<\min(1,2(\gamma+3))$, [PeakControl.chaos](../FengWangKac/BoltzmannHSUbiChaos.lean) applies if $\|f_t\|_\infty$ has a majorant $Z$ of this integrability. These sufficient conditions involve only the reference limit.
+
+### One-sided weak integrability
+
+For $-3<\gamma<-2$ and $0<\nu<\min(1,2(\gamma+3))$, [WeakPeak.chaos](../FengWangKac/BoltzmannOsgoodPeak.lean) relaxes the time-integrability hypothesis. Write $A=-\gamma-2$. For every $s\ge0$ and $\varepsilon>0$ it suffices to have some $t>s$ and a positive measurable majorant $Z(r)\ge\|f_r\|_\infty$ for almost all $r\in(s,t]$ satisfying
+$$
+ \sup_{\lambda>0}\lambda\,|\{r\in(s,t]:Z(r)^A>\lambda\}|\le\varepsilon .
+$$
+In particular [RightDecay.chaos](../FengWangKac/BoltzmannOsgoodDecay.lean) applies if
+$$
+ \operatorname*{ess\,lim}_{r\downarrow s}(r-s)\|f_r\|_\infty^A=0
+ \qquad\text{for every }s\ge0.
+$$
+This permits a singular value at $s$ and does not require an estimate from the left. Neither condition is known here for all the data of the manuscript.
+
+The proof discards relative speeds below $\rho_n=2\cdot4^{-n/(\gamma+3)}$. [The discarded contribution](../FengWangKac/BoltzmannOsgoodScales.lean) is bounded by a constant times $4^{-n}$. Set $B=4^{A/(\gamma+3)}$. The estimate on the remaining speeds follows by combining [the Fisher bound](../FengWangKac/BoltzmannOsgoodTruncated.lean) with the peak bound, giving a rate at most $C\min(Z^A,B^n)$. Summing [geometric layers](../FengWangKac/BoltzmannOsgoodTail.lean) bounds its integral by $C(t-s+nB\varepsilon)$. Choose $\varepsilon$ small and then $n$ large. The [comparison estimate](../FengWangKac/BoltzmannOsgoodInterval.lean) amplifies the error by at most $2^n$, so agreement at $s$ extends throughout this interval. A [one-sided bound on growth](../FengWangKac/BoltzmannOsgoodGrowth.lean) then [propagates agreement on the whole half-line](../FengWangKac/BoltzmannOsgoodRight.lean).
 
 ## Almost invariant particle laws at selected times
 
