@@ -883,6 +883,13 @@ import FengWangKac.BoltzmannHSEajApprox
 import FengWangKac.BoltzmannHSEajFixed
 import FengWangKac.BoltzmannHSEajPortion
 import FengWangKac.BoltzmannHSEajPrice
+import FengWangKac.BoltzmannHSEakMinor
+import FengWangKac.BoltzmannHSEakRemaining
+import FengWangKac.BoltzmannHSEakReserve
+import FengWangKac.BoltzmannHSEakStep
+import FengWangKac.BoltzmannHSEalFibers
+import FengWangKac.BoltzmannHSEalMedian
+import FengWangKac.BoltzmannHSEalTarget
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
