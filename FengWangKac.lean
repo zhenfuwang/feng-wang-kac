@@ -549,6 +549,7 @@ import FengWangKac.BoltzmannCriticalStrict
 import FengWangKac.BoltzmannCriticalTail
 import FengWangKac.BoltzmannCriticalTheorem
 import FengWangKac.BoltzmannCriticalThreshold
+import FengWangKac.BoltzmannCriticalTraceEquivalence
 import FengWangKac.BoltzmannCriticalTraceExpense
 import FengWangKac.BoltzmannCriticalTraceFamily
 import FengWangKac.BoltzmannCriticalTraceGlobal
@@ -556,9 +557,11 @@ import FengWangKac.BoltzmannCriticalTraceLogarithm
 import FengWangKac.BoltzmannCriticalTraceNecessary
 import FengWangKac.BoltzmannCriticalTracePressure
 import FengWangKac.BoltzmannCriticalTraceProduct
+import FengWangKac.BoltzmannCriticalTraceReverse
 import FengWangKac.BoltzmannCriticalTraceScales
 import FengWangKac.BoltzmannCriticalTraceSeries
 import FengWangKac.BoltzmannCriticalTraceSum
+import FengWangKac.BoltzmannCriticalTraceSummed
 import FengWangKac.BoltzmannCriticalTraceThreshold
 import FengWangKac.BoltzmannCriticalTraceTrade
 import FengWangKac.BoltzmannCriticalTraceWindow
