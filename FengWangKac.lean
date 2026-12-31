@@ -2274,7 +2274,10 @@ import FengWangKac.BoltzmannRowExponential
 import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
 import FengWangKac.BoltzmannSampleCarre
+import FengWangKac.BoltzmannSamplePool
 import FengWangKac.BoltzmannSampleSquares
+import FengWangKac.BoltzmannSampleSwaps
+import FengWangKac.BoltzmannSampleTail
 import FengWangKac.BoltzmannSampling
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
