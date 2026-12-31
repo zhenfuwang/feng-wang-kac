@@ -2600,6 +2600,8 @@ import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannOsgoodGrowth
 import FengWangKac.BoltzmannOsgoodInterval
 import FengWangKac.BoltzmannOsgoodRight
+import FengWangKac.BoltzmannOsgoodScales
+import FengWangKac.BoltzmannOsgoodTruncated
 import FengWangKac.BoltzmannOuterBand
 import FengWangKac.BoltzmannOuterGain
 import FengWangKac.BoltzmannOuterPower
