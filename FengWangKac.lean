@@ -3010,6 +3010,7 @@ import FengWangKac.BoltzmannRevealBlock
 import FengWangKac.BoltzmannRevealIntegral
 import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannRightPeakAction
 import FengWangKac.BoltzmannRightPeakBudget
 import FengWangKac.BoltzmannRightPeakChange
 import FengWangKac.BoltzmannRightPeakChoice
@@ -3037,6 +3038,7 @@ import FengWangKac.BoltzmannRightPeakRoom
 import FengWangKac.BoltzmannRightPeakScale
 import FengWangKac.BoltzmannRightPeakSelect
 import FengWangKac.BoltzmannRightPeakSelection
+import FengWangKac.BoltzmannRightPeakShort
 import FengWangKac.BoltzmannRightPeakTime
 import FengWangKac.BoltzmannRightPeakVelocity
 import FengWangKac.BoltzmannRightPeakWeak
