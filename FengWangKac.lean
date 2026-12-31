@@ -1636,6 +1636,10 @@ import FengWangKac.BoltzmannHSUanKernel
 import FengWangKac.BoltzmannHSUanMass
 import FengWangKac.BoltzmannHSUanPairing
 import FengWangKac.BoltzmannHSUanShell
+import FengWangKac.BoltzmannHSUaoChange
+import FengWangKac.BoltzmannHSUaoJoint
+import FengWangKac.BoltzmannHSUaoNear
+import FengWangKac.BoltzmannHSUaoRadial
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
