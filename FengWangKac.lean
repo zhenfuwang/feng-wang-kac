@@ -978,6 +978,7 @@ import FengWangKac.BoltzmannHessianLimit
 import FengWangKac.BoltzmannHessianLinear
 import FengWangKac.BoltzmannHessianPrice
 import FengWangKac.BoltzmannHessianProduction
+import FengWangKac.BoltzmannHessianRates
 import FengWangKac.BoltzmannHessianSlope
 import FengWangKac.BoltzmannHessianSupport
 import FengWangKac.BoltzmannHessianTouch
