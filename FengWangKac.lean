@@ -1031,6 +1031,10 @@ import FengWangKac.BoltzmannHSEbpWindow
 import FengWangKac.BoltzmannHSEbqEvent
 import FengWangKac.BoltzmannHSEbqPulse
 import FengWangKac.BoltzmannHSEbqScreen
+import FengWangKac.BoltzmannHSEbrDual
+import FengWangKac.BoltzmannHSEbrFar
+import FengWangKac.BoltzmannHSEbrSpill
+import FengWangKac.BoltzmannHSEbrTarget
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
