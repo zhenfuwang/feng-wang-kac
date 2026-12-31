@@ -417,6 +417,8 @@ import FengWangKac.BoltzmannCompactChaosMoment
 import FengWangKac.BoltzmannCompactChaosPoint
 import FengWangKac.BoltzmannCompactChaosSpread
 import FengWangKac.BoltzmannCompactChaosTilt
+import FengWangKac.BoltzmannCompactChaosTransfer
+import FengWangKac.BoltzmannCompactChaosUniform
 import FengWangKac.BoltzmannCompactChaosZero
 import FengWangKac.BoltzmannCompactChaosZone
 import FengWangKac.BoltzmannCompareSector
