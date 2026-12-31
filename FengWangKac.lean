@@ -3076,8 +3076,11 @@ import FengWangKac.BoltzmannSignSquare
 import FengWangKac.BoltzmannSingleCollision
 import FengWangKac.BoltzmannSliceBoundBarrier
 import FengWangKac.BoltzmannSliceBoundContact
+import FengWangKac.BoltzmannSliceBoundDrift
 import FengWangKac.BoltzmannSliceBoundLoss
 import FengWangKac.BoltzmannSliceBoundPeak
+import FengWangKac.BoltzmannSliceBoundPersistence
+import FengWangKac.BoltzmannSliceBoundPropagation
 import FengWangKac.BoltzmannSliceBoundTransfer
 import FengWangKac.BoltzmannSliceBoundWeight
 import FengWangKac.BoltzmannSlope
