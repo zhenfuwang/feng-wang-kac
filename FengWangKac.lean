@@ -727,6 +727,8 @@ import FengWangKac.BoltzmannEntropySupportCeiling
 import FengWangKac.BoltzmannEntropySupportCenter
 import FengWangKac.BoltzmannEntropySupportEvent
 import FengWangKac.BoltzmannEntropySupportOrder
+import FengWangKac.BoltzmannEntropySupportPartition
+import FengWangKac.BoltzmannEntropySupportTail
 import FengWangKac.BoltzmannEntropySupportVariance
 import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
