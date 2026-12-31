@@ -225,6 +225,39 @@ $$
 $$
 The [collision integral](../FengWangKac/BoltzmannTransportMomentFlow.lean) is bounded by a constant times $(1+J(t))\int |v|^{2n}g_t(v)\,dv$, with $J$ the integrable Fisher majorant. [Induction and Fatou's lemma](../FengWangKac/BoltzmannTransportMomentStep.lean) give the next moment from the preceding one. [MomentUniqueness.chaos](../FengWangKac/BoltzmannTransportMomentChaos.lean) uses this smaller uniqueness class.
 
+### Entropy of each component and the initial trace
+
+Take $G$ to be the centered Maxwellian of unit temperature. Write $D(h\mid G)=\int h\log(h/G)$, $D_0=D(f_0\mid G)$ and $V_0=\mathrm{Var}_{f_0}(\log(f_0/G))$. For $N\ge2$, every $t\ge0$, every event $B$ and every $\delta>0$, [the finite-particle comparison](../FengWangKac/BoltzmannEntropySupportEvent.lean) gives
+$$
+  F_N(t)(B)\le e^{N(D_0+\delta)}G^{\otimes N}(B)+\frac{V_0}{N\delta^2}.
+$$
+The estimate follows by comparison with a stationary multiple of $G^{\otimes N}$ and a variance bound on the initial excess. For a bounded nonnegative Lipschitz $C^2$ test $\psi$, the probability that its empirical mean exceeds $D_0+\log\int Ge^\psi+2\delta$ is [at most](../FengWangKac/BoltzmannEntropySupportTail.lean) $e^{-N\delta}+V_0/(N\delta^2)$.
+
+At a fixed time $t$, let $h$ denote the random density in any de Finetti representation of a subsequential hierarchy. Inserting an additional particle label yields a [recursion](../FengWangKac/BoltzmannEntropySupportLimit.lean) for the moments of $X=\int\psi h$,
+$$
+  \mathbb E X^{k+1}\le (D_0+\log\textstyle\int Ge^\psi)\mathbb E X^k .
+$$
+The [resulting bound on $X$](../FengWangKac/BoltzmannEntropySupportHalfline.lean) holds for [all these tests simultaneously](../FengWangKac/BoltzmannEntropySupportGibbs.lean) almost surely. Smooth approximations of logarithmic tests then give [component_entropy](../FengWangKac/BoltzmannEntropySupportEntropy.lean),
+$$
+  D(h\mid G)\le D_0\quad\text{almost surely}.
+$$
+This controls each component outside a null set that may depend on $t$.
+
+[Constrained path selection](../FengWangKac/BoltzmannEntropySupportSelect.lean) and [closure under strong convergence](../FengWangKac/BoltzmannEntropySupportClosed.lean) preserve these inequalities. If factorization fails at any positive time, [from_particles](../FengWangKac/BoltzmannEntropySupportWitness.lean) produces a competing trajectory $g$ satisfying $D(g_t\mid G)\le D_0$ for almost every $t$. The bound compares each time with the initial time. Monotonicity between arbitrary times does not follow from it.
+
+For $p=(\gamma+4)/2$ the trajectory has the [quantitative initial trace](../FengWangKac/BoltzmannEntropySupportTrace.lean)
+$$
+ D(g_t\mid f_0)\le Kt^p,\qquad \|g_t-f_0\|_1\le\sqrt{2K}\,t^{p/2}
+ \quad \text{for almost every }t\in(0,T].
+$$
+The finite constant $K$ may depend on $T$ and the integrated Fisher bound of the selected trajectory. To see this, set $d=\log(C/f_0)$ with $f_0(v)\le C e^{-a|v|^2}$. By conservation of energy and mass, [changing the reference density](../FengWangKac/BoltzmannEntropySupportBackground.lean) gives $D(g_t\mid f_0)\le\int d(g_t-f_0)$. For $\psi_\delta=d/(1+\delta d)$, $0<\delta\le1$, the [pair increment](../FengWangKac/BoltzmannEntropySupportDepthPair.lean) has absolute value at most
+$$
+ (3L+2L^2)(1+|v|^2+|w|^2)|v-w|\,|v'-v| .
+$$
+The [speed split](../FengWangKac/BoltzmannEntropySupportScale.lean) uses $|z|^{\gamma+2}\le r^{\gamma+2}(1+r^2|z|^{-2})$ for $z\ne0$. Hardy's inequality controls the inverse square, and [time integration](../FengWangKac/BoltzmannEntropySupportTime.lean) with $r=\sqrt t$ gives the stated power independently of $\delta$.
+
+[EntropyUniqueness.chaos](../FengWangKac/BoltzmannEntropySupportChaos.lean) reduces uniform entropic chaos to uniqueness among conservative trajectories with all the preceding bounds. This uniqueness problem remains open for general supercritical data.
+
 ### A sufficient stability condition on the reference solution
 
 For $0<\nu<1$, [Rows.chaos](../FengWangKac/BoltzmannHSUbdChaos.lean) gives uniform entropic chaos from a time-integrable bound uniform in the fixed partner velocity, for all sufficiently fine collision cutoffs at almost every time. One [sufficient potential estimate](../FengWangKac/BoltzmannHSUbhCriterion.lean) takes $A=-2-\gamma>0$, $A\le b_0\le 2A$ and $\nu<2-2A/b_0$. On each finite time interval one needs $K<\infty$ and a positive function $Z$ with $Z^A$ integrable such that for almost every $t$,
