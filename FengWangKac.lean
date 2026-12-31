@@ -1183,6 +1183,9 @@ import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMomentShift
 import FengWangKac.BoltzmannMomentumLimit
 import FengWangKac.BoltzmannMomentumTest
+import FengWangKac.BoltzmannMorreyClip
+import FengWangKac.BoltzmannMorreyCollision
+import FengWangKac.BoltzmannMorreyComparison
 import FengWangKac.BoltzmannMotionLinear
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
