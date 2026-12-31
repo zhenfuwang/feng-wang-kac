@@ -1514,6 +1514,13 @@ import FengWangKac.BoltzmannHSLwuDefs
 import FengWangKac.BoltzmannHSLwuExtension
 import FengWangKac.BoltzmannHSLwuSample
 import FengWangKac.BoltzmannHSLwuSequence
+import FengWangKac.BoltzmannHSLwvAdmissible
+import FengWangKac.BoltzmannHSLwvApproximation
+import FengWangKac.BoltzmannHSLwvConverge
+import FengWangKac.BoltzmannHSLwvCrop
+import FengWangKac.BoltzmannHSLwvFloor
+import FengWangKac.BoltzmannHSLwvNorm
+import FengWangKac.BoltzmannHSLwvOne
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
