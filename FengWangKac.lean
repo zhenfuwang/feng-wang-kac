@@ -2017,10 +2017,12 @@ import FengWangKac.BoltzmannJumpGapLocal
 import FengWangKac.BoltzmannJumpGapObservable
 import FengWangKac.BoltzmannJumpGapRemainder
 import FengWangKac.BoltzmannJumpGapSector
+import FengWangKac.BoltzmannJumpGapSelect
 import FengWangKac.BoltzmannJumpGapSize
 import FengWangKac.BoltzmannJumpGapSmallAngles
 import FengWangKac.BoltzmannJumpGapSquare
 import FengWangKac.BoltzmannJumpGapSurface
+import FengWangKac.BoltzmannJumpGapTimes
 import FengWangKac.BoltzmannJumpGapUniform
 import FengWangKac.BoltzmannJumpGapWindow
 import FengWangKac.BoltzmannJumpIntegral
