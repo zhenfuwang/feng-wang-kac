@@ -49,11 +49,11 @@ theorem Selection.comp (h : Selection b γ f P₁ T u K L a₂) (hφ : StrictMon
     (pow_le_pow_of_le_one (by norm_num) (by norm_num) (hφ.id_le n))
   separated n := h.separated _
 
-theorem Selection.joint_limit (h : Selection b γ f P₁ T u K L a₂)
+theorem Selection.joint_subsequence (h : Selection b γ f P₁ T u K L a₂)
     (W : Dynamics b γ) (hT : 0 ≤ T) (hL : 0 < L) (hP : CompleteList P₁) :
-    ∃ a, Selection b γ f P₁ T u K L a ∧ ∃ F : ℝ × Velocity → ℝ,
+    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ F : ℝ × Velocity → ℝ,
       Measurable F ∧ Integrable F (cylinder T) ∧ (∀ z, 0 ≤ F z) ∧
-      Tendsto (fun n => ∫ z, ‖phase (a n) z - F z‖ ∂cylinder T) atTop (𝓝 0) := by
+      Tendsto (fun n => ∫ z, ‖phase ((a₂ ∘ σ) n) z - F z‖ ∂cylinder T) atTop (𝓝 0) := by
   obtain ⟨φ,hφ,hc⟩ := h.readings W hT hL
   have hs := h.comp hφ
   obtain ⟨Y,hY⟩ := cauchySeq_tendsto_of_complete (hs.cauchy hT hL hP hc)
@@ -66,7 +66,7 @@ theorem Selection.joint_limit (h : Selection b γ f P₁ T u K L a₂)
     simp only [Function.comp_apply]
     rw [hh]
     exact ((a₂ ∘ φ) (σ n) z.1).site.density.nonneg _
-  refine ⟨_,hs,F,measurable_const.max (Lp.stronglyMeasurable Y).measurable,
+  refine ⟨φ,hφ,F,measurable_const.max (Lp.stronglyMeasurable Y).measurable,
     hi.congr he.symm,(fun _ => le_max_left _ _),?_⟩
   refine (tendsto_iff_dist_tendsto_zero.mp hY).congr fun n => ?_
   rw [dist_eq_norm,L1.norm_eq_integral_norm]
@@ -74,6 +74,14 @@ theorem Selection.joint_limit (h : Selection b γ f P₁ T u K L a₂)
   filter_upwards [Lp.coeFn_sub ((hs.steps n).state T) Y,(hs.steps n).recover T,he]
     with z hz h₁ h₂
   rw [hz,Pi.sub_apply,h₁,h₂]
+
+theorem Selection.joint_limit (h : Selection b γ f P₁ T u K L a₂)
+    (W : Dynamics b γ) (hT : 0 ≤ T) (hL : 0 < L) (hP : CompleteList P₁) :
+    ∃ a, Selection b γ f P₁ T u K L a ∧ ∃ F : ℝ × Velocity → ℝ,
+      Measurable F ∧ Integrable F (cylinder T) ∧ (∀ z, 0 ≤ F z) ∧
+      Tendsto (fun n => ∫ z, ‖phase (a n) z - F z‖ ∂cylinder T) atTop (𝓝 0) := by
+  obtain ⟨σ,hσ,hh⟩ := h.joint_subsequence W hT hL hP
+  exact ⟨_,h.comp hσ,hh⟩
 
 end Transport
 end FengWangKac.Boltzmann

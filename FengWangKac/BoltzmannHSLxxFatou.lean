@@ -74,18 +74,27 @@ structure Admissible (T : ℝ) (g : ℝ → Velocity → ℝ) (J : ℝ → ℝ) 
   total : Integrable J (times T)
   almost : ∀ᵐ t ∂times T, Slice (g t) (J t)
 
-theorem Selection.admissible (h : Selection b γ f P₁ T u K L a₂)
+theorem Selection.admissible_subsequence (h : Selection b γ f P₁ T u K L a₂)
     (W : Dynamics b γ) (hT : 0 ≤ T) (hL : 0 < L) (hP : CompleteList P₁) :
-    ∃ a, Selection b γ f P₁ T u K L a ∧ ∃ g J, Admissible T g J ∧
-      ∀ᵐ t ∂times T, Tendsto (fun n => velocityL1 (a n t).f (g t)) atTop (𝓝 0) := by
-  obtain ⟨a,ha,Y,hm,hi,hn,ht⟩ := h.joint_limit W hT hL hP
+    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ g J, Admissible T g J ∧
+      ∀ᵐ t ∂times T, Tendsto (fun n => velocityL1 (a₂ (σ n) t).f (g t)) atTop (𝓝 0) := by
+  obtain ⟨σ,hσ,Y,hm,hi,hn,ht⟩ := h.joint_subsequence W hT hL hP
+  let a := a₂ ∘ σ
+  have ha : Selection b γ f P₁ T u K L a := h.comp hσ
   obtain ⟨φ,hφ,hv⟩ := time_slices ha.steps hi ht
   obtain ⟨J,hJ,hc,hq⟩ := (ha.comp hφ).envelope hT
-  refine ⟨a ∘ φ,ha.comp hφ,fun t v => Y (t,v),J,⟨hm,hJ,hc,?_⟩,hv⟩
+  refine ⟨σ ∘ φ,hσ.comp hφ,fun t v => Y (t,v),J,⟨hm,hJ,hc,?_⟩,hv⟩
   filter_upwards [hi.prod_right_ae,hv,hq] with t ht hv hq
   refine closed_slice (A := fun n => a (φ n) t)
     ⟨hm.comp measurable_prodMk_left,fun v => hn _,ht,?_⟩ hv hq
   exact mass_one_limit (fun n => (a (φ n) t).site.density) ht hv
+
+theorem Selection.admissible (h : Selection b γ f P₁ T u K L a₂)
+    (W : Dynamics b γ) (hT : 0 ≤ T) (hL : 0 < L) (hP : CompleteList P₁) :
+    ∃ a, Selection b γ f P₁ T u K L a ∧ ∃ g J, Admissible T g J ∧
+      ∀ᵐ t ∂times T, Tendsto (fun n => velocityL1 (a n t).f (g t)) atTop (𝓝 0) := by
+  obtain ⟨σ,hσ,hh⟩ := h.admissible_subsequence W hT hL hP
+  exact ⟨_,h.comp hσ,hh⟩
 
 end Transport
 end FengWangKac.Boltzmann
