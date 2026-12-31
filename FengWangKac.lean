@@ -1141,9 +1141,13 @@ import FengWangKac.BoltzmannHSLrPrices
 import FengWangKac.BoltzmannHSLrStrong
 import FengWangKac.BoltzmannHSLrTesting
 import FengWangKac.BoltzmannHSLrTime
+import FengWangKac.BoltzmannHSLsAngles
 import FengWangKac.BoltzmannHSLsPair
+import FengWangKac.BoltzmannHSLsPower
 import FengWangKac.BoltzmannHSLsRadial
+import FengWangKac.BoltzmannHSLsSmall
 import FengWangKac.BoltzmannHSLsTrajectories
+import FengWangKac.BoltzmannHSLsUniform
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
