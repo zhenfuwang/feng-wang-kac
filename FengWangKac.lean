@@ -3319,9 +3319,11 @@ import FengWangKac.BoltzmannTinyProduction
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
+import FengWangKac.BoltzmannTransportChaos
 import FengWangKac.BoltzmannTransportCut
 import FengWangKac.BoltzmannTransportDrift
 import FengWangKac.BoltzmannTransportEquation
+import FengWangKac.BoltzmannTransportGap
 import FengWangKac.BoltzmannTransportTerminal
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrialConditioning
