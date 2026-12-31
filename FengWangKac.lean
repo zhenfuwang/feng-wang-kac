@@ -1108,6 +1108,10 @@ import FengWangKac.BoltzmannHSEciTranslation
 import FengWangKac.BoltzmannHSEcjAgreement
 import FengWangKac.BoltzmannHSEcjClassical
 import FengWangKac.BoltzmannHSEckDefs
+import FengWangKac.BoltzmannHSEckError
+import FengWangKac.BoltzmannHSEckFreeze
+import FengWangKac.BoltzmannHSEckWide
+import FengWangKac.BoltzmannHSEckWideRate
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
