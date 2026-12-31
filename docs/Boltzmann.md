@@ -2,7 +2,7 @@
 
 This guide follows the Boltzmann manuscript by Xuanrui Feng and Zhenfu Wang. Theorems here live in the namespace `FengWangKac.Boltzmann`. The particle generator divides by $N-1$. The surface measure has mass $4\pi$. A rate includes the angular density against this surface measure.
 
-The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean. See [continuation beyond the critical line](BoltzmannContinuation.md) for the extended global range, the exact entropy balance for viscosity limits, partial regularity, uniform estimates through a possible first singularity and the global [two-particle criterion](BoltzmannContinuation.md#the-two-particle-criterion-for-all-times).
+The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean. See [continuation beyond the critical line](BoltzmannContinuation.md) for the extended global range, the exact entropy balance for viscosity limits, partial regularity, uniform estimates through a possible first singularity, the [joint limit at large times](BoltzmannContinuation.md#joint-limit-at-large-times) and the global [two-particle criterion](BoltzmannContinuation.md#the-two-particle-criterion-for-all-times).
 
 ## Collisions and reversal
 

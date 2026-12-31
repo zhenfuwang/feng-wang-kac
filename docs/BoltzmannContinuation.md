@@ -158,7 +158,23 @@ $$
 $$
 \mathbb E_{F_N(s)}X_i^{2+\delta}\le M,\qquad J_{ij}(F_N(s))\le\varepsilon .
 $$
-The time $s$ may depend on $N$. The proof bounds the [time integral of the squared discrepancy](../FengWangKac/BoltzmannJumpGapBudget.lean) on a fixed collision window by the initial relative entropy per particle times a window-dependent constant. [Exchangeability and reversal](../FengWangKac/BoltzmannJumpGapCompare.lean), [angular positivity](../FengWangKac/BoltzmannJumpGapSmallAngles.lean), the second moment and the [small relative speed bound](../FengWangKac/BoltzmannHSLwlSeparation.lean) make the [omitted contribution](../FengWangKac/BoltzmannJumpGapUniform.lean) uniformly small. The selected-time estimate alone does not establish small relative entropy per particle.
+The time $s$ may depend on $N$. The proof bounds the [time integral of the squared discrepancy](../FengWangKac/BoltzmannJumpGapBudget.lean) on a fixed collision window by the initial relative entropy per particle times a window-dependent constant. [Exchangeability and reversal](../FengWangKac/BoltzmannJumpGapCompare.lean), [angular positivity](../FengWangKac/BoltzmannJumpGapSmallAngles.lean), the second moment and the [small relative speed bound](../FengWangKac/BoltzmannHSLwlSeparation.lean) make the [omitted contribution](../FengWangKac/BoltzmannJumpGapUniform.lean) uniformly small.
+
+## Joint limit at large times
+
+For the whole range $\gamma+\nu\le-2$ under the stated data and angular assumptions, [Late.joint](../FengWangKac/BoltzmannLargeTimeResult.lean) applies to every viscosity limit $f_t$. Write $G$ for the Maxwellian with the initial momentum and energy and $H$ for the unnormalized relative entropy. For every $\varepsilon>0$ and fixed $k\ge1$, there are $N_0\ge k$ and $T_0\ge1$ such that for all $N\ge N_0$ and $t\ge T_0$,
+$$
+\frac{H(F_N(t)\mid G^{\otimes N})}{N}\le\varepsilon,\qquad
+\frac{H(F_N(t)\mid f_t^{\otimes N})}{N}\le\varepsilon,\qquad
+\|F_N^{(k)}(t)-f_t^{\otimes k}\|_1\le\varepsilon .
+$$
+[Late.from_datum](../FengWangKac/BoltzmannLargeTimeLimits.lean) supplies the solution and particle system from the initial hypotheses. The two thresholds work independently, so the limits hold along any path $N,t\to\infty$. For fixed $t$ after a possible singularity, convergence as $N\to\infty$ remains open in general.
+
+To see why a single selected time suffices, reveal labels one at a time. Each [entropy increment](../FengWangKac/BoltzmannPredictIncrement.lean) is an average one-site relative entropy. The conditional single-site law inherits a [mean Fisher bound](../FengWangKac/BoltzmannPredictFisher.lean). The [one-site estimate](../FengWangKac/BoltzmannHSLxdEntropy.lean) controls its entropy by the moment and Fisher costs with an arbitrarily small prefactor, plus a constant times its collision discrepancy and the errors in momentum and energy.
+
+The conditional two-site law need not be a product. [Pinsker's inequality and reversal](../FengWangKac/BoltzmannPredictProfile.lean) control the discrepancy introduced by replacing it with the product of its marginals. The information cost of this replacement [telescopes](../FengWangKac/BoltzmannPredictTelescope.lean). Conservation of total momentum and energy, exchangeability and truncation [control the fluctuations](../FengWangKac/BoltzmannHSLxgDeviation.lean) as long as at least $m$ labels remain. For the last $m$ increments a [uniform bound](../FengWangKac/BoltzmannPredictSafe.lean) suffices.
+
+With $m$ fixed by the tolerance, the [static estimate](../FengWangKac/BoltzmannPredictStatic.lean) bounds the entropy at the selected time by $N\varepsilon+(B+m)D$, where $B,D$ are independent of $N$ and of the selected time. [Monotonicity relative to equilibrium](../FengWangKac/BoltzmannLargeTimeCriterion.lean) carries this estimate forward. The [transfer to the evolving reference](../FengWangKac/BoltzmannLargeTimeCompare.lean) uses relaxation of the viscosity limit, its uniform Gaussian lower bound and the marginal Pinsker estimate.
 
 ## A sufficient square bound and its limitation at time zero
 
