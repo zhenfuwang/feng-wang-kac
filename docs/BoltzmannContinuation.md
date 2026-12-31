@@ -36,6 +36,10 @@ $$
  \mathcal D(f)=\frac14\int W(P'-P)(\log P'-\log P)\,dv\,dw\,d\sigma .
 $$
 
+### Time regularity of the weak solution
+
+Put $p_*=3/(-1-\gamma)$. When $\sigma\ge0$, the evolution is [continuously differentiable in $L^p$](../FengWangKac/BoltzmannHSUajRegularity.lean) for $1\le p<p_*$. The derivative is the physical collision operator. At $p_*$ the [global Lipschitz estimate](../FengWangKac/BoltzmannHSUakLipschitz.lean) holds for $\sigma>0$. The [temporal Fisher integral](../FengWangKac/BoltzmannHSUafTemporal.lean) controls the [Hellinger distance](../FengWangKac/BoltzmannHSUagHellinger.lean) between two time slices.
+
 ## The exceptional set
 
 Suppose $0<\sigma<\nu$, or equivalently $\gamma+\nu<-2<\gamma+2\nu$. For the solution constructed by [global_regular_parts](../FengWangKac/BoltzmannHSUrRegularity.lean), the times of failure of local essential boundedness form a compact null set $E\subset(0,\infty)$ with
@@ -131,6 +135,30 @@ $$
    \left[\left(\int\psi_j\,d\mu_N-\int\psi_j f_t\right)^2\right]dt .
 $$
 Then $0\le a_N\le1$ for $N\ge2$, and uniform entropic chaos is equivalent to $a_N\to0$. The proof uses an [entropy-based time modulus](../FengWangKac/BoltzmannHSLuModulus.lean) independent of $N$. No rate in $N$ enters this criterion.
+
+### Particle hierarchies and conditional laws
+
+For $\nu<1$, [Fisher control of the physical particle laws](../FengWangKac/BoltzmannHSLwkParticles.lean) gives a [compactness theorem for the marginals](../FengWangKac/BoltzmannHSLwqHierarchy.lean). Along a common subsequence every fixed marginal converges on compact time intervals in [weighted $L^1$](../FengWangKac/BoltzmannHSLwrUniform.lean) with weight $1+\sum_i |v_i|^2$. Its limit solves the infinite hierarchy. At each fixed time the [de Finetti representation](../FengWangKac/BoltzmannHSLwzDeFinetti.lean) gives a mixture of product densities and preserves the initial Fisher bound in expectation. It does not imply that the mixture is concentrated on a single density. [Factorization of all pair limits](../FengWangKac/BoltzmannHSLwsFactor.lean) is equivalent to uniform entropic chaos in the setting of the two-particle criterion. [Pair uniqueness in the hierarchy](../FengWangKac/BoltzmannHSLwtHierarchy.lean) is a sufficient condition.
+
+## Almost invariant particle laws at selected times
+
+Assume $\nu<1$. Write $X_i=(1+|v_i|^2)^{1/2}$ and $\delta=(3+\gamma)/2>0$. Under the initial hypotheses above, [Late.particles_average](../FengWangKac/BoltzmannFifthAverage.lean) gives a constant $C$ such that
+$$
+\frac1T\int_0^T \mathbb E_{F_N(s)} X_i^{2+\delta}\,ds \le C
+\qquad (T\ge1,\ N\ge2).
+$$
+The proof tests the master equation against $N\sum_i X_i^5/\sum_i X_i^2$ with a compact cutoff in total energy. The reflected [two-body estimate](../FengWangKac/BoltzmannFifthPair.lean) yields a negative term of order $5+\gamma$. A [weighted Hardy estimate](../FengWangKac/BoltzmannFifthHardy.lean) and [summation over labels](../FengWangKac/BoltzmannFifthCollect.lean) bound the singular error by a constant times $N$. After [removing the cutoff](../FengWangKac/BoltzmannFifthLimit.lean), conservation of the joint momentum and energy law [controls all integer powers of the empirical energy](../FengWangKac/BoltzmannFifthPower.lean). This permits the [loss of $\delta$ in the exponent](../FengWangKac/BoltzmannFifthUnweight.lean) to remove the energy denominator.
+
+Let $V_{ij}'$ be the configuration after scattering labels $i,j$ in direction $\omega$. Define
+$$
+J_{ij}(F)=\int_{\mathbb R^{3N}}\int_{\mathbb S^2}
+  |F(V_{ij}')-F(V)|\,d\omega\,dV .
+$$
+[Late.selection](../FengWangKac/BoltzmannJumpGapTimes.lean) gives $M$ such that for each $\varepsilon>0$ there is a finite $T_\varepsilon\ge1$ with the following property. For every $T\ge T_\varepsilon$, $N\ge2$ and $i\ne j$, one can choose $0<s\le T$ such that
+$$
+\mathbb E_{F_N(s)}X_i^{2+\delta}\le M,\qquad J_{ij}(F_N(s))\le\varepsilon .
+$$
+The time $s$ may depend on $N$. The proof bounds the [time integral of the squared discrepancy](../FengWangKac/BoltzmannJumpGapBudget.lean) on a fixed collision window by the initial relative entropy per particle times a window-dependent constant. [Exchangeability and reversal](../FengWangKac/BoltzmannJumpGapCompare.lean), [angular positivity](../FengWangKac/BoltzmannJumpGapSmallAngles.lean), the second moment and the [small relative speed bound](../FengWangKac/BoltzmannHSLwlSeparation.lean) make the [omitted contribution](../FengWangKac/BoltzmannJumpGapUniform.lean) uniformly small. The selected-time estimate alone does not establish small relative entropy per particle.
 
 ## A sufficient square bound and its limitation at time zero
 
