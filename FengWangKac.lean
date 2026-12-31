@@ -1822,6 +1822,16 @@ import FengWangKac.BoltzmannHSUazMass
 import FengWangKac.BoltzmannHSUazParameters
 import FengWangKac.BoltzmannHSUazTransfer
 import FengWangKac.BoltzmannHSUazValue
+import FengWangKac.BoltzmannHSUbaBall
+import FengWangKac.BoltzmannHSUbaCost
+import FengWangKac.BoltzmannHSUbaDiagonal
+import FengWangKac.BoltzmannHSUbaDistance
+import FengWangKac.BoltzmannHSUbaSigned
+import FengWangKac.BoltzmannHSUbbBound
+import FengWangKac.BoltzmannHSUbbIntegral
+import FengWangKac.BoltzmannHSUbbPass
+import FengWangKac.BoltzmannHSUbbPoint
+import FengWangKac.BoltzmannHSUbbUniform
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
