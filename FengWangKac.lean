@@ -989,6 +989,16 @@ import FengWangKac.BoltzmannHSEbhPrice
 import FengWangKac.BoltzmannHSEbhShrink
 import FengWangKac.BoltzmannHSEbhStep
 import FengWangKac.BoltzmannHSEbhUniform
+import FengWangKac.BoltzmannHSEbiBoot
+import FengWangKac.BoltzmannHSEbiForward
+import FengWangKac.BoltzmannHSEbiInitial
+import FengWangKac.BoltzmannHSEbiRight
+import FengWangKac.BoltzmannHSEbjLocal
+import FengWangKac.BoltzmannHSEbjPartner
+import FengWangKac.BoltzmannHSEbjSigned
+import FengWangKac.BoltzmannHSEbkPatch
+import FengWangKac.BoltzmannHSEbkSlope
+import FengWangKac.BoltzmannHSEbkWait
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
