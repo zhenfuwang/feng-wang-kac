@@ -775,6 +775,8 @@ import FengWangKac.BoltzmannHSEPositive
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
+import FengWangKac.BoltzmannHSExRatio
+import FengWangKac.BoltzmannHSExSeries
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCore
