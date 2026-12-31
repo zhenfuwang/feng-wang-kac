@@ -873,6 +873,7 @@ import FengWangKac.BoltzmannHSLiForm
 import FengWangKac.BoltzmannHSLiGreen
 import FengWangKac.BoltzmannHSLiHardy
 import FengWangKac.BoltzmannHSLiIntegrability
+import FengWangKac.BoltzmannHSLiModes
 import FengWangKac.BoltzmannHSLiPolynomial
 import FengWangKac.BoltzmannHSLiProfiles
 import FengWangKac.BoltzmannHSLiRadial
