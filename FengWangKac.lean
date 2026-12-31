@@ -460,6 +460,8 @@ import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCovarianceGap
+import FengWangKac.BoltzmannCriticalBarrier
+import FengWangKac.BoltzmannCriticalBudget
 import FengWangKac.BoltzmannCriticalClip
 import FengWangKac.BoltzmannCriticalCollision
 import FengWangKac.BoltzmannCriticalInterpolation
@@ -467,6 +469,7 @@ import FengWangKac.BoltzmannCriticalKernel
 import FengWangKac.BoltzmannCriticalLoss
 import FengWangKac.BoltzmannCriticalPeaks
 import FengWangKac.BoltzmannCriticalRadius
+import FengWangKac.BoltzmannCriticalRelative
 import FengWangKac.BoltzmannCriticalScaling
 import FengWangKac.BoltzmannCriticalStrict
 import FengWangKac.BoltzmannCriticalTail
