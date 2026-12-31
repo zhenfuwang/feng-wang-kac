@@ -864,6 +864,10 @@ import FengWangKac.BoltzmannHSEagAction
 import FengWangKac.BoltzmannHSEagCost
 import FengWangKac.BoltzmannHSEagPair
 import FengWangKac.BoltzmannHSEagReversal
+import FengWangKac.BoltzmannHSEahBudget
+import FengWangKac.BoltzmannHSEahIntegrated
+import FengWangKac.BoltzmannHSEahNear
+import FengWangKac.BoltzmannHSEahSupport
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
