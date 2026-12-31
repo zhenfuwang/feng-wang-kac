@@ -928,6 +928,12 @@ import FengWangKac.BoltzmannHSEawArithmetic
 import FengWangKac.BoltzmannHSEawCylinder
 import FengWangKac.BoltzmannHSEawGrowth
 import FengWangKac.BoltzmannHSEawSpatial
+import FengWangKac.BoltzmannHSEaxExponential
+import FengWangKac.BoltzmannHSEaxLayout
+import FengWangKac.BoltzmannHSEaxPower
+import FengWangKac.BoltzmannHSEayBudget
+import FengWangKac.BoltzmannHSEayScales
+import FengWangKac.BoltzmannHSEayWindows
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
