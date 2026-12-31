@@ -57,6 +57,22 @@ $$
 $$
 with $B_n$ [independent of the approximation index](../FengWangKac/BoltzmannPowerWeightScheme.lean). Apply [Sobolev's inequality](../FengWangKac/BoltzmannPowerWeightCubic.lean) to $w\sqrt{f_t^{(j)}}$, then use Fatou's lemma and [weak lower semicontinuity](../FengWangKac/BoltzmannPowerWeightLower.lean). The latter step first truncates the multiplier, so it does not require strong convergence of the weighted gradients.
 
+### Weighted inverse powers of distance
+
+Write $D_j(t)$ for the center dissipation of approximation $\phi(j)$ and $D_*(t)=\liminf_j D_j(t)$ for $t>0$. The [time budget](../FengWangKac/BoltzmannHSEabTime.lean) is $\int_0^\infty D_*(t)\,dt\le2I(f_0)$. This quantity comes from the chosen subsequence. The estimates below do not identify it with $D_c(f_t,G_t)$.
+
+For every integer $k\ge0$, [weighted Hardy bounds](../FengWangKac/BoltzmannWeightedRieszInverse.lean) give
+$$
+ \sup_{0\le t\le T}\sup_x \int \langle v\rangle^k |v-x|^{-2}f_t(v)\,dv<\infty
+$$
+for both the approximations and the limit. For $0<\delta<\nu<1$, [WeightedPotentials.joint](../FengWangKac/BoltzmannWeightedRieszBudget.lean) gives, for almost every $t\in(0,T]$ and all centers $x$ simultaneously,
+$$
+ \int \frac{\langle v\rangle^k}{|v-x|^\delta}
+ \left(\frac{f_t(v)}{|v-x|^2}+|G_t(v)|^2\right)dv
+ \le C_{k,T,\delta}(2+D_*(t))^{\delta/\nu}.
+$$
+In particular, the same majorant works for all centers and belongs to [strong $L^{\nu/\delta}$ in time](../FengWangKac/BoltzmannWeightedRieszTime.lean). To remove the factor $\langle x\rangle^{22}$ in the [endpoint estimate](../FengWangKac/BoltzmannHSEaaRiesz.lean), choose $m(1-\delta/\nu)\ge k+22$. [Split the integral](../FengWangKac/BoltzmannWeightedRieszSplit.lean) according as $|v-x|^{-\nu}/(2+D_*)$ is at most $\langle v\rangle^m$ or larger. The first region uses the weighted Hardy and Fisher bounds of order $k+m$. In the second, $\langle x\rangle\le2\langle v\rangle$ and the extra power absorbs the center dependence.
+
 ### Time regularity of the weak solution
 
 Put $p_*=3/(-1-\gamma)$. When $\sigma\ge0$, the evolution is [continuously differentiable in $L^p$](../FengWangKac/BoltzmannHSUajRegularity.lean) for $1\le p<p_*$. The derivative is the physical collision operator. At $p_*$ the [global Lipschitz estimate](../FengWangKac/BoltzmannHSUakLipschitz.lean) holds for $\sigma>0$. The [temporal Fisher integral](../FengWangKac/BoltzmannHSUafTemporal.lean) controls the [Hellinger distance](../FengWangKac/BoltzmannHSUagHellinger.lean) between two time slices.
@@ -468,6 +484,24 @@ $$
  \frac{X^{b_*}}{R^A}\le C'\min\{2^{iA},2^{i(A-b_*)}Z(t)^{b_*}\}.
 $$
 Choose $P_i$ to be the [time integral of the right side](../FengWangKac/BoltzmannLogPeakBudget.lean). The [geometric sum](../FengWangKac/BoltzmannLogPeakGeometry.lean) of these profiles for $0\le i<n$ is bounded pointwise by $C''\min(Z(t)^A,2^{nA})$. The [integrated estimate](../FengWangKac/BoltzmannLogPeakIntegral.lean) gives the required bounded means. Neither the growth estimate nor a substitute sufficient for arbitrary data has been deduced here from the initial bounds.
+
+#### One-sided integrals of density potentials
+
+Let $A=-2-\gamma$, $\sigma=A-\nu>0$ and $P_\delta(t,x)=\int |v-x|^{-2-\delta}u_t(v)\,dv$. At each $s>0$ choose $T>s$, $0<\delta\le1$, $\alpha\ge0$ with $\delta+\nu\alpha>A$. The [test](../FengWangKac/BoltzmannRightCostPotential.lean) asks for a nonnegative integrable function $Z$ on $(s,T]$ and finite constants $K,B$ such that
+$$
+ P_\delta(t,x)\le K Z(t)\quad\text{for almost every }t\text{ and every }x,\qquad
+ \int_s^{s+h}Z(t)\,dt\le Bh^\alpha\quad(0<h\le T-s).
+$$
+The test at every positive time is [equivalent to global classical continuation with the quantitative conclusions](../FengWangKac/BoltzmannRightCostGlobal.lean) and gives uniform entropic chaos. In $0<\sigma<\nu$ it characterizes each regular time separately.
+
+The [localized iteration](../FengWangKac/BoltzmannMassTimeStep.lean) only needs the interval bound above within a window of length at most $C R^\nu$. Over any subinterval of length $h$ on which $eJ_t(w,R)\ge X R^2$ for some possibly moving center $w$, the potential bound yields $hX\le C'R^{\delta+\nu\alpha}$. Choose $b_*<1$ sufficiently close to one that $b_*(\delta+\nu\alpha)>A$. Then $hX^{b_*}=h^{1-b_*}(hX)^{b_*}\le C''R^A$. This [improves the mass exponent](../FengWangKac/BoltzmannRightCostGrowth.lean) on the slice at $s$ itself.
+
+For $0<\sigma<\nu$, choose $\delta$ slightly below $\nu$ and use the [weighted estimate](#weighted-inverse-powers-of-distance). A right integral bound on $2+D_*$ with $\alpha>\sigma/\nu$ [suffices for regularity](../FengWangKac/BoltzmannRightCostBill.lean). Hence at **every** singular $s$ in this range,
+$$
+ \limsup_{h\downarrow0}h^{-\alpha}\int_s^{s+h}D_*(t)\,dt=\infty
+ \qquad(\alpha>\sigma/\nu).
+$$
+The [right-sided result](../FengWangKac/BoltzmannRightCostBurst.lean) is a limsup. There is also [two-sided divergence](../FengWangKac/BoltzmannRightCostEscape.lean) without a prescribed rate. For each $M$ there are $\varepsilon>0$ and $j_0$ such that $D_j(t)>M$ for **all** $j\ge j_0$ and $|t-s|<\varepsilon$. In particular $D_*(s)=\infty$ and $D_*(t)\to\infty$ as $t\to s$. Indeed, bounded dissipation along any sequence $j_i\to\infty$, $t_i\to s$ would give a uniform weighted inverse bound with $\delta=\sigma$. [Lipschitz continuity and Fatou's lemma](../FengWangKac/BoltzmannRightCostClosed.lean) pass it to $u_s$, contradicting the [singular slice criterion](../FengWangKac/BoltzmannSliceBoundCriterion.lean). An integrable function can have both kinds of divergence, so the time budget alone does not exclude such a singularity.
 
 ### One-sided weak integrability
 
