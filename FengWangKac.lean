@@ -934,6 +934,9 @@ import FengWangKac.BoltzmannHSEaxPower
 import FengWangKac.BoltzmannHSEayBudget
 import FengWangKac.BoltzmannHSEayScales
 import FengWangKac.BoltzmannHSEayWindows
+import FengWangKac.BoltzmannHSEazGap
+import FengWangKac.BoltzmannHSEazHomogeneous
+import FengWangKac.BoltzmannHSEazLow
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
