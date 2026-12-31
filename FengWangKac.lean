@@ -709,10 +709,13 @@ import FengWangKac.BoltzmannExtendedProduction
 import FengWangKac.BoltzmannFactorBounds
 import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
+import FengWangKac.BoltzmannFifthHardy
 import FengWangKac.BoltzmannFifthMirror
 import FengWangKac.BoltzmannFifthPair
+import FengWangKac.BoltzmannFifthProbe
 import FengWangKac.BoltzmannFifthRadial
 import FengWangKac.BoltzmannFifthTangent
+import FengWangKac.BoltzmannFifthWeight
 import FengWangKac.BoltzmannFiniteFlux
 import FengWangKac.BoltzmannFiniteRate
 import FengWangKac.BoltzmannFisherApproximation
