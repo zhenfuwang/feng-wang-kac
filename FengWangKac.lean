@@ -1284,6 +1284,11 @@ import FengWangKac.BoltzmannHSUpFull
 import FengWangKac.BoltzmannHSUpInformation
 import FengWangKac.BoltzmannHSUpInterval
 import FengWangKac.BoltzmannHSUpTrace
+import FengWangKac.BoltzmannHSUqDistance
+import FengWangKac.BoltzmannHSUqFamily
+import FengWangKac.BoltzmannHSUqInterpolation
+import FengWangKac.BoltzmannHSUqRepresentative
+import FengWangKac.BoltzmannHSUqStep
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
