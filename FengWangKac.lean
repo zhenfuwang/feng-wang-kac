@@ -1201,6 +1201,7 @@ import FengWangKac.BoltzmannHSLtRead
 import FengWangKac.BoltzmannHSLtTests
 import FengWangKac.BoltzmannHSLtVariance
 import FengWangKac.BoltzmannHSLtWeak
+import FengWangKac.BoltzmannHSLuAggregate
 import FengWangKac.BoltzmannHSLuApprox
 import FengWangKac.BoltzmannHSLuBound
 import FengWangKac.BoltzmannHSLuCenter
@@ -1213,6 +1214,7 @@ import FengWangKac.BoltzmannHSLuModulus
 import FengWangKac.BoltzmannHSLuProbe
 import FengWangKac.BoltzmannHSLuReduce
 import FengWangKac.BoltzmannHSLuSmooth
+import FengWangKac.BoltzmannHSLuWeighted
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
