@@ -2955,6 +2955,7 @@ import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRenewalAgreement
 import FengWangKac.BoltzmannRenewalApproximation
 import FengWangKac.BoltzmannRenewalBoundary
+import FengWangKac.BoltzmannRenewalBurst
 import FengWangKac.BoltzmannRenewalCeiling
 import FengWangKac.BoltzmannRenewalChaos
 import FengWangKac.BoltzmannRenewalCross
@@ -2967,6 +2968,7 @@ import FengWangKac.BoltzmannRenewalGradient
 import FengWangKac.BoltzmannRenewalLoss
 import FengWangKac.BoltzmannRenewalPrefix
 import FengWangKac.BoltzmannRenewalShift
+import FengWangKac.BoltzmannRenewalSimultaneous
 import FengWangKac.BoltzmannRenewalSingular
 import FengWangKac.BoltzmannRenewalStrong
 import FengWangKac.BoltzmannRenewalSupport
@@ -2974,6 +2976,7 @@ import FengWangKac.BoltzmannRenewalTail
 import FengWangKac.BoltzmannRenewalTilt
 import FengWangKac.BoltzmannRenewalTrace
 import FengWangKac.BoltzmannRenewalTrajectory
+import FengWangKac.BoltzmannRenewalVersions
 import FengWangKac.BoltzmannRenewalWeakGradient
 import FengWangKac.BoltzmannRenewalWitness
 import FengWangKac.BoltzmannRepresentative
