@@ -3022,6 +3022,7 @@ import FengWangKac.BoltzmannRightPeakDrift
 import FengWangKac.BoltzmannRightPeakDrop
 import FengWangKac.BoltzmannRightPeakEscape
 import FengWangKac.BoltzmannRightPeakFatou
+import FengWangKac.BoltzmannRightPeakFinite
 import FengWangKac.BoltzmannRightPeakFlux
 import FengWangKac.BoltzmannRightPeakGlobal
 import FengWangKac.BoltzmannRightPeakHardy
@@ -3033,6 +3034,7 @@ import FengWangKac.BoltzmannRightPeakLayers
 import FengWangKac.BoltzmannRightPeakLocal
 import FengWangKac.BoltzmannRightPeakLow
 import FengWangKac.BoltzmannRightPeakMargin
+import FengWangKac.BoltzmannRightPeakMaximum
 import FengWangKac.BoltzmannRightPeakMixed
 import FengWangKac.BoltzmannRightPeakPersist
 import FengWangKac.BoltzmannRightPeakPowers

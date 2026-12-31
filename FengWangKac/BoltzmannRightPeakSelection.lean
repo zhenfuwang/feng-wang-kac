@@ -36,6 +36,29 @@ def rate (b : Angular) (f : Velocity → ℝ) (P₂ : Powers γ ν₀ A) :=
 theorem rate_nn (b : Angular) (f : Velocity → ℝ) (P₂ : Powers γ ν₀ A) :
     0 ≤ rate b f P₂ := relative_nn b (localPrice_pos _ _ _) _
 
+theorem selection_max (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+    (P₂ : Powers γ ν₀ A) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (h : Witness u A s T ε Z₁) (hs : 0 ≤ s)
+    (hK : 0 < K) (hε : ε ≤ K) (hε' : ε < small^A*K)
+    (hρ : 0 < ρ) (ht : t ∈ Ico s T) (hr : 0 < r)
+    (hh : 2*threshold A s T K < ratio P₂ ρ T t r (massRatio f (u t) w r)) :
+    ∃ τ ∈ Ico s T, ∃ R ∈ Ioo (0:ℝ) 1, ∃ v, ∃ X ∈ Ioc (0:ℝ) 1,
+      X = massRatio f (u τ) v R ∧ threshold A s T K < ratio P₂ ρ T τ R X ∧
+      Almost P₂ f u ρ s T τ R X ∧ 1/4 < rate b f P₂*K*X^(P₂.q-A) := by
+  obtain ⟨τ,hτ,R,hR,v,hv,hmax⟩ := RightPeak.choose hl P₂ hs hρ ht hr hh
+  let X := massRatio f (u τ) v R
+  have hx := ratio_bounds hl (hs.trans hτ.1) hR v
+  obtain ⟨hX,hR',hz⟩ := room P₂ hK hτ hR hx hv
+  refine ⟨τ,hτ,R,⟨hR,hR'⟩,v,X,⟨hX,hx.2⟩,rfl,hv,hmax,lt_of_not_ge fun hlt => ?_⟩
+  have hT : τ+K*(R/X)^A ≤ T := by
+    change 2*(K*(R/X)^A) ≤ T-τ at hz
+    linarith only [hz,hτ.2]
+  refine exclude hl hf P₂ hb h hs hτ.1 hR ⟨hX,hx.2⟩ (localPrice_ge f A P₂.q)
+    hK hε hε' hT (hmax.window hl hf hs hρ hτ hR hX (by rw [add_sub_cancel_left]; exact hz) v)
+    ?_ hlt
+  rw [ratio_id f (u τ) v hR]
+  exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_left hX.le (unit_one f)) (sq_nonneg _)
+
 theorem selection (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
     (P₂ : Powers γ ν₀ A) (hb : PowerAngles b β ν₀ (π/2) l D)
     (h : Witness u A s T ε Z₁) (hs : 0 ≤ s)
@@ -45,19 +68,9 @@ theorem selection (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
     ∃ τ ∈ Ico s T, ∃ R ∈ Ioo (0:ℝ) 1, ∃ v, ∃ X ∈ Ioc (0:ℝ) 1,
       X = massRatio f (u τ) v R ∧ threshold A s T K < ratio P₂ ρ T τ R X ∧
       1/4 < rate b f P₂*K*X^(P₂.q-A) := by
-  obtain ⟨τ,hτ,R,hR,v,hv,hmax⟩ := RightPeak.choose hl P₂ hs hρ ht hr hh
-  let X := massRatio f (u τ) v R
-  have hx := ratio_bounds hl (hs.trans hτ.1) hR v
-  obtain ⟨hX,hR',hz⟩ := room P₂ hK hτ hR hx hv
-  refine ⟨τ,hτ,R,⟨hR,hR'⟩,v,X,⟨hX,hx.2⟩,rfl,hv,lt_of_not_ge fun hlt => ?_⟩
-  have hT : τ+K*(R/X)^A ≤ T := by
-    change 2*(K*(R/X)^A) ≤ T-τ at hz
-    linarith only [hz,hτ.2]
-  refine exclude hl hf P₂ hb h hs hτ.1 hR ⟨hX,hx.2⟩ (localPrice_ge f A P₂.q)
-    hK hε hε' hT (hmax.window hl hf hs hρ hτ hR hX (by rw [add_sub_cancel_left]; exact hz) v)
-    ?_ hlt
-  rw [ratio_id f (u τ) v hR]
-  exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_left hX.le (unit_one f)) (sq_nonneg _)
+  obtain ⟨τ,hτ,R,hR,v,X,hX,hx,hv,_,hi⟩ :=
+    selection_max hl hf P₂ hb h hs hK hε hε' hρ ht hr hh
+  exact ⟨τ,hτ,R,hR,v,X,hX,hx,hv,hi⟩
 
 end RightPeak
 end FengWangKac.Boltzmann.Continuation.Viscosity
