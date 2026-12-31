@@ -300,12 +300,17 @@ import FengWangKac.BoltzmannBKWTheorem
 import FengWangKac.BoltzmannBackwardAngle
 import FengWangKac.BoltzmannBackwardContact
 import FengWangKac.BoltzmannBackwardDual
+import FengWangKac.BoltzmannBackwardExclusion
 import FengWangKac.BoltzmannBackwardFlux
+import FengWangKac.BoltzmannBackwardInterpolate
 import FengWangKac.BoltzmannBackwardMass
 import FengWangKac.BoltzmannBackwardMonotone
 import FengWangKac.BoltzmannBackwardRadial
+import FengWangKac.BoltzmannBackwardScale
+import FengWangKac.BoltzmannBackwardSlope
 import FengWangKac.BoltzmannBackwardTest
 import FengWangKac.BoltzmannBackwardVolume
+import FengWangKac.BoltzmannBackwardWeight
 import FengWangKac.BoltzmannBackwardWindow
 import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
