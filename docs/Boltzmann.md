@@ -2,7 +2,7 @@
 
 This guide follows the Boltzmann manuscript by Xuanrui Feng and Zhenfu Wang. Theorems here live in the namespace `FengWangKac.Boltzmann`. The particle generator divides by $N-1$. The surface measure has mass $4\pi$. A rate includes the angular density against this surface measure.
 
-The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean.
+The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean. See [continuation beyond the critical line](BoltzmannContinuation.md) for the extended global range, the weak solutions, partial regularity and uniform particle estimates through a possible first singularity.
 
 ## Collisions and reversal
 
@@ -895,7 +895,7 @@ The proof fixes an arbitrary $0<s<a_0$ before choosing the interval. [The tail d
 
 [ISV.corollary](../FengWangKac/BoltzmannISVCorollary.lean) uses the [existence and smoothing input](../FengWangKac/BoltzmannISVExistence.lean) corresponding to [Imbert, Silvestre and Villani, Theorems 1.6, 2.1 and Section 10](https://arxiv.org/abs/2409.01183). The input is an explicit proposition. It supplies a bounded classical solution with an initial trace and derivative decay on positive-time strips for data satisfying all polynomial weights.
 
-For $\gamma+\nu\ge-2$, [ISV.through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) gives the classical conclusion and uniform entropic chaos directly under the criterion and the datum hypotheses of the paper. The same file supplies the sharper [Continuation.classical_through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) with just the sphere inequality on the unfolded kernel in addition to the power law. The external existence statement for more general data remains unproved here.
+For $\gamma+\nu\ge-2$, [ISV.through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) gives the classical conclusion and uniform entropic chaos directly under the criterion and the datum hypotheses of the paper. The same file supplies the sharper [Continuation.classical_through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) with just the sphere inequality on the unfolded kernel in addition to the power law. [ISV.uniform_crossing](../FengWangKac/BoltzmannHSUkCorollary.lean) extends the result to $\gamma+\nu\ge-2-\delta$ with a positive width depending on the angular law and the initial bounds. [ISV.near_equilibrium](../FengWangKac/BoltzmannHSLlCorollary.lean) gives the result for small initial relative entropy throughout the very soft range. The external existence statement for more general data remains unproved here.
 
 The [initial weight estimate](../FengWangKac/BoltzmannISVWeights.lean) works for every real exponent. For $\alpha(r)=(2r)^\gamma$ the [radial derivative ratio](../FengWangKac/BoltzmannISVPower.lean) is $|\gamma|$. We take $s=\nu/2$ and impose the stated two-sided comparison with $|\sin\theta|^{-2-\nu}$ and the sphere criterion on the unfolded kernel. [Folding the reflected collision integral](../FengWangKac/BoltzmannISVFolding.lean) transfers the solution to the equation used throughout this project.
 
@@ -1005,7 +1005,7 @@ $$
 
 Assume the two-sided angular power law on the folded hemisphere and the [sphere inequality](../FengWangKac/BoltzmannFisherSphere.lean) for the unfolded kernel with $\gamma^2\le 4\Lambda$. The result supplies a global solution in the integrated logarithmic class, uniqueness against solutions with an interior path and the strong trace, Fisher monotonicity, the finite-time particle estimates and uniform entropic chaos. The same solution converges to equilibrium in relative entropy and in energy-weighted $L^1$. The [lower Gaussian exponent](../FengWangKac/BoltzmannContinuationGlobal.lean) $L+1$ works for all finite intervals. Its prefactor can depend on the interval.
 
-The proof below uses no external global existence, smoothing, moment propagation or relaxation theorem. The logarithmic score is locally Lipschitz. The stronger classical conclusion in the separate ISV corollary still uses its stated input.
+The proof below uses no external global existence, smoothing, moment propagation or relaxation theorem. The logarithmic score is locally Lipschitz. The [positive-time regularity proof](../FengWangKac/BoltzmannHSUgGlobal.lean) upgrades this solution to a classical one.
 
 ### Moment propagation
 
