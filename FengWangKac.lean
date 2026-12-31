@@ -2537,6 +2537,7 @@ import FengWangKac.BoltzmannMassTimeDyadic
 import FengWangKac.BoltzmannMassTimeExterior
 import FengWangKac.BoltzmannMassTimeField
 import FengWangKac.BoltzmannMassTimeFrequency
+import FengWangKac.BoltzmannMassTimeGlobal
 import FengWangKac.BoltzmannMassTimeGrowth
 import FengWangKac.BoltzmannMassTimeHold
 import FengWangKac.BoltzmannMassTimeInitial
@@ -2546,6 +2547,8 @@ import FengWangKac.BoltzmannMassTimeLarge
 import FengWangKac.BoltzmannMassTimeSchedule
 import FengWangKac.BoltzmannMassTimeSparse
 import FengWangKac.BoltzmannMassTimeStep
+import FengWangKac.BoltzmannMassTimeTransfer
+import FengWangKac.BoltzmannMassTimeWeak
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMatching
