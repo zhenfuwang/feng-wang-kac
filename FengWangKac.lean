@@ -1807,6 +1807,12 @@ import FengWangKac.BoltzmannHSUayKato
 import FengWangKac.BoltzmannHSUayLoss
 import FengWangKac.BoltzmannHSUayPair
 import FengWangKac.BoltzmannHSUayScalar
+import FengWangKac.BoltzmannHSUazConditional
+import FengWangKac.BoltzmannHSUazDirection
+import FengWangKac.BoltzmannHSUazMass
+import FengWangKac.BoltzmannHSUazParameters
+import FengWangKac.BoltzmannHSUazTransfer
+import FengWangKac.BoltzmannHSUazValue
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
