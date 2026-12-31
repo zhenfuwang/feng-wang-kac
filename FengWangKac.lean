@@ -1718,6 +1718,14 @@ import FengWangKac.BoltzmannHSUaqImpact
 import FengWangKac.BoltzmannHSUaqRough
 import FengWangKac.BoltzmannHSUaqShift
 import FengWangKac.BoltzmannHSUaqStable
+import FengWangKac.BoltzmannHSUarScheffe
+import FengWangKac.BoltzmannHSUarStrong
+import FengWangKac.BoltzmannHSUarTime
+import FengWangKac.BoltzmannHSUasExchange
+import FengWangKac.BoltzmannHSUasMoment
+import FengWangKac.BoltzmannHSUasProduct
+import FengWangKac.BoltzmannHSUasSpin
+import FengWangKac.BoltzmannHSUasTest
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
