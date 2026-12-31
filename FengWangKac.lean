@@ -979,6 +979,9 @@ import FengWangKac.BoltzmannHSEbeSymmetry
 import FengWangKac.BoltzmannHSEbfDrift
 import FengWangKac.BoltzmannHSEbfOffer
 import FengWangKac.BoltzmannHSEbfVariation
+import FengWangKac.BoltzmannHSEbgCoarse
+import FengWangKac.BoltzmannHSEbgMargin
+import FengWangKac.BoltzmannHSEbgPowers
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
