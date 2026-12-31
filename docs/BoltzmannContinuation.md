@@ -335,7 +335,7 @@ Assume $\gamma^2<4\Lambda$ in the angular inequality. The same four conditions a
 
 5. For each $s>0$ the supremum in condition 2 is **finite** on some interval $(s,t]$.
 
-Both the bound and $t$ may depend on $s$. The [global equivalence and chaos theorem](../FengWangKac/BoltzmannRightPeakStrict.lean) hold for every $\sigma>0$. At a [first loss of classical regularity](../FengWangKac/BoltzmannRightPeakGain.lean) the supremum diverges on every right interval. For $0<\sigma<\nu$ this holds at every singular time. At equality $\gamma^2=4\Lambda$ conditions 1–4 still apply.
+Both the bound and $t$ may depend on $s$. The [global equivalence and chaos theorem](../FengWangKac/BoltzmannRightPeakStrict.lean) hold for every $\sigma>0$. At a [first loss of classical regularity](../FengWangKac/BoltzmannRightPeakGain.lean) the supremum diverges on every right interval. For $0<\sigma<\nu$ this holds at every singular time. The next argument treats equality as well.
 
 To prove the strengthening, write $F=u(v)u(v_*)$, let $F'$ denote the postcollisional product and put
 $$
@@ -351,6 +351,34 @@ $$
 Indeed, for $F\ge F'$ and $z=|v-v_*|/r>0$ one has [either](../FengWangKac/BoltzmannRightPeakTrade.lean) $(F-F')z^\delta\le\eta z^A F$ or $z^2(F+F')\le k_\eta(F-F')$. In the first case the angular moment of order $\delta$ and the [Hardy estimate](../FengWangKac/BoltzmannRightPeakMixed.lean) control the loss. In the second case the quadratic defect bounds the loss. First choose $\eta$ small at fixed $H$, then use absolute continuity of the integral. On bounded time intervals the [loss is uniformly $o(r^2)$](../FengWangKac/BoltzmannRightPeakPersist.lean).
 
 Fix an interval $(s,T]$ as in condition 5. Given $c>0$, choose $H$ so large that every interval $(y,y+Hr^A]\subset(s,T]$ contains a time with height at most $c/r$. The [preceding estimate](../FengWangKac/BoltzmannRightPeakFinite.lean) now gives $X_y(w,r)\to0$ uniformly in $w$ and $s\le y\le T'<T$. In the selection argument above one can take $K$ large enough for the given finite weak norm. A large ratio would force $CKX^{q-A}>1/4$, hence [a fixed positive lower bound on the radius](../FengWangKac/BoltzmannRightPeakMaximum.lean). This bounds the ratio independently of $\rho$ and yields the required gain in the ball exponent.
+
+#### A finite weak norm for the full spherical range
+
+[RadialTrace.finite_iff](../FengWangKac/BoltzmannRadialTraceGlobal.lean) proves that conditions 1–4 above are equivalent to condition 5 under the original inequality $\gamma^2\le4\Lambda$. In particular $\gamma^2=4\Lambda$ is allowed. At a finite first loss $s$ of classical regularity, for **every** $T>s$,
+$$
+ \sup_{\lambda>0}\lambda\,\big|\{t\in(s,T]:\|u_t\|_\infty^A>\lambda\}\big|=\infty
+$$
+in the sense that no positive measurable majorant has finite weak norm on that interval. For $0<\sigma<\nu$ the same obstruction holds at every singular time. These are necessary conditions on a hypothetical singularity. Excluding it directly from the initial bounds is still open.
+
+**The radial estimate.** On a fixed shell of relative speed $z>0$ let $F$ and $G$ be the values of the two-particle product before and after scattering. Write $C$ and $C'$ for the components of the respective differences of the two logarithmic gradients along the corresponding relative directions. Put $d(a,b)=(a-b)/(a+b)$. The [radial square](../FengWangKac/BoltzmannRadialCost.lean) retained in the Fisher estimate is
+$$
+ \mathcal R=\min\left\{\frac{(F-G)^2}{z^2(F+G)},\
+ \frac{F+G}{4}\left(C'-C-\frac{2\gamma}{z}d(F,G)\right)^2\right\}.
+$$
+The [time integral](../FengWangKac/BoltzmannRadialIntegrated.lean) of $\int\mathcal R\,d\mu_{b,\gamma}$ for a regular solution is bounded by $2I(f_0)$. Taking the [lower limit at each time](../FengWangKac/BoltzmannRadialTraceMeter.lean) along the regular approximations gives a nonnegative integrable function $B$.
+
+For three positive values the identity
+$$
+ d(a,c)+d(c,b)-d(a,b)=d(a,c)d(c,b)d(a,b)
+$$
+gives an [obstruction to three separated values](../FengWangKac/BoltzmannRadialCycle.lean), since differences of $zC/(2\gamma)$ add exactly. Divide a scattering arc into $m$ equal subarcs. If $G<(1-4\eta)F$ with $0<\eta\le 1/4$, the [first crossing argument](../FengWangKac/BoltzmannRadialChain.lean) bounds $F$ by $C_\eta$ times the sum of the squared increments of $\sqrt F$ and the quantities $z^2\mathcal R$ for the triangles formed by the two endpoints and each division point. The [angular contraction estimate](../FengWangKac/BoltzmannRadialTraceDilation.lean) controls the triangle terms. The [mean squared increment](../FengWangKac/BoltzmannRadialTraceAverage.lean) is quadratic in the subarc length, so summation leaves a factor $1/m$.
+
+For relative speeds $z\le R$ this gives the [integrated bound](../FengWangKac/BoltzmannRadialTraceIntegrated.lean), passed to the limit by [Fatou's lemma](../FengWangKac/BoltzmannRadialTraceEnvelope.lean),
+$$
+ \int_{z\le R}\theta^A(F-G-4\eta F)_+\,d\mu_{b,-2}
+ \le \frac{C_{\eta,b}}{m}R^2 I(f_0)^2+C_{\eta,b}m R^{-\gamma}B(t).
+$$
+Choose $R=Lr$. For larger speeds use the angular power $\delta<A$ and choose $L$ with $L^{\delta-A}\le\eta$. After fixing $L$, choose $m$ large. This gives the [same uniform little-o loss](../FengWangKac/BoltzmannRadialTracePersistence.lean) as in the strict case. The proof uses only the integrability of $B$ in time. It does not require uniform absolute continuity in time of the approximating dissipations.
 
 ### One-sided weak integrability
 
