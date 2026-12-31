@@ -821,10 +821,15 @@ import FengWangKac.BoltzmannHSLStep
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSLxAngularRoot
+import FengWangKac.BoltzmannHSLxBase
+import FengWangKac.BoltzmannHSLxCharge
+import FengWangKac.BoltzmannHSLxChord
 import FengWangKac.BoltzmannHSLxErrors
 import FengWangKac.BoltzmannHSLxGrowth
 import FengWangKac.BoltzmannHSLxMismatch
+import FengWangKac.BoltzmannHSLxPartners
 import FengWangKac.BoltzmannHSLxRadial
+import FengWangKac.BoltzmannHSLxScore
 import FengWangKac.BoltzmannHSLxShell
 import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
