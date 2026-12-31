@@ -1343,6 +1343,10 @@ import FengWangKac.BoltzmannHSLwiStable
 import FengWangKac.BoltzmannHSLwjBound
 import FengWangKac.BoltzmannHSLwjDual
 import FengWangKac.BoltzmannHSLwjTest
+import FengWangKac.BoltzmannHSLwkCompact
+import FengWangKac.BoltzmannHSLwkInvariant
+import FengWangKac.BoltzmannHSLwkMollified
+import FengWangKac.BoltzmannHSLwkTaper
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
