@@ -828,6 +828,9 @@ import FengWangKac.BoltzmannGreatCircleShift
 import FengWangKac.BoltzmannGridCompact
 import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
+import FengWangKac.BoltzmannGrowingBound
+import FengWangKac.BoltzmannGrowingDecay
+import FengWangKac.BoltzmannGrowingEnergy
 import FengWangKac.BoltzmannHSECone
 import FengWangKac.BoltzmannHSEContinuum
 import FengWangKac.BoltzmannHSEGlobal
