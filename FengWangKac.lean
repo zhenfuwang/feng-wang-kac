@@ -1555,8 +1555,13 @@ import FengWangKac.BoltzmannHSUajRegularity
 import FengWangKac.BoltzmannHSUajSecant
 import FengWangKac.BoltzmannHSUajThreshold
 import FengWangKac.BoltzmannHSUajUpgrade
+import FengWangKac.BoltzmannHSUakAngular
 import FengWangKac.BoltzmannHSUakBilinear
+import FengWangKac.BoltzmannHSUakEstimate
 import FengWangKac.BoltzmannHSUakHardy
+import FengWangKac.BoltzmannHSUakLipschitz
+import FengWangKac.BoltzmannHSUakMotion
+import FengWangKac.BoltzmannHSUakProducts
 import FengWangKac.BoltzmannHSUakRadial
 import FengWangKac.BoltzmannHSUakShift
 import FengWangKac.BoltzmannHSUcAngular
