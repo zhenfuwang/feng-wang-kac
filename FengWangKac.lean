@@ -723,6 +723,9 @@ import FengWangKac.BoltzmannEntropyLipschitz
 import FengWangKac.BoltzmannEntropyObservable
 import FengWangKac.BoltzmannEntropyRemoval
 import FengWangKac.BoltzmannEntropySum
+import FengWangKac.BoltzmannEntropySupportCeiling
+import FengWangKac.BoltzmannEntropySupportCenter
+import FengWangKac.BoltzmannEntropySupportEvent
 import FengWangKac.BoltzmannEntropySupportOrder
 import FengWangKac.BoltzmannEntropySupportVariance
 import FengWangKac.BoltzmannEntropyTail
