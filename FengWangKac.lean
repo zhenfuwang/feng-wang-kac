@@ -1002,8 +1002,10 @@ import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHessianApproximation
 import FengWangKac.BoltzmannHessianBalance
+import FengWangKac.BoltzmannHessianBasis
 import FengWangKac.BoltzmannHessianCriterion
 import FengWangKac.BoltzmannHessianDecomposition
+import FengWangKac.BoltzmannHessianDissipation
 import FengWangKac.BoltzmannHessianExchange
 import FengWangKac.BoltzmannHessianGap
 import FengWangKac.BoltzmannHessianGrowth
