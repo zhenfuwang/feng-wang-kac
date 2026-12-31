@@ -35,15 +35,15 @@ variable {P₃ : ℕ → ℝ} {d₂ b₁ V W₁ E Q Y₁ K₂ L₀ L₁ : ℝ}
 def Bound (u : ℝ → Velocity → ℝ) (P₂ : RightPeak.Powers γ ν₀ A) (s r K : ℝ) :=
   ∀ t ∈ Icc s (s+span P₂ r), Growth (u t) r K (2+P₂.p)
 
-theorem step (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+theorem step_local (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
     (hb : PowerAngles b β ν₀ (π/2) l D) (P₂ : RightPeak.Powers γ ν₀ A)
     (hs : 0 ≤ s) (hT : 0 ≤ T) (hM : 0 < M) (hb' : b₁ < P₂.q) :
     ∃ r₀ > (0:ℝ), ∀ r > (0:ℝ), 2*r < r₀ → s+span P₂ (2*r) ≤ T →
-      Budget u A b₁ s T r M → ∀ K ≥ (1:ℝ), Bound u P₂ s (2*r) K → Bound u P₂ s r K := by
+      Budget u A b₁ s (s+span P₂ (2*r)) r M → ∀ K ≥ (1:ℝ), Bound u P₂ s (2*r) K → Bound u P₂ s r K := by
   obtain ⟨G,hG⟩ := charges hb (angular_lt P₂)
   have hd := delay_mem (cost_nn P₂ hb.exponent.1 S.soft (zero_le_one.trans hG.size) f)
   obtain ⟨η,hη,hsmall⟩ := pick_small hd.1 hb' hM
-  obtain ⟨r₀,hr₀,hlarge⟩ := no_large hl hf hb P₂ hs hT hM hη.1 b₁
+  obtain ⟨r₀,hr₀,hlarge⟩ := no_large_local hl hf hb P₂ hs hT hM hη.1 b₁
   refine ⟨r₀,hr₀,fun r hr hu ht hc K hK hg τ hτ R hR hs' hR' => ?_⟩
   by_cases h : 2*r ≤ R
   · have hw := span_add P₂ hr
@@ -64,7 +64,7 @@ theorem step (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
     fits P₂ hr hρ hτ (fits_low P₂ hR hK hd.2)
   have ht' := hs.trans hτ.1
   have htest : d * (X/2)^b₁ ≤ M*R^A := by
-    refine hc R hρ τ d (X/2) hτ.1 hd' (hw.trans ht) (by positivity) ?_
+    refine hc R hρ τ d (X/2) hτ.1 hd' hw (by positivity) ?_
     intro t htm
     have ha := ht'.trans htm.1
     refine detect hl ha (hf _ ha) hR hR' ?_
@@ -76,6 +76,15 @@ theorem step (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
   unfold d at htest
   rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)] at htest
   linarith only [he,htest]
+
+theorem step (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+    (hb : PowerAngles b β ν₀ (π/2) l D) (P₂ : RightPeak.Powers γ ν₀ A)
+    (hs : 0 ≤ s) (hT : 0 ≤ T) (hM : 0 < M) (hb' : b₁ < P₂.q) :
+    ∃ r₀ > (0:ℝ), ∀ r > (0:ℝ), 2*r < r₀ → s+span P₂ (2*r) ≤ T →
+      Budget u A b₁ s T r M → ∀ K ≥ (1:ℝ), Bound u P₂ s (2*r) K → Bound u P₂ s r K := by
+  obtain ⟨r₀,hr₀,hh⟩ := step_local hl hf hb P₂ hs hT hM hb'
+  refine ⟨r₀,hr₀,fun r hr hu ht hc => hh r hr hu ht ?_⟩
+  exact fun R hR τ H X hτ hH hy => hc R hR τ H X hτ hH (hy.trans ht)
 
 end MassTime
 end FengWangKac.Boltzmann.Continuation.Viscosity

@@ -32,11 +32,11 @@ open Partial.Smoothing
 variable {P₂ : RightPeak.Powers γ ν₀ A}
 variable {P₃ : ℕ → ℝ} {d₂ b₁ V W₁ E Q Y₁ K₂ L₀ L₁ : ℝ}
 
-theorem no_large (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+theorem no_large_local (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
     (hb : PowerAngles b β ν₀ (π/2) l D) (P₂ : RightPeak.Powers γ ν₀ A)
     (hs : 0 ≤ s) (hT : 0 ≤ T) (hM : 0 < M) (hη : 0 < η) (b₁ : ℝ) :
     ∃ r₀ > (0:ℝ), ∀ r > (0:ℝ), 2*r < r₀ → s+span P₂ (2*r) ≤ T →
-      Budget u A b₁ s T r M → ∀ R ∈ Icc r (2*r), ∀ τ ∈ Icc s (s+span P₂ r),
+      Budget u A b₁ s (s+span P₂ (2*r)) r M → ∀ R ∈ Icc r (2*r), ∀ τ ∈ Icc s (s+span P₂ r),
         CapMass.peak (u τ) R < η*R^2 := by
   let H := 2*M/(η/2)^b₁
   have hH : 0 < H := by unfold H; positivity
@@ -48,11 +48,12 @@ theorem no_large (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
   have h₁ := hR.2.trans_lt hu
   have h₂ := h₁.trans_le (min_le_right _ _)
   have h₃ := hs.trans hτ.1
-  have hs' := (fits P₂ hr hR hτ (hh R ⟨hp,h₂.trans_le (min_le_left _ _)⟩)).trans ht
+  have hfit := fits P₂ hr hR hτ (hh R ⟨hp,h₂.trans_le (min_le_left _ _)⟩)
+  have hs' := hfit.trans ht
   by_contra! hbad
   obtain ⟨w,hw⟩ := detect hl h₃ (hf _ h₃) hp (h₁.le.trans (min_le_left _ _)) hbad
   have htest : H*R^A*(η/2)^b₁ ≤ M*R^A := by
-    refine hc R hR τ (H*R^A) (η/2) hτ.1 (by positivity) hs' (by positivity) ?_
+    refine hc R hR τ (H*R^A) (η/2) hτ.1 (by positivity) hfit (by positivity) ?_
     intro t htm
     have hx := mul_le_mul_of_nonneg_left
       (h R ⟨hp,h₂.trans_le (min_le_right _ _)⟩ τ t h₃ htm.1 (htm.2.trans hs')
@@ -64,6 +65,16 @@ theorem no_large (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
   have he : H*(η/2)^b₁ = 2*M := div_mul_cancel₀ _ (by positivity)
   rw [mul_right_comm,he] at htest
   linarith only [htest,show 0 < M*R^A by positivity]
+
+theorem no_large (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+    (hb : PowerAngles b β ν₀ (π/2) l D) (P₂ : RightPeak.Powers γ ν₀ A)
+    (hs : 0 ≤ s) (hT : 0 ≤ T) (hM : 0 < M) (hη : 0 < η) (b₁ : ℝ) :
+    ∃ r₀ > (0:ℝ), ∀ r > (0:ℝ), 2*r < r₀ → s+span P₂ (2*r) ≤ T →
+      Budget u A b₁ s T r M → ∀ R ∈ Icc r (2*r), ∀ τ ∈ Icc s (s+span P₂ r),
+        CapMass.peak (u τ) R < η*R^2 := by
+  obtain ⟨r₀,hr₀,hh⟩ := no_large_local hl hf hb P₂ hs hT hM hη b₁
+  refine ⟨r₀,hr₀,fun r hr hu ht hc => hh r hr hu ht ?_⟩
+  exact fun R hR τ H X hτ hH hy => hc R hR τ H X hτ hH (hy.trans ht)
 
 end MassTime
 end FengWangKac.Boltzmann.Continuation.Viscosity

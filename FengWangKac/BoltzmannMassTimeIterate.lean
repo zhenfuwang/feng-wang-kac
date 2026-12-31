@@ -42,13 +42,14 @@ theorem factorAt_succ (P : ℕ → ℝ) (n : ℕ) :
   unfold factorAt
   rw [Finset.sum_range_succ,Real.rpow_add (by norm_num : (0:ℝ) < 2),mul_comm]
 
-theorem iterate (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+theorem iterate_local (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
     (hb : PowerAngles b β ν₀ (π/2) l D) (P₂ : RightPeak.Powers γ ν₀ A)
     (hs : 0 ≤ s) (hT : s < T) (hM : 0 < M) (hb' : b₁ < P₂.q)
     (hp : ∀ n, 0 ≤ P₃ n)
-    (hc : ∀ n, 3 ≤ P₃ n ∨ Budget u A b₁ s T (radius (n+1)) M) :
+    (hc : ∀ n, s+span P₂ (radius n) ≤ T →
+      3 ≤ P₃ n ∨ Budget u A b₁ s (s+span P₂ (radius n)) (radius (n+1)) M) :
     ∃ K ≥ (1:ℝ), ∀ n, Bound u P₂ s (radius n) (factorAt P₃ n * K) := by
-  obtain ⟨r₀,hr₀,hstep⟩ := MassTime.step hl hf hb P₂ hs (hs.trans hT.le) hM hb'
+  obtain ⟨r₀,hr₀,hstep⟩ := MassTime.step_local hl hf hb P₂ hs (hs.trans hT.le) hM hb'
   obtain ⟨n₀,hn⟩ := choose_scale P₂ hT hr₀
   obtain ⟨K,hK,hinit⟩ := start hl hs P₂ n₀
   have hk := one_pos.trans_le hK
@@ -64,14 +65,23 @@ theorem iterate (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
       have h₃ : Bound u P₂ s (2*radius (n+1)) (factorAt P₃ n*K) := by
         rwa [twice]
       rw [factorAt_succ,mul_assoc]
-      rcases hc n with hd|hd
+      rcases hc n (hn n hi).2 with hd|hd
       · refine (h₃.next hl hs hr h₁).mono (mul_le_mul_of_nonneg_right ?_ h₂.le)
         exact le_trans (by norm_num : (8:ℝ) ≤ (2:ℝ)^(3:ℝ))
           (Real.rpow_le_rpow_of_exponent_le (by norm_num) hd)
       exact (hstep _ hr (by rw [twice]; exact (hn n hi).1)
-        (by rw [twice]; exact (hn n hi).2) hd _ h₁ h₃).mono
+        (by rw [twice]; exact (hn n hi).2) (by rwa [twice]) _ h₁ h₃).mono
         (le_mul_of_one_le_left h₂.le (Real.one_le_rpow (by norm_num) (hp n)))
     exact (hinit _ hi).mono (hle _)
+
+theorem iterate (hl : S.Limit φ u) (hf : ∀ y ≥ 0, PositiveDensity (u y))
+    (hb : PowerAngles b β ν₀ (π/2) l D) (P₂ : RightPeak.Powers γ ν₀ A)
+    (hs : 0 ≤ s) (hT : s < T) (hM : 0 < M) (hb' : b₁ < P₂.q)
+    (hp : ∀ n, 0 ≤ P₃ n)
+    (hc : ∀ n, 3 ≤ P₃ n ∨ Budget u A b₁ s T (radius (n+1)) M) :
+    ∃ K ≥ (1:ℝ), ∀ n, Bound u P₂ s (radius n) (factorAt P₃ n * K) := by
+  refine iterate_local hl hf hb P₂ hs hT hM hb' hp (fun n ht => ?_)
+  exact (hc n).imp_right fun h R hR τ H X hτ hh hu => h R hR τ H X hτ hh (hu.trans ht)
 
 end MassTime
 end FengWangKac.Boltzmann.Continuation.Viscosity
