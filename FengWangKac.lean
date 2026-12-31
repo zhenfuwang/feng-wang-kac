@@ -1267,6 +1267,12 @@ import FengWangKac.BoltzmannHSLwSmooth
 import FengWangKac.BoltzmannHSLwTail
 import FengWangKac.BoltzmannHSLwaLift
 import FengWangKac.BoltzmannHSLwaSmooth
+import FengWangKac.BoltzmannHSLwbChart
+import FengWangKac.BoltzmannHSLwbOrbit
+import FengWangKac.BoltzmannHSLwbResponse
+import FengWangKac.BoltzmannHSLwbShell
+import FengWangKac.BoltzmannHSLwcCut
+import FengWangKac.BoltzmannHSLwcIdentify
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
