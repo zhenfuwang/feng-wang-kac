@@ -1643,6 +1643,14 @@ import FengWangKac.BoltzmannHSLxgDeviation
 import FengWangKac.BoltzmannHSLxgScalar
 import FengWangKac.BoltzmannHSLxgTotal
 import FengWangKac.BoltzmannHSLxgTransport
+import FengWangKac.BoltzmannHSLxhGame
+import FengWangKac.BoltzmannHSLxhJoin
+import FengWangKac.BoltzmannHSLxhSteps
+import FengWangKac.BoltzmannHSLxiMollify
+import FengWangKac.BoltzmannHSLxiSmoothed
+import FengWangKac.BoltzmannHSLxjDirectional
+import FengWangKac.BoltzmannHSLxjDrift
+import FengWangKac.BoltzmannHSLxjTaylor
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
