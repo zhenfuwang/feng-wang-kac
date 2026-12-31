@@ -1794,6 +1794,8 @@ import FengWangKac.BoltzmannVerySoftInitialInverse
 import FengWangKac.BoltzmannVerySoftInverse
 import FengWangKac.BoltzmannVerySoftRates
 import FengWangKac.BoltzmannVerySoftTheorem
+import FengWangKac.BoltzmannWFISquare
+import FengWangKac.BoltzmannWFIWeights
 import FengWangKac.BoltzmannWaveTests
 import FengWangKac.BoltzmannWeakAngular
 import FengWangKac.BoltzmannWeakApproximation
