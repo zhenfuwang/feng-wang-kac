@@ -2366,6 +2366,8 @@ import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
 import FengWangKac.BoltzmannSchwartzWindow
+import FengWangKac.BoltzmannScreenProjection
+import FengWangKac.BoltzmannScreenStatistic
 import FengWangKac.BoltzmannSectionPenalty
 import FengWangKac.BoltzmannSector
 import FengWangKac.BoltzmannSectorContraction
