@@ -1262,6 +1262,12 @@ import FengWangKac.BoltzmannHSUlExceptional
 import FengWangKac.BoltzmannHSUlInverse
 import FengWangKac.BoltzmannHSUlPacking
 import FengWangKac.BoltzmannHSUlWeak
+import FengWangKac.BoltzmannHSUmBound
+import FengWangKac.BoltzmannHSUmCompact
+import FengWangKac.BoltzmannHSUmHeight
+import FengWangKac.BoltzmannHSUmInitial
+import FengWangKac.BoltzmannHSUmRecurrence
+import FengWangKac.BoltzmannHSUmRegular
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
