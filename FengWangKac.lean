@@ -2199,6 +2199,9 @@ import FengWangKac.BoltzmannRelaxationWeighted
 import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
+import FengWangKac.BoltzmannRestartIteration
+import FengWangKac.BoltzmannRestartScale
+import FengWangKac.BoltzmannRestartSigned
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
 import FengWangKac.BoltzmannRevealBlock
