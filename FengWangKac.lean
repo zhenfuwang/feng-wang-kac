@@ -1608,6 +1608,13 @@ import FengWangKac.BoltzmannHSLxaUpper
 import FengWangKac.BoltzmannHSLxbCompact
 import FengWangKac.BoltzmannHSLxbLimit
 import FengWangKac.BoltzmannHSLxbOne
+import FengWangKac.BoltzmannHSLxcDefect
+import FengWangKac.BoltzmannHSLxcEquilibrium
+import FengWangKac.BoltzmannHSLxcIdentify
+import FengWangKac.BoltzmannHSLxcRecover
+import FengWangKac.BoltzmannHSLxcSecond
+import FengWangKac.BoltzmannHSLxdEntropy
+import FengWangKac.BoltzmannHSLxdMoments
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
