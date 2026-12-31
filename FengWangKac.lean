@@ -3320,6 +3320,9 @@ import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
 import FengWangKac.BoltzmannTransportCut
+import FengWangKac.BoltzmannTransportDrift
+import FengWangKac.BoltzmannTransportEquation
+import FengWangKac.BoltzmannTransportTerminal
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrialConditioning
 import FengWangKac.BoltzmannTrilinear
