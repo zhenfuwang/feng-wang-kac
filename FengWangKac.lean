@@ -1161,6 +1161,10 @@ import FengWangKac.BoltzmannHSLsSmall
 import FengWangKac.BoltzmannHSLsTaylor
 import FengWangKac.BoltzmannHSLsTrajectories
 import FengWangKac.BoltzmannHSLsUniform
+import FengWangKac.BoltzmannHSLtApprox
+import FengWangKac.BoltzmannHSLtDual
+import FengWangKac.BoltzmannHSLtEnvelope
+import FengWangKac.BoltzmannHSLtRead
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
