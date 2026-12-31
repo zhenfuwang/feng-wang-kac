@@ -3418,6 +3418,7 @@ import FengWangKac.BoltzmannSuperlevelDescent
 import FengWangKac.BoltzmannSuperlevelDual
 import FengWangKac.BoltzmannSuperlevelExit
 import FengWangKac.BoltzmannSuperlevelFlux
+import FengWangKac.BoltzmannSuperlevelGrowth
 import FengWangKac.BoltzmannSuperlevelIteration
 import FengWangKac.BoltzmannSuperlevelKick
 import FengWangKac.BoltzmannSuperlevelLeak
@@ -3429,6 +3430,7 @@ import FengWangKac.BoltzmannSuperlevelReversal
 import FengWangKac.BoltzmannSuperlevelScale
 import FengWangKac.BoltzmannSuperlevelSpin
 import FengWangKac.BoltzmannSuperlevelStep
+import FengWangKac.BoltzmannSuperlevelTrace
 import FengWangKac.BoltzmannSuperlevelVelocity
 import FengWangKac.BoltzmannSuperlevelWindow
 import FengWangKac.BoltzmannSupportedGain
