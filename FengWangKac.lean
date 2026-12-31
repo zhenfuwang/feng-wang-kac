@@ -2445,8 +2445,12 @@ import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogGronwall
 import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
+import FengWangKac.BoltzmannLogPeakBudget
 import FengWangKac.BoltzmannLogPeakGeometry
+import FengWangKac.BoltzmannLogPeakIntegral
 import FengWangKac.BoltzmannLogPeakProfile
+import FengWangKac.BoltzmannLogPeakScale
+import FengWangKac.BoltzmannLogPeakTerm
 import FengWangKac.BoltzmannLogPositive
 import FengWangKac.BoltzmannLogProjection
 import FengWangKac.BoltzmannLogRadius
