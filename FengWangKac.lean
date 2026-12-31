@@ -1742,6 +1742,13 @@ import FengWangKac.BoltzmannHSLxsStable
 import FengWangKac.BoltzmannHSLxtCount
 import FengWangKac.BoltzmannHSLxtFinite
 import FengWangKac.BoltzmannHSLxtTrack
+import FengWangKac.BoltzmannHSLxuCountable
+import FengWangKac.BoltzmannHSLxuDetect
+import FengWangKac.BoltzmannHSLxuSeparate
+import FengWangKac.BoltzmannHSLxvErrors
+import FengWangKac.BoltzmannHSLxvExtract
+import FengWangKac.BoltzmannHSLxvModulus
+import FengWangKac.BoltzmannHSLxvScalars
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
