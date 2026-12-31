@@ -1422,6 +1422,11 @@ import FengWangKac.BoltzmannHSLwpEnergy
 import FengWangKac.BoltzmannHSLwpLimit
 import FengWangKac.BoltzmannHSLwpModulus
 import FengWangKac.BoltzmannHSLwpUniform
+import FengWangKac.BoltzmannHSLwqAsymptotic
+import FengWangKac.BoltzmannHSLwqClosed
+import FengWangKac.BoltzmannHSLwqControl
+import FengWangKac.BoltzmannHSLwqDynamics
+import FengWangKac.BoltzmannHSLwqHierarchy
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
