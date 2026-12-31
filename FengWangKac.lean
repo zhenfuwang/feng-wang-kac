@@ -1815,9 +1815,12 @@ import FengWangKac.BoltzmannVerySoftInverse
 import FengWangKac.BoltzmannVerySoftRates
 import FengWangKac.BoltzmannVerySoftTheorem
 import FengWangKac.BoltzmannWFIChord
+import FengWangKac.BoltzmannWFIEstimate
 import FengWangKac.BoltzmannWFIPair
+import FengWangKac.BoltzmannWFIPayment
 import FengWangKac.BoltzmannWFISplit
 import FengWangKac.BoltzmannWFISquare
+import FengWangKac.BoltzmannWFIVariation
 import FengWangKac.BoltzmannWFIWeights
 import FengWangKac.BoltzmannWaveTests
 import FengWangKac.BoltzmannWeakAngular
