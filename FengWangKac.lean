@@ -1542,6 +1542,15 @@ import FengWangKac.BoltzmannHSUaiMass
 import FengWangKac.BoltzmannHSUaiPower
 import FengWangKac.BoltzmannHSUaiRate
 import FengWangKac.BoltzmannHSUaiTest
+import FengWangKac.BoltzmannHSUajDerivative
+import FengWangKac.BoltzmannHSUajRegularity
+import FengWangKac.BoltzmannHSUajSecant
+import FengWangKac.BoltzmannHSUajThreshold
+import FengWangKac.BoltzmannHSUajUpgrade
+import FengWangKac.BoltzmannHSUakBilinear
+import FengWangKac.BoltzmannHSUakHardy
+import FengWangKac.BoltzmannHSUakRadial
+import FengWangKac.BoltzmannHSUakShift
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
