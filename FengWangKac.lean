@@ -2881,6 +2881,9 @@ import FengWangKac.BoltzmannRadialLimit
 import FengWangKac.BoltzmannRadialProduction
 import FengWangKac.BoltzmannRadialTangent
 import FengWangKac.BoltzmannRadialTax
+import FengWangKac.BoltzmannRadialTraceArcs
+import FengWangKac.BoltzmannRadialTraceComparison
+import FengWangKac.BoltzmannRadialTraceDilation
 import FengWangKac.BoltzmannRadialTraceMeter
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRareCluster
