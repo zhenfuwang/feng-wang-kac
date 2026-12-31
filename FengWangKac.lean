@@ -1085,6 +1085,13 @@ import FengWangKac.BoltzmannHSEcdCompare
 import FengWangKac.BoltzmannHSEcdLebesgue
 import FengWangKac.BoltzmannHSEcdPoint
 import FengWangKac.BoltzmannHSEcdSum
+import FengWangKac.BoltzmannHSEceEstimate
+import FengWangKac.BoltzmannHSEceJoint
+import FengWangKac.BoltzmannHSEceLimit
+import FengWangKac.BoltzmannHSEcfCylinder
+import FengWangKac.BoltzmannHSEcfFloor
+import FengWangKac.BoltzmannHSEcfFlow
+import FengWangKac.BoltzmannHSEcfRepresentative
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
