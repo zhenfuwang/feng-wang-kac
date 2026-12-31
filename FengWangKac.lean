@@ -723,6 +723,8 @@ import FengWangKac.BoltzmannEntropyLipschitz
 import FengWangKac.BoltzmannEntropyObservable
 import FengWangKac.BoltzmannEntropyRemoval
 import FengWangKac.BoltzmannEntropySum
+import FengWangKac.BoltzmannEntropySupportAngular
+import FengWangKac.BoltzmannEntropySupportBackground
 import FengWangKac.BoltzmannEntropySupportCeiling
 import FengWangKac.BoltzmannEntropySupportCenter
 import FengWangKac.BoltzmannEntropySupportClosed
@@ -743,6 +745,7 @@ import FengWangKac.BoltzmannEntropySupportOrder
 import FengWangKac.BoltzmannEntropySupportPartition
 import FengWangKac.BoltzmannEntropySupportProbe
 import FengWangKac.BoltzmannEntropySupportProducts
+import FengWangKac.BoltzmannEntropySupportRadial
 import FengWangKac.BoltzmannEntropySupportScale
 import FengWangKac.BoltzmannEntropySupportSelect
 import FengWangKac.BoltzmannEntropySupportTail
