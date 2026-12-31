@@ -1780,6 +1780,7 @@ import FengWangKac.BoltzmannHSLxxSlice
 import FengWangKac.BoltzmannHSLxyExcess
 import FengWangKac.BoltzmannHSLxyFlow
 import FengWangKac.BoltzmannHSLxyLimit
+import FengWangKac.BoltzmannHSLxyPrimitive
 import FengWangKac.BoltzmannHSLxyTransfer
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
