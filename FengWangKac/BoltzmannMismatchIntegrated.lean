@@ -1,0 +1,63 @@
+import FengWangKac.BoltzmannMismatchTangent
+
+/-! # The positive spherical margin pays for the weighted mismatch over time -/
+
+noncomputable section
+open MeasureTheory Real Set Filter
+open scoped ENNReal InnerProductSpace Topology
+
+namespace FengWangKac.Boltzmann
+namespace Fisher
+open JointEntropyPair Sharp Sums InformationTheory LongTime
+open Appendix Appendix.Regularized Appendix.Regularized.Transport
+open scoped ContDiff
+
+variable {n : ℕ} {i j k : Fin n} {W W' : Rate} {b : Angular} {β : ℝ → ℝ}
+variable {γ ν₀ θ l D c C a A L B K M R T α r s t d δ ε τ : ℝ}
+variable {f g ψ : Velocity → ℝ} {u q : ℝ → Velocity → ℝ} {v w : Velocity}
+variable {S : Set (Configuration n)} {x : State n} {V : Configuration n}
+variable {p : Pair} {σ : Direction} {H J : ℝ → ℝ} {F G : Configuration n → ℝ}
+variable {μ : Measure Velocity} {m m' d' L' K' c' C' A' a' : ℝ}
+variable {X Y : ℝ → State n}
+variable {Z : ∀ n, ℝ → State n}
+variable {ξ η z y p₁ p₂ q₁ q₂ : Velocity} {e d₀ e' : Direction} {r' Λ U J₀ B₀ K₀ D₀ : ℝ}
+variable {x₀ x₁ x₂ : Event} {m₀ : ℕ} {h : Velocity → ℝ}
+variable {P P' : Event → ℝ} {q₀ : Pair} {S₀ : Shell} {F₀ : Frame} {x₃ : Spin}
+variable {G₀ G₁ G₂ : Velocity →L[ℝ] ℝ} {ι : Type*} [MeasurableSpace ι] {π₀ : Measure ι}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {φ φ₀ : Velocity → Velocity} {s₀ d₁ d₂ : ℝ} {i₀ : Fin 3}
+variable {rates : ℕ → Rate} {χ : Direction → ℝ} {P₀ : Pair → ℝ}
+namespace Mismatch
+
+open Approximation
+variable {seq : ℕ → Velocity → ℝ}
+variable {κ θ₁ ℓ α₀ α₁ ζ ζ₀ : ℝ} {σ₁ : ℕ → ℕ}
+
+theorem integrated_penalty (hu : LogSolution b γ u T c C a A L)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (hγ : VerySoft γ)
+    (hg : SphereGap (unfolded b) Λ) (hk : 0 < κ) (hd : γ^2+κ ≤ 4*Λ)
+    (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ T) :
+    information (u t) + (∫ r in s..t, κ*diss b γ (u r)) / 2 ≤ information (u s) := by
+  let F := fun r => κ*diss b γ (u r)
+  have hc : ContinuousOn F (Icc 0 T) := continuousOn_const.mul (diss_continuous hu hb.folded hγ)
+  have hs' : s ∈ Icc 0 T := ⟨hs,hst.trans ht⟩
+  have ht' : t ∈ Icc 0 T := ⟨hs.trans hst,ht⟩
+  have hi := comparison (J := fun y => (∫ r in (0:ℝ)..y, F r)/2) hu hb hγ hg hk hd
+    (fun _ hx => (Center.primitive hc hx).div_const 2) hs' ht' hst
+  have he := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
+    ((hc.mono (Icc_subset_Icc_right hs'.2)).intervalIntegrable_of_Icc hs)
+    ((hc.mono (Icc_subset_Icc hs ht)).intervalIntegrable_of_Icc hst)
+  change information (u t) + (∫ r in s..t, F r) / 2 ≤ information (u s)
+  linarith only [hi,he]
+
+theorem estimate (hu : LogSolution b γ u T c C a A L)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (hγ : VerySoft γ)
+    (hg : SphereGap (unfolded b) Λ) (hk : 0 < κ) (hd : γ^2+κ ≤ 4*Λ) (ht : t ∈ Icc 0 T) :
+    (∫ r in (0:ℝ)..t, κ*diss b γ (u r)) ≤ 2 * information (u 0) := by
+  have hi : 0 ≤ information (u t) :=
+    mul_nonneg (by norm_num) (integral_nonneg fun _ => sq_nonneg _)
+  linarith only [hi,integrated_penalty hu hb hγ hg hk hd le_rfl ht.1 ht.2]
+
+end Mismatch
+end Fisher
+end FengWangKac.Boltzmann

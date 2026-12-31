@@ -2594,6 +2594,11 @@ import FengWangKac.BoltzmannMeasureGibbs
 import FengWangKac.BoltzmannMeasureStability
 import FengWangKac.BoltzmannMeridian
 import FengWangKac.BoltzmannMirrorIntegral
+import FengWangKac.BoltzmannMismatchGap
+import FengWangKac.BoltzmannMismatchIntegrated
+import FengWangKac.BoltzmannMismatchLimit
+import FengWangKac.BoltzmannMismatchResidual
+import FengWangKac.BoltzmannMismatchTangent
 import FengWangKac.BoltzmannMixedArc
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
