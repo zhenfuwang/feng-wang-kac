@@ -1942,6 +1942,10 @@ import FengWangKac.BoltzmannHSUbgLimit
 import FengWangKac.BoltzmannHSUbgRadial
 import FengWangKac.BoltzmannHSUbgSlope
 import FengWangKac.BoltzmannHSUbgYoung
+import FengWangKac.BoltzmannHSUbhCriterion
+import FengWangKac.BoltzmannHSUbhScale
+import FengWangKac.BoltzmannHSUbiBounded
+import FengWangKac.BoltzmannHSUbiChaos
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
