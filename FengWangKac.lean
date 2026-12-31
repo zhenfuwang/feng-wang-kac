@@ -3005,6 +3005,10 @@ import FengWangKac.BoltzmannRevealBlock
 import FengWangKac.BoltzmannRevealIntegral
 import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannRightPeakHigh
+import FengWangKac.BoltzmannRightPeakIntegral
+import FengWangKac.BoltzmannRightPeakLayers
+import FengWangKac.BoltzmannRightPeakLow
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannRootProduction
 import FengWangKac.BoltzmannRowCount
