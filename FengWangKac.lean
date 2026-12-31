@@ -963,6 +963,15 @@ import FengWangKac.BoltzmannHSEbbHolder
 import FengWangKac.BoltzmannHSEbbLebesgue
 import FengWangKac.BoltzmannHSEbbPoint
 import FengWangKac.BoltzmannHSEbbSum
+import FengWangKac.BoltzmannHSEbcCharge
+import FengWangKac.BoltzmannHSEbcCut
+import FengWangKac.BoltzmannHSEbcPower
+import FengWangKac.BoltzmannHSEbcShell
+import FengWangKac.BoltzmannHSEbcSplit
+import FengWangKac.BoltzmannHSEbdPair
+import FengWangKac.BoltzmannHSEbdProbe
+import FengWangKac.BoltzmannHSEbdProfile
+import FengWangKac.BoltzmannHSEbdTaylor
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
