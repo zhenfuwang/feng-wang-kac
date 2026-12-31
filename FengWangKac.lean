@@ -1682,6 +1682,9 @@ import FengWangKac.BoltzmannHSLxmBounded
 import FengWangKac.BoltzmannHSLxmClosed
 import FengWangKac.BoltzmannHSLxmLinear
 import FengWangKac.BoltzmannHSLxmPerturb
+import FengWangKac.BoltzmannHSLxnBridge
+import FengWangKac.BoltzmannHSLxnPolynomial
+import FengWangKac.BoltzmannHSLxnPowers
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
