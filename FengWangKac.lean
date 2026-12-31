@@ -3328,7 +3328,11 @@ import FengWangKac.BoltzmannTransportDrift
 import FengWangKac.BoltzmannTransportEnergy
 import FengWangKac.BoltzmannTransportEquation
 import FengWangKac.BoltzmannTransportGap
+import FengWangKac.BoltzmannTransportMomentFlow
+import FengWangKac.BoltzmannTransportMomentStep
+import FengWangKac.BoltzmannTransportMoments
 import FengWangKac.BoltzmannTransportPairDrift
+import FengWangKac.BoltzmannTransportPolynomial
 import FengWangKac.BoltzmannTransportPower
 import FengWangKac.BoltzmannTransportPowerCost
 import FengWangKac.BoltzmannTransportPowerPair

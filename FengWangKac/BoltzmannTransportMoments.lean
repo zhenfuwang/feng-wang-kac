@@ -1,0 +1,94 @@
+import FengWangKac.BoltzmannTransportMomentStep
+
+/-! # All polynomial moments on a common full-measure set of times -/
+
+noncomputable section
+open Real Set Filter
+open scoped InnerProductSpace Topology
+
+namespace FengWangKac.Boltzmann
+namespace Transport
+open MeasureTheory
+open scoped ENNReal
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H : Type} {Ω : Type} [MeasurableSpace Ω]
+variable {K L M T R C D ε η δ r s t u : ℝ} {y z v w : E}
+
+
+open Continuation Continuation.Viscosity Continuation.Viscosity.Comparison
+open Fisher KacFisherPropagation ParticleFI ParticleFI.Marginal Sums
+open Appendix Appendix.ClassicalUpgrade
+
+variable {k n : ℕ} {γ I J a c Λ l ν₀ : ℝ} {b : Angular} {β : ℝ → ℝ}
+variable {f g h ψ : Velocity → ℝ} {p : Pair}
+variable {U : ∀ k, ℝ → Configuration k → ℝ}
+variable {Z : ∀ n, ℝ → State n} {φ : ℕ → ℕ} {u₀ : ℝ → Velocity → ℝ}
+variable {S : Scheme b γ f} {B : Mixture b γ f I U}
+
+variable {a₀ : Control} {p₀ : Observable}
+variable {P : Fin k → Observable} {c₀ : Fin k → ℝ}
+
+variable {A₁ : ∀ k, Configuration k → ℝ}
+variable {μ₁ : DeFinetti A₁ I}
+
+variable {a₁ : ℝ → Control} {P₁ : ℕ → Observable}
+variable {a₂ : ℕ → ℝ → Control} {W₀ : Dynamics b γ}
+
+variable {μ : Measure Ω} {A₂ : ℕ → Ω → ℝ}
+open TopologicalSpace Metric
+
+variable {A : ℕ → Control}
+variable {a₃ : ℝ → Control}
+
+variable {a₄ : ℝ → Velocity → ℝ} {J₀ : ℝ → ℝ}
+
+variable {H₀ : Realization b γ f P₁ T u K L a₂ a₄ J₀} {W : Dynamics b γ}
+
+variable {σ : ℕ → ℕ} {p₁ : Observable}
+variable {g₁ g₂ : ℝ → Velocity → ℝ} {v₀ w₀ x₀ : Velocity}
+variable {R₀ I₀ M₀ L₀ D₀ K₀ c₁ A₀ Q r₀ s₀ : ℝ}
+open Fisher.Temporal JointEntropyPair Sharp LongTime
+variable {H₁ F G A B₁ ρ d αθ ζ c₀ : ℝ} {e₀ : Event} {e : Direction}
+variable {v₁ v₂ w₁ w₂ x₁ y₁ : Velocity}
+
+theorem initial_moment (hf : Appendix.Datum f C a L) (n : ℕ) :
+    ∃ M, EvenMoment f (n+1) M := by
+  have hh := density_of_slice hf.slice
+  have hm := hh.measurable
+  have hi := LongTime.moment_int hf.slice.density hf.slice.bounds
+    (by positivity : 0 < 2*(n+1))
+  refine ⟨_,⟨hi.mono' (by fun_prop) (ae_of_all _ fun v => ?_),le_rfl⟩⟩
+  rw [Real.norm_of_nonneg (mul_nonneg (pow_nonneg (sq_nonneg _) _) (hh.nonneg v)),
+    pow_mul,bracket_sq]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (sq_nonneg _)
+    (le_add_of_nonneg_left zero_le_one) _) (hh.nonneg _)
+
+/-- On any fixed finite interval, a single bound for each even moment
+works at almost every time. No pointwise-in-time Fisher bound is used. -/
+def AllMoments (T : ℝ) (g : ℝ → Velocity → ℝ) : Prop :=
+  ∃ M : ℕ → ℝ, ∀ᵐ t ∂times T, ∀ n, EvenMoment (g t) n (M n)
+
+theorem Equation.moments_of_initial (h : Equation b γ f T a₄) (W : Dynamics b γ)
+    (hf : Density f) (hi : ∀ n, ∃ M, EvenMoment f (n+1) M) : AllMoments T a₄ := by
+  have hm (n : ℕ) : ∃ M, ∀ᵐ t ∂times T, EvenMoment (a₄ t) n M := by
+    induction n with
+    | zero =>
+      obtain ⟨J,hJ⟩ := h.admissible
+      refine ⟨1,?_⟩
+      filter_upwards [hJ.almost] with s hs
+      simpa only [EvenMoment,pow_zero,one_mul] using
+        (show Expected volume (a₄ s) 1 from ⟨hs.density.integrable,hs.density.mass.le⟩)
+    | succ n ih =>
+      obtain ⟨M,hM⟩ := ih
+      obtain ⟨K,hK⟩ := hi n
+      exact h.moment_step W hf hK hM
+  choose M hM using hm
+  exact ⟨M,ae_all_iff.mpr hM⟩
+
+theorem Equation.moments (h : Equation b γ f T a₄) (W : Dynamics b γ)
+    (hf : Appendix.Datum f C a L) : AllMoments T a₄ :=
+  h.moments_of_initial W (density_of_slice hf.slice) (initial_moment hf)
+
+end Transport
+end FengWangKac.Boltzmann
