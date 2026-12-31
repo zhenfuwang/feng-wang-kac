@@ -842,6 +842,14 @@ import FengWangKac.BoltzmannHSEadStack
 import FengWangKac.BoltzmannHSEadTail
 import FengWangKac.BoltzmannHSEadTrace
 import FengWangKac.BoltzmannHSEadVanishing
+import FengWangKac.BoltzmannHSEaeCap
+import FengWangKac.BoltzmannHSEaeCover
+import FengWangKac.BoltzmannHSEaeData
+import FengWangKac.BoltzmannHSEaeGate
+import FengWangKac.BoltzmannHSEaeProbe
+import FengWangKac.BoltzmannHSEaeSlab
+import FengWangKac.BoltzmannHSEaeSlice
+import FengWangKac.BoltzmannHSEaeTest
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
