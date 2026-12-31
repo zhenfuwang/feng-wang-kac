@@ -996,6 +996,7 @@ import FengWangKac.BoltzmannHessianBalance
 import FengWangKac.BoltzmannHessianCriterion
 import FengWangKac.BoltzmannHessianDecomposition
 import FengWangKac.BoltzmannHessianExchange
+import FengWangKac.BoltzmannHessianGap
 import FengWangKac.BoltzmannHessianGrowth
 import FengWangKac.BoltzmannHessianLimit
 import FengWangKac.BoltzmannHessianLinear
@@ -1003,7 +1004,9 @@ import FengWangKac.BoltzmannHessianPowers
 import FengWangKac.BoltzmannHessianPrice
 import FengWangKac.BoltzmannHessianProduction
 import FengWangKac.BoltzmannHessianRates
+import FengWangKac.BoltzmannHessianScalar
 import FengWangKac.BoltzmannHessianSlope
+import FengWangKac.BoltzmannHessianSpectral
 import FengWangKac.BoltzmannHessianSupport
 import FengWangKac.BoltzmannHessianTouch
 import FengWangKac.BoltzmannHessianWindows
