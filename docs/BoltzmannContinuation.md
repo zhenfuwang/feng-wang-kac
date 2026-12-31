@@ -147,3 +147,31 @@ $$
  \qquad (e^{-20R^2}\le t\le e^{-12R^2}).
 $$
 [Integration](../FengWangKac/BoltzmannSquareTubeIntegral.lean) costs at least $8c'R^5$ even on this one window. Consequently [no envelope exists](../FengWangKac/BoltzmannSquareTubeFailure.lean) on any interval starting at zero for any positive representative of the viscosity limit. At $\gamma=-2$, [PacketsTest.endpoint](../FengWangKac/BoltzmannSquareTubeSeparation.lean) gives a global classical solution with uniform entropic chaos for the same datum and every angular power order below one, despite this failure. This example leaves open the use of square bounds on intervals separated from time zero.
+
+## Restarting the comparison at a positive time
+
+[Restart.chaos](../FengWangKac/BoltzmannRestartChaos.lean) gives another sufficient condition for uniform entropic chaos of the viscosity limit. It uses the positive tail of an independent-sample statistic on each $0<s<T$. No estimate uniform as $s\downarrow0$ is required. Write
+
+$$
+ L_N=\lceil(1+\log N)^4\rceil,\qquad
+ S_N(H_t)=\frac{1}{N-1}\sum_{i<j}H_t(V_i,V_j),\qquad V_i\ \text{i.i.d. with law } f_t.
+$$
+
+The [hypothesis](../FengWangKac/BoltzmannRestartTransfer.lean) asks for a nonnegative $J\in L^1(s,T)$ such that for each positive integer $k$ the expected excesses above $kL_N J(t)$ are integrable in time for all sufficiently large $N$, and
+
+$$
+ 2^{3kL_N}\int_s^T\mathbb E_{f_t^{\otimes N}}
+   (S_N(H_t)-2kL_NJ(t))_+\,dt\longrightarrow0 .
+$$
+
+Lean uses elapsed time $t-s$ as the argument of $J$. The theorem also allows one admissible start in the short classical interval for almost every terminal time.
+
+For a terminal observable between zero and one, evolve it backwards by the cutoff particle semigroup and denote its expectation under $f_t^{\otimes N}$ by $q_N(t)$. The [one-sided derivative bound](../FengWangKac/BoltzmannRestartExcess.lean) bounds $-q'_N$ by $rJq_N$, the expected positive excess at $rJ$ and the cutoff error. The [cutoff selection](../FengWangKac/BoltzmannRestartChoice.lean) makes the integrated error negligible at every fixed exponential multiple of $L_N$ while retaining convergence of the dual pairing. On subintervals with $\int J\le1/2$, [iteration at level](../FengWangKac/BoltzmannRestartScale.lean) $r=2kL_N$ transfers the decay $2^{3kL_N}q_N(t)\to0$ at the right endpoint to $2^{kL_N}q_N(s)\to0$ at the left. A finite subdivision therefore preserves decay at every fixed multiple of $L_N$.
+
+At the restart time, the [short-time estimate](../FengWangKac/BoltzmannRestartLog.lean) gives a total entropy bound $D_N(s)\le C L_N$. For $0\le B\le1$ and $\lambda=k L_N\log 2$, the [entropy inequality](../FengWangKac/BoltzmannRestartEntropy.lean) gives
+
+$$
+ \mathbb E_{F_N(s)}B\le\frac{C}{k\log 2}+2^{kL_N}\mathbb E_{f_s^{\otimes N}} B.
+$$
+
+First send $N$ to infinity and then $k$ to infinity. [Concentration of bounded empirical tests](../FengWangKac/BoltzmannRestartDeviation.lean) supplies the terminal estimate since $L_N=o(N)$. The [empirical criterion](../FengWangKac/BoltzmannHSLtTests.lean) then gives the uniform conclusion. Verification of the positive-time tail hypothesis for arbitrary supercritical data remains open.
