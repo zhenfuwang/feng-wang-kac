@@ -299,6 +299,7 @@ import FengWangKac.BoltzmannBKWSolution
 import FengWangKac.BoltzmannBKWTheorem
 import FengWangKac.BoltzmannBackwardAngle
 import FengWangKac.BoltzmannBackwardContact
+import FengWangKac.BoltzmannBackwardCriterion
 import FengWangKac.BoltzmannBackwardDual
 import FengWangKac.BoltzmannBackwardExclusion
 import FengWangKac.BoltzmannBackwardFlux
@@ -309,6 +310,7 @@ import FengWangKac.BoltzmannBackwardRadial
 import FengWangKac.BoltzmannBackwardScale
 import FengWangKac.BoltzmannBackwardSlope
 import FengWangKac.BoltzmannBackwardTest
+import FengWangKac.BoltzmannBackwardTrace
 import FengWangKac.BoltzmannBackwardVolume
 import FengWangKac.BoltzmannBackwardWeight
 import FengWangKac.BoltzmannBackwardWindow
