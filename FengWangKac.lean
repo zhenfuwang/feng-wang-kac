@@ -1093,8 +1093,14 @@ import FengWangKac.BoltzmannHSEcfFloor
 import FengWangKac.BoltzmannHSEcfFlow
 import FengWangKac.BoltzmannHSEcfRepresentative
 import FengWangKac.BoltzmannHSEcgArc
+import FengWangKac.BoltzmannHSEcgPatch
 import FengWangKac.BoltzmannHSEcgSpin
 import FengWangKac.BoltzmannHSEcgTransfer
+import FengWangKac.BoltzmannHSEcgVersion
+import FengWangKac.BoltzmannHSEchFrame
+import FengWangKac.BoltzmannHSEchPoint
+import FengWangKac.BoltzmannHSEchRemote
+import FengWangKac.BoltzmannHSEchSquareRoot
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
