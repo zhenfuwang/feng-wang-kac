@@ -1779,6 +1779,14 @@ import FengWangKac.BoltzmannHSUavLocation
 import FengWangKac.BoltzmannHSUavParameter
 import FengWangKac.BoltzmannHSUavPath
 import FengWangKac.BoltzmannHSUavValue
+import FengWangKac.BoltzmannHSUawApply
+import FengWangKac.BoltzmannHSUawDual
+import FengWangKac.BoltzmannHSUawExchange
+import FengWangKac.BoltzmannHSUawJoint
+import FengWangKac.BoltzmannHSUawSelection
+import FengWangKac.BoltzmannHSUaxAdjoint
+import FengWangKac.BoltzmannHSUaxGap
+import FengWangKac.BoltzmannHSUaxReference
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
