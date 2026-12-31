@@ -2599,9 +2599,12 @@ import FengWangKac.BoltzmannOccupancy
 import FengWangKac.BoltzmannOperator
 import FengWangKac.BoltzmannOsgoodGrowth
 import FengWangKac.BoltzmannOsgoodInterval
+import FengWangKac.BoltzmannOsgoodPeak
 import FengWangKac.BoltzmannOsgoodRight
 import FengWangKac.BoltzmannOsgoodScales
+import FengWangKac.BoltzmannOsgoodTail
 import FengWangKac.BoltzmannOsgoodTruncated
+import FengWangKac.BoltzmannOsgoodWeak
 import FengWangKac.BoltzmannOuterBand
 import FengWangKac.BoltzmannOuterGain
 import FengWangKac.BoltzmannOuterPower
