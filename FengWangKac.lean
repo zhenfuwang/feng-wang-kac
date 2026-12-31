@@ -985,6 +985,10 @@ import FengWangKac.BoltzmannHSEbfVariation
 import FengWangKac.BoltzmannHSEbgCoarse
 import FengWangKac.BoltzmannHSEbgMargin
 import FengWangKac.BoltzmannHSEbgPowers
+import FengWangKac.BoltzmannHSEbhPrice
+import FengWangKac.BoltzmannHSEbhShrink
+import FengWangKac.BoltzmannHSEbhStep
+import FengWangKac.BoltzmannHSEbhUniform
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
