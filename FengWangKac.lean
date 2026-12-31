@@ -1428,6 +1428,10 @@ import FengWangKac.BoltzmannHSUafTemporal
 import FengWangKac.BoltzmannHSUafUniform
 import FengWangKac.BoltzmannHSUafVelocity
 import FengWangKac.BoltzmannHSUafWindow
+import FengWangKac.BoltzmannHSUagCalculus
+import FengWangKac.BoltzmannHSUagHellinger
+import FengWangKac.BoltzmannHSUagMild
+import FengWangKac.BoltzmannHSUagVelocity
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
