@@ -2871,12 +2871,16 @@ import FengWangKac.BoltzmannQuadraticComparison
 import FengWangKac.BoltzmannQuadraticEvolution
 import FengWangKac.BoltzmannQuadraticGibbs
 import FengWangKac.BoltzmannQuadraticIdentification
+import FengWangKac.BoltzmannRadialChain
 import FengWangKac.BoltzmannRadialCost
+import FengWangKac.BoltzmannRadialCross
+import FengWangKac.BoltzmannRadialCycle
 import FengWangKac.BoltzmannRadialIntegrated
 import FengWangKac.BoltzmannRadialLaw
 import FengWangKac.BoltzmannRadialLimit
 import FengWangKac.BoltzmannRadialProduction
 import FengWangKac.BoltzmannRadialTangent
+import FengWangKac.BoltzmannRadialTax
 import FengWangKac.BoltzmannRadialTraceMeter
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRareCluster
