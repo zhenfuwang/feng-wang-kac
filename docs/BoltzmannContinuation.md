@@ -115,6 +115,33 @@ This gives a [common interval of improved growth](../FengWangKac/BoltzmannCapMas
 
 The missing step for arbitrary data is to deduce one of the three conditions from the evolution at every positive time.
 
+### A single weighted inverse moment
+
+The [weighted criterion](../FengWangKac/BoltzmannFocusInverse.lean) uses one integer $p$ chosen from $\kappa$ and $\nu$ alone. For every viscosity limit the following condition is equivalent to global classical solvability, agreement with the limit and the quantitative conclusions.
+$$
+ \forall t>0,\qquad
+ \sup_{x\in\mathbb R^3}\int_{\mathbb R^3}
+ \frac{\langle v\rangle^{p} f_t(v)}{|v-x|^\kappa}\,dv <\infty,
+ \qquad \langle v\rangle=(1+|v|^2)^{1/2}.
+$$
+Here $p=n+1$ with any admissible $n$ in the linked theorem. No continuity in $t$, integrability in $t$ or smallness of the displayed supremum is imposed. [Weighted interpolation](../FengWangKac/BoltzmannFocusInterpolation.lean) gives necessity from a power improvement and polynomial moments. For sufficiency the [inverse moment](../FengWangKac/BoltzmannFocusWeight.lean) provides a potential bound and a weighted cap bound, both with possibly large coefficients.
+
+The key estimate holds independently of the weighted assumption. Set
+$$
+ P_r(t)=\sup_x \int \max(r,|v-x|)^{-\kappa} f_t(v)\,dv.
+$$
+For every $\tau>0$, finite $X,B\ge0$ and $\varepsilon>0$, [interior_balls](../FengWangKac/BoltzmannFocusBalls.lean) gives $a>0$ such that
+$$
+ t\ge\tau,\quad 0<r\le a,\quad P_r(t)\le B
+ \quad\Longrightarrow\quad
+ \sup_{|y|\le X}\int_{\overline B(y,r)}f_t(v)\,dv\le\varepsilon r^\kappa .
+$$
+Only the potential truncated at the radius being tested enters this implication. The center and time may vary with $r$.
+
+To prove this, localize the quadratic cap around $y$ with the weight $(1+|x-y|^2/(Qr)^2)^{-n}$ on the moving center $x$. The two radii are independent. The [near estimate](../FengWangKac/BoltzmannFocusNear.lean), [exterior damping](../FengWangKac/BoltzmannFocusFar.lean) and [choice of exponents](../FengWangKac/BoltzmannFocusExponents.lean) give a dilation $R>1$ independent of the small radius. Integrating the [derivative of the localized maximum](../FengWangKac/BoltzmannFocusDerivative.lean) gives a [comparison between $r$ and $Rr$](../FengWangKac/BoltzmannFocusDilation.lean) at the same terminal time. A violation at the smaller radius forces a violation at the larger one. Each violation uses a positive amount of the [difference of two smoothed potentials](../FengWangKac/BoltzmannFocusCharge.lean) at the same $y$. The [telescoping sum](../FengWangKac/BoltzmannFocusSum.lean) is bounded by the initial truncated potential. Thus even a finite chain of sufficiently many violations is impossible.
+
+At a finite first singular time $T_*$ the [dichotomy](../FengWangKac/BoltzmannFocusDichotomy.lean) is now explicit. Either $P_r(T_*)\to\infty$ as $r\downarrow0$, or it stays bounded and some $\varepsilon>0$ and integer $n$ satisfy the following property. For every $X$ and all sufficiently small radii there is a center $|x|>X$ with weighted cap mass greater than $\varepsilon r^\kappa$, using weight $(1+|x|)^n$. A bound with one extra power of the weight excludes this second case. The [scale test](../FengWangKac/BoltzmannFocusCriterion.lean) combines these two observations. Deriving the required bounds from the initial data for arbitrary $\sigma>0$ is still open here.
+
 ## Entropic chaos at the endpoint
 
 Write $H_N(F\mid g)=N^{-1}H(F\mid g^{\otimes N})$. The proof of [through_first_loss](../FengWangKac/BoltzmannTerminalEndpoint.lean) works even when $\sigma\ge\nu$. No regularity of the one-particle solution at the terminal time is assumed.
