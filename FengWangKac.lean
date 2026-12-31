@@ -979,6 +979,7 @@ import FengWangKac.BoltzmannHessianCriterion
 import FengWangKac.BoltzmannHessianGrowth
 import FengWangKac.BoltzmannHessianLimit
 import FengWangKac.BoltzmannHessianLinear
+import FengWangKac.BoltzmannHessianPowers
 import FengWangKac.BoltzmannHessianPrice
 import FengWangKac.BoltzmannHessianProduction
 import FengWangKac.BoltzmannHessianRates
