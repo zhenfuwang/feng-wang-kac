@@ -805,6 +805,10 @@ import FengWangKac.BoltzmannHSEhSupport
 import FengWangKac.BoltzmannHSEhVelocity
 import FengWangKac.BoltzmannHSEjDistance
 import FengWangKac.BoltzmannHSEjForced
+import FengWangKac.BoltzmannHSEkArc
+import FengWangKac.BoltzmannHSEkCost
+import FengWangKac.BoltzmannHSEkProduct
+import FengWangKac.BoltzmannHSEkRotation
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
