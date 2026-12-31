@@ -1292,6 +1292,13 @@ import FengWangKac.BoltzmannHSLwdRelative
 import FengWangKac.BoltzmannHSLwdScalar
 import FengWangKac.BoltzmannHSLwdSquare
 import FengWangKac.BoltzmannHSLwdWork
+import FengWangKac.BoltzmannHSLweDeriv
+import FengWangKac.BoltzmannHSLweMotion
+import FengWangKac.BoltzmannHSLweRegular
+import FengWangKac.BoltzmannHSLweRelation
+import FengWangKac.BoltzmannHSLwfDirections
+import FengWangKac.BoltzmannHSLwfEven
+import FengWangKac.BoltzmannHSLwfProfile
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
