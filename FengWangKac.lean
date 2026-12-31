@@ -799,10 +799,12 @@ import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUDistortion
+import FengWangKac.BoltzmannHSUGain
 import FengWangKac.BoltzmannHSUGeometry
 import FengWangKac.BoltzmannHSUMoment
 import FengWangKac.BoltzmannHSUPovzner
 import FengWangKac.BoltzmannHSUSector
+import FengWangKac.BoltzmannHSUTail
 import FengWangKac.BoltzmannHSUTransport
 import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
