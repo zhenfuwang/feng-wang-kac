@@ -1720,6 +1720,14 @@ import FengWangKac.BoltzmannHSLxqVariation
 import FengWangKac.BoltzmannHSLxrCombination
 import FengWangKac.BoltzmannHSLxrDynamics
 import FengWangKac.BoltzmannHSLxrObserve
+import FengWangKac.BoltzmannHSLxsCloud
+import FengWangKac.BoltzmannHSLxsInitial
+import FengWangKac.BoltzmannHSLxsLift
+import FengWangKac.BoltzmannHSLxsMoment
+import FengWangKac.BoltzmannHSLxsStable
+import FengWangKac.BoltzmannHSLxtCount
+import FengWangKac.BoltzmannHSLxtFinite
+import FengWangKac.BoltzmannHSLxtTrack
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
