@@ -36,6 +36,27 @@ $$
  \mathcal D(f)=\frac14\int W(P'-P)(\log P'-\log P)\,dv\,dw\,d\sigma .
 $$
 
+### Polynomial Fisher and cubic moments
+
+Let $f_t$ be any viscosity limit and $G_t=2\nabla\sqrt{f_t}$ its distributional gradient field in the normalization above. For every integer $k\ge 0$ and every finite $T$, [PolynomialLimit.uniform](../FengWangKac/BoltzmannPowerWeightUniform.lean) proves
+$$
+ \sup_{0\le t\le T}\int_{\mathbb R^3}\langle v\rangle^k
+       \left(|G_t(v)|^2+f_t(v)^3\right)\,dv < \infty .
+$$
+The supremum includes each possible singular time. The proof allows equality in the spherical criterion. The bound can depend on $k$ and $T$. In particular, it gives arbitrarily high polynomial decay of both integrated tails on finite intervals. The spatial integrability exponent of $f_t$ here is still three.
+
+For $n\ge1$ set $w(v)=(1+|v|^2)^n$, $I_w(f)=4\int w|\nabla\sqrt f|^2$. On a shell of energy $E=|v|^2+|v_*|^2$ and speed $z=|v-v_*|$, put $L=n(1+E)^n$ and
+$$
+ c=\max\{0,(1+E/2)^n-Lz\}.
+$$
+The [weight inequalities](../FengWangKac/BoltzmannPowerWeightMatrix.lean) give $d^2\le m(m-c)$ and $m-c\le 2Lz$, where $m$ and $d$ are the half-sum and half-difference of the two weights. Their [changes in a collision](../FengWangKac/BoltzmannPowerWeightChanges.lean) are at most $Lz$ times the chord between the relative directions. After [exchange and reversal](../FengWangKac/BoltzmannPowerWeightQuartet.lean) the term with coefficient $c$ has [nonpositive integral](../FengWangKac/BoltzmannPowerWeightGap.lean). One inverse power of $z$ remains in the coefficient of the squared product mismatch. The angular estimate for this mismatch supplies two powers of $z$.
+
+Consequently the two errors have a common radial factor $Lz^{\gamma+1}$. For $z\le1$ the [partner estimate](../FengWangKac/BoltzmannPowerWeightPartners.lean) uses $(1+E)^n\le3^n w(v)$ and the unweighted cubic bound. For $z\ge1$ it uses $(1+E)^n\le w(v)w(v_*)$ and the moment of order $2n$. The [production estimate](../FengWangKac/BoltzmannPowerWeightWork.lean) and [time comparison](../FengWangKac/BoltzmannPowerWeightTime.lean) yield
+$$
+ 1+I_w(f_t^{(j)})\le (1+I_w(f_0))e^{B_n t}
+$$
+with $B_n$ [independent of the approximation index](../FengWangKac/BoltzmannPowerWeightScheme.lean). Apply [Sobolev's inequality](../FengWangKac/BoltzmannPowerWeightCubic.lean) to $w\sqrt{f_t^{(j)}}$, then use Fatou's lemma and [weak lower semicontinuity](../FengWangKac/BoltzmannPowerWeightLower.lean). The latter step first truncates the multiplier, so it does not require strong convergence of the weighted gradients.
+
 ### Time regularity of the weak solution
 
 Put $p_*=3/(-1-\gamma)$. When $\sigma\ge0$, the evolution is [continuously differentiable in $L^p$](../FengWangKac/BoltzmannHSUajRegularity.lean) for $1\le p<p_*$. The derivative is the physical collision operator. At $p_*$ the [global Lipschitz estimate](../FengWangKac/BoltzmannHSUakLipschitz.lean) holds for $\sigma>0$. The [temporal Fisher integral](../FengWangKac/BoltzmannHSUafTemporal.lean) controls the [Hellinger distance](../FengWangKac/BoltzmannHSUagHellinger.lean) between two time slices.
