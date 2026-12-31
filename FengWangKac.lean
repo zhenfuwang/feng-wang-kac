@@ -3663,6 +3663,8 @@ import FengWangKac.BoltzmannWeightedAngular
 import FengWangKac.BoltzmannWeightedIncrement
 import FengWangKac.BoltzmannWeightedRadial
 import FengWangKac.BoltzmannWeightedRelaxation
+import FengWangKac.BoltzmannWeightedRieszHardy
+import FengWangKac.BoltzmannWeightedRieszInverse
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
 import FengWangKac.BoltzmannWildDensity
