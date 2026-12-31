@@ -2898,7 +2898,10 @@ import FengWangKac.BoltzmannRadialTraceLarge
 import FengWangKac.BoltzmannRadialTraceLimit
 import FengWangKac.BoltzmannRadialTraceMean
 import FengWangKac.BoltzmannRadialTraceMeter
+import FengWangKac.BoltzmannRadialTraceNear
 import FengWangKac.BoltzmannRadialTracePrices
+import FengWangKac.BoltzmannRadialTraceProbe
+import FengWangKac.BoltzmannRadialTraceReverse
 import FengWangKac.BoltzmannRadialTraceShellEnergy
 import FengWangKac.BoltzmannRadialTraceSum
 import FengWangKac.BoltzmannRandomScale
