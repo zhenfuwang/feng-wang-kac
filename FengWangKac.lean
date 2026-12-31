@@ -970,6 +970,11 @@ import FengWangKac.BoltzmannHSUdRadius
 import FengWangKac.BoltzmannHSUdScale
 import FengWangKac.BoltzmannHSUdSmooth
 import FengWangKac.BoltzmannHSUdTent
+import FengWangKac.BoltzmannHSUeAverage
+import FengWangKac.BoltzmannHSUeAxis
+import FengWangKac.BoltzmannHSUeGrid
+import FengWangKac.BoltzmannHSUeRecoil
+import FengWangKac.BoltzmannHSUeRotate
 import FengWangKac.BoltzmannHSUhCenter
 import FengWangKac.BoltzmannHSUhExchange
 import FengWangKac.BoltzmannHSUhMeasure
