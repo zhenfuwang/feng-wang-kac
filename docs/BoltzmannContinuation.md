@@ -329,6 +329,29 @@ The [collision bound](../FengWangKac/BoltzmannRightPeakFlux.lean) uses the angul
 
 For all $\sigma>0$, a first failure of entropic chaos would force [simultaneous obstructions](../FengWangKac/BoltzmannRenewalSimultaneous.lean) at the same positive time for every viscosity sequence converging to $u$. These include a burst, failure of the [one-sided gradient test](../FengWangKac/BoltzmannRenewalWeakGradient.lean), and competing weak trajectories. For $0<\sigma<\nu$ this time belongs to the compact singular set of Hausdorff dimension at most $\sigma/\nu$.
 
+#### A finite weak norm under a strict spherical gap
+
+Assume $\gamma^2<4\Lambda$ in the angular inequality. The same four conditions are then equivalent to a fifth one.
+
+5. For each $s>0$ the supremum in condition 2 is **finite** on some interval $(s,t]$.
+
+Both the bound and $t$ may depend on $s$. The [global equivalence and chaos theorem](../FengWangKac/BoltzmannRightPeakStrict.lean) hold for every $\sigma>0$. At a [first loss of classical regularity](../FengWangKac/BoltzmannRightPeakGain.lean) the supremum diverges on every right interval. For $0<\sigma<\nu$ this holds at every singular time. At equality $\gamma^2=4\Lambda$ conditions 1–4 still apply.
+
+To prove the strengthening, write $F=u(v)u(v_*)$, let $F'$ denote the postcollisional product and put
+$$
+ D(u)=\int |v-v_*|^{-2}\frac{(F-F')^2}{F+F'}\,d\mu_{b,\gamma},
+$$
+where $\mu_{b,\gamma}$ is the full collision measure. A [positive margin](../FengWangKac/BoltzmannRightPeakMargin.lean) $a$ in $\gamma^2+a\le4\Lambda$ survives along all sufficiently late approximations, with the exponents and angular constants of those approximations. The [Fisher inequality](../FengWangKac/BoltzmannMismatchIntegrated.lean) and [two applications of Fatou's lemma](../FengWangKac/BoltzmannRightPeakBudget.lean) give $\int_0^\infty D(u_t)\,dt\le 2I(f_0)/a$ for the positive representative.
+
+For any $\eta>0$ and $\nu<\delta<A$, the [forward and reverse collision terms](../FengWangKac/BoltzmannRightPeakReverse.lean) give the following bound for the decrease of $J$ over $[s,t]$ with $t-s\le Hr^A$.
+$$
+ J_s(w,r)-J_t(w,r)
+ \le r^2\left(k_\eta\int_s^t D(u_y)\,dy+C_\delta\eta H\right).
+$$
+Indeed, for $F\ge F'$ and $z=|v-v_*|/r>0$ one has [either](../FengWangKac/BoltzmannRightPeakTrade.lean) $(F-F')z^\delta\le\eta z^A F$ or $z^2(F+F')\le k_\eta(F-F')$. In the first case the angular moment of order $\delta$ and the [Hardy estimate](../FengWangKac/BoltzmannRightPeakMixed.lean) control the loss. In the second case the quadratic defect bounds the loss. First choose $\eta$ small at fixed $H$, then use absolute continuity of the integral. On bounded time intervals the [loss is uniformly $o(r^2)$](../FengWangKac/BoltzmannRightPeakPersist.lean).
+
+Fix an interval $(s,T]$ as in condition 5. Given $c>0$, choose $H$ so large that every interval $(y,y+Hr^A]\subset(s,T]$ contains a time with height at most $c/r$. The [preceding estimate](../FengWangKac/BoltzmannRightPeakFinite.lean) now gives $X_y(w,r)\to0$ uniformly in $w$ and $s\le y\le T'<T$. In the selection argument above one can take $K$ large enough for the given finite weak norm. A large ratio would force $CKX^{q-A}>1/4$, hence [a fixed positive lower bound on the radius](../FengWangKac/BoltzmannRightPeakMaximum.lean). This bounds the ratio independently of $\rho$ and yields the required gain in the ball exponent.
+
 ### One-sided weak integrability
 
 The following argument works directly with the particle hierarchy. The criterion above removes its extra angular restriction in the strict supercritical case.
