@@ -909,6 +909,9 @@ import FengWangKac.BoltzmannHSEaqBlur
 import FengWangKac.BoltzmannHSEaqDrift
 import FengWangKac.BoltzmannHSEaqGap
 import FengWangKac.BoltzmannHSEaqOffer
+import FengWangKac.BoltzmannHSEarDerivative
+import FengWangKac.BoltzmannHSEarDual
+import FengWangKac.BoltzmannHSEarHeight
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
