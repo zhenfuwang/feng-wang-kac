@@ -1791,6 +1791,11 @@ import FengWangKac.BoltzmannHSUawSelection
 import FengWangKac.BoltzmannHSUaxAdjoint
 import FengWangKac.BoltzmannHSUaxGap
 import FengWangKac.BoltzmannHSUaxReference
+import FengWangKac.BoltzmannHSUayDeficit
+import FengWangKac.BoltzmannHSUayKato
+import FengWangKac.BoltzmannHSUayLoss
+import FengWangKac.BoltzmannHSUayPair
+import FengWangKac.BoltzmannHSUayScalar
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
