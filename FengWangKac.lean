@@ -3134,6 +3134,7 @@ import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRightCostBill
 import FengWangKac.BoltzmannRightCostBound
 import FengWangKac.BoltzmannRightCostBounded
+import FengWangKac.BoltzmannRightCostBurst
 import FengWangKac.BoltzmannRightCostClock
 import FengWangKac.BoltzmannRightCostGlobal
 import FengWangKac.BoltzmannRightCostGrowth
