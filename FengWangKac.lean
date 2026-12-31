@@ -886,6 +886,14 @@ import FengWangKac.BoltzmannHSEqBand
 import FengWangKac.BoltzmannHSEqRadial
 import FengWangKac.BoltzmannHSEqTranslate
 import FengWangKac.BoltzmannHSEqWeights
+import FengWangKac.BoltzmannHSErCosts
+import FengWangKac.BoltzmannHSErErrors
+import FengWangKac.BoltzmannHSErFrame
+import FengWangKac.BoltzmannHSErLead
+import FengWangKac.BoltzmannHSErMirror
+import FengWangKac.BoltzmannHSErPenalty
+import FengWangKac.BoltzmannHSErRadius
+import FengWangKac.BoltzmannHSErShift
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
