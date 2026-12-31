@@ -1956,6 +1956,9 @@ import FengWangKac.BoltzmannJumpComparison
 import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpEntropy
 import FengWangKac.BoltzmannJumpForm
+import FengWangKac.BoltzmannJumpGapCost
+import FengWangKac.BoltzmannJumpGapSize
+import FengWangKac.BoltzmannJumpGapSquare
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpScore
 import FengWangKac.BoltzmannJumpTangent
