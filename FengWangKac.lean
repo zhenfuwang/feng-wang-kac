@@ -342,6 +342,8 @@ import FengWangKac.BoltzmannCapMassBand
 import FengWangKac.BoltzmannCapMassBox
 import FengWangKac.BoltzmannCapMassDyadic
 import FengWangKac.BoltzmannCapMassIntegral
+import FengWangKac.BoltzmannCapMassLocal
+import FengWangKac.BoltzmannCapMassNear
 import FengWangKac.BoltzmannCapMassProbe
 import FengWangKac.BoltzmannCapMassShell
 import FengWangKac.BoltzmannCapMassShift
