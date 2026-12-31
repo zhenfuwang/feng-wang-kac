@@ -1900,6 +1900,7 @@ import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalMixture
 import FengWangKac.BoltzmannLocalMoments
 import FengWangKac.BoltzmannLocalPartCenter
+import FengWangKac.BoltzmannLocalPartChaos
 import FengWangKac.BoltzmannLocalPartComparison
 import FengWangKac.BoltzmannLocalPartComponents
 import FengWangKac.BoltzmannLocalPartData
