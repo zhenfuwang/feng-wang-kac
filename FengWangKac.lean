@@ -725,6 +725,7 @@ import FengWangKac.BoltzmannEntropyRemoval
 import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropySupportCeiling
 import FengWangKac.BoltzmannEntropySupportCenter
+import FengWangKac.BoltzmannEntropySupportClosed
 import FengWangKac.BoltzmannEntropySupportCloud
 import FengWangKac.BoltzmannEntropySupportEntropy
 import FengWangKac.BoltzmannEntropySupportEvent
@@ -741,6 +742,7 @@ import FengWangKac.BoltzmannEntropySupportProducts
 import FengWangKac.BoltzmannEntropySupportSelect
 import FengWangKac.BoltzmannEntropySupportTail
 import FengWangKac.BoltzmannEntropySupportVariance
+import FengWangKac.BoltzmannEntropySupportWitness
 import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
