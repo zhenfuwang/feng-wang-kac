@@ -2446,7 +2446,9 @@ import FengWangKac.BoltzmannLogGronwall
 import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogPeakBudget
+import FengWangKac.BoltzmannLogPeakCondition
 import FengWangKac.BoltzmannLogPeakGeometry
+import FengWangKac.BoltzmannLogPeakGlobal
 import FengWangKac.BoltzmannLogPeakIntegral
 import FengWangKac.BoltzmannLogPeakProfile
 import FengWangKac.BoltzmannLogPeakScale
