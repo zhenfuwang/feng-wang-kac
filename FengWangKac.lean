@@ -1085,10 +1085,13 @@ import FengWangKac.BoltzmannHSLqDerivative
 import FengWangKac.BoltzmannHSLqDiss
 import FengWangKac.BoltzmannHSLqFatou
 import FengWangKac.BoltzmannHSLqFour
+import FengWangKac.BoltzmannHSLqGlobal
 import FengWangKac.BoltzmannHSLqHilbert
+import FengWangKac.BoltzmannHSLqIntegrated
 import FengWangKac.BoltzmannHSLqJump
 import FengWangKac.BoltzmannHSLqLeg
 import FengWangKac.BoltzmannHSLqLinear
+import FengWangKac.BoltzmannHSLqMeasurable
 import FengWangKac.BoltzmannHSLqMoving
 import FengWangKac.BoltzmannHSLqRoot
 import FengWangKac.BoltzmannHSLqScalar
@@ -1096,6 +1099,7 @@ import FengWangKac.BoltzmannHSLqShield
 import FengWangKac.BoltzmannHSLqSmooth
 import FengWangKac.BoltzmannHSLqSob
 import FengWangKac.BoltzmannHSLqTensor
+import FengWangKac.BoltzmannHSLqTime
 import FengWangKac.BoltzmannHSLqUnique
 import FengWangKac.BoltzmannHSLqVector
 import FengWangKac.BoltzmannHSLxAngularRoot
