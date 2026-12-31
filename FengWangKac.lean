@@ -969,7 +969,9 @@ import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHessianApproximation
 import FengWangKac.BoltzmannHessianLinear
 import FengWangKac.BoltzmannHessianPrice
+import FengWangKac.BoltzmannHessianSlope
 import FengWangKac.BoltzmannHessianSupport
+import FengWangKac.BoltzmannHessianTouch
 import FengWangKac.BoltzmannHessianWindows
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
