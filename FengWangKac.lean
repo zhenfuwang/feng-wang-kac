@@ -1865,7 +1865,10 @@ import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalMixture
 import FengWangKac.BoltzmannLocalMoments
 import FengWangKac.BoltzmannLocalPartCenter
+import FengWangKac.BoltzmannLocalPartComparison
 import FengWangKac.BoltzmannLocalPartComponents
+import FengWangKac.BoltzmannLocalPartReplace
+import FengWangKac.BoltzmannLocalPartSpeed
 import FengWangKac.BoltzmannLocalPath
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalStep
