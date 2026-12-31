@@ -1165,6 +1165,7 @@ import FengWangKac.BoltzmannHSLtApprox
 import FengWangKac.BoltzmannHSLtDual
 import FengWangKac.BoltzmannHSLtEnvelope
 import FengWangKac.BoltzmannHSLtRead
+import FengWangKac.BoltzmannHSLtWeak
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
