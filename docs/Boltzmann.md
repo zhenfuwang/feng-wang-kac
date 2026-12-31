@@ -895,7 +895,7 @@ The proof fixes an arbitrary $0<s<a_0$ before choosing the interval. [The tail d
 
 [ISV.corollary](../FengWangKac/BoltzmannISVCorollary.lean) uses the [existence and smoothing input](../FengWangKac/BoltzmannISVExistence.lean) corresponding to [Imbert, Silvestre and Villani, Theorems 1.6, 2.1 and Section 10](https://arxiv.org/abs/2409.01183). The input is an explicit proposition. It supplies a bounded classical solution with an initial trace and derivative decay on positive-time strips for data satisfying all polynomial weights.
 
-This classical existence and smoothing input remains unproved here. For $\gamma+\nu\ge-2$, [Continuation.through_critical](../FengWangKac/BoltzmannCriticalTheorem.lean) obtains global existence and the particle conclusions directly in the time-integrated class.
+For $\gamma+\nu\ge-2$, [ISV.through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) gives the classical conclusion and uniform entropic chaos directly under the criterion and the datum hypotheses of the paper. The same file supplies the sharper [Continuation.classical_through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) with just the sphere inequality on the unfolded kernel in addition to the power law. The external existence statement for more general data remains unproved here.
 
 The [initial weight estimate](../FengWangKac/BoltzmannISVWeights.lean) works for every real exponent. For $\alpha(r)=(2r)^\gamma$ the [radial derivative ratio](../FengWangKac/BoltzmannISVPower.lean) is $|\gamma|$. We take $s=\nu/2$ and impose the stated two-sided comparison with $|\sin\theta|^{-2-\nu}$ and the sphere criterion on the unfolded kernel. [Folding the reflected collision integral](../FengWangKac/BoltzmannISVFolding.lean) transfers the solution to the equation used throughout this project.
 
@@ -1057,6 +1057,10 @@ $$
 
 The [exponential barrier](../FengWangKac/BoltzmannCriticalBudget.lean) has exponent $d(t+\int_0^t D_c(f_s)\,ds)$, bounded above by $d(T+2I(f_0))$ on $[0,T]$. The [stopping argument](../FengWangKac/BoltzmannCriticalExtension.lean) now gives a solution on every finite interval.
 
+
+## Instantaneous classical regularity
+
+For any logarithmic solution with $0<\nu<2$, [Third.spatial](../FengWangKac/BoltzmannHSUdClassical.lean) proves that $u(t,\cdot)$ is $C^2$ at each positive time. The bounds on its first two derivatives also give polynomial decay. The argument uses the third difference $\Delta_x\Delta_y\Delta_z u$ with $|x|,|y|,|z|\le h$. At a positive maximum, [angular cancellation](../FengWangKac/BoltzmannHSUdCollision.lean) controls the error while integration over a ball of recoil velocities gives a negative contribution. Taking the angular scale $h^{3/4}$ yields a [bound by $B h^{2+\alpha}/t$](../FengWangKac/BoltzmannHSUdBarrier.lean) with $\alpha>0$. [Dyadic interpolation](../FengWangKac/BoltzmannHSUdSmooth.lean) gives continuous second derivatives. The global corollary uses this estimate on each finite interval.
 
 ## Classical regularity with finite first angular moment
 
