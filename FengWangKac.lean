@@ -893,12 +893,16 @@ import FengWangKac.BoltzmannHSUUpper
 import FengWangKac.BoltzmannHSUVelocity
 import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
+import FengWangKac.BoltzmannHSUcCoefficients
 import FengWangKac.BoltzmannHSUcDifferences
 import FengWangKac.BoltzmannHSUcGaussian
 import FengWangKac.BoltzmannHSUcInitial
 import FengWangKac.BoltzmannHSUcMean
 import FengWangKac.BoltzmannHSUcPartner
+import FengWangKac.BoltzmannHSUcProduct
 import FengWangKac.BoltzmannHSUcProfile
+import FengWangKac.BoltzmannHSUcPulse
+import FengWangKac.BoltzmannHSUcResponse
 import FengWangKac.BoltzmannHSUcVolume
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
