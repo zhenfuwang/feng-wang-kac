@@ -1349,8 +1349,11 @@ import FengWangKac.BoltzmannHSLwjBound
 import FengWangKac.BoltzmannHSLwjDual
 import FengWangKac.BoltzmannHSLwjTest
 import FengWangKac.BoltzmannHSLwkCompact
+import FengWangKac.BoltzmannHSLwkInitial
 import FengWangKac.BoltzmannHSLwkInvariant
 import FengWangKac.BoltzmannHSLwkMollified
+import FengWangKac.BoltzmannHSLwkParticles
+import FengWangKac.BoltzmannHSLwkSemigroup
 import FengWangKac.BoltzmannHSLwkTaper
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
