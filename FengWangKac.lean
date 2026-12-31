@@ -983,6 +983,8 @@ import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHessianApproximation
 import FengWangKac.BoltzmannHessianBalance
 import FengWangKac.BoltzmannHessianCriterion
+import FengWangKac.BoltzmannHessianDecomposition
+import FengWangKac.BoltzmannHessianExchange
 import FengWangKac.BoltzmannHessianGrowth
 import FengWangKac.BoltzmannHessianLimit
 import FengWangKac.BoltzmannHessianLinear
