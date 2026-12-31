@@ -454,6 +454,8 @@ import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCovarianceGap
+import FengWangKac.BoltzmannCriticalClip
+import FengWangKac.BoltzmannCriticalCollision
 import FengWangKac.BoltzmannCrossCost
 import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
