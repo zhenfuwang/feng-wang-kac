@@ -916,6 +916,10 @@ import FengWangKac.BoltzmannHSEasComparison
 import FengWangKac.BoltzmannHSEasDamped
 import FengWangKac.BoltzmannHSEatKind
 import FengWangKac.BoltzmannHSEatSetup
+import FengWangKac.BoltzmannHSEauBill
+import FengWangKac.BoltzmannHSEauCompare
+import FengWangKac.BoltzmannHSEauContact
+import FengWangKac.BoltzmannHSEauCosts
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
