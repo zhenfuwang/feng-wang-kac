@@ -1175,6 +1175,13 @@ import FengWangKac.BoltzmannHSEcqScale
 import FengWangKac.BoltzmannHSEcrBackward
 import FengWangKac.BoltzmannHSEcrWeight
 import FengWangKac.BoltzmannHSEcrWindow
+import FengWangKac.BoltzmannHSEcsError
+import FengWangKac.BoltzmannHSEcsRelease
+import FengWangKac.BoltzmannHSEcsReserve
+import FengWangKac.BoltzmannHSEcsWide
+import FengWangKac.BoltzmannHSEctContact
+import FengWangKac.BoltzmannHSEctDrift
+import FengWangKac.BoltzmannHSEctFar
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
