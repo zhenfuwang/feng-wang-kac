@@ -3324,6 +3324,8 @@ import FengWangKac.BoltzmannTransportCut
 import FengWangKac.BoltzmannTransportDrift
 import FengWangKac.BoltzmannTransportEquation
 import FengWangKac.BoltzmannTransportGap
+import FengWangKac.BoltzmannTransportPrice
+import FengWangKac.BoltzmannTransportQuadratic
 import FengWangKac.BoltzmannTransportTerminal
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrialConditioning
