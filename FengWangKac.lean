@@ -2897,6 +2897,7 @@ import FengWangKac.BoltzmannPowerWeightEnergy
 import FengWangKac.BoltzmannPowerWeightEstimate
 import FengWangKac.BoltzmannPowerWeightGap
 import FengWangKac.BoltzmannPowerWeightGeometry
+import FengWangKac.BoltzmannPowerWeightLower
 import FengWangKac.BoltzmannPowerWeightMatrix
 import FengWangKac.BoltzmannPowerWeightPair
 import FengWangKac.BoltzmannPowerWeightPartners
@@ -2907,11 +2908,13 @@ import FengWangKac.BoltzmannPowerWeightPotential
 import FengWangKac.BoltzmannPowerWeightProduction
 import FengWangKac.BoltzmannPowerWeightQuartet
 import FengWangKac.BoltzmannPowerWeightReversal
+import FengWangKac.BoltzmannPowerWeightScheme
 import FengWangKac.BoltzmannPowerWeightScore
 import FengWangKac.BoltzmannPowerWeightSide
 import FengWangKac.BoltzmannPowerWeightSobolev
 import FengWangKac.BoltzmannPowerWeightTests
 import FengWangKac.BoltzmannPowerWeightTime
+import FengWangKac.BoltzmannPowerWeightUniform
 import FengWangKac.BoltzmannPowerWeightWork
 import FengWangKac.BoltzmannPredictCorrection
 import FengWangKac.BoltzmannPredictDeviation
