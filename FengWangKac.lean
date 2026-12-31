@@ -832,13 +832,16 @@ import FengWangKac.BoltzmannFluxDerivative
 import FengWangKac.BoltzmannFluxDomination
 import FengWangKac.BoltzmannFocusChoice
 import FengWangKac.BoltzmannFocusCover
+import FengWangKac.BoltzmannFocusDerivative
 import FengWangKac.BoltzmannFocusDrift
 import FengWangKac.BoltzmannFocusErrors
 import FengWangKac.BoltzmannFocusExponents
 import FengWangKac.BoltzmannFocusFar
+import FengWangKac.BoltzmannFocusMaximum
 import FengWangKac.BoltzmannFocusNear
 import FengWangKac.BoltzmannFocusParameters
 import FengWangKac.BoltzmannFocusShift
+import FengWangKac.BoltzmannFocusTransport
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannForwardStep
