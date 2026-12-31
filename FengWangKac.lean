@@ -409,9 +409,13 @@ import FengWangKac.BoltzmannCollision
 import FengWangKac.BoltzmannCollisionCongr
 import FengWangKac.BoltzmannCollisionEstimate
 import FengWangKac.BoltzmannCollisionTerm
+import FengWangKac.BoltzmannCompactChaosBound
+import FengWangKac.BoltzmannCompactChaosDense
+import FengWangKac.BoltzmannCompactChaosJoint
 import FengWangKac.BoltzmannCompactChaosMoment
 import FengWangKac.BoltzmannCompactChaosPoint
 import FengWangKac.BoltzmannCompactChaosTilt
+import FengWangKac.BoltzmannCompactChaosZero
 import FengWangKac.BoltzmannCompareSector
 import FengWangKac.BoltzmannComparisonDefect
 import FengWangKac.BoltzmannCondition
