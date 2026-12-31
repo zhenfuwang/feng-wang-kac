@@ -1532,6 +1532,11 @@ import FengWangKac.BoltzmannHSLwvCrop
 import FengWangKac.BoltzmannHSLwvFloor
 import FengWangKac.BoltzmannHSLwvNorm
 import FengWangKac.BoltzmannHSLwvOne
+import FengWangKac.BoltzmannHSLwwCost
+import FengWangKac.BoltzmannHSLwwFatou
+import FengWangKac.BoltzmannHSLwwFisher
+import FengWangKac.BoltzmannHSLwwSection
+import FengWangKac.BoltzmannHSLwwSmooth
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
