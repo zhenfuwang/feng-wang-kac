@@ -1067,9 +1067,12 @@ import FengWangKac.BoltzmannHSLpPersistence
 import FengWangKac.BoltzmannHSLpPower
 import FengWangKac.BoltzmannHSLpResidual
 import FengWangKac.BoltzmannHSLpStability
+import FengWangKac.BoltzmannHSLqCenter
 import FengWangKac.BoltzmannHSLqFatou
 import FengWangKac.BoltzmannHSLqFour
 import FengWangKac.BoltzmannHSLqHilbert
+import FengWangKac.BoltzmannHSLqJump
+import FengWangKac.BoltzmannHSLqLeg
 import FengWangKac.BoltzmannHSLqLinear
 import FengWangKac.BoltzmannHSLqMoving
 import FengWangKac.BoltzmannHSLqScalar
