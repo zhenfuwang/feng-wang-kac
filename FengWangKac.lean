@@ -899,6 +899,16 @@ import FengWangKac.BoltzmannHSEanCharge
 import FengWangKac.BoltzmannHSEanParameters
 import FengWangKac.BoltzmannHSEanReserve
 import FengWangKac.BoltzmannHSEanVariation
+import FengWangKac.BoltzmannHSEaoArm
+import FengWangKac.BoltzmannHSEaoFrame
+import FengWangKac.BoltzmannHSEaoIntegral
+import FengWangKac.BoltzmannHSEaoOrbit
+import FengWangKac.BoltzmannHSEapBand
+import FengWangKac.BoltzmannHSEapDamping
+import FengWangKac.BoltzmannHSEaqBlur
+import FengWangKac.BoltzmannHSEaqDrift
+import FengWangKac.BoltzmannHSEaqGap
+import FengWangKac.BoltzmannHSEaqOffer
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
