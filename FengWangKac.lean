@@ -1311,6 +1311,9 @@ import FengWangKac.BoltzmannHSUqRates
 import FengWangKac.BoltzmannHSUqRepresentative
 import FengWangKac.BoltzmannHSUqStability
 import FengWangKac.BoltzmannHSUqStep
+import FengWangKac.BoltzmannHSUrPreceding
+import FengWangKac.BoltzmannHSUrRegularity
+import FengWangKac.BoltzmannHSUrSlope
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
