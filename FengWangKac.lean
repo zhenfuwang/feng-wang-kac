@@ -297,6 +297,9 @@ import FengWangKac.BoltzmannBKWOperator
 import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBKWSolution
 import FengWangKac.BoltzmannBKWTheorem
+import FengWangKac.BoltzmannBackwardAngle
+import FengWangKac.BoltzmannBackwardRadial
+import FengWangKac.BoltzmannBackwardTest
 import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
