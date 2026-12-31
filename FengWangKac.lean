@@ -1142,10 +1142,16 @@ import FengWangKac.BoltzmannHSLrStrong
 import FengWangKac.BoltzmannHSLrTesting
 import FengWangKac.BoltzmannHSLrTime
 import FengWangKac.BoltzmannHSLsAngles
+import FengWangKac.BoltzmannHSLsDual
+import FengWangKac.BoltzmannHSLsHolder
+import FengWangKac.BoltzmannHSLsMixed
+import FengWangKac.BoltzmannHSLsOrbit
 import FengWangKac.BoltzmannHSLsPair
 import FengWangKac.BoltzmannHSLsPower
 import FengWangKac.BoltzmannHSLsRadial
+import FengWangKac.BoltzmannHSLsShift
 import FengWangKac.BoltzmannHSLsSmall
+import FengWangKac.BoltzmannHSLsTaylor
 import FengWangKac.BoltzmannHSLsTrajectories
 import FengWangKac.BoltzmannHSLsUniform
 import FengWangKac.BoltzmannHSLxAngularRoot
