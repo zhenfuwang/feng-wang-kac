@@ -1451,6 +1451,12 @@ import FengWangKac.BoltzmannHSUagCalculus
 import FengWangKac.BoltzmannHSUagHellinger
 import FengWangKac.BoltzmannHSUagMild
 import FengWangKac.BoltzmannHSUagVelocity
+import FengWangKac.BoltzmannHSUahCharge
+import FengWangKac.BoltzmannHSUahIntegral
+import FengWangKac.BoltzmannHSUahPointwise
+import FengWangKac.BoltzmannHSUahProduction
+import FengWangKac.BoltzmannHSUahProjection
+import FengWangKac.BoltzmannHSUahSecond
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
