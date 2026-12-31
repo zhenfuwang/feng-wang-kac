@@ -458,7 +458,11 @@ import FengWangKac.BoltzmannCriticalClip
 import FengWangKac.BoltzmannCriticalCollision
 import FengWangKac.BoltzmannCriticalKernel
 import FengWangKac.BoltzmannCriticalLoss
+import FengWangKac.BoltzmannCriticalPeaks
+import FengWangKac.BoltzmannCriticalRadius
 import FengWangKac.BoltzmannCriticalScaling
+import FengWangKac.BoltzmannCriticalTail
+import FengWangKac.BoltzmannCriticalThreshold
 import FengWangKac.BoltzmannCrossCost
 import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
