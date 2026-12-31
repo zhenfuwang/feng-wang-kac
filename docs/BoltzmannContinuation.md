@@ -131,3 +131,19 @@ $$
    \left[\left(\int\psi_j\,d\mu_N-\int\psi_j f_t\right)^2\right]dt .
 $$
 Then $0\le a_N\le1$ for $N\ge2$, and uniform entropic chaos is equivalent to $a_N\to0$. The proof uses an [entropy-based time modulus](../FengWangKac/BoltzmannHSLuModulus.lean) independent of $N$. No rate in $N$ enters this criterion.
+
+## A sufficient square bound and its limitation at time zero
+
+For $P_t(v,w)=f_t(v)f_t(w)$ put
+$$
+ X_t(v,w)=\int W\left(\frac{P_t(v',w')}{P_t(v,w)}-1\right)d\sigma,\qquad
+ H_t(v,w)=X_t(v,w)-\frac{Q_t(v)}{f_t(v)}-\frac{Q_t(w)}{f_t(w)}
+$$
+with $Q_t=Q(f_t,f_t)$. [Fluctuation.chaos](../FengWangKac/BoltzmannHSUxChaos.lean) proves uniform entropic chaos for a viscosity limit if, on every $(0,T]$, $\|H_t\|_{L^2(P_t)}$ has an integrable upper bound. The argument tests the product law against a [backward particle observable](../FengWangKac/BoltzmannHSUxMaster.lean). The resulting centered pair sum has [vanishing integrated tail errors](../FengWangKac/BoltzmannHSUxBudget.lean) after truncation and passage to large $N$. This yields [contiguity](../FengWangKac/BoltzmannHSUxContiguity.lean) at any fixed $T>0$. Any sequence of events whose product probabilities go to zero at $T$ also has vanishing particle probabilities there.
+
+The [Schwartz packet datum](../FengWangKac/BoltzmannPacketExample.lean) rules out this hypothesis in general. For $0<\nu<1$, write $R=1000^j$ and $s=e^{-2R^2}R^\gamma$. On the outgoing tube, [the product probability](../FengWangKac/BoltzmannPacketProduct.lean) is at most $C^2(ts)^2/R^6$ and [the gain from large deflections](../FengWangKac/BoltzmannPacketCloseGain.lean) is at least $cs$. The [remaining signed angular contribution](../FengWangKac/BoltzmannSquareTubeAngle.lean) costs at most $O(R^2)$ times the product probability. Both [one-particle subtractions](../FengWangKac/BoltzmannSquareTubeProject.lean) together cost at most $O(ts)$ by the uniform $L^1$ bound on the collision flux. Testing $H_t$ on this tube therefore gives, for large $j$,
+$$
+ \|H_t\|_{L^2(P_t)}\ge c'R^3/t
+ \qquad (e^{-20R^2}\le t\le e^{-12R^2}).
+$$
+[Integration](../FengWangKac/BoltzmannSquareTubeIntegral.lean) costs at least $8c'R^5$ even on this one window. Consequently [no envelope exists](../FengWangKac/BoltzmannSquareTubeFailure.lean) on any interval starting at zero for any positive representative of the viscosity limit. At $\gamma=-2$, [PacketsTest.endpoint](../FengWangKac/BoltzmannSquareTubeSeparation.lean) gives a global classical solution with uniform entropic chaos for the same datum and every angular power order below one, despite this failure. This example leaves open the use of square bounds on intervals separated from time zero.
