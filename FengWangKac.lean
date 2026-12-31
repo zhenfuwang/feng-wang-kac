@@ -2954,12 +2954,17 @@ import FengWangKac.BoltzmannRelaxationWeighted
 import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRenewalApproximation
 import FengWangKac.BoltzmannRenewalCeiling
+import FengWangKac.BoltzmannRenewalCross
 import FengWangKac.BoltzmannRenewalEvent
 import FengWangKac.BoltzmannRenewalExcess
+import FengWangKac.BoltzmannRenewalFloor
 import FengWangKac.BoltzmannRenewalLoss
 import FengWangKac.BoltzmannRenewalShift
+import FengWangKac.BoltzmannRenewalStrong
 import FengWangKac.BoltzmannRenewalSupport
+import FengWangKac.BoltzmannRenewalTail
 import FengWangKac.BoltzmannRenewalTilt
+import FengWangKac.BoltzmannRenewalTrace
 import FengWangKac.BoltzmannRenewalWitness
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
