@@ -1758,6 +1758,11 @@ import FengWangKac.BoltzmannHSUauMoving
 import FengWangKac.BoltzmannHSUauPenalty
 import FengWangKac.BoltzmannHSUauRamp
 import FengWangKac.BoltzmannHSUauTaylor
+import FengWangKac.BoltzmannHSUavBalance
+import FengWangKac.BoltzmannHSUavLocation
+import FengWangKac.BoltzmannHSUavParameter
+import FengWangKac.BoltzmannHSUavPath
+import FengWangKac.BoltzmannHSUavValue
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
