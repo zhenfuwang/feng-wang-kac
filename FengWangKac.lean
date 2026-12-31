@@ -1855,6 +1855,8 @@ import FengWangKac.BoltzmannLocalIntegral
 import FengWangKac.BoltzmannLocalMaster
 import FengWangKac.BoltzmannLocalMixture
 import FengWangKac.BoltzmannLocalMoments
+import FengWangKac.BoltzmannLocalPartCenter
+import FengWangKac.BoltzmannLocalPartComponents
 import FengWangKac.BoltzmannLocalPath
 import FengWangKac.BoltzmannLocalSolution
 import FengWangKac.BoltzmannLocalStep
