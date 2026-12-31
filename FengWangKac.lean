@@ -1502,9 +1502,15 @@ import FengWangKac.BoltzmannHSUwTaylor
 import FengWangKac.BoltzmannHSUwTruncate
 import FengWangKac.BoltzmannHSUxBackward
 import FengWangKac.BoltzmannHSUxBudget
+import FengWangKac.BoltzmannHSUxChaos
+import FengWangKac.BoltzmannHSUxComparison
+import FengWangKac.BoltzmannHSUxContiguity
 import FengWangKac.BoltzmannHSUxDiscrepancy
+import FengWangKac.BoltzmannHSUxDuality
+import FengWangKac.BoltzmannHSUxGap
 import FengWangKac.BoltzmannHSUxMaster
 import FengWangKac.BoltzmannHSUxPenalty
+import FengWangKac.BoltzmannHSUxPrimitive
 import FengWangKac.BoltzmannHSUxReadout
 import FengWangKac.BoltzmannHSUxTensor
 import FengWangKac.BoltzmannHSUyAbsorption
