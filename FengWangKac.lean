@@ -1976,6 +1976,11 @@ import FengWangKac.BoltzmannHSUbhCriterion
 import FengWangKac.BoltzmannHSUbhScale
 import FengWangKac.BoltzmannHSUbiBounded
 import FengWangKac.BoltzmannHSUbiChaos
+import FengWangKac.BoltzmannHSUbjArc
+import FengWangKac.BoltzmannHSUbjDraw
+import FengWangKac.BoltzmannHSUbjPrice
+import FengWangKac.BoltzmannHSUbjTransfer
+import FengWangKac.BoltzmannHSUbjTruncated
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
