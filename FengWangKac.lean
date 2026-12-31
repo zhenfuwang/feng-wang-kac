@@ -323,8 +323,12 @@ import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCarre
 import FengWangKac.BoltzmannCarriedAverage
 import FengWangKac.BoltzmannCenter
+import FengWangKac.BoltzmannCenterComparison
 import FengWangKac.BoltzmannCenterCost
+import FengWangKac.BoltzmannCenterIntegrated
+import FengWangKac.BoltzmannCenterLimit
 import FengWangKac.BoltzmannCenterProduction
+import FengWangKac.BoltzmannCenterTangent
 import FengWangKac.BoltzmannCenterTransfer
 import FengWangKac.BoltzmannClosePair
 import FengWangKac.BoltzmannCloseProbability
