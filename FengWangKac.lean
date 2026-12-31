@@ -474,6 +474,7 @@ import FengWangKac.BoltzmannCriticalRelative
 import FengWangKac.BoltzmannCriticalScaling
 import FengWangKac.BoltzmannCriticalStrict
 import FengWangKac.BoltzmannCriticalTail
+import FengWangKac.BoltzmannCriticalTheorem
 import FengWangKac.BoltzmannCriticalThreshold
 import FengWangKac.BoltzmannCrossCost
 import FengWangKac.BoltzmannCrossIdentity
