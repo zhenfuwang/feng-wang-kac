@@ -342,6 +342,7 @@ import FengWangKac.BoltzmannCapMassBalance
 import FengWangKac.BoltzmannCapMassBand
 import FengWangKac.BoltzmannCapMassBarrier
 import FengWangKac.BoltzmannCapMassBox
+import FengWangKac.BoltzmannCapMassClassical
 import FengWangKac.BoltzmannCapMassContact
 import FengWangKac.BoltzmannCapMassControl
 import FengWangKac.BoltzmannCapMassDamping
@@ -350,6 +351,7 @@ import FengWangKac.BoltzmannCapMassDerivative
 import FengWangKac.BoltzmannCapMassDescent
 import FengWangKac.BoltzmannCapMassDyadic
 import FengWangKac.BoltzmannCapMassErrors
+import FengWangKac.BoltzmannCapMassExclusion
 import FengWangKac.BoltzmannCapMassExponents
 import FengWangKac.BoltzmannCapMassExterior
 import FengWangKac.BoltzmannCapMassFlux
@@ -357,6 +359,7 @@ import FengWangKac.BoltzmannCapMassForward
 import FengWangKac.BoltzmannCapMassGeometry
 import FengWangKac.BoltzmannCapMassGrowth
 import FengWangKac.BoltzmannCapMassIntegral
+import FengWangKac.BoltzmannCapMassInterval
 import FengWangKac.BoltzmannCapMassIteration
 import FengWangKac.BoltzmannCapMassLocal
 import FengWangKac.BoltzmannCapMassLoss
