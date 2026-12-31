@@ -2956,8 +2956,10 @@ import FengWangKac.BoltzmannRenewalCeiling
 import FengWangKac.BoltzmannRenewalEvent
 import FengWangKac.BoltzmannRenewalExcess
 import FengWangKac.BoltzmannRenewalLoss
+import FengWangKac.BoltzmannRenewalShift
 import FengWangKac.BoltzmannRenewalSupport
 import FengWangKac.BoltzmannRenewalTilt
+import FengWangKac.BoltzmannRenewalWitness
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
 import FengWangKac.BoltzmannRestartChaos
