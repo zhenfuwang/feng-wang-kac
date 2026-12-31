@@ -1629,6 +1629,13 @@ import FengWangKac.BoltzmannHSLxeDeviation
 import FengWangKac.BoltzmannHSLxeJensen
 import FengWangKac.BoltzmannHSLxePopulation
 import FengWangKac.BoltzmannHSLxeProfile
+import FengWangKac.BoltzmannHSLxfClip
+import FengWangKac.BoltzmannHSLxfMean
+import FengWangKac.BoltzmannHSLxfTail
+import FengWangKac.BoltzmannHSLxgDeviation
+import FengWangKac.BoltzmannHSLxgScalar
+import FengWangKac.BoltzmannHSLxgTotal
+import FengWangKac.BoltzmannHSLxgTransport
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
