@@ -855,6 +855,7 @@ import FengWangKac.BoltzmannHSLxRadial
 import FengWangKac.BoltzmannHSLxScore
 import FengWangKac.BoltzmannHSLxShell
 import FengWangKac.BoltzmannHSLxShellGap
+import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzBounds
 import FengWangKac.BoltzmannHSLzBump
 import FengWangKac.BoltzmannHSLzCap
@@ -862,6 +863,8 @@ import FengWangKac.BoltzmannHSLzDefs
 import FengWangKac.BoltzmannHSLzDensity
 import FengWangKac.BoltzmannHSLzFlow
 import FengWangKac.BoltzmannHSLzIntegral
+import FengWangKac.BoltzmannHSLzMoment
+import FengWangKac.BoltzmannHSLzPolar
 import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
