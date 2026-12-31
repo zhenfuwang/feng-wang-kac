@@ -756,7 +756,9 @@ import FengWangKac.BoltzmannGreatCircleShift
 import FengWangKac.BoltzmannGridCompact
 import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
+import FengWangKac.BoltzmannHSECone
 import FengWangKac.BoltzmannHSEOperator
+import FengWangKac.BoltzmannHSEPicard
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
