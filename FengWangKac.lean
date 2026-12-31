@@ -1405,6 +1405,13 @@ import FengWangKac.BoltzmannHSLwoBounds
 import FengWangKac.BoltzmannHSLwoFinite
 import FengWangKac.BoltzmannHSLwoRates
 import FengWangKac.BoltzmannHSLwoSelect
+import FengWangKac.BoltzmannHSLwpCauchy
+import FengWangKac.BoltzmannHSLwpCover
+import FengWangKac.BoltzmannHSLwpDense
+import FengWangKac.BoltzmannHSLwpEnergy
+import FengWangKac.BoltzmannHSLwpLimit
+import FengWangKac.BoltzmannHSLwpModulus
+import FengWangKac.BoltzmannHSLwpUniform
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
