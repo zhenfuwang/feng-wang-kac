@@ -1402,6 +1402,11 @@ import FengWangKac.BoltzmannHSUuMoving
 import FengWangKac.BoltzmannHSUuProduction
 import FengWangKac.BoltzmannHSUuRate
 import FengWangKac.BoltzmannHSUuTangent
+import FengWangKac.BoltzmannHSUvDual
+import FengWangKac.BoltzmannHSUvIntegrated
+import FengWangKac.BoltzmannHSUvMask
+import FengWangKac.BoltzmannHSUvTrial
+import FengWangKac.BoltzmannHSUvWindow
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
