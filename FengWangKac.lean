@@ -795,8 +795,13 @@ import FengWangKac.BoltzmannHSERates
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
+import FengWangKac.BoltzmannHSEaaBall
 import FengWangKac.BoltzmannHSEaaDyadic
+import FengWangKac.BoltzmannHSEaaErrors
+import FengWangKac.BoltzmannHSEaaHardy
 import FengWangKac.BoltzmannHSEaaKernel
+import FengWangKac.BoltzmannHSEaaPotential
+import FengWangKac.BoltzmannHSEaaProfile
 import FengWangKac.BoltzmannHSEaaShell
 import FengWangKac.BoltzmannHSEaaWindow
 import FengWangKac.BoltzmannHSEhAxes
