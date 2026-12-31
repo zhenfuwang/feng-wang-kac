@@ -1537,6 +1537,12 @@ import FengWangKac.BoltzmannHSLwwFatou
 import FengWangKac.BoltzmannHSLwwFisher
 import FengWangKac.BoltzmannHSLwwSection
 import FengWangKac.BoltzmannHSLwwSmooth
+import FengWangKac.BoltzmannHSLwxDisintegration
+import FengWangKac.BoltzmannHSLwxKernel
+import FengWangKac.BoltzmannHSLwxLabels
+import FengWangKac.BoltzmannHSLwxNormalize
+import FengWangKac.BoltzmannHSLwxPredictive
+import FengWangKac.BoltzmannHSLwxRow
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
