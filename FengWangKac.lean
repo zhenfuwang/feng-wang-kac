@@ -1381,6 +1381,9 @@ import FengWangKac.BoltzmannHSUtRadial
 import FengWangKac.BoltzmannHSUtRotation
 import FengWangKac.BoltzmannHSUtStrong
 import FengWangKac.BoltzmannHSUtWeighted
+import FengWangKac.BoltzmannHSUuControl
+import FengWangKac.BoltzmannHSUuLogarithm
+import FengWangKac.BoltzmannHSUuMoving
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
