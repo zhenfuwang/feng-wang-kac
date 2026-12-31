@@ -1343,6 +1343,8 @@ import FengWangKac.BoltzmannHSUaaDual
 import FengWangKac.BoltzmannHSUaaEffort
 import FengWangKac.BoltzmannHSUaaLoss
 import FengWangKac.BoltzmannHSUaaRadial
+import FengWangKac.BoltzmannHSUabLog
+import FengWangKac.BoltzmannHSUabWeight
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
