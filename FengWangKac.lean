@@ -2315,6 +2315,11 @@ import FengWangKac.BoltzmannSpreadSurplus
 import FengWangKac.BoltzmannSpreadTime
 import FengWangKac.BoltzmannSpreadVolume
 import FengWangKac.BoltzmannSquarePair
+import FengWangKac.BoltzmannSquareTubeAngle
+import FengWangKac.BoltzmannSquareTubeChange
+import FengWangKac.BoltzmannSquareTubeMean
+import FengWangKac.BoltzmannSquareTubeProject
+import FengWangKac.BoltzmannSquareTubeSpeed
 import FengWangKac.BoltzmannStabilityApproximation
 import FengWangKac.BoltzmannStabilityBarrier
 import FengWangKac.BoltzmannStabilityCrossing
