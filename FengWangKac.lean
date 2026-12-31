@@ -788,6 +788,10 @@ import FengWangKac.BoltzmannHSERates
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
+import FengWangKac.BoltzmannHSEhAxes
+import FengWangKac.BoltzmannHSEhPhi
+import FengWangKac.BoltzmannHSEhScalar
+import FengWangKac.BoltzmannHSEhSupport
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
