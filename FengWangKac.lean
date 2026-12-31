@@ -1906,6 +1906,8 @@ import FengWangKac.BoltzmannLocalPartComponents
 import FengWangKac.BoltzmannLocalPartData
 import FengWangKac.BoltzmannLocalPartPatch
 import FengWangKac.BoltzmannLocalPartPower
+import FengWangKac.BoltzmannLocalPartQuadratic
+import FengWangKac.BoltzmannLocalPartRatio
 import FengWangKac.BoltzmannLocalPartReplace
 import FengWangKac.BoltzmannLocalPartScale
 import FengWangKac.BoltzmannLocalPartSpeed
