@@ -98,6 +98,37 @@ Here $I(f_{T_*-})$ denotes the left limit of the information along the classical
 
 At $\sigma=\nu$, [local regularity on bounded velocity sets](../FengWangKac/BoltzmannHSEcjClassical.lean) holds on an open set of positive times of full measure for each fixed velocity ball. A representative is locally $1/2$-Hölder in velocity and continuously differentiable in time there. The collision integral is absolutely convergent and gives the derivative. The open set can depend on the ball.
 
+### Detecting every singular time from one slice
+
+Let $u$ be any limit in the approximation scheme, $\sigma\ge0$, $\kappa=2+\sigma$ and $T>0$. Call $T$ regular here when $u$ is essentially bounded in velocity with a common bound on a two-sided time neighborhood of $T$. [Superlevel.regular_height_iff and regular_power_iff](../FengWangKac/BoltzmannSuperlevelTrace.lean) identify this property with either of the following conditions on **the single slice** $u_T$.
+
+* $\|u_T\|_\infty<\infty$.
+* For some $m>\kappa$ and $K<\infty$, the integral of $(1-|v-x|^2/r^2)_+u_T(v)$ is at most $Kr^m$ uniformly in $x$ and $0<r\le1$.
+
+The [equalities of exceptional sets](../FengWangKac/BoltzmannSuperlevelSingular.lean) also use the critical weighted inverse moment and the Kato trace with admissible indices. The [spatial tests](../FengWangKac/BoltzmannSuperlevelSpatial.lean) include the weighted Lorentz condition below. When $\sigma>0$ the [right-sided tests](../FengWangKac/BoltzmannSuperlevelTemporal.lean) include finite weak peak norm, logarithmic growth, duration of concentration and the density potential test. These equivalences apply even after an earlier singularity. They do not exclude singular times.
+
+**Forward estimate.** Write $A=-2-\gamma$, $E_M(g)=\int (g-M)_+$ and $V_M(g)=|\{g>M\}|$. [Testing the flux](../FengWangKac/BoltzmannSuperlevelFlux.lean) against $\mathbf 1_{\{g>M\}}$ gives an upper bound $CM^A(MV_M+E_M)$. At a first contact with a barrier, [freeze the superlevel set](../FengWangKac/BoltzmannSuperlevelComparison.lean) and differentiate its integral using the strong $L^1$ equation. This gives the [comparison estimate](../FengWangKac/BoltzmannSuperlevelWindow.lean)
+$$
+ E_{2M}(u_t)\le 2E_M(u_s)
+ \qquad (0\le s\le t,\quad P M^A(t-s)\le 1).
+$$
+Thus a bounded slice controls a right interval. Conversely, at any singular $T$ each earlier bound $\|u_s\|_\infty\le M$ [forces](../FengWangKac/BoltzmannSuperlevelPeak.lean) $P M^A(T-s)\ge1$.
+
+**Left interval.** The Kato trace and the backward mass estimates improve the growth exponent to some $j\in(-\gamma,3)$ throughout a left interval ending at $T$. Summation over shells bounds the collision potential $\int |w-v|^\gamma u_t(w)\,dw$ there by a constant $K$. [Superlevel.smoothing](../FengWangKac/BoltzmannSuperlevelIteration.lean) gives an essential bound after any positive waiting time $d$ in that interval, including the terminal slice.
+
+For this last step put $g=u_t$, $\chi=\mathbf 1_{\{g>M\}}$ and write $d\mu$ for the full collision measure. [Collision reversal and angular truncation](../FengWangKac/BoltzmannSuperlevelPayment.lean) give the following estimate with a nonnegative second term.
+$$
+ 2\int \chi Q(g,g)\,dv+
+ \int (g(v)-M)_+g(v_*) (1-\chi(v'))\,d\mu
+ \le 4\beta_2 K M V_M(g).
+$$
+The [angular lower bound](../FengWangKac/BoltzmannSuperlevelBand.lean) estimates the second term from below by restricting the collision angle and both velocities. Choose an integer $k$ with $k\nu\ge4$ and put $p=3k+1$. Starting at $s$, the [iteration](../FengWangKac/BoltzmannSuperlevelStep.lean) gives
+$$
+ E_{(2-1/X)M}(u_t)\le X^{-p}
+ \qquad (X=2^n,\quad s+d(1-1/X)\le t\le T)
+$$
+for sufficiently large $M$. The level gap controls the next superlevel volume by $2X^{1-p}/M$. This allows angles of order $X^{-k}$ and a velocity cutoff proportional to $X$, with the discarded tail controlled by the moment of order $p$. The angular gain $X^{k\nu}$ absorbs the volume factor $X^3$ and the factor $X$ from the shrinking time steps. Sending $n$ to infinity gives the height bound $2M$.
+
 ### What the first singular time would look like
 
 Put $\kappa=2+\sigma$ and $\alpha=\nu+\sigma$. Consider the averages
@@ -393,7 +424,7 @@ $$
 $$
 The [collision bound](../FengWangKac/BoltzmannRightPeakFlux.lean) uses the angular moment of order $\delta$. Since $\theta<A$, a [second integration of distribution tails](../FengWangKac/BoltzmannRightPeakTime.lean) controls the time integral of $1+(aZ)^\theta$ by $C K a^A$ when $\varepsilon_*\le K$. The resulting [drop of $J$](../FengWangKac/BoltzmannRightPeakDrop.lean) on the interval is at most $C K X^{q-A}Xr^2$. Choose $K$ so this is at most $Xr^2/4$. For sufficiently small $\varepsilon_*$ the weak estimate also [selects a later time](../FengWangKac/BoltzmannRightPeakSelect.lean) with $J\le Xr^2/4$, contradicting the initial $J\ge Xr^2$. The bound on the supremum is independent of $\rho$. Taking $\rho=r$ gives [ball mass growth](../FengWangKac/BoltzmannRightPeakWeak.lean) with exponent $2+p>\kappa$ at $s$.
 
-**Detection of singular times.** In the intermediate range $0<\sigma<\nu$, at every $s>0$ each of conditions 2–4 tested at $s$ alone [characterizes regularity at $s$](../FengWangKac/BoltzmannRightPeakLocal.lean). Equivalently, $u_s$ has [finite essential height](../FengWangKac/BoltzmannSliceBoundSingular.lean), or satisfies the [single weighted inverse moment test](../FengWangKac/BoltzmannSliceBoundCriterion.lean). This includes singular times after the first one. The essential step is a [uniform peak drift bound](../FengWangKac/BoltzmannSliceBoundDrift.lean) for the approximating equations, valid below each fixed stopping height. A [moving barrier](../FengWangKac/BoltzmannSliceBoundBarrier.lean) propagates a bounded slice across the interval of improved ball growth. Thus any burst despite a good terminal trace would [persist throughout a preceding interval](../FengWangKac/BoltzmannSliceBoundPersistence.lean), contradicting the nullity of the burst set in this parameter range.
+**Earlier argument using the null set.** In the intermediate range $0<\sigma<\nu$, at every $s>0$ each of conditions 2–4 tested at $s$ alone [characterizes regularity at $s$](../FengWangKac/BoltzmannRightPeakLocal.lean). Equivalently, $u_s$ has [finite essential height](../FengWangKac/BoltzmannSliceBoundSingular.lean), or satisfies the [single weighted inverse moment test](../FengWangKac/BoltzmannSliceBoundCriterion.lean). This includes singular times after the first one. The essential step is a [uniform peak drift bound](../FengWangKac/BoltzmannSliceBoundDrift.lean) for the approximating equations, valid below each fixed stopping height. A [moving barrier](../FengWangKac/BoltzmannSliceBoundBarrier.lean) propagates a bounded slice across the interval of improved ball growth. Thus any burst despite a good terminal trace would [persist throughout a preceding interval](../FengWangKac/BoltzmannSliceBoundPersistence.lean), contradicting the nullity of the burst set in this parameter range.
 
 For all $\sigma>0$, a first failure of entropic chaos would force [simultaneous obstructions](../FengWangKac/BoltzmannRenewalSimultaneous.lean) at the same positive time for every viscosity sequence converging to $u$. These include a burst, failure of the [one-sided gradient test](../FengWangKac/BoltzmannRenewalWeakGradient.lean), and competing weak trajectories. For $0<\sigma<\nu$ this time belongs to the compact singular set of Hausdorff dimension at most $\sigma/\nu$.
 
@@ -492,7 +523,7 @@ $$
  P_\delta(t,x)\le K Z(t)\quad\text{for almost every }t\text{ and every }x,\qquad
  \int_s^{s+h}Z(t)\,dt\le Bh^\alpha\quad(0<h\le T-s).
 $$
-The test at every positive time is [equivalent to global classical continuation with the quantitative conclusions](../FengWangKac/BoltzmannRightCostGlobal.lean) and gives uniform entropic chaos. In $0<\sigma<\nu$ it characterizes each regular time separately.
+The test at every positive time is [equivalent to global classical continuation with the quantitative conclusions](../FengWangKac/BoltzmannRightCostGlobal.lean) and gives uniform entropic chaos. For every $\sigma>0$ it also [characterizes each regular time separately](../FengWangKac/BoltzmannSuperlevelTemporal.lean).
 
 The [localized iteration](../FengWangKac/BoltzmannMassTimeStep.lean) only needs the interval bound above within a window of length at most $C R^\nu$. Over any subinterval of length $h$ on which $eJ_t(w,R)\ge X R^2$ for some possibly moving center $w$, the potential bound yields $hX\le C'R^{\delta+\nu\alpha}$. Choose $b_*<1$ sufficiently close to one that $b_*(\delta+\nu\alpha)>A$. Then $hX^{b_*}=h^{1-b_*}(hX)^{b_*}\le C''R^A$. This [improves the mass exponent](../FengWangKac/BoltzmannRightCostGrowth.lean) on the slice at $s$ itself.
 
