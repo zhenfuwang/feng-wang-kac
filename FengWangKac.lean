@@ -2963,6 +2963,7 @@ import FengWangKac.BoltzmannRenewalEvent
 import FengWangKac.BoltzmannRenewalExceptional
 import FengWangKac.BoltzmannRenewalExcess
 import FengWangKac.BoltzmannRenewalFloor
+import FengWangKac.BoltzmannRenewalGradient
 import FengWangKac.BoltzmannRenewalLoss
 import FengWangKac.BoltzmannRenewalPrefix
 import FengWangKac.BoltzmannRenewalShift
@@ -2973,6 +2974,7 @@ import FengWangKac.BoltzmannRenewalTail
 import FengWangKac.BoltzmannRenewalTilt
 import FengWangKac.BoltzmannRenewalTrace
 import FengWangKac.BoltzmannRenewalTrajectory
+import FengWangKac.BoltzmannRenewalWeakGradient
 import FengWangKac.BoltzmannRenewalWitness
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
