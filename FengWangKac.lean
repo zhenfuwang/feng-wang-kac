@@ -2115,6 +2115,8 @@ import FengWangKac.BoltzmannLaplaceSlope
 import FengWangKac.BoltzmannLargeChanges
 import FengWangKac.BoltzmannLargeGain
 import FengWangKac.BoltzmannLargeMass
+import FengWangKac.BoltzmannLargeTimeCompare
+import FengWangKac.BoltzmannLargeTimeCriterion
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearGibbs
 import FengWangKac.BoltzmannLinearLaw
