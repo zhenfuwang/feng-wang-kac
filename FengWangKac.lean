@@ -1554,6 +1554,13 @@ import FengWangKac.BoltzmannHSLwxLabels
 import FengWangKac.BoltzmannHSLwxNormalize
 import FengWangKac.BoltzmannHSLwxPredictive
 import FengWangKac.BoltzmannHSLwxRow
+import FengWangKac.BoltzmannHSLwyCauchy
+import FengWangKac.BoltzmannHSLwyConvex
+import FengWangKac.BoltzmannHSLwyGap
+import FengWangKac.BoltzmannHSLwyHigh
+import FengWangKac.BoltzmannHSLwyInformation
+import FengWangKac.BoltzmannHSLwyLimit
+import FengWangKac.BoltzmannHSLwyLow
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
