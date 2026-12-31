@@ -999,6 +999,9 @@ import FengWangKac.BoltzmannHSEbjSigned
 import FengWangKac.BoltzmannHSEbkPatch
 import FengWangKac.BoltzmannHSEbkSlope
 import FengWangKac.BoltzmannHSEbkWait
+import FengWangKac.BoltzmannHSEblFlat
+import FengWangKac.BoltzmannHSEblOrders
+import FengWangKac.BoltzmannHSEblPrice
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
