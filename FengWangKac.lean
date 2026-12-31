@@ -880,6 +880,9 @@ import FengWangKac.BoltzmannHSLiModes
 import FengWangKac.BoltzmannHSLiPolynomial
 import FengWangKac.BoltzmannHSLiProfiles
 import FengWangKac.BoltzmannHSLiRadial
+import FengWangKac.BoltzmannHSLjContinuity
+import FengWangKac.BoltzmannHSLjEnvelope
+import FengWangKac.BoltzmannHSLjLimit
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
