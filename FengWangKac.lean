@@ -549,6 +549,8 @@ import FengWangKac.BoltzmannCriticalStrict
 import FengWangKac.BoltzmannCriticalTail
 import FengWangKac.BoltzmannCriticalTheorem
 import FengWangKac.BoltzmannCriticalThreshold
+import FengWangKac.BoltzmannCriticalTraceExpense
+import FengWangKac.BoltzmannCriticalTraceThreshold
 import FengWangKac.BoltzmannCrossCost
 import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
