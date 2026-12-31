@@ -811,6 +811,7 @@ import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUDistortion
+import FengWangKac.BoltzmannHSUDrift
 import FengWangKac.BoltzmannHSUGain
 import FengWangKac.BoltzmannHSUGeometry
 import FengWangKac.BoltzmannHSULoss
@@ -819,6 +820,7 @@ import FengWangKac.BoltzmannHSUPovzner
 import FengWangKac.BoltzmannHSUSector
 import FengWangKac.BoltzmannHSUTail
 import FengWangKac.BoltzmannHSUTransport
+import FengWangKac.BoltzmannHSUUpper
 import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
 import FengWangKac.BoltzmannHalfAngle
