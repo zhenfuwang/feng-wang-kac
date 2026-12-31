@@ -389,9 +389,12 @@ import FengWangKac.BoltzmannCappedLossLocal
 import FengWangKac.BoltzmannCappedLossMorrey
 import FengWangKac.BoltzmannCappedLossObservable
 import FengWangKac.BoltzmannCappedLossPropagation
+import FengWangKac.BoltzmannCappedLossSingle
+import FengWangKac.BoltzmannCappedLossSlice
 import FengWangKac.BoltzmannCappedLossSlope
 import FengWangKac.BoltzmannCappedLossThreshold
 import FengWangKac.BoltzmannCappedLossTime
+import FengWangKac.BoltzmannCappedLossTrade
 import FengWangKac.BoltzmannCarre
 import FengWangKac.BoltzmannCarriedAverage
 import FengWangKac.BoltzmannCenter
