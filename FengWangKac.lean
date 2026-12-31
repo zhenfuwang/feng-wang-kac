@@ -1376,6 +1376,10 @@ import FengWangKac.BoltzmannHSUabPolynomial
 import FengWangKac.BoltzmannHSUabWeight
 import FengWangKac.BoltzmannHSUacConvex
 import FengWangKac.BoltzmannHSUacMotion
+import FengWangKac.BoltzmannHSUadBounds
+import FengWangKac.BoltzmannHSUadCurvature
+import FengWangKac.BoltzmannHSUadDual
+import FengWangKac.BoltzmannHSUadInteraction
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
