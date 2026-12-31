@@ -941,6 +941,8 @@ import FengWangKac.BoltzmannHSUcThrough
 import FengWangKac.BoltzmannHSUcUniform
 import FengWangKac.BoltzmannHSUcVolume
 import FengWangKac.BoltzmannHSUhCenter
+import FengWangKac.BoltzmannHSUhMeasure
+import FengWangKac.BoltzmannHSUhSquare
 import FengWangKac.BoltzmannHSUhTransfer
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
