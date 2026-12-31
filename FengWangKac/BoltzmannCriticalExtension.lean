@@ -22,11 +22,10 @@ variable {F G : Pair → ℝ} {H₀ : Event → ℝ} {S : Set Velocity} {μ : Me
 variable {t ρ η κ μ₀ χ ζ τ₀ θ₀ θ₁ a₁ δ₀ δ₁ e₀ e₁ : ℝ}
 namespace Critical
 
-theorem interval (hf : Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)
+theorem Controlled.interval (hf : Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hγ : VerySoft γ) (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
-    (hc : γ + ν₀ = -2) (hl : LocalFisher b γ ν₀) (hT : 0 < T) :
+    (hm : Controlled b γ f T m d) (hp : 0 < d) (hT : 0 < T) :
     ∃ u c K s L', u 0 = f ∧ LogSolution b γ u T c K s (L+1) L' := by
-  obtain ⟨m,d,hp,hm⟩ := controlled hb hγ hg hd hc hl f T
   let U := max C m
   let B := exp (budget d T f) * U + 1
   have hC : C ≤ U := le_max_left _ _
@@ -44,6 +43,13 @@ theorem interval (hf : Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)
     no_contact (by unfold B; linarith : exp (budget d T f) * U < B) hh (hs h)
   subst τ
   exact ⟨u,c,K,s,L',he,hu⟩
+
+theorem interval (hf : Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hγ : VerySoft γ) (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
+    (hc : γ + ν₀ = -2) (hl : LocalFisher b γ ν₀) (hT : 0 < T) :
+    ∃ u c K s L', u 0 = f ∧ LogSolution b γ u T c K s (L+1) L' := by
+  obtain ⟨m,d,hp,hm⟩ := controlled hb hγ hg hd hc hl f T
+  exact hm.interval hf hb hγ hg hd hp hT
 
 theorem of_local_fisher (hf : Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hγ : VerySoft γ) (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
