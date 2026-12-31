@@ -342,7 +342,9 @@ import FengWangKac.BoltzmannCapMassBalance
 import FengWangKac.BoltzmannCapMassBand
 import FengWangKac.BoltzmannCapMassBarrier
 import FengWangKac.BoltzmannCapMassBox
+import FengWangKac.BoltzmannCapMassContact
 import FengWangKac.BoltzmannCapMassControl
+import FengWangKac.BoltzmannCapMassDamping
 import FengWangKac.BoltzmannCapMassData
 import FengWangKac.BoltzmannCapMassDerivative
 import FengWangKac.BoltzmannCapMassDescent
@@ -360,6 +362,7 @@ import FengWangKac.BoltzmannCapMassLower
 import FengWangKac.BoltzmannCapMassMaximum
 import FengWangKac.BoltzmannCapMassNear
 import FengWangKac.BoltzmannCapMassProbe
+import FengWangKac.BoltzmannCapMassReturn
 import FengWangKac.BoltzmannCapMassShell
 import FengWangKac.BoltzmannCapMassShift
 import FengWangKac.BoltzmannCapMassTail
