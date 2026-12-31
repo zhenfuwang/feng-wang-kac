@@ -1366,6 +1366,14 @@ import FengWangKac.BoltzmannHSLwkMollified
 import FengWangKac.BoltzmannHSLwkParticles
 import FengWangKac.BoltzmannHSLwkSemigroup
 import FengWangKac.BoltzmannHSLwkTaper
+import FengWangKac.BoltzmannHSLwlHardy
+import FengWangKac.BoltzmannHSLwlRadial
+import FengWangKac.BoltzmannHSLwlSeparation
+import FengWangKac.BoltzmannHSLwmApproximation
+import FengWangKac.BoltzmannHSLwmField
+import FengWangKac.BoltzmannHSLwmTransfer
+import FengWangKac.BoltzmannHSLwmTranslation
+import FengWangKac.BoltzmannHSLwmVariation
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
