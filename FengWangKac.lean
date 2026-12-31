@@ -894,6 +894,9 @@ import FengWangKac.BoltzmannHSErMirror
 import FengWangKac.BoltzmannHSErPenalty
 import FengWangKac.BoltzmannHSErRadius
 import FengWangKac.BoltzmannHSErShift
+import FengWangKac.BoltzmannHSEsDerivative
+import FengWangKac.BoltzmannHSEsIterate
+import FengWangKac.BoltzmannHSEsShape
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
