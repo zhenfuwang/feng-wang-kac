@@ -775,7 +775,12 @@ import FengWangKac.BoltzmannHSLHits
 import FengWangKac.BoltzmannHSLPacket
 import FengWangKac.BoltzmannHSLReach
 import FengWangKac.BoltzmannHSLWeak
+import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
+import FengWangKac.BoltzmannHSUMoment
+import FengWangKac.BoltzmannHSUPovzner
+import FengWangKac.BoltzmannHSUTransport
+import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
