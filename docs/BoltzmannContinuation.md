@@ -142,6 +142,51 @@ To see why a time integral suffices, use the [moving multiplier](../FengWangKac/
 
 The [collision estimate at contact](../FengWangKac/BoltzmannIntegralLossContact.lean) now bounds the nonnegative second term by $2X$. The [iteration](../FengWangKac/BoltzmannIntegralLossIteration.lean) is uniform over these short intervals. Absolute continuity of the time integral gives a common admissible interval length on $[s,T]$. No estimate in this argument yet proves the required integrability for arbitrary data.
 
+### Counting singular times by maximal ball masses
+
+Take any viscosity limit $u$ and $\sigma\ge0$. At radius $r_i=2^{-i}$ define
+$$
+ p_i(t)=r_i^\gamma\sup_{x\in\mathbb R^3}
+     \int_{\overline B(x,r_i)} u_t(v)\,dv,\qquad
+ A_n(s,T)=\frac1n\sum_{i=0}^{n-1}\int_s^T p_i(t)\,dt,\quad n\ge1.
+$$
+The supremum is taken **before** integrating in time. Each $p_i$ is [continuous in time](../FengWangKac/BoltzmannCappedLossObservable.lean) by the $L^1$ estimate. Put
+$$
+ c_*=\frac{(3+\gamma)\log 2}{2\beta_2\,2^{-\gamma}}>0,
+ \qquad \beta_2=\int_{\mathbb S^2}(1-(e\cdot\sigma')^2)b(e\cdot\sigma')\,d\sigma'
+$$
+for a fixed unit vector $e$, with the angular measure of [Angular.betaTwo](../FengWangKac/BoltzmannAngular.lean).
+
+* For any $T>0$, [CappedLoss.check_at](../FengWangKac/BoltzmannCappedLossEvery.lean) identifies regularity at $T$ with $\liminf_n A_n(s,T)<c_*$ for **some** $0\le s<T$. The [global test](../FengWangKac/BoltzmannCappedLossCriterion.lean) at every positive time is equivalent to classical continuation with the quantitative estimates and implies uniform entropic chaos.
+* Let $E$ be the times of failure of local essential boundedness. If $A_n(s,T)\le C$ for infinitely many $n$, then [CappedLoss.finite_singular](../FengWangKac/BoltzmannCappedLossCounting.lean) proves
+$$
+ \#(E\cap(s,T])<\infty,\qquad c_*\,\#(E\cap(s,T])\le C .
+$$
+Indeed every singular endpoint costs at least $c_*$ in the limit inferior on any preceding interval. Add the estimates over disjoint half-open intervals ending at the members of an arbitrary finite subset. The theorem makes no assertion that $c_*$ is optimal.
+* The [critical Morrey criterion](../FengWangKac/BoltzmannCappedLossMorrey.lean) follows. For each $T>0$ it suffices to have $p_i(t)\le Z(t)$ for all $i$ almost everywhere on some $(s,T]$, with $Z$ integrable there. Shortening the interval makes $\int_s^T Z<c_*$. The scale average also permits different time majorants for different radii.
+
+**Logarithmic cost of growth.** For a fixed density cutoff $M>0$, assume $Z_M\ge0$ is integrable on $(s,T]$ and bounds
+$$
+ \int |w-x|^\gamma \min\{u_t(w),M\}\,dw
+$$
+for almost every time and every center. Suppose $\|u_s\|_\infty\le H$ with $H>0$. The [one-cutoff propagation theorem](../FengWangKac/BoltzmannCappedLossPropagation.lean) gives
+$$
+ 2\beta_2\int_s^T Z_M(t)\,dt < \log(M/H)
+ \quad\Longrightarrow\quad
+ \sup_{s\le t\le T}\|u_t\|_\infty\le M.
+$$
+The [flux estimate](../FengWangKac/BoltzmannCappedLossEstimate.lean) splits the partner density into its clipped part and its excess at a level $L\le M$. Reverse the pair variables in the excess term and use $L\mathbf 1_{\{u_t>L\}}\le\min(u_t,M)$. The flux on the superlevel set is bounded by $2\beta_2 Z_M(t)(LV_L+E_L)$. The [comparison](../FengWangKac/BoltzmannCappedLossComparison.lean) uses $L(t)=H\exp(2\beta_2\int_s^t Z_M+\varepsilon(t-s))$ with $\varepsilon>0$ small. An [exponential upper support](../FengWangKac/BoltzmannCappedLossSlope.lean) at first contact again handles times outside the almost everywhere bound.
+
+Choose $M=r_n^{-(3+\gamma)}$. The inner ball contributes a constant depending on $\gamma$ because $M r_n^{3+\gamma}=1$. Summing the [dyadic increments](../FengWangKac/BoltzmannCappedLossDyadic.lean) gives a valid majorant
+$$
+ Z_M(t)=C_\gamma+2^{-\gamma}\sum_{i<n}p_i(t).
+$$
+At a singular $T$ the preceding strict inequality must fail. Divide by $n$ and pass to the limit inferior to get the threshold $c_*$ whenever the initial slice at $s$ was bounded.
+
+**Arbitrary preceding slices.** At a singular $t$, [CappedLoss.singular_cost](../FengWangKac/BoltzmannCappedLossSlice.lean) gives $n^{-1}\sum_{i<n}p_i(t)\to\infty$. Otherwise along a subsequence the truncated potentials of orders $-\gamma$ and $\kappa=-(\gamma+\nu)$ at $r_n$ are both $O(n)$. This bounds the cap mass by $O(n r_n^{-\gamma})$. Pick $\kappa<a<j<-\gamma$. The cap mass is eventually at most $r_n^j$ along the subsequence, and the [single-scale moment estimate](../FengWangKac/BoltzmannCappedLossSingle.lean) bounds the weighted cap mass by $r_n^a$. The exponential decay of $r_n^{a-\kappa}$ dominates any polynomial in $n$, giving the critical trade condition below. This contradicts singularity.
+
+If the integrated averages stay bounded on a subsequence, [Fatou's lemma applied to truncated averages](../FengWangKac/BoltzmannCappedLossSelection.lean) therefore gives a regular slice in every nonempty subinterval. Start the logarithmic estimate there to obtain the same lower bound on the entire left interval. This proves the test and count without any prior regularity or measure-zero assumption on $E$. A bound below $c_*$ on suitable left intervals for **general** data remains open.
+
 ### What the first singular time would look like
 
 Put $\kappa=2+\sigma$ and $\alpha=\nu+\sigma$. Consider the averages
