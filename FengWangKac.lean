@@ -895,6 +895,10 @@ import FengWangKac.BoltzmannHSEamEffect
 import FengWangKac.BoltzmannHSEamEvent
 import FengWangKac.BoltzmannHSEamGain
 import FengWangKac.BoltzmannHSEamMajor
+import FengWangKac.BoltzmannHSEanCharge
+import FengWangKac.BoltzmannHSEanParameters
+import FengWangKac.BoltzmannHSEanReserve
+import FengWangKac.BoltzmannHSEanVariation
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
