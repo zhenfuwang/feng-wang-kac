@@ -3409,6 +3409,8 @@ import FengWangKac.BoltzmannSubgaussian
 import FengWangKac.BoltzmannSubrateDrift
 import FengWangKac.BoltzmannSubsetGaussian
 import FengWangKac.BoltzmannSuperlevelAngular
+import FengWangKac.BoltzmannSuperlevelCut
+import FengWangKac.BoltzmannSuperlevelFlux
 import FengWangKac.BoltzmannSuperlevelPair
 import FengWangKac.BoltzmannSuperlevelPotential
 import FengWangKac.BoltzmannSuperlevelReversal
