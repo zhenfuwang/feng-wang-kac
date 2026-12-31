@@ -783,11 +783,17 @@ import FengWangKac.BoltzmannHSERates
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
+import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
+import FengWangKac.BoltzmannHSEwLimits
 import FengWangKac.BoltzmannHSEwPotential
 import FengWangKac.BoltzmannHSEwProduction
+import FengWangKac.BoltzmannHSEwPropagation
+import FengWangKac.BoltzmannHSEwResidual
+import FengWangKac.BoltzmannHSEwSobolev
 import FengWangKac.BoltzmannHSEwTesting
+import FengWangKac.BoltzmannHSEwTime
 import FengWangKac.BoltzmannHSEwWeight
 import FengWangKac.BoltzmannHSEwWork
 import FengWangKac.BoltzmannHSExBarrier
