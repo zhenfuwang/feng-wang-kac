@@ -727,6 +727,7 @@ import FengWangKac.BoltzmannEntropySupportAngular
 import FengWangKac.BoltzmannEntropySupportBackground
 import FengWangKac.BoltzmannEntropySupportCeiling
 import FengWangKac.BoltzmannEntropySupportCenter
+import FengWangKac.BoltzmannEntropySupportChaos
 import FengWangKac.BoltzmannEntropySupportClosed
 import FengWangKac.BoltzmannEntropySupportCloud
 import FengWangKac.BoltzmannEntropySupportDepth
@@ -749,6 +750,8 @@ import FengWangKac.BoltzmannEntropySupportRadial
 import FengWangKac.BoltzmannEntropySupportScale
 import FengWangKac.BoltzmannEntropySupportSelect
 import FengWangKac.BoltzmannEntropySupportTail
+import FengWangKac.BoltzmannEntropySupportTime
+import FengWangKac.BoltzmannEntropySupportTrace
 import FengWangKac.BoltzmannEntropySupportVariance
 import FengWangKac.BoltzmannEntropySupportWitness
 import FengWangKac.BoltzmannEntropyTail
