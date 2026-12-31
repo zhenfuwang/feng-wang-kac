@@ -403,6 +403,20 @@ For $X\le1$ the [peak drift estimate](../FengWangKac/BoltzmannMassTimeDrift.lean
 
 Each excluded scale with $P_n>M$ costs at most a factor eight. If the means are bounded by $B$, at most $BN/M$ of the first $N$ scales are excluded. Choosing $3B/M<p-\sigma$ leaves a [power strictly above $2+\sigma$ at the initial slice](../FengWangKac/BoltzmannMassTimeGrowth.lean). The [iteration](../FengWangKac/BoltzmannMassTimeIterate.lean) also permits exceptions of sufficiently small positive upper density with no bound on their costs. The open step for unrestricted initial data is to prove suitable concentration estimates from the equation.
 
+#### Logarithmic growth of truncated height integrals
+
+[LogPeak.log_iff](../FengWangKac/BoltzmannLogPeakGlobal.lean) proves a further equivalent condition for all $\sigma>0$. For every $s>0$ there must be $T>s$, $K<\infty$ and a positive measurable $Z$ majorizing $\|u_t\|_\infty$ almost everywhere on $(s,T]$, such that
+$$
+ \int_s^T \min\{Z(t)^A,2^{nA}\}\,dt\le Kn\qquad(n=1,2,\ldots).
+$$
+Thus at a first loss $s$ the ratio of this integral to $n$ must be unbounded on every right interval and for every such majorant. When $0<\sigma<\nu$ this holds at each singular time. The weak bound implies the logarithmic estimate by [integration of the distribution function](../FengWangKac/BoltzmannOsgoodTail.lean).
+
+For sufficiency choose $A<b_*<1$. At a time counted by the preceding interval test, Hardy and the height bound give $X\le C\min(1,RZ(t))$. For $2^{-i-1}\le R\le2^{-i}$ this implies
+$$
+ \frac{X^{b_*}}{R^A}\le C'\min\{2^{iA},2^{i(A-b_*)}Z(t)^{b_*}\}.
+$$
+Choose $P_i$ to be the [time integral of the right side](../FengWangKac/BoltzmannLogPeakBudget.lean). The [geometric sum](../FengWangKac/BoltzmannLogPeakGeometry.lean) of these profiles for $0\le i<n$ is bounded pointwise by $C''\min(Z(t)^A,2^{nA})$. The [integrated estimate](../FengWangKac/BoltzmannLogPeakIntegral.lean) gives the required bounded means. Neither the growth estimate nor a substitute sufficient for arbitrary data has been deduced here from the initial bounds.
+
 ### One-sided weak integrability
 
 The following argument works directly with the particle hierarchy. The criterion above removes its extra angular restriction in the strict supercritical case.
