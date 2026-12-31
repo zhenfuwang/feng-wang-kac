@@ -2214,11 +2214,15 @@ import FengWangKac.BoltzmannRelaxationWeighted
 import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent
+import FengWangKac.BoltzmannRestartChoice
+import FengWangKac.BoltzmannRestartDual
+import FengWangKac.BoltzmannRestartEntropy
 import FengWangKac.BoltzmannRestartExcess
 import FengWangKac.BoltzmannRestartIteration
 import FengWangKac.BoltzmannRestartScale
 import FengWangKac.BoltzmannRestartShift
 import FengWangKac.BoltzmannRestartSigned
+import FengWangKac.BoltzmannRestartTransfer
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
 import FengWangKac.BoltzmannRevealBlock
