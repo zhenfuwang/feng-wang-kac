@@ -808,8 +808,11 @@ import FengWangKac.BoltzmannHSExRatio
 import FengWangKac.BoltzmannHSExSeries
 import FengWangKac.BoltzmannHSExStopped
 import FengWangKac.BoltzmannHSEyAnnulus
+import FengWangKac.BoltzmannHSEyCutoff
+import FengWangKac.BoltzmannHSEyFisher
 import FengWangKac.BoltzmannHSEyMass
 import FengWangKac.BoltzmannHSEyRadius
+import FengWangKac.BoltzmannHSEySobolev
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCompare
@@ -841,6 +844,10 @@ import FengWangKac.BoltzmannHSLxRadial
 import FengWangKac.BoltzmannHSLxScore
 import FengWangKac.BoltzmannHSLxShell
 import FengWangKac.BoltzmannHSLxShellGap
+import FengWangKac.BoltzmannHSLzBump
+import FengWangKac.BoltzmannHSLzDefs
+import FengWangKac.BoltzmannHSLzDensity
+import FengWangKac.BoltzmannHSLzFlow
 import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
@@ -868,6 +875,10 @@ import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
 import FengWangKac.BoltzmannHSUyLoss
 import FengWangKac.BoltzmannHSUyRecoil
+import FengWangKac.BoltzmannHSUzCone
+import FengWangKac.BoltzmannHSUzMass
+import FengWangKac.BoltzmannHSUzPair
+import FengWangKac.BoltzmannHSUzTransverse
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardContrast
