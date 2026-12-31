@@ -1177,3 +1177,73 @@ $$
 [Static](../FengWangKac/BoltzmannHessianCriterion.lean) allows the cutoff threshold to depend on the Gaussian and logarithmic constants of the class of smooth profiles. The same $K$ must work for all these classes. [Production](../FengWangKac/BoltzmannHessianProduction.lean) also permits an integrable majorant with this bound and a pointwise choice of supporting frames.
 
 [Hessian.rates](../FengWangKac/BoltzmannHessianRates.lean) proves the implication from this stationary hypothesis to a global classical solution and the particle conclusions. The argument uses [one-sided comparison](../FengWangKac/BoltzmannHessianSlope.lean) on smooth cutoff orbits to get $1+J_p(f_t)\le(1+J_p(f_0))e^{(K+1)t}$. The [approximation theorem](../FengWangKac/BoltzmannHessianApproximation.lean) keeps the orbits and their initial mixtures. [Convergence of the curvature functional](../FengWangKac/BoltzmannHessianLimit.lean) passes the estimate to every stopped solution. The stationary inequality itself remains unproved.
+
+## Two-particle balance and spectral defect
+
+[Hessian.of_production](../FengWangKac/BoltzmannHessianPowers.lean) allows any
+$\kappa<2p\le4$ by first decreasing the exponent in the a priori bound.
+[Hessian.of_balance](../FengWangKac/BoltzmannHessianBalance.lean) reduces the same
+conclusions to an integral inequality on collision events. Write $(v,w)$
+for the incoming pair and $(z,y)$ for the outgoing pair. Set
+$S_v=D\log f(v)$, $H_v=-D^2\log f(v)$, and $F=f(v)f(w)$.
+For maximizing data $(e_i(v),h_i(v))$ define
+
+$$
+A_v=p\sum_i h_i(v)^{p-1} e_i(v)\otimes e_i(v),\qquad
+V_v(H)=\Phi_p(H_v)+A_v:(H-H_v).
+$$
+
+Write $A[a,b]$ for the contraction of $A$ with the two covectors $a,b$.
+For the first observed particle define
+
+$$
+\begin{aligned}
+D(v,z)&=\Phi_p(H_v)-V_z(H_v)+A_z[S_z-S_v,S_z-S_v],\\
+R(v,w,z)&=(A_z-A_v):(H_w-S_w\otimes S_w)+2A_z[S_z-S_v,S_w].
+\end{aligned}
+$$
+
+[Collision reversal and exchange](../FengWangKac/BoltzmannHSUhExchange.lean)
+and the [exact splitting](../FengWangKac/BoltzmannHessianDecomposition.lean)
+express twice the integrated first variation as the integral of
+
+$$
+F\big(R(v,w,z)+R(w,v,y)-D(v,z)-D(w,y)\big)
+$$
+
+against the cutoff collision law. In particular the sufficient bound for
+this integral is $2K(1+J_p(f))$. The [coercive estimate](../FengWangKac/BoltzmannHessianDissipation.lean)
+for $1<p\le2$ is
+
+$$
+D(v,z)\ \ge\ A_z[S_z-S_v,S_z-S_v]+(p-1)
+\sum_{i,j} |\langle e_i(v),e_j(z)\rangle|^2
+  \big(h_i(v)^{p/2}-h_j(z)^{p/2}\big)^2.
+$$
+
+It follows from a [scalar weighted mean inequality](../FengWangKac/BoltzmannHessianScalar.lean),
+[diagonalization](../FengWangKac/BoltzmannHessianSpectral.lean) and
+[transfer between maximizing frames](../FengWangKac/BoltzmannHessianBasis.lean).
+The unresolved term is the integrated contribution of $R$ after allowing
+for the two defects. Pointwise nonnegativity of $D$ alone does not control it.
+
+## Radial scalar estimates at a Gaussian
+
+Let $w(r)=r^2 e^{-r^2/2}$, $\ell=n(n+1)$ with $n\ge2$, and let
+$N_\ell=-\partial_r^2-(2/r-r)\partial_r+\ell/r^2$.
+For $-3<\gamma\le-2$, $1<p\le3/2$, $k\in\mathbb N$, put
+$c=2/(p-1)-1+2k$, $d=k(k+2/(p-1)-1)$ and $Z=r^{\gamma/2}h$.
+[GaussianMode.mode_regular_coercive](../FengWangKac/BoltzmannHSLiModes.lean)
+proves, for $h(r)=r^n P(r^2)$ with $P$ a real polynomial,
+
+$$
+\int_0^\infty w r^\gamma h(N_\ell^2+cN_\ell+d)h\,dr
+\ \ge\ \int_0^\infty w\big(2|Z'|^2+|Z|^2/4\big)\,dr.
+$$
+
+Both integrals exist, and the first is positive if $h$ is nonzero at
+some positive radius. The [compact support version](../FengWangKac/BoltzmannHSLiCompact.lean)
+also allows $\gamma=-3$ for smooth functions supported away from zero.
+These are scalar estimates motivated by the Gaussian linearization.
+The spectral expansion of the full collision operator and the nonlinear
+balance above are separate questions.
