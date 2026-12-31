@@ -1758,7 +1758,9 @@ import FengWangKac.BoltzmannSpreadSurplus
 import FengWangKac.BoltzmannSpreadTime
 import FengWangKac.BoltzmannSpreadVolume
 import FengWangKac.BoltzmannSquarePair
+import FengWangKac.BoltzmannStabilityApproximation
 import FengWangKac.BoltzmannStabilityBarrier
+import FengWangKac.BoltzmannStabilityDistance
 import FengWangKac.BoltzmannStabilityGrowth
 import FengWangKac.BoltzmannStabilityKernel
 import FengWangKac.BoltzmannStabilityLoss
