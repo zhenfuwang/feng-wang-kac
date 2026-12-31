@@ -1101,6 +1101,10 @@ import FengWangKac.BoltzmannHSEchFrame
 import FengWangKac.BoltzmannHSEchPoint
 import FengWangKac.BoltzmannHSEchRemote
 import FengWangKac.BoltzmannHSEchSquareRoot
+import FengWangKac.BoltzmannHSEciContinuity
+import FengWangKac.BoltzmannHSEciExchange
+import FengWangKac.BoltzmannHSEciPair
+import FengWangKac.BoltzmannHSEciTranslation
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
