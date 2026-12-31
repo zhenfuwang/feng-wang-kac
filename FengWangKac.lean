@@ -912,6 +912,8 @@ import FengWangKac.BoltzmannHSEaqOffer
 import FengWangKac.BoltzmannHSEarDerivative
 import FengWangKac.BoltzmannHSEarDual
 import FengWangKac.BoltzmannHSEarHeight
+import FengWangKac.BoltzmannHSEasComparison
+import FengWangKac.BoltzmannHSEasDamped
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
