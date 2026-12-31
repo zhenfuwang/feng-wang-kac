@@ -2106,6 +2106,10 @@ import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTensorLaplace
 import FengWangKac.BoltzmannTermRule
+import FengWangKac.BoltzmannTerminalFlux
+import FengWangKac.BoltzmannTerminalParticles
+import FengWangKac.BoltzmannTerminalSector
+import FengWangKac.BoltzmannTerminalSquare
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
 import FengWangKac.BoltzmannThermalDerivatives
