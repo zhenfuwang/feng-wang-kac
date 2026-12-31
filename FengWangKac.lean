@@ -2530,8 +2530,11 @@ import FengWangKac.BoltzmannMaskSum
 import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
+import FengWangKac.BoltzmannMassTimeBall
+import FengWangKac.BoltzmannMassTimeCoarse
 import FengWangKac.BoltzmannMassTimeExterior
 import FengWangKac.BoltzmannMassTimeField
+import FengWangKac.BoltzmannMassTimeFrequency
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMatching
