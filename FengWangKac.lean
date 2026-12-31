@@ -1655,6 +1655,11 @@ import FengWangKac.BoltzmannHSLxiSmoothed
 import FengWangKac.BoltzmannHSLxjDirectional
 import FengWangKac.BoltzmannHSLxjDrift
 import FengWangKac.BoltzmannHSLxjTaylor
+import FengWangKac.BoltzmannHSLxkBellman
+import FengWangKac.BoltzmannHSLxkBound
+import FengWangKac.BoltzmannHSLxkCloud
+import FengWangKac.BoltzmannHSLxkDini
+import FengWangKac.BoltzmannHSLxkSelection
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
