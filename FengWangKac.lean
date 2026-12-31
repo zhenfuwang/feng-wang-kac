@@ -777,10 +777,12 @@ import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
+import FengWangKac.BoltzmannHSLCore
 import FengWangKac.BoltzmannHSLGate
 import FengWangKac.BoltzmannHSLHits
 import FengWangKac.BoltzmannHSLMass
 import FengWangKac.BoltzmannHSLPacket
+import FengWangKac.BoltzmannHSLPigeonhole
 import FengWangKac.BoltzmannHSLReach
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSUBarrier
