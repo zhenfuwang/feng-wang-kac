@@ -785,6 +785,7 @@ import FengWangKac.BoltzmannHSLReach
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
+import FengWangKac.BoltzmannHSUDistortion
 import FengWangKac.BoltzmannHSUMoment
 import FengWangKac.BoltzmannHSUPovzner
 import FengWangKac.BoltzmannHSUTransport
