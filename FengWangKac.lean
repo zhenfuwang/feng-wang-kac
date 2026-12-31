@@ -1190,11 +1190,14 @@ import FengWangKac.BoltzmannMomentForm
 import FengWangKac.BoltzmannMomentShift
 import FengWangKac.BoltzmannMomentumLimit
 import FengWangKac.BoltzmannMomentumTest
+import FengWangKac.BoltzmannMorreyAbsorption
 import FengWangKac.BoltzmannMorreyClip
+import FengWangKac.BoltzmannMorreyCoefficient
 import FengWangKac.BoltzmannMorreyCollision
 import FengWangKac.BoltzmannMorreyComparison
 import FengWangKac.BoltzmannMorreyDyadic
 import FengWangKac.BoltzmannMorreyLoss
+import FengWangKac.BoltzmannMorreyScale
 import FengWangKac.BoltzmannMotionLinear
 import FengWangKac.BoltzmannMultiplicative
 import FengWangKac.BoltzmannMultiplicativeCost
