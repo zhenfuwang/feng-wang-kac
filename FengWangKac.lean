@@ -1024,6 +1024,13 @@ import FengWangKac.BoltzmannHSEboKernel
 import FengWangKac.BoltzmannHSEboMinor
 import FengWangKac.BoltzmannHSEboStock
 import FengWangKac.BoltzmannHSEboTransport
+import FengWangKac.BoltzmannHSEbpGate
+import FengWangKac.BoltzmannHSEbpRadial
+import FengWangKac.BoltzmannHSEbpSwitch
+import FengWangKac.BoltzmannHSEbpWindow
+import FengWangKac.BoltzmannHSEbqEvent
+import FengWangKac.BoltzmannHSEbqPulse
+import FengWangKac.BoltzmannHSEbqScreen
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
