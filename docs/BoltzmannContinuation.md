@@ -55,6 +55,29 @@ $$
 
 Here $I(f_{T_*-})$ denotes the left limit of the information along the classical branch.
 
+### What the first singular time would look like
+
+Put $\kappa=2+\sigma$ and $\alpha=\nu+\sigma$. Consider the averages
+$$
+ A_r(t,x)=\int_{\mathbb R^3}e^{-|v-x|/r}f_t(v)\,dv .
+$$
+For every viscosity limit and $\max(\nu,-2-\gamma)<\delta\le1$, [Backward.compare](../FengWangKac/BoltzmannBackwardMass.lean) gives $A_r(s,x)\le e^{C_\delta} A_r(t,x)$ for $0\le t-s\le r^\delta$ and $s\ge0$, even across exceptional times. The fractional decrease of the test is at most $(|v'-v|/r)^\delta$. The [angular and radial integrals](../FengWangKac/BoltzmannBackwardAngle.lean) are finite by the angular power law and the uniform cubic integral. [Collision reversal and removal of the cutoff](../FengWangKac/BoltzmannBackwardFlux.lean) give the required lower bound on the derivative of $A_r$.
+
+For $0<\sigma<\nu$, [Backward.concentration](../FengWangKac/BoltzmannBackwardTrace.lean) proves that a finite lifespan $T_*$ forces
+$$
+ \sup_{x,\,r>0}r^{-m}A_r(T_*,x)=+\infty
+ \qquad\text{for every }m>\frac{\kappa\alpha}{\nu-\sigma}.
+$$
+Suppose this supremum is finite. Choose $\alpha<\delta\le1$, $0<p<(\nu-\sigma)/(1-\sigma)$ and $\kappa<j<\min(m,3)$ with $j\delta<(3-j)pm$. The [time integral](../FengWangKac/BoltzmannBackwardWindow.lean) supplies a slice of height at most $M$ within $M^{-p}$ of $T_*$ for every sufficiently large $M$. A subsequent rise to $4M$ gives [a contact](../FengWangKac/BoltzmannBackwardContact.lean) at height between $M$ and $3M$ with arbitrarily large relative growth. Three ranges of radii suffice.
+
+* For $r\le M^{-1/(3-j)}$, the height bounds the ball mass by a constant times $Mr^3\le r^j$.
+* Up to $M^{-p/\delta}$, the backward estimate at that larger radius gives a bound of order $M^{-pm/\delta}\le r^j$.
+* From $M^{-p/\delta}$ to $1$, apply the backward estimate at $r$.
+
+The [combined estimate](../FengWangKac/BoltzmannBackwardInterpolate.lean) and [polynomial moments](../FengWangKac/BoltzmannBackwardWeight.lean) give the weighted Morrey smallness needed to [bound the relative growth](../FengWangKac/BoltzmannBackwardSlope.lean), a contradiction.
+
+When $(2+\sigma)(\nu+\sigma)<3(\nu-\sigma)$ the first singular slice itself must be essentially unbounded. [Backward.slice_iff](../FengWangKac/BoltzmannBackwardCriterion.lean) shows that an essential upper bound at each positive time suffices for global classical existence and the full chaos estimates. The bound may depend arbitrarily on the time. Excluding such exceptional slices for arbitrary data remains open.
+
 ## Entropic chaos at the endpoint
 
 Write $H_N(F\mid g)=N^{-1}H(F\mid g^{\otimes N})$. The proof of [through_first_loss](../FengWangKac/BoltzmannTerminalEndpoint.lean) works even when $\sigma\ge\nu$. No regularity of the one-particle solution at the terminal time is assumed.
@@ -98,3 +121,13 @@ At $s=0$ the initial law is a product. Conservation of energy converts the last 
 Finally, [joint convergence](../FengWangKac/BoltzmannCompactChaosZero.lean) along every sequence $N_j\to\infty$, $t_j\to t\ge0$ follows from convergence on any dense set of times. Relaxation, the time-independent Gaussian lower bound and contraction relative to equilibrium give the [uniform estimate on the half-line](../FengWangKac/BoltzmannCompactChaosTransfer.lean). The converse follows from the two-label Pinsker estimate.
 
 For general data beyond the known global classical range, the first assertion remains to be proved. The equivalence supplies a separate route to qualitative chaos that requires no rate of two-particle convergence.
+
+### A scalar test for the remaining convergence
+
+[PairLimit.Action.iff_aggregate](../FengWangKac/BoltzmannHSLuAggregate.lean) gives another equivalent condition. Enumerate the [fixed compactly supported $C^2$ tests](../FengWangKac/BoltzmannHSLuDense.lean) paired with all nonnegative integer horizons as $(\psi_j,T_j)_{j\ge0}$. With $\mu_N$ the empirical velocity measure, set
+$$
+ a_N=\sum_{j\ge0}\frac{2^{-j}}{8(T_j+1)}
+   \int_0^{T_j}\mathbb E_{F_N(t)}
+   \left[\left(\int\psi_j\,d\mu_N-\int\psi_j f_t\right)^2\right]dt .
+$$
+Then $0\le a_N\le1$ for $N\ge2$, and uniform entropic chaos is equivalent to $a_N\to0$. The proof uses an [entropy-based time modulus](../FengWangKac/BoltzmannHSLuModulus.lean) independent of $N$. No rate in $N$ enters this criterion.
