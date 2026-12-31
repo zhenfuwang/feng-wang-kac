@@ -1247,9 +1247,15 @@ import FengWangKac.BoltzmannHSLvProjection
 import FengWangKac.BoltzmannHSLvStable
 import FengWangKac.BoltzmannHSLvStep
 import FengWangKac.BoltzmannHSLvSum
+import FengWangKac.BoltzmannHSLwApprox
 import FengWangKac.BoltzmannHSLwAverage
+import FengWangKac.BoltzmannHSLwCauchy
 import FengWangKac.BoltzmannHSLwEquation
 import FengWangKac.BoltzmannHSLwFinite
+import FengWangKac.BoltzmannHSLwFull
+import FengWangKac.BoltzmannHSLwResolvent
+import FengWangKac.BoltzmannHSLwSmooth
+import FengWangKac.BoltzmannHSLwTail
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
