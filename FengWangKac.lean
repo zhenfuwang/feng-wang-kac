@@ -2353,6 +2353,7 @@ import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
 import FengWangKac.BoltzmannIntegralLossClosure
 import FengWangKac.BoltzmannIntegralLossContact
+import FengWangKac.BoltzmannIntegralLossGlobal
 import FengWangKac.BoltzmannIntegralLossIteration
 import FengWangKac.BoltzmannIntegralLossPrimitive
 import FengWangKac.BoltzmannIntegralLossSlope
