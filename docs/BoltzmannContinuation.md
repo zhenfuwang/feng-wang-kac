@@ -129,6 +129,19 @@ $$
 $$
 for sufficiently large $M$. The level gap controls the next superlevel volume by $2X^{1-p}/M$. This allows angles of order $X^{-k}$ and a velocity cutoff proportional to $X$, with the discarded tail controlled by the moment of order $p$. The angular gain $X^{k\nu}$ absorbs the volume factor $X^3$ and the factor $X$ from the shrinking time steps. Sending $n$ to infinity gives the height bound $2M$.
 
+### Left integral of the collision potential
+
+For $s<T$ suppose $Z\ge0$ belongs to $L^1((s,T])$ and
+$$
+ \int |v-x|^\gamma u_t(v)\,dv\le Z(t)
+ \qquad\text{for almost every }t\in(s,T]\text{ and all }x.
+$$
+[IntegralLoss.smoothing](../FengWangKac/BoltzmannIntegralLossSmoothing.lean) gives a common essential bound on each $[s+d,T]$ with $d>0$. The hypothesis allows divergence of $Z$ at both endpoints. For $\sigma\ge0$, existence of such an $s\in[0,T)$ and $Z$ is equivalent to regularity at $T$. Requiring the test at every positive time, or on every $(0,T]$, is [equivalent to global classical continuation with the quantitative estimates](../FengWangKac/BoltzmannIntegralLossGlobal.lean) and yields uniform entropic chaos.
+
+To see why a time integral suffices, use the [moving multiplier](../FengWangKac/BoltzmannIntegralLossPrimitive.lean) $H(t)=1+4\beta_2\int_a^t Z$ on a short interval $[a,b]$ where $H\le2$. Multiply all the levels of the preceding iteration by $H$. At first contact of $E_{MH(t)}$ with a positive affine barrier of slope $-X$, let $V$ be the volume of the active set and $J$ the mass on that **frozen** set. Then $V>0$ and $J(t)-J(y)+X(t-y)>MV(H(t)-H(y))$ for earlier $y$ in the comparison interval. The [slope estimate](../FengWangKac/BoltzmannIntegralLossSlope.lean) bounds the potential at $t$ by $(J'(t)+X)/(4\beta_2 MV)$. Indeed, any larger bound holds on slices arbitrarily close to $t$ from the left, since failure throughout an interval would contradict that slope. [Strong continuity and Fatou's lemma](../FengWangKac/BoltzmannIntegralLossClosure.lean) pass it to the contact slice.
+
+The [collision estimate at contact](../FengWangKac/BoltzmannIntegralLossContact.lean) now bounds the nonnegative second term by $2X$. The [iteration](../FengWangKac/BoltzmannIntegralLossIteration.lean) is uniform over these short intervals. Absolute continuity of the time integral gives a common admissible interval length on $[s,T]$. No estimate in this argument yet proves the required integrability for arbitrary data.
+
 ### What the first singular time would look like
 
 Put $\kappa=2+\sigma$ and $\alpha=\nu+\sigma$. Consider the averages
