@@ -810,8 +810,12 @@ import FengWangKac.BoltzmannHSExStopped
 import FengWangKac.BoltzmannHSEyAnnulus
 import FengWangKac.BoltzmannHSEyCutoff
 import FengWangKac.BoltzmannHSEyFisher
+import FengWangKac.BoltzmannHSEyLoss
 import FengWangKac.BoltzmannHSEyMass
+import FengWangKac.BoltzmannHSEyOutside
+import FengWangKac.BoltzmannHSEyPeaks
 import FengWangKac.BoltzmannHSEyRadius
+import FengWangKac.BoltzmannHSEySmall
 import FengWangKac.BoltzmannHSEySobolev
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
@@ -844,10 +848,13 @@ import FengWangKac.BoltzmannHSLxRadial
 import FengWangKac.BoltzmannHSLxScore
 import FengWangKac.BoltzmannHSLxShell
 import FengWangKac.BoltzmannHSLxShellGap
+import FengWangKac.BoltzmannHSLzBounds
 import FengWangKac.BoltzmannHSLzBump
+import FengWangKac.BoltzmannHSLzCap
 import FengWangKac.BoltzmannHSLzDefs
 import FengWangKac.BoltzmannHSLzDensity
 import FengWangKac.BoltzmannHSLzFlow
+import FengWangKac.BoltzmannHSLzIntegral
 import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
