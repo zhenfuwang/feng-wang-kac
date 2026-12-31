@@ -337,6 +337,7 @@ import FengWangKac.BoltzmannBoundedSector
 import FengWangKac.BoltzmannBoundedTests
 import FengWangKac.BoltzmannBudgetLimit
 import FengWangKac.BoltzmannCancellation
+import FengWangKac.BoltzmannCapMassAlternative
 import FengWangKac.BoltzmannCapMassBackward
 import FengWangKac.BoltzmannCapMassBalance
 import FengWangKac.BoltzmannCapMassBand
@@ -345,6 +346,7 @@ import FengWangKac.BoltzmannCapMassBox
 import FengWangKac.BoltzmannCapMassClassical
 import FengWangKac.BoltzmannCapMassContact
 import FengWangKac.BoltzmannCapMassControl
+import FengWangKac.BoltzmannCapMassCriterion
 import FengWangKac.BoltzmannCapMassDamping
 import FengWangKac.BoltzmannCapMassData
 import FengWangKac.BoltzmannCapMassDerivative
