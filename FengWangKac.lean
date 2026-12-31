@@ -3034,8 +3034,10 @@ import FengWangKac.BoltzmannRightPeakLow
 import FengWangKac.BoltzmannRightPeakMargin
 import FengWangKac.BoltzmannRightPeakMixed
 import FengWangKac.BoltzmannRightPeakPowers
+import FengWangKac.BoltzmannRightPeakPrice
 import FengWangKac.BoltzmannRightPeakRadial
 import FengWangKac.BoltzmannRightPeakRatio
+import FengWangKac.BoltzmannRightPeakReverse
 import FengWangKac.BoltzmannRightPeakRoom
 import FengWangKac.BoltzmannRightPeakScale
 import FengWangKac.BoltzmannRightPeakSelect
