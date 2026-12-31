@@ -2,7 +2,7 @@
 
 This guide follows the Boltzmann manuscript by Xuanrui Feng and Zhenfu Wang. Theorems here live in the namespace `FengWangKac.Boltzmann`. The particle generator divides by $N-1$. The surface measure has mass $4\pi$. A rate includes the angular density against this surface measure.
 
-Further Boltzmann work is paused. The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean.
+The [list of open results](../README.md#boltzmann-results-still-open-in-lean) distinguishes the continuum inputs from the conclusions derived in Lean.
 
 ## Collisions and reversal
 
@@ -168,6 +168,8 @@ The constants precede the quantifier over $N$. [hard_spheres](../FengWangKac/Bol
 1. On a short interval a [time-dependent Gaussian bound](../FengWangKac/BoltzmannHSECone.lean) controls the loss of one power of velocity in the collision operator. The [Picard equation](../FengWangKac/BoltzmannHSEPicard.lean) gives a nonnegative fixed point. [Positivity and control of the clipping](../FengWangKac/BoltzmannHSEPositive.lean) yield a [conservative solution](../FengWangKac/BoltzmannHSELocal.lean) with lifetime determined by the upper Gaussian alone.
 2. A [polynomial approximation](../FengWangKac/BoltzmannHSUWeights.lean) of the exponential weight and a [Povzner estimate](../FengWangKac/BoltzmannHSUPovzner.lean) give a [uniform Gaussian moment](../FengWangKac/BoltzmannHSUMoment.lean). [Entropy control](../FengWangKac/BoltzmannHSETight.lean) limits the mass at high densities. Splitting the angles into [sectors](../FengWangKac/BoltzmannHSUSector.lean) bounds the [gain](../FengWangKac/BoltzmannHSUTail.lean) by a multiple of $1+|v|$ times an affine function of the weighted supremum. Its slope can be made arbitrarily small. The [lower bound on the collision frequency](../FengWangKac/BoltzmannHSULoss.lean) then gives the [pointwise Gaussian upper estimate](../FengWangKac/BoltzmannHSUUpper.lean). [Restart and uniqueness](../FengWangKac/BoltzmannHSEGlobal.lean) give a global evolution.
 3. A [two-collision estimate](../FengWangKac/BoltzmannHSLHits.lean) gives a lower bound proportional to the volume of small balls. [Lebesgue differentiation](../FengWangKac/BoltzmannHSLCore.lean) and [integrated gain comparison](../FengWangKac/BoltzmannHSLSeed.lean) produce a uniform positive level on a velocity ball. [Iteration on expanding balls](../FengWangKac/BoltzmannHSLStages.lean) yields a [Gaussian lower bound for every $t\ge1$](../FengWangKac/BoltzmannHSLGaussian.lean). Together with survival of the initial lower envelope this gives [two uniform bounds and exponential relaxation](../FengWangKac/BoltzmannHSEContinuum.lean).
+
+[HSU.rates_any](../FengWangKac/BoltzmannHSUUnique.lean) applies to every measurable conservative mild evolution satisfying the initial Gaussian bounds. A [positive-part comparison with a truncated quadratic weight](../FengWangKac/BoltzmannHSUControl.lean) gives uniqueness using only the energy bound on the competing evolution. Agreement holds at every nonnegative time outside a single null set of velocities.
 
 ### Continuum inputs
 
@@ -956,6 +958,42 @@ r\big(I(f)-I(g)\big)\le
 $$
 
 For the smooth approximations this follows from the supporting functional and nonpositive production, with no derivative of $I$ in time. Set $f=f_t$, $g=f_s$ and $r=1/(t-s)$. The [mean value theorem](../FengWangKac/BoltzmannFisherSecant.lean) and the Gaussian majorant make the right side [tend to zero](../FengWangKac/BoltzmannFisherResidual.lean) as $s$ increases to $t$, even at the final endpoint. A positive maximum of $I(f_t)-I(f_0)-\varepsilon t$ is therefore impossible.
+
+## Two refinements of Fisher monotonicity
+
+Write $p=(v,w)$, $F=f(v)f(w)$ and $P=\nabla\log f(v)+\nabla\log f(w)$. Primes denote the outgoing pair. The [reversal estimate](../FengWangKac/BoltzmannCenterProduction.lean) retains the center term
+
+$$
+D_c(f)=\int\frac{F+F'}4 |P-P'|^2\,d\mu_{b,\gamma},
+$$
+
+where $\mu_{b,\gamma}$ is the collision measure. [Continuity under approximation](../FengWangKac/BoltzmannCenterLimit.lean) and [one-sided comparison](../FengWangKac/BoltzmannCenterComparison.lean) give the [integrated estimate](../FengWangKac/BoltzmannCenterIntegrated.lean)
+
+$$
+I(f_t)+\tfrac12\int_s^t D_c(f_\tau)\,d\tau\le I(f_s).
+$$
+
+For $0<\nu<1$, [Fisher.Weighted.uniform](../FengWangKac/BoltzmannWFIUniform.lean) also controls, on each finite horizon and independently of the stopping time,
+
+$$
+\int\langle v\rangle^4 f_t|\nabla\log f_t|^2\,dv
+\quad\text{and}\quad \int\langle v\rangle^{12}f_t^3\,dv .
+$$
+
+The second bound follows by applying [Sobolev](../FengWangKac/BoltzmannHSEwSobolev.lean) to $\langle v\rangle^2\sqrt{f_t}$. For the first bound, put $E=|v|^2+|w|^2$, $S=1+E$, $r=|v-w|$. Let $s$ and $d$ be the half-sum and half-difference of the weights $\langle v\rangle^4,\langle w\rangle^4$. [Completing the mixed squares](../FengWangKac/BoltzmannWFISquare.lean) leaves the angular coefficient $s-d^2/s$. Both this coefficient and its outgoing analogue dominate the [collision invariant](../FengWangKac/BoltzmannWFIWeights.lean)
+
+$$
+\lambda=\max\{0,(2+E)^2/4-2Sr^2\}.
+$$
+
+The [sum over exchange and reversal](../FengWangKac/BoltzmannWFIQuartet.lean) is bounded above by the original balance with coefficient $2\lambda$ and two types of error. The [sphere hypothesis](../FengWangKac/BoltzmannHSLxShellGap.lean) treats the first term shell by shell, including the endpoint $\gamma^2=4\Lambda$. The remaining costs, up to constants and reversal, are
+
+$$
+(S+S/r)\frac{(F-F')^2}{F+F'},
+\qquad S^2r F (|\nabla\log f(v)|^2+|\nabla\log f(w)|^2)|e-\sigma|.
+$$
+
+Here $e$ is the incoming direction. [Angular differentiation of the square root](../FengWangKac/BoltzmannHSLxMismatch.lean) controls the first error, while the [integrable first angular moment](../FengWangKac/BoltzmannHSLxChord.lean) controls the second. Their [integrals](../FengWangKac/BoltzmannHSLxCharge.lean) grow at most linearly in weighted Fisher information with a coefficient depending on ordinary information and the fourth moment. [Removing the angular cutoff](../FengWangKac/BoltzmannWFIWork.lean) and [comparison in time](../FengWangKac/BoltzmannHSEwPropagation.lean) give the assertion.
 
 ## Global construction in the subcritical range
 

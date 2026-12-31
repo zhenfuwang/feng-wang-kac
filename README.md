@@ -109,7 +109,7 @@ For $0\le\tau<a/2$ the [Maxwell theorem](FengWangKac/BoltzmannMaxwellTheorem.lea
 
 The [cutoff hard-potential theorem](FengWangKac/BoltzmannHardPotential.lean) gives the finite-time rate for $0<\gamma\le1$ under two-sided Gaussian bounds on the reference solution. For hard spheres, [HSE.rates](FengWangKac/BoltzmannHSERates.lean) starts from a measurable probability density with $c_0e^{-A_0|v|^2}\le f_0(v)\le C_0e^{-a_0|v|^2}$. It constructs a global conservative solution and proves the finite-time rates, $\sup_{t\ge0}H_N(t)\le P e^{-r\sqrt{\log N}}$ and the marginal estimates. The [proof of the Gaussian bounds](docs/Boltzmann.md#construction-from-the-initial-gaussian-bounds) includes both the uniform upper bound and the positive-time lower estimate.
 
-For a prescribed evolution, [hard_spheres_from_gaussians](FengWangKac/BoltzmannSphereGaussianRates.lean) derives the [uniform estimates](FengWangKac/BoltzmannSphereTheorem.lean) from the integrated equation and almost-everywhere Gaussian bounds. The [relaxation proof](docs/Boltzmann.md#continuum-inputs) computes the limiting Maxwellian from the initial moments.
+[HSU.rates_any](FengWangKac/BoltzmannHSUUnique.lean) extends these conclusions to every conservative mild evolution with the same initial hypotheses. For a prescribed evolution with known envelopes, [hard_spheres_from_gaussians](FengWangKac/BoltzmannSphereGaussianRates.lean) derives the [uniform estimates](FengWangKac/BoltzmannSphereTheorem.lean) from the integrated equation and almost-everywhere Gaussian bounds. The [relaxation proof](docs/Boltzmann.md#continuum-inputs) computes the limiting Maxwellian from the initial moments.
 
 ### Soft and very soft potentials
 
