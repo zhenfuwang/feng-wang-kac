@@ -2543,6 +2543,9 @@ import FengWangKac.BoltzmannLongWeak
 import FengWangKac.BoltzmannLongWeakClass
 import FengWangKac.BoltzmannLongWeighted
 import FengWangKac.BoltzmannLongWeights
+import FengWangKac.BoltzmannLorentzTraceContract
+import FengWangKac.BoltzmannLorentzTraceRemainder
+import FengWangKac.BoltzmannLorentzTraceSequence
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
 import FengWangKac.BoltzmannLowLaw
