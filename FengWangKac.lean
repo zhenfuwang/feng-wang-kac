@@ -1615,6 +1615,11 @@ import FengWangKac.BoltzmannHSLxcRecover
 import FengWangKac.BoltzmannHSLxcSecond
 import FengWangKac.BoltzmannHSLxdEntropy
 import FengWangKac.BoltzmannHSLxdMoments
+import FengWangKac.BoltzmannHSLxeBound
+import FengWangKac.BoltzmannHSLxeDeviation
+import FengWangKac.BoltzmannHSLxeJensen
+import FengWangKac.BoltzmannHSLxePopulation
+import FengWangKac.BoltzmannHSLxeProfile
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
