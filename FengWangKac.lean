@@ -3415,9 +3415,11 @@ import FengWangKac.BoltzmannSuperlevelCut
 import FengWangKac.BoltzmannSuperlevelDual
 import FengWangKac.BoltzmannSuperlevelFlux
 import FengWangKac.BoltzmannSuperlevelPair
+import FengWangKac.BoltzmannSuperlevelPeak
 import FengWangKac.BoltzmannSuperlevelPotential
 import FengWangKac.BoltzmannSuperlevelReversal
 import FengWangKac.BoltzmannSuperlevelSpin
+import FengWangKac.BoltzmannSuperlevelWindow
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
 import FengWangKac.BoltzmannSwapAxes
