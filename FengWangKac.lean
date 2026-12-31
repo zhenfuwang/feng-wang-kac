@@ -1268,6 +1268,10 @@ import FengWangKac.BoltzmannHSUmHeight
 import FengWangKac.BoltzmannHSUmInitial
 import FengWangKac.BoltzmannHSUmRecurrence
 import FengWangKac.BoltzmannHSUmRegular
+import FengWangKac.BoltzmannHSUoSingular
+import FengWangKac.BoltzmannHSUoSlice
+import FengWangKac.BoltzmannHSUoTracking
+import FengWangKac.BoltzmannHSUoUniform
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
