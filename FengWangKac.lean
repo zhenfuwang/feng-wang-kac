@@ -866,6 +866,9 @@ import FengWangKac.BoltzmannHSLhMass
 import FengWangKac.BoltzmannHSLhPower
 import FengWangKac.BoltzmannHSLhPrice
 import FengWangKac.BoltzmannHSLhScale
+import FengWangKac.BoltzmannHSLiExpansion
+import FengWangKac.BoltzmannHSLiGreen
+import FengWangKac.BoltzmannHSLiRadial
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
