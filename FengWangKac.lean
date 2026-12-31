@@ -1405,6 +1405,12 @@ import FengWangKac.BoltzmannHSUadDual
 import FengWangKac.BoltzmannHSUadInteraction
 import FengWangKac.BoltzmannHSUaeIntervals
 import FengWangKac.BoltzmannHSUaeScheme
+import FengWangKac.BoltzmannHSUafEvents
+import FengWangKac.BoltzmannHSUafOrbit
+import FengWangKac.BoltzmannHSUafTemporal
+import FengWangKac.BoltzmannHSUafUniform
+import FengWangKac.BoltzmannHSUafVelocity
+import FengWangKac.BoltzmannHSUafWindow
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
