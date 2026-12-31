@@ -2011,6 +2011,7 @@ import FengWangKac.BoltzmannJumpForm
 import FengWangKac.BoltzmannJumpGapBudget
 import FengWangKac.BoltzmannJumpGapCompare
 import FengWangKac.BoltzmannJumpGapCost
+import FengWangKac.BoltzmannJumpGapFrequency
 import FengWangKac.BoltzmannJumpGapFull
 import FengWangKac.BoltzmannJumpGapLocal
 import FengWangKac.BoltzmannJumpGapObservable
@@ -2020,6 +2021,8 @@ import FengWangKac.BoltzmannJumpGapSize
 import FengWangKac.BoltzmannJumpGapSmallAngles
 import FengWangKac.BoltzmannJumpGapSquare
 import FengWangKac.BoltzmannJumpGapSurface
+import FengWangKac.BoltzmannJumpGapUniform
+import FengWangKac.BoltzmannJumpGapWindow
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpScore
 import FengWangKac.BoltzmannJumpTangent
