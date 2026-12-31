@@ -87,12 +87,12 @@ theorem insert_point (f : Velocity → ℝ) (p : Observable) (δ : ℝ)
   rw [indicator_of_notMem h,mul_zero,add_zero]
   exact hs.trans (mul_le_mul_of_nonneg_right (le_of_not_gt h) hh)
 
-theorem insert_bound (p : Observable) (ι : Fin k ↪ Fin n)
-    (hz : Chain b γ f I Z) (hn : 2 ≤ n) (hk : k+1 ≤ n) (ht : 0 ≤ t)
-    (he : (∫ V in high f p δ n, Z n t V) ≤ remainder f δ n) :
+theorem insert_at {U₀ : ℝ} (p : Observable) (ι : Fin k ↪ Fin n)
+    (hz : Chain b γ g I Z) (hn : 2 ≤ n) (hk : k+1 ≤ n) (ht : 0 ≤ t)
+    (he : (∫ V in high f p δ n, Z n t V) ≤ U₀) :
     (1-(k:ℝ)/n)*expect (block Z (k+1) n t) (tensorDensity p.ψ) ≤
       (threshold f p+2*δ)*expect (block Z k n t) (tensorDensity p.ψ) +
-        allowance p k (threshold f p+2*δ)*remainder f δ n := by
+        allowance p k (threshold f p+2*δ)*U₀ := by
   let x := Z n t
   let L := threshold f p+2*δ
   let B := allowance p k L
@@ -120,6 +120,14 @@ theorem insert_bound (p : Observable) (ι : Fin k ↪ Fin n)
   rw [← mul_assoc,mul_sub,mul_one,mul_div_cancel₀ _ hn'.ne']
   exact hu.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left he
     (mul_nonneg hn'.le (allowance_nn _ _ _)))).trans_eq (by unfold L; ring))
+
+theorem insert_bound (p : Observable) (ι : Fin k ↪ Fin n)
+    (hz : Chain b γ f I Z) (hn : 2 ≤ n) (hk : k+1 ≤ n) (ht : 0 ≤ t)
+    (he : (∫ V in high f p δ n, Z n t V) ≤ remainder f δ n) :
+    (1-(k:ℝ)/n)*expect (block Z (k+1) n t) (tensorDensity p.ψ) ≤
+      (threshold f p+2*δ)*expect (block Z k n t) (tensorDensity p.ψ) +
+        allowance p k (threshold f p+2*δ)*remainder f δ n :=
+  insert_at p ι hz hn hk ht he
 
 end EntropySupport
 end FengWangKac.Boltzmann

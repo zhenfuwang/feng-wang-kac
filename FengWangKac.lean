@@ -2953,7 +2953,10 @@ import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRelaxationWeighted
 import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRenewalCeiling
+import FengWangKac.BoltzmannRenewalEvent
 import FengWangKac.BoltzmannRenewalExcess
+import FengWangKac.BoltzmannRenewalLoss
+import FengWangKac.BoltzmannRenewalSupport
 import FengWangKac.BoltzmannRenewalTilt
 import FengWangKac.BoltzmannRepresentative
 import FengWangKac.BoltzmannResolvent

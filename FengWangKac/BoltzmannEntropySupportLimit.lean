@@ -62,9 +62,9 @@ theorem product_limit (hu : Marginal.Limit Z φ U) (hz : Chain b γ f I Z)
   obtain ⟨hr,_,_,_,_,hb⟩ := p.regular.tensor k
   exact (hu.converges hz k ht).test hr.continuous.measurable hb
 
-theorem product_step (hu : Marginal.Limit Z φ U) (hz : Chain b γ f I Z)
-    (ht : 0 ≤ t) (p : Observable) (k : ℕ) (hd : 0 < δ)
-    (he : ∀ n, 2 ≤ n → (∫ V in high f p δ n, Z n t V) ≤ remainder f δ n) :
+theorem product_step_at {U₀ : ℕ → ℝ} (hu : Marginal.Limit Z φ U) (hz : Chain b γ g I Z)
+    (ht : 0 ≤ t) (p : Observable) (k : ℕ) (hloss : Tendsto U₀ atTop (𝓝 0))
+    (he : ∀ n, 2 ≤ n → (∫ V in high f p δ n, Z n t V) ≤ U₀ n) :
     expect (U (k+1) t) (tensorDensity p.ψ) ≤
       (threshold f p+2*δ)*expect (U k t) (tensorDensity p.ψ) := by
   have hs := (tendsto_natCast_atTop_atTop (R := ℝ)).comp hu.strict.tendsto_atTop
@@ -73,14 +73,21 @@ theorem product_step (hu : Marginal.Limit Z φ U) (hz : Chain b γ f I Z)
       (tendsto_const_nhds (x := (1:ℝ))).sub (tendsto_const_nhds.div_atTop (a := (k:ℝ)) hs)
   have hl := hr.mul (product_limit hu hz ht p (k+1))
   have hh := ((product_limit hu hz ht p k).const_mul (threshold f p+2*δ)).add
-    (((remainder_limit f hd).comp hu.strict.tendsto_atTop).const_mul
+    ((hloss.comp hu.strict.tendsto_atTop).const_mul
       (allowance p k (threshold f p+2*δ)))
   rw [one_mul] at hl
   rw [mul_zero,add_zero] at hh
   refine le_of_tendsto_of_tendsto hl hh ?_
   filter_upwards [large hu.strict k] with j hj
-  exact insert_bound p (Fin.castLEEmb (Nat.le_of_succ_le hj.2)) hz hj.1 hj.2 ht
+  exact insert_at p (Fin.castLEEmb (Nat.le_of_succ_le hj.2)) hz hj.1 hj.2 ht
     (he _ hj.1)
+
+theorem product_step (hu : Marginal.Limit Z φ U) (hz : Chain b γ f I Z)
+    (ht : 0 ≤ t) (p : Observable) (k : ℕ) (hd : 0 < δ)
+    (he : ∀ n, 2 ≤ n → (∫ V in high f p δ n, Z n t V) ≤ remainder f δ n) :
+    expect (U (k+1) t) (tensorDensity p.ψ) ≤
+      (threshold f p+2*δ)*expect (U k t) (tensorDensity p.ψ) :=
+  product_step_at hu hz ht p k (remainder_limit f hd) he
 
 theorem sharp_step (hu : Marginal.Limit Z φ U) (hz : Chain b γ f I Z)
     (ht : 0 ≤ t) (p : Observable) (k : ℕ)
