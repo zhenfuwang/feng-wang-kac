@@ -2890,8 +2890,11 @@ import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannPowerWeightAction
 import FengWangKac.BoltzmannPowerWeightDomain
 import FengWangKac.BoltzmannPowerWeightEnergy
+import FengWangKac.BoltzmannPowerWeightPassage
 import FengWangKac.BoltzmannPowerWeightPotential
+import FengWangKac.BoltzmannPowerWeightProduction
 import FengWangKac.BoltzmannPowerWeightTests
+import FengWangKac.BoltzmannPowerWeightTime
 import FengWangKac.BoltzmannPredictCorrection
 import FengWangKac.BoltzmannPredictDeviation
 import FengWangKac.BoltzmannPredictDual
