@@ -1120,6 +1120,12 @@ import FengWangKac.BoltzmannHSEckError
 import FengWangKac.BoltzmannHSEckFreeze
 import FengWangKac.BoltzmannHSEckWide
 import FengWangKac.BoltzmannHSEckWideRate
+import FengWangKac.BoltzmannHSEclBeam
+import FengWangKac.BoltzmannHSEclBlur
+import FengWangKac.BoltzmannHSEclRadius
+import FengWangKac.BoltzmannHSEclReturn
+import FengWangKac.BoltzmannHSEcmDamping
+import FengWangKac.BoltzmannHSEcmReserve
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
