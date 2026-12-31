@@ -1082,8 +1082,10 @@ import FengWangKac.BoltzmannHSLqJump
 import FengWangKac.BoltzmannHSLqLeg
 import FengWangKac.BoltzmannHSLqLinear
 import FengWangKac.BoltzmannHSLqMoving
+import FengWangKac.BoltzmannHSLqRoot
 import FengWangKac.BoltzmannHSLqScalar
 import FengWangKac.BoltzmannHSLqShield
+import FengWangKac.BoltzmannHSLqSmooth
 import FengWangKac.BoltzmannHSLqTensor
 import FengWangKac.BoltzmannHSLqVector
 import FengWangKac.BoltzmannHSLxAngularRoot
