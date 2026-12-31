@@ -175,3 +175,26 @@ $$
 $$
 
 First send $N$ to infinity and then $k$ to infinity. [Concentration of bounded empirical tests](../FengWangKac/BoltzmannRestartDeviation.lean) supplies the terminal estimate since $L_N=o(N)$. The [empirical criterion](../FengWangKac/BoltzmannHSLtTests.lean) then gives the uniform conclusion. Verification of the positive-time tail hypothesis for arbitrary supercritical data remains open.
+
+### A reduction to two velocities
+
+[Restart.pair_chaos](../FengWangKac/BoltzmannRestartPairChaos.lean) is sufficient under the following hypothesis on each $0<s<T$. Choose a positive integrable $Z$ with $\|H_t\|_{L^2(P_t)}\le Z(t)$ almost everywhere on this window and put $h_t=H_t/Z(t)$. Suppose nonnegative integrable functions $e_N$ satisfy
+
+$$
+ Z(t)\int (h_t^2-\sqrt N)_+\,dP_t\le e_N(t),\qquad
+ 2^{k L_N}\int_s^T e_N(t)\,dt\longrightarrow0
+$$
+
+for every fixed positive integer $k$. Only independent pairs enter these tests.
+
+The [finite-sample estimate](../FengWangKac/BoltzmannSampleBound.lean) for a symmetric centered kernel $h$ with $\int h^2\,d(\mu\otimes\mu)\le1$ gives, for $N\ge2$ and $r\ge0$,
+
+$$
+ \mathbb E_{\mu^{\otimes N}} (|S_N(h)|-512r)_+
+ \le C e^{-r}+C N^{3/2}e^{-c\sqrt N}
+       +16N^2\int(h^2-\sqrt N)_+\,d(\mu\otimes\mu).
+$$
+
+Here $c,C>0$ are universal. The [exchange identity](../FengWangKac/BoltzmannSamplePool.lean) writes the squared coefficient bound for the symmetrized statistic as eight times the exchange average of $\sum_{i<j} h(V_i,V_j)^2$. The [conditional sign estimate](../FengWangKac/BoltzmannSampleSwaps.lean) handles small squared sums. The large sums are controlled by [centering the clipped square](../FengWangKac/BoltzmannSampleClip.lean), bounding its [one-site projection](../FengWangKac/BoltzmannSampleProjection.lean), and [integrating the remainder](../FengWangKac/BoltzmannSampleRemainder.lean) under the two-site law.
+
+Taking $r=4kL_N$ gives the preceding criterion with $J=1024Z$. The single-pair condition can be stringent near $v=w$ for very soft potentials. No such tail bound for arbitrary viscosity limits is asserted.
