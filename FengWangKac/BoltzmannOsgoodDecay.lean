@@ -77,14 +77,14 @@ theorem scaleEnvelope_tail (he : 0 < ε) (ha : 0 < A) (s t : ℝ) :
 
 /-- The scaled essential peak vanishes from the right at every time.
 No left-hand limit or bound at the time itself is imposed. -/
-def RightDecay (A : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
-  ∀ s ≥ 0, ∀ ε > 0, ∃ t > s, ∀ᵐ r ∂volume.restrict (Ioc s t),
+def RightDecayAt (A : ℝ) (u : ℝ → Velocity → ℝ) (s : ℝ) : Prop :=
+  ∀ ε > 0, ∃ t > s, ∀ᵐ r ∂volume.restrict (Ioc s t),
     ∀ᵐ v ∂volume, (r-s)*(u r v)^A ≤ ε
 
-theorem RightDecay.weak (h : RightDecay A u) (H : S.Limit φ u)
-    (ha : 0 < A) : WeakPeak A u := by
-  intro s hs ε he
-  obtain ⟨t,ht,hh⟩ := h s hs ε he
+theorem RightDecayAt.weak (h : RightDecayAt A u s) (H : S.Limit φ u)
+    (ha : 0 < A) (hs : 0 ≤ s) : WeakPeakAt A u s := by
+  intro ε he
+  obtain ⟨t,ht,hh⟩ := h ε he
   refine ⟨t,ht,scaleEnvelope A ε s,scaleEnvelope_meas _ _ _,scaleEnvelope_pos he _ _,
     scaleEnvelope_tail he ha s t,?_⟩
   filter_upwards [hh,ae_restrict_mem measurableSet_Ioc] with r hr ht'
@@ -93,6 +93,13 @@ theorem RightDecay.weak (h : RightDecay A u) (H : S.Limit φ u)
     (scaleEnvelope_pos he _ _ _).le ha).mp
   rw [scaleEnvelope_pow he ha ht'.1,le_div_iff₀ (sub_pos.mpr ht'.1),mul_comm]
   exact hv
+
+def RightDecay (A : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
+  ∀ s ≥ 0, RightDecayAt A u s
+
+theorem RightDecay.weak (h : RightDecay A u) (H : S.Limit φ u)
+    (ha : 0 < A) : WeakPeak A u :=
+  fun s hs => (h s hs).weak H ha hs
 
 theorem RightDecay.chaos (h : RightDecay (-γ-2) u) (H : S.Limit φ u)
     (hf : Appendix.Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)

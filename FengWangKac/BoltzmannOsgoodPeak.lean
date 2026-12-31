@@ -44,32 +44,30 @@ variable {T₀ f₀ L₂ R₁ r₀' α₀ Z₀ : ℝ}
 
 /-- A measurable majorant can be chosen separately on arbitrarily short
 right intervals. The estimate concerns the distribution function in time. -/
-def WeakPeak (A : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
-  ∀ s ≥ 0, ∀ ε > 0, ∃ t > s, ∃ Z : ℝ → ℝ, Measurable Z ∧ (∀ r, 0 < Z r) ∧
+def WeakPeakAt (A : ℝ) (u : ℝ → Velocity → ℝ) (s : ℝ) : Prop :=
+  ∀ ε > 0, ∃ t > s, ∃ Z : ℝ → ℝ, Measurable Z ∧ (∀ r, 0 < Z r) ∧
     TailBound s t (fun r => (Z r)^A) ε ∧
     ∀ᵐ r ∂volume.restrict (Ioc s t), ∀ᵐ v ∂volume, u r v ≤ Z r
 
-def WeakPotential (A κ : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
-  ∀ s ≥ 0, ∃ K ≥ (0:ℝ), ∀ ε > 0, ∃ t > s, ∃ Z : ℝ → ℝ,
+def WeakPotentialAt (A κ : ℝ) (u : ℝ → Velocity → ℝ) (s : ℝ) : Prop :=
+  ∃ K ≥ (0:ℝ), ∀ ε > 0, ∃ t > s, ∃ Z : ℝ → ℝ,
     Measurable Z ∧ (∀ r, 0 < Z r) ∧ TailBound s t (fun r => (Z r)^A) ε ∧
     ∀ᵐ r ∂volume.restrict (Ioc s t), PotentialBound (-2-κ) (u r) (K*(Z r)^κ)
 
-theorem WeakPeak.potential (h : WeakPeak A u) (H : S.Limit φ u)
-    (hκ : κ ∈ Ioo (0:ℝ) 1) : WeakPotential A κ u := by
-  intro s hs
+theorem WeakPeakAt.potential (h : WeakPeakAt A u s) (H : S.Limit φ u)
+    (hκ : κ ∈ Ioo (0:ℝ) 1) (hs : 0 ≤ s) : WeakPotentialAt A κ u s := by
   refine ⟨_,add_nonneg (Morrey.price_nonneg (-2-κ)) (referenceFI_nn H),fun ε he => ?_⟩
-  obtain ⟨t,ht,Z,hm,hp,hb,hr⟩ := h s hs ε he
+  obtain ⟨t,ht,Z,hm,hp,hb,hr⟩ := h ε he
   refine ⟨t,ht,Z,hm,hp,hb,?_⟩
   filter_upwards [hr,ae_restrict_mem measurableSet_Ioc] with r hh ht'
   have h₀ := hs.trans ht'.1.le
   exact bounded_potential (H.density r h₀) (inverse_of_limit H h₀) hκ (hp r) hh
 
-theorem WeakPotential.turns (h : WeakPotential A κ u) (H : S.Limit φ u)
+theorem WeakPotentialAt.turns (h : WeakPotentialAt A κ u s) (H : S.Limit φ u)
     (hb : PowerAngles b β ν₀ (π/2) l D)
     (hA : A = -γ-2) (hκ : 0 < κ) (he : A ≤ κ) (hu : κ ≤ 2*A)
-    (hν : ν₀ < splitExponent A κ) : WeakTurns b γ u := by
-  intro s hs
-  obtain ⟨K,hk,hh⟩ := h s hs
+    (hν : ν₀ < splitExponent A κ) (hs : 0 ≤ s) : WeakTurnsAt b γ u s := by
+  obtain ⟨K,hk,hh⟩ := h
   let B := max K (information f)
   have hB : 0 ≤ B := hk.trans (le_max_left _ _)
   refine ⟨_,turnPrice_nn hb.folded A κ hB,fun ε he' => ?_⟩
@@ -80,12 +78,34 @@ theorem WeakPotential.turns (h : WeakPotential A κ u) (H : S.Limit φ u)
     (fun w => (hr w).trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
       (Real.rpow_nonneg (hp r).le _)))
 
-theorem WeakPeak.control (h : WeakPeak (-γ-2) u) (H : S.Limit φ u)
+theorem WeakPeakAt.control (h : WeakPeakAt (-γ-2) u s) (H : S.Limit φ u)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (ha : γ < -2)
-    (hr : ν₀ < 2*(γ+3)) : RightControl b γ u := by
+    (hr : ν₀ < 2*(γ+3)) (hs : 0 ≤ s) :
+    ∃ t > s, ShortControl b γ u s t := by
   obtain ⟨κ,hκ,h₁,h₂,h₃⟩ := split_exists (show 0 < -γ-2 by linarith)
     (show ν₀ ∈ Ioo (0:ℝ) 1 from ⟨hb.exponent.1,hν⟩) (by linarith)
-  exact ((h.potential H hκ).turns H hb rfl hκ.1 h₁ h₂ h₃).control H ha
+  exact ((h.potential H hκ hs).turns H hb rfl hκ.1 h₁ h₂ h₃ hs).control H ha hs
+
+def WeakPeak (A : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
+  ∀ s ≥ 0, WeakPeakAt A u s
+
+def WeakPotential (A κ : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
+  ∀ s ≥ 0, WeakPotentialAt A κ u s
+
+theorem WeakPeak.potential (h : WeakPeak A u) (H : S.Limit φ u)
+    (hκ : κ ∈ Ioo (0:ℝ) 1) : WeakPotential A κ u :=
+  fun s hs => (h s hs).potential H hκ hs
+
+theorem WeakPotential.turns (h : WeakPotential A κ u) (H : S.Limit φ u)
+    (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hA : A = -γ-2) (hκ : 0 < κ) (he : A ≤ κ) (hu : κ ≤ 2*A)
+    (hν : ν₀ < splitExponent A κ) : WeakTurns b γ u :=
+  fun s hs => (h s hs).turns H hb hA hκ he hu hν hs
+
+theorem WeakPeak.control (h : WeakPeak (-γ-2) u) (H : S.Limit φ u)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (ha : γ < -2)
+    (hr : ν₀ < 2*(γ+3)) : RightControl b γ u :=
+  fun s hs => (h s hs).control H hb hν ha hr hs
 
 theorem WeakPeak.chaos (h : WeakPeak (-γ-2) u) (H : S.Limit φ u)
     (hf : Appendix.Datum f C a L) (hb : PowerAngles b β ν₀ (π/2) l D)

@@ -2952,6 +2952,7 @@ import FengWangKac.BoltzmannRelaxationVanishing
 import FengWangKac.BoltzmannRelaxationWeak
 import FengWangKac.BoltzmannRelaxationWeighted
 import FengWangKac.BoltzmannRelaxationWindow
+import FengWangKac.BoltzmannRenewalAgreement
 import FengWangKac.BoltzmannRenewalApproximation
 import FengWangKac.BoltzmannRenewalBoundary
 import FengWangKac.BoltzmannRenewalCeiling

@@ -80,15 +80,14 @@ theorem TailBound.far (h : TailBound s t Z ε) (H : S.Limit φ u)
   exact ⟨mul_nonneg hk (le_min (hn _) (pow_nonneg hp.le _)),
     cap_far H (hs.trans hh.1.le) hK n ht'⟩
 
-def WeakTurns (b : Angular) (γ : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
-  ∀ s ≥ 0, ∃ K ≥ (0:ℝ), ∀ ε > 0, ∃ t > s, ∃ Z : ℝ → ℝ,
+def WeakTurnsAt (b : Angular) (γ : ℝ) (u : ℝ → Velocity → ℝ) (s : ℝ) : Prop :=
+  ∃ K ≥ (0:ℝ), ∀ ε > 0, ∃ t > s, ∃ Z : ℝ → ℝ,
     Measurable Z ∧ (∀ r, 0 ≤ Z r) ∧ TailBound s t Z ε ∧
     ∀ᵐ r ∂volume.restrict (Ioc s t), Turns b γ (u r) (K*Z r)
 
-theorem WeakTurns.control (h : WeakTurns b γ u) (H : S.Limit φ u)
-    (ha : γ < -2) : RightControl b γ u := by
-  intro s hs
-  obtain ⟨K,hk,ht⟩ := h s hs
+theorem WeakTurnsAt.control (h : WeakTurnsAt b γ u s) (H : S.Limit φ u)
+    (ha : γ < -2) (hs : 0 ≤ s) : ∃ t > s, ShortControl b γ u s t := by
+  obtain ⟨K,hk,ht⟩ := h
   let B := max 1 (max K (cutRate b (information f)))
   have hp : 0 < B := zero_lt_one.trans_le (le_max_left _ _)
   have hh : cutRate b (information f) ≤ B := (le_max_right _ _).trans (le_max_right _ _)
@@ -99,5 +98,12 @@ theorem WeakTurns.control (h : WeakTurns b γ u) (H : S.Limit φ u)
   · rw [← mul_assoc,mul_div_cancel₀ _ (by positivity : B*cutRatio γ ≠ 0)]
   filter_upwards [hr] with r hx
   exact hx.mono (mul_le_mul_of_nonneg_right hK (hn r))
+
+def WeakTurns (b : Angular) (γ : ℝ) (u : ℝ → Velocity → ℝ) : Prop :=
+  ∀ s ≥ 0, WeakTurnsAt b γ u s
+
+theorem WeakTurns.control (h : WeakTurns b γ u) (H : S.Limit φ u)
+    (ha : γ < -2) : RightControl b γ u :=
+  fun s hs => (h s hs).control H ha hs
 
 end FengWangKac.Boltzmann.Continuation.Viscosity.Comparison
