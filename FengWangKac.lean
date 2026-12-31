@@ -835,6 +835,7 @@ import FengWangKac.BoltzmannFocusCharge
 import FengWangKac.BoltzmannFocusChoice
 import FengWangKac.BoltzmannFocusContact
 import FengWangKac.BoltzmannFocusCover
+import FengWangKac.BoltzmannFocusCriterion
 import FengWangKac.BoltzmannFocusDerivative
 import FengWangKac.BoltzmannFocusDichotomy
 import FengWangKac.BoltzmannFocusDilation
