@@ -1904,12 +1904,14 @@ import FengWangKac.BoltzmannLocalPartChaos
 import FengWangKac.BoltzmannLocalPartComparison
 import FengWangKac.BoltzmannLocalPartComponents
 import FengWangKac.BoltzmannLocalPartData
+import FengWangKac.BoltzmannLocalPartLog
 import FengWangKac.BoltzmannLocalPartPatch
 import FengWangKac.BoltzmannLocalPartPower
 import FengWangKac.BoltzmannLocalPartQuadratic
 import FengWangKac.BoltzmannLocalPartRatio
 import FengWangKac.BoltzmannLocalPartReplace
 import FengWangKac.BoltzmannLocalPartScale
+import FengWangKac.BoltzmannLocalPartScore
 import FengWangKac.BoltzmannLocalPartSpeed
 import FengWangKac.BoltzmannLocalPartYoung
 import FengWangKac.BoltzmannLocalPath
