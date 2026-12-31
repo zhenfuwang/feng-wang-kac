@@ -824,6 +824,13 @@ import FengWangKac.BoltzmannHSEabLimit
 import FengWangKac.BoltzmannHSEabLower
 import FengWangKac.BoltzmannHSEabScheme
 import FengWangKac.BoltzmannHSEabTime
+import FengWangKac.BoltzmannHSEacBudget
+import FengWangKac.BoltzmannHSEacEstimate
+import FengWangKac.BoltzmannHSEacGeometric
+import FengWangKac.BoltzmannHSEacHardy
+import FengWangKac.BoltzmannHSEacMoving
+import FengWangKac.BoltzmannHSEacStack
+import FengWangKac.BoltzmannHSEacWeights
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
