@@ -1006,6 +1006,9 @@ import FengWangKac.BoltzmannHSEbmEstimate
 import FengWangKac.BoltzmannHSEbmInterior
 import FengWangKac.BoltzmannHSEbmOpen
 import FengWangKac.BoltzmannHSEbmTime
+import FengWangKac.BoltzmannHSEbnCenter
+import FengWangKac.BoltzmannHSEbnOffer
+import FengWangKac.BoltzmannHSEbnOsc
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
