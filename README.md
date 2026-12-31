@@ -38,15 +38,7 @@ The [local entropy guide](docs/SharpLocal.md) covers the [smoothing and comparis
 
 ## Boltzmann results still open in Lean
 
-The [Boltzmann manuscript](docs/Boltzmann.md) has two remaining problems in continuum theory.
-
-### Hard spheres
-
-[Local construction](FengWangKac/BoltzmannHSELocal.lean) gives a conservative solution from measurable Gaussian data with lifetime depending only on the upper envelope. The [restart argument](FengWangKac/BoltzmannHSEJoin.lean) and [uniqueness](FengWangKac/BoltzmannHSEUnique.lean) apply on compact intervals. A [Gaussian moment](FengWangKac/BoltzmannHSUMoment.lean) is uniform over the available intervals.
-
-The missing steps are to construct a global conservative mild solution from $c_0e^{-A_0|v|^2}\le f_0\le C_0e^{-a_0|v|^2}$ and to derive the [uniform upper and late lower Gaussian bounds](FengWangKac/BoltzmannSphereBounds.lean). The lower bound at late times is needed only for $t\ge1$.
-
-The finite-time rate, the uniform bound $\sup_{t\ge0}H_N(t)\le P e^{-r\sqrt{\log N}}$ and the marginal estimates remain conditional on the reference evolution and its bounds. [SphereEvolution.gaussian_rates](FengWangKac/BoltzmannSphereContinuum.lean) proves all three from those hypotheses. It also proves exponential convergence to the matching Maxwellian.
+The remaining global existence question in the [Boltzmann manuscript](docs/Boltzmann.md) concerns very soft potentials. [Hard spheres](#maxwell-molecules-and-hard-spheres) now have a direct construction from the initial data.
 
 ### Global very soft potentials
 
@@ -115,7 +107,9 @@ For cutoff Maxwell molecules [maxwell_continuum](FengWangKac/BoltzmannWildDensit
 
 For $0\le\tau<a/2$ the [Maxwell theorem](FengWangKac/BoltzmannMaxwellTheorem.lean) gives $\sup_{t\ge0} H_N(t)\le K(a,\tau)/N$ without angular cutoff. It includes the [existence and uniqueness proof](docs/Boltzmann.md#removing-the-angular-cutoff-for-maxwell-molecules) for the conservative reference solution. The [Bobylev–Krook–Wu solutions](FengWangKac/BoltzmannBKWTheorem.lean) satisfy the same rate for every initial temperature $3/5<T_0<1$. The [marginal bound](FengWangKac/BoltzmannMaxwellMarginals.lean) is uniform in time. [Sharpness](FengWangKac/BoltzmannMaxwellSharpness.lean) holds at every positive time for anisotropic convolution data.
 
-The [cutoff hard-potential theorem](FengWangKac/BoltzmannHardPotential.lean) gives the finite-time rate for $0<\gamma\le1$ under two-sided Gaussian bounds on the reference solution. For hard spheres, [hard_spheres_from_gaussians](FengWangKac/BoltzmannSphereGaussianRates.lean) derives the [uniform estimates](FengWangKac/BoltzmannSphereTheorem.lean) from the integrated equation and almost-everywhere Gaussian bounds. The [relaxation proof](docs/Boltzmann.md#continuum-inputs) computes the limiting Maxwellian from the initial moments.
+The [cutoff hard-potential theorem](FengWangKac/BoltzmannHardPotential.lean) gives the finite-time rate for $0<\gamma\le1$ under two-sided Gaussian bounds on the reference solution. For hard spheres, [HSE.rates](FengWangKac/BoltzmannHSERates.lean) starts from a measurable probability density with $c_0e^{-A_0|v|^2}\le f_0(v)\le C_0e^{-a_0|v|^2}$. It constructs a global conservative solution and proves the finite-time rates, $\sup_{t\ge0}H_N(t)\le P e^{-r\sqrt{\log N}}$ and the marginal estimates. The [proof of the Gaussian bounds](docs/Boltzmann.md#construction-from-the-initial-gaussian-bounds) includes both the uniform upper bound and the positive-time lower estimate.
+
+For a prescribed evolution, [hard_spheres_from_gaussians](FengWangKac/BoltzmannSphereGaussianRates.lean) derives the [uniform estimates](FengWangKac/BoltzmannSphereTheorem.lean) from the integrated equation and almost-everywhere Gaussian bounds. The [relaxation proof](docs/Boltzmann.md#continuum-inputs) computes the limiting Maxwellian from the initial moments.
 
 ### Soft and very soft potentials
 
