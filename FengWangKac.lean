@@ -967,8 +967,10 @@ import FengWangKac.BoltzmannHardSpheres
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHessianApproximation
+import FengWangKac.BoltzmannHessianLimit
 import FengWangKac.BoltzmannHessianLinear
 import FengWangKac.BoltzmannHessianPrice
+import FengWangKac.BoltzmannHessianProduction
 import FengWangKac.BoltzmannHessianSlope
 import FengWangKac.BoltzmannHessianSupport
 import FengWangKac.BoltzmannHessianTouch
