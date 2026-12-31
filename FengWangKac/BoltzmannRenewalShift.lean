@@ -81,7 +81,7 @@ theorem delay_hierarchy (hu : Hierarchy b γ f I U) (hs : 0 ≤ s)
 
 theorem delay_budget (hu : Budget U (s+T) M) (hs : 0 ≤ s) :
     Budget (delayed s U) T M :=
-  fun t ht => hu _ ⟨add_nonneg hs ht.1,add_le_add_left ht.2 s⟩
+  fun _ ht => hu _ ⟨add_nonneg hs ht.1,add_le_add_left ht.2 s⟩
 
 theorem restarted (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
