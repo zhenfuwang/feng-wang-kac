@@ -814,6 +814,9 @@ import FengWangKac.BoltzmannHSLStages
 import FengWangKac.BoltzmannHSLStep
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
+import FengWangKac.BoltzmannHSLxAngularRoot
+import FengWangKac.BoltzmannHSLxMismatch
+import FengWangKac.BoltzmannHSLxShell
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUDistortion
