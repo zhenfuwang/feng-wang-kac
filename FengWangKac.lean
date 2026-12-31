@@ -1283,6 +1283,12 @@ import FengWangKac.BoltzmannHSLwbResponse
 import FengWangKac.BoltzmannHSLwbShell
 import FengWangKac.BoltzmannHSLwcCut
 import FengWangKac.BoltzmannHSLwcIdentify
+import FengWangKac.BoltzmannHSLwdGap
+import FengWangKac.BoltzmannHSLwdRadial
+import FengWangKac.BoltzmannHSLwdRelative
+import FengWangKac.BoltzmannHSLwdScalar
+import FengWangKac.BoltzmannHSLwdSquare
+import FengWangKac.BoltzmannHSLwdWork
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
