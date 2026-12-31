@@ -890,6 +890,11 @@ import FengWangKac.BoltzmannHSEakStep
 import FengWangKac.BoltzmannHSEalFibers
 import FengWangKac.BoltzmannHSEalMedian
 import FengWangKac.BoltzmannHSEalTarget
+import FengWangKac.BoltzmannHSEamCover
+import FengWangKac.BoltzmannHSEamEffect
+import FengWangKac.BoltzmannHSEamEvent
+import FengWangKac.BoltzmannHSEamGain
+import FengWangKac.BoltzmannHSEamMajor
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
