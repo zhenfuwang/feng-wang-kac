@@ -69,22 +69,37 @@ theorem tilt_formula (hd : 0 < δ) (hg : Density g)
   rw [normalization,hh,integral_add reference_density.integrable hi.integrable,reference_density.mass]
   exact add_le_add le_rfl (hi.le.trans (mul_one _).le)
 
-theorem Gibbs.log_bound (h : Gibbs f g) (hd : 0 < δ) (hg : Density g) (n : ℕ) :
+/-- The upper bound in the entropy variational formula with a free constant. -/
+def Variational (D : ℝ) (g : Velocity → ℝ) :=
+  ∀ p : Observable, scalar p.ψ g ≤ D + log (normalization p)
+
+theorem Variational.log_bound (h : Variational D g) (hd : 0 < δ) (hg : Density g) (n : ℕ) :
     Expected volume (fun v => logarithm δ (cropped g n) v*g v)
-      (initialCost f + log (1+δ⁻¹)) := by
+      (D + log (1+δ⁻¹)) := by
   obtain ⟨p,he⟩ := logarithm_probe hd hg n
   rw [← he]
   exact ⟨p.int hg,(h p).trans (add_le_add le_rfl (Real.log_le_log
     (zero_lt_one.trans_le (normalization_ge p)) (tilt_formula hd hg he)))⟩
 
-theorem Gibbs.smoothed (h : Gibbs f g) (hg : Density g) (hd : 0 < δ) :
-    Expected volume (fun v => logarithm δ g v*g v) (initialCost f + log (1+δ⁻¹)) := by
+theorem Variational.smoothed (h : Variational D g) (hg : Density g) (hd : 0 < δ) :
+    Expected volume (fun v => logarithm δ g v*g v) (D + log (1+δ⁻¹)) := by
   refine expected_limit (fun n => h.log_bound hd hg n)
     (fun n v => mul_nonneg (Real.log_nonneg (log_argument hd (cropped_nn hg n v))) (hg.nonneg v))
     ?_
   filter_upwards [cropped_limit hg] with v hv
   exact (((hv.div_const (δ*reference v)).const_add 1).log
     (zero_lt_one.trans_le (log_argument hd (hg.nonneg v))).ne').mul_const _
+
+theorem Gibbs.variational (h : Gibbs f g) : Variational (initialCost f) g := h
+
+theorem Gibbs.log_bound (h : Gibbs f g) (hd : 0 < δ) (hg : Density g) (n : ℕ) :
+    Expected volume (fun v => logarithm δ (cropped g n) v*g v)
+      (initialCost f + log (1+δ⁻¹)) :=
+  h.variational.log_bound hd hg n
+
+theorem Gibbs.smoothed (h : Gibbs f g) (hg : Density g) (hd : 0 < δ) :
+    Expected volume (fun v => logarithm δ g v*g v) (initialCost f + log (1+δ⁻¹)) :=
+  h.variational.smoothed hg hd
 
 end EntropySupport
 end FengWangKac.Boltzmann

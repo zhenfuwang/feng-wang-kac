@@ -82,8 +82,8 @@ theorem log_upper (hg : Density g) (hd : 0 < δ) (v : Velocity) :
     div_mul_cancel₀ _ hd.ne']
   exact le_add_of_nonneg_left hd.le
 
-theorem Gibbs.excess (h : Gibbs f g) (hg : Density g) (hd : 0 < δ) :
-    Expected volume (entropyExcess g) (initialCost f + log (1+δ)) := by
+theorem Variational.excess (h : Variational D g) (hg : Density g) (hd : 0 < δ) :
+    Expected volume (entropyExcess g) (D + log (1+δ)) := by
   have he := h.smoothed hg hd
   have hi := hg.integrable.const_mul (log δ)
   have hj := hg.integrable.sub' reference_density.integrable
@@ -103,8 +103,8 @@ theorem Gibbs.excess (h : Gibbs f g) (hg : Density g) (hd : 0 < δ) :
   rw [add_assoc,← Real.log_mul (by positivity) hd.ne',add_mul,one_mul,inv_mul_cancel₀ hd.ne',
     add_comm δ 1]
 
-theorem Gibbs.entropy (h : Gibbs f g) (hg : Density g) :
-    Expected volume (fun v => g v*log (g v/reference v)) (initialCost f) := by
+theorem Variational.entropy (h : Variational D g) (hg : Density g) :
+    Expected volume (fun v => g v*log (g v/reference v)) (D) := by
   have hi := (h.excess hg zero_lt_one).integrable
   have hj := hg.integrable.sub' reference_density.integrable
   have hx : (fun v => g v*log (g v/reference v)) = fun v =>
@@ -115,9 +115,26 @@ theorem Gibbs.entropy (h : Gibbs f g) (hg : Density g) :
   refine ⟨hi.add hj,?_⟩
   rw [integral_add hi hj,integral_sub hg.integrable reference_density.integrable,
     hg.mass,reference_density.mass,sub_self,add_zero]
-  have hl := (((fraction_limit.const_add 1).log (by norm_num)).const_add (initialCost f))
+  have hl := (((fraction_limit.const_add 1).log (by norm_num)).const_add (D))
   rw [add_zero,Real.log_one,add_zero] at hl
   exact ge_of_tendsto' hl (fun n => (h.excess hg (fraction_range n).1).le)
+
+theorem Gibbs.excess (h : Gibbs f g) (hg : Density g) (hd : 0 < δ) :
+    Expected volume (entropyExcess g) (initialCost f + log (1+δ)) :=
+  h.variational.excess hg hd
+
+theorem Gibbs.entropy (h : Gibbs f g) (hg : Density g) :
+    Expected volume (fun v => g v*log (g v/reference v)) (initialCost f) :=
+  h.variational.entropy hg
+
+theorem approximate_entropy (hg : Density g) (hd : 0 < δ) :
+    ∃ p : Observable, initialCost g + log (normalization p) < scalar p.ψ g + δ := by
+  by_contra! hh
+  have h : Variational (initialCost g - δ) g := by
+    intro p
+    linarith only [hh p]
+  have he : initialCost g ≤ initialCost g - δ := (h.entropy hg).le
+  linarith only [he,hd]
 
 end EntropySupport
 end FengWangKac.Boltzmann
