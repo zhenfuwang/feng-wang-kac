@@ -1887,10 +1887,14 @@ import FengWangKac.BoltzmannPairLimitDual
 import FengWangKac.BoltzmannPairLimitExhaust
 import FengWangKac.BoltzmannPairLimitFull
 import FengWangKac.BoltzmannPairLimitKernel
+import FengWangKac.BoltzmannPairLimitLaw
 import FengWangKac.BoltzmannPairLimitLimit
+import FengWangKac.BoltzmannPairLimitMarginal
 import FengWangKac.BoltzmannPairLimitParticle
+import FengWangKac.BoltzmannPairLimitSample
 import FengWangKac.BoltzmannPairLimitSector
 import FengWangKac.BoltzmannPairLimitStatistic
+import FengWangKac.BoltzmannPairLimitThermal
 import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairMean
 import FengWangKac.BoltzmannPairTrial
