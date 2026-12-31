@@ -298,6 +298,7 @@ import FengWangKac.BoltzmannBKWProfile
 import FengWangKac.BoltzmannBKWSolution
 import FengWangKac.BoltzmannBKWTheorem
 import FengWangKac.BoltzmannBackwardAngle
+import FengWangKac.BoltzmannBackwardContact
 import FengWangKac.BoltzmannBackwardDual
 import FengWangKac.BoltzmannBackwardFlux
 import FengWangKac.BoltzmannBackwardMass
@@ -305,6 +306,7 @@ import FengWangKac.BoltzmannBackwardMonotone
 import FengWangKac.BoltzmannBackwardRadial
 import FengWangKac.BoltzmannBackwardTest
 import FengWangKac.BoltzmannBackwardVolume
+import FengWangKac.BoltzmannBackwardWindow
 import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
