@@ -1495,8 +1495,10 @@ import FengWangKac.BoltzmannHSUahPointwise
 import FengWangKac.BoltzmannHSUahProduction
 import FengWangKac.BoltzmannHSUahProjection
 import FengWangKac.BoltzmannHSUahSecond
+import FengWangKac.BoltzmannHSUaiFlux
 import FengWangKac.BoltzmannHSUaiInterpolation
 import FengWangKac.BoltzmannHSUaiMass
+import FengWangKac.BoltzmannHSUaiPower
 import FengWangKac.BoltzmannHSUaiRate
 import FengWangKac.BoltzmannHSUaiTest
 import FengWangKac.BoltzmannHSUcAngular
