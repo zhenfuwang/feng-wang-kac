@@ -142,6 +142,26 @@ To prove this, localize the quadratic cap around $y$ with the weight $(1+|x-y|^2
 
 At a finite first singular time $T_*$ the [dichotomy](../FengWangKac/BoltzmannFocusDichotomy.lean) is now explicit. Either $P_r(T_*)\to\infty$ as $r\downarrow0$, or it stays bounded and some $\varepsilon>0$ and integer $n$ satisfy the following property. For every $X$ and all sufficiently small radii there is a center $|x|>X$ with weighted cap mass greater than $\varepsilon r^\kappa$, using weight $(1+|x|)^n$. A bound with one extra power of the weight excludes this second case. The [scale test](../FengWangKac/BoltzmannFocusCriterion.lean) combines these two observations. Deriving the required bounds from the initial data for arbitrary $\sigma>0$ is still open here.
 
+### A quantitative critical trace
+
+[CriticalTrace.criterion](../FengWangKac/BoltzmannCriticalTraceGlobal.lean) allows the truncated inverse moment to diverge. For $2\le\kappa=-\gamma-\nu<3$ there are an integer $n>0$ and $m>0$ depending only on $\kappa,\nu$. On a fixed slice $g=u_t$, put
+$$
+ B(r)=\max\left\{1,\sup_x\int\frac{g(v)}{\max(r,|v-x|)^\kappa}\,dv\right\},
+ \qquad W(r)=r^{-\kappa}\sup_x (1+|x|)^n
+ \int(1-|v-x|^2/r^2)_+ g(v)\,dv .
+$$
+The [test](../FengWangKac/BoltzmannCriticalTraceTrade.lean) is $\inf_{0<r\le1} W(r) B(r)^m=0$ at each positive time. In Lean the two suprema are expressed by uniform upper bounds. At a first finite loss this product is bounded below by a strictly positive constant at **every radius**. At $0<\sigma<\nu$ the same conclusion holds for every singular time.
+
+To see the origin of the power, take the exponent $j>\kappa$ of the cap iteration. The [error and waiting time inequalities](../FengWangKac/BoltzmannCriticalTraceThreshold.lean) have a common positive slack $\alpha$. For all sufficiently small $d>0$, pressure up to $d^{-\alpha}$ can be transferred backwards on a [window of length proportional to $d^\alpha r^\nu$](../FengWangKac/BoltzmannCriticalTraceFamily.lean). The cap iteration then applies if $W(r)\le d^j/2^{n+1}$. Taking $d$ proportional to $B(r)^{-1/\alpha}$ gives [the power $m=j/\alpha$](../FengWangKac/BoltzmannCriticalTraceProduct.lean).
+
+#### Summability above exponent one
+
+Let $r_i=2^{-i}$, let $W_i\ge W(r_i)$, and set $q=1+1/m>1$. Both of the following are [equivalent criteria](../FengWangKac/BoltzmannCriticalTraceEquivalence.lean) when imposed at every positive time, with a separate sequence of bounds on each slice.
+* $\sum_i W_i^q<\infty$.
+* $\liminf_{N\to\infty}(\log N)^{-1}\sum_{i<N} W_i^q=0$.
+
+Indeed $B(r_i)$ is [bounded by](../FengWangKac/BoltzmannCriticalTraceSum.lean) $B_i=1+128\cdot2^\kappa\sum_{k<i}W_k$. Failure of the test forces $W_i B_i^m\ge\varepsilon$ for every $i$. Summing this gives [polynomial growth](../FengWangKac/BoltzmannCriticalTraceNecessary.lean) $B_N\ge(\varepsilon N)^{1/(1+m)}$. Also $W_i/B_i\le\varepsilon^{-1/m}W_i^q$, so the product of the ratios $B_{i+1}/B_i$ is bounded by $\exp(C\sum_{i<N} W_i^q)$. Together these imply [logarithmic divergence](../FengWangKac/BoltzmannCriticalTraceLogarithm.lean) at exponent $q$. Conversely every bounded slice admits [geometrically decaying bounds](../FengWangKac/BoltzmannCriticalTraceReverse.lean) by the moment estimates.
+
 ## Entropic chaos at the endpoint
 
 Write $H_N(F\mid g)=N^{-1}H(F\mid g^{\otimes N})$. The proof of [through_first_loss](../FengWangKac/BoltzmannTerminalEndpoint.lean) works even when $\sigma\ge\nu$. No regularity of the one-particle solution at the terminal time is assumed.
