@@ -1379,6 +1379,11 @@ import FengWangKac.BoltzmannHSLwmField
 import FengWangKac.BoltzmannHSLwmTransfer
 import FengWangKac.BoltzmannHSLwmTranslation
 import FengWangKac.BoltzmannHSLwmVariation
+import FengWangKac.BoltzmannHSLwnAction
+import FengWangKac.BoltzmannHSLwnAngle
+import FengWangKac.BoltzmannHSLwnBudget
+import FengWangKac.BoltzmannHSLwnIdentity
+import FengWangKac.BoltzmannHSLwnMask
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
