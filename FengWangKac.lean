@@ -786,12 +786,14 @@ import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCompare
 import FengWangKac.BoltzmannHSLCore
+import FengWangKac.BoltzmannHSLDuhamel
 import FengWangKac.BoltzmannHSLGate
 import FengWangKac.BoltzmannHSLHits
 import FengWangKac.BoltzmannHSLMass
 import FengWangKac.BoltzmannHSLPacket
 import FengWangKac.BoltzmannHSLPigeonhole
 import FengWangKac.BoltzmannHSLReach
+import FengWangKac.BoltzmannHSLSeed
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSUBarrier
