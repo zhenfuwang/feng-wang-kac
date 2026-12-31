@@ -801,6 +801,8 @@ import FengWangKac.BoltzmannHSEhScalar
 import FengWangKac.BoltzmannHSEhSelection
 import FengWangKac.BoltzmannHSEhSupport
 import FengWangKac.BoltzmannHSEhVelocity
+import FengWangKac.BoltzmannHSEjDistance
+import FengWangKac.BoltzmannHSEjForced
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
