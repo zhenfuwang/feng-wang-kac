@@ -144,7 +144,7 @@ The [collision estimate at contact](../FengWangKac/BoltzmannIntegralLossContact.
 
 ### Counting singular times by maximal ball masses
 
-[CappedLoss.from_datum](../FengWangKac/BoltzmannCappedLossAlternative.lean) gives the following count for the **same** global Fisher solution and particle laws that satisfy the classical continuation alternative. If the initial classical branch ends at $T_*$, its endpoint belongs to the set $E$ of singular times. Both the normalized entropy and every fixed marginal error still converge uniformly to zero on $[0,T_*]$. On every $[0,s]$ with $0<s<T_*$ the quantitative estimate has order $(1+\log N)^4/N$ with a constant depending on $s$. The alternative leaves existence of such a finite endpoint undecided.
+[CappedLoss.from_datum](../FengWangKac/BoltzmannCappedLossAlternative.lean) gives the following count for the **same** global Fisher solution and particle laws that satisfy the classical continuation alternative. If the initial classical branch ends at $T_*$, its endpoint belongs to the set $E$ of singular times. Both the normalized entropy and every fixed marginal error still converge uniformly to zero on $[0,T_*]$. On every $[0,s]$ with $0<s<T_*$ the [quantitative estimate](../FengWangKac/BoltzmannFiniteRate.lean) bounds the relative entropy per particle by $R_N=C_s(1+\log N)^4/N$ and the $L^1$ error of the $j$-particle marginal by $\sqrt{2jR_N}$ for $1\le j\le N$. The alternative leaves existence of such a finite endpoint undecided.
 
 Take any viscosity limit $u$ and $\sigma\ge0$. At radius $r_i=2^{-i}$ define
 $$
@@ -166,6 +166,8 @@ $$
 $$
 Indeed every singular endpoint costs at least $c_*$ in the limit inferior on any preceding interval. Add the estimates over disjoint half-open intervals ending at the members of an arbitrary finite subset. The theorem makes no assertion that $c_*$ is optimal.
 * The [critical Morrey criterion](../FengWangKac/BoltzmannCappedLossMorrey.lean) follows. For each $T>0$ it suffices to have $p_i(t)\le Z(t)$ for all $i$ almost everywhere on some $(s,T]$, with $Z$ integrable there. Shortening the interval makes $\int_s^T Z<c_*$. The scale average also permits different time majorants for different radii.
+
+**What remains to be proved.** It suffices to rule out a first positive $T$ with $\liminf_n A_n(s,T)\ge c_*$ for every $0\le s<T$. A bound exactly at the threshold would still leave this possibility. The available weighted inverse estimates control powers $2+\delta$ for $\delta<\nu$. In the strict supercritical range, $-\gamma=2+\nu+\sigma$ is larger. Estimating $p_i$ directly from a bound of order $2+\delta$ introduces the factor $2^{i(\nu+\sigma-\delta)}$, which grows with $i$.
 
 **Logarithmic cost of growth.** For a fixed density cutoff $M>0$, assume $Z_M\ge0$ is integrable on $(s,T]$ and bounds
 $$
