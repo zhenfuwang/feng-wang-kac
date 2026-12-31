@@ -2541,7 +2541,10 @@ import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
+import FengWangKac.BoltzmannPredictCorrection
+import FengWangKac.BoltzmannPredictDeviation
 import FengWangKac.BoltzmannPredictDual
+import FengWangKac.BoltzmannPredictFine
 import FengWangKac.BoltzmannPredictFisher
 import FengWangKac.BoltzmannPredictIncrement
 import FengWangKac.BoltzmannPredictProfile
@@ -2550,6 +2553,7 @@ import FengWangKac.BoltzmannPredictRow
 import FengWangKac.BoltzmannPredictSafe
 import FengWangKac.BoltzmannPredictSection
 import FengWangKac.BoltzmannPredictSite
+import FengWangKac.BoltzmannPredictStatic
 import FengWangKac.BoltzmannPredictTelescope
 import FengWangKac.BoltzmannPredictTest
 import FengWangKac.BoltzmannProductBarriers
