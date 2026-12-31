@@ -886,8 +886,11 @@ import FengWangKac.BoltzmannHSUyFisher
 import FengWangKac.BoltzmannHSUyLoss
 import FengWangKac.BoltzmannHSUyRecoil
 import FengWangKac.BoltzmannHSUzCone
+import FengWangKac.BoltzmannHSUzExpenses
+import FengWangKac.BoltzmannHSUzLocal
 import FengWangKac.BoltzmannHSUzMass
 import FengWangKac.BoltzmannHSUzPair
+import FengWangKac.BoltzmannHSUzShell
 import FengWangKac.BoltzmannHSUzTransverse
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
