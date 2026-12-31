@@ -1391,6 +1391,8 @@ import FengWangKac.BoltzmannHSUadBounds
 import FengWangKac.BoltzmannHSUadCurvature
 import FengWangKac.BoltzmannHSUadDual
 import FengWangKac.BoltzmannHSUadInteraction
+import FengWangKac.BoltzmannHSUaeIntervals
+import FengWangKac.BoltzmannHSUaeScheme
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
