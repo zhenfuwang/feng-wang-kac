@@ -2424,6 +2424,9 @@ import FengWangKac.BoltzmannSectorRate
 import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannSeparatedEnergy
+import FengWangKac.BoltzmannSeparationChaos
+import FengWangKac.BoltzmannSeparationSplit
+import FengWangKac.BoltzmannSeparationWindow
 import FengWangKac.BoltzmannShellDensity
 import FengWangKac.BoltzmannShellInput
 import FengWangKac.BoltzmannShellKernel
