@@ -854,6 +854,7 @@ import FengWangKac.BoltzmannHSLStep
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSLhAxis
+import FengWangKac.BoltzmannHSLhCriterion
 import FengWangKac.BoltzmannHSLhDefs
 import FengWangKac.BoltzmannHSLhFlux
 import FengWangKac.BoltzmannHSLhHardy
@@ -861,6 +862,7 @@ import FengWangKac.BoltzmannHSLhKernel
 import FengWangKac.BoltzmannHSLhMass
 import FengWangKac.BoltzmannHSLhPower
 import FengWangKac.BoltzmannHSLhPrice
+import FengWangKac.BoltzmannHSLhScale
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
