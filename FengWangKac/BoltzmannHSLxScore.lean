@@ -43,7 +43,7 @@ theorem scoreAmount_eq (hf : Datum f C a L) : (∫ v, scoreAmount f v) = info f 
   ring
 
 def portion (γ : ℝ) (f : Velocity → ℝ) (p : Pair) :=
-  multiplier γ p * product f f p * ‖logGradient f p.1‖^2
+  pairMultiplier γ p * product f f p * ‖logGradient f p.1‖^2
 
 theorem portion_nonneg (hf : PositiveDensity f) (p : Pair) (γ : ℝ) :
     0 ≤ portion γ f p := by
@@ -51,7 +51,7 @@ theorem portion_nonneg (hf : PositiveDensity f) (p : Pair) (γ : ℝ) :
   have hv := hf.pos p.1
   have hu := hf.pos p.2
   have hr := speed_nonneg p
-  unfold portion multiplier product
+  unfold portion pairMultiplier product
   positivity
 
 theorem portion_meas (hf : Datum f C a L) (γ : ℝ) : Measurable (portion γ f) := by
@@ -59,12 +59,12 @@ theorem portion_meas (hf : Datum f C a L) (γ : ℝ) : Measurable (portion γ f)
   have hh := measurable_score hf
   have hp := hf.smooth.continuous.measurable
   have hw := major_meas
-  unfold portion multiplier product
+  unfold portion pairMultiplier product
   fun_prop
 
 theorem split_cost (γ : ℝ) (f : Velocity → ℝ) (p : Pair) :
     weightedCost f major γ p = portion γ f p + portion γ f p.swap := by
-  simp only [portion,multiplier,weightedCost,major_swap,speed_swap,product,
+  simp only [portion,pairMultiplier,weightedCost,major_swap,speed_swap,product,
     squares,Prod.fst_swap,Prod.snd_swap]
   ring
 

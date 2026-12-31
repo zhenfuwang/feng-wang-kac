@@ -57,17 +57,17 @@ theorem size_far (v w : Velocity) : pairSize (v,w)^2 ≤ weight v * bracket w^4 
   simp only [pairSize,energy]
   linarith [mul_nonneg (sq_nonneg ‖v‖) (sq_nonneg ‖w‖)]
 
-def multiplier (γ : ℝ) (p : Pair) := speed p ^ γ * major p * speed p ^ 2
+def pairMultiplier (γ : ℝ) (p : Pair) := speed p ^ γ * major p * speed p ^ 2
 
 theorem multiplier_identity (γ : ℝ) (p : Pair) :
-    multiplier γ p = pairSize p^2 * (speed p ^ γ * (speed p^2+speed p)) := by
-  rw [multiplier,mul_assoc,major_speed,mul_left_comm]
+    pairMultiplier γ p = pairSize p^2 * (speed p ^ γ * (speed p^2+speed p)) := by
+  rw [pairMultiplier,mul_assoc,major_speed,mul_left_comm]
 
 theorem multiplier_near (γ : ℝ) (hh : speed (v,w) ≤ 1) :
-    multiplier γ (v,w) ≤ 18 * weight v * (speed (v,w) ^ (reduced γ+2))^2 := by
+    pairMultiplier γ (v,w) ≤ 18 * weight v * (speed (v,w) ^ (reduced γ+2))^2 := by
   have hn := weight_pos v
   rcases (speed_nonneg (v,w)).eq_or_lt with hz|hz
-  · rw [multiplier,← hz,zero_pow (by decide : 2 ≠ 0),mul_zero]
+  · rw [pairMultiplier,← hz,zero_pow (by decide : 2 ≠ 0),mul_zero]
     positivity
   have he : speed (v,w)^γ * speed (v,w) = (speed (v,w) ^ (reduced γ+2))^2 := by
     rw [← Real.rpow_natCast (speed (v,w) ^ (reduced γ+2)) 2,← Real.rpow_mul hz.le,
@@ -82,7 +82,7 @@ theorem multiplier_near (γ : ℝ) (hh : speed (v,w) ≤ 1) :
   exact (mul_le_mul (size_near hh) ht (by positivity) (by positivity)).trans_eq (by ring)
 
 theorem multiplier_far (hγ : VerySoft γ) (hh : 1 ≤ speed (v,w)) :
-    multiplier γ (v,w) ≤ 18 * weight v * bracket w^4 := by
+    pairMultiplier γ (v,w) ≤ 18 * weight v * bracket w^4 := by
   have hs := zero_lt_one.trans_le hh
   have he : speed (v,w)^γ * speed (v,w)^2 ≤ 1 := by
     rw [← Real.rpow_two,← Real.rpow_add hs]
@@ -95,7 +95,7 @@ theorem multiplier_far (hγ : VerySoft γ) (hh : 1 ≤ speed (v,w)) :
   exact (mul_le_mul (size_far v w) ht (by positivity) (by positivity)).trans_eq (by ring)
 
 theorem partner_pointwise (hf : PositiveDensity f) (hγ : VerySoft γ) (v w : Velocity) :
-    multiplier γ (v,w) * f w ≤ 18 * weight v * partnerPrice γ f v w := by
+    pairMultiplier γ (v,w) * f w ≤ 18 * weight v * partnerPrice γ f v w := by
   have hv := weight_pos v
   have hw := hf.pos w
   have ha := Relaxation.weight_nonneg hf 4 w
