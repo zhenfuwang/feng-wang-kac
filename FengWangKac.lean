@@ -1164,6 +1164,9 @@ import FengWangKac.BoltzmannHSEcpVariation
 import FengWangKac.BoltzmannHSEcqKernel
 import FengWangKac.BoltzmannHSEcqPressure
 import FengWangKac.BoltzmannHSEcqScale
+import FengWangKac.BoltzmannHSEcrBackward
+import FengWangKac.BoltzmannHSEcrWeight
+import FengWangKac.BoltzmannHSEcrWindow
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
