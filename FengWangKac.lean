@@ -939,6 +939,8 @@ import FengWangKac.BoltzmannHardSphereKernel
 import FengWangKac.BoltzmannHardSpheres
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHermite
+import FengWangKac.BoltzmannHessianApproximation
+import FengWangKac.BoltzmannHessianWindows
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
 import FengWangKac.BoltzmannHighCount
