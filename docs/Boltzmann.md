@@ -1058,6 +1058,12 @@ $$
 The [exponential barrier](../FengWangKac/BoltzmannCriticalBudget.lean) has exponent $d(t+\int_0^t D_c(f_s)\,ds)$, bounded above by $d(T+2I(f_0))$ on $[0,T]$. The [stopping argument](../FengWangKac/BoltzmannCriticalExtension.lean) now gives a solution on every finite interval.
 
 
+## Classical regularity with finite first angular moment
+
+For $0<\nu<1$, [ClassicalUpgrade.spatial](../FengWangKac/BoltzmannHSUcClassical.lean) gives $C^2$ regularity in velocity at every time, with polynomial decay of the first two derivatives, for each solution in the integrated logarithmic class starting at a datum of the theorem. [Continuation.through_critical_classical](../FengWangKac/BoltzmannCriticalClassical.lean) gives a global classical solution together with all particle conclusions for $\gamma+\nu\ge-2$ and $\nu<1$. In particular [Continuation.critical_classical](../FengWangKac/BoltzmannCriticalClassical.lean) needs no additional restriction on the critical line.
+
+The [criterion for second derivatives](../FengWangKac/BoltzmannHSUcDifferences.lean) uses uniform convergence of mixed difference quotients. It holds at [time zero](../FengWangKac/BoltzmannHSUcInitial.lean) by the initial logarithmic estimates and Gaussian decay. The [discrete product rule](../FengWangKac/BoltzmannHSUcProduct.lean) splits the collision quotient into the principal displacement and an error. At a maximum the displacement has the favorable sign. The [partner estimate](../FengWangKac/BoltzmannHSUcPartner.lean) and [angular bound](../FengWangKac/BoltzmannHSUcCollision.lean) control the error using the finite first angular moment. The [comparison argument](../FengWangKac/BoltzmannHSUcContact.lean) is uniform under angular cutoffs. [Iteration on consecutive intervals](../FengWangKac/BoltzmannHSUcStep.lean) propagates the criterion. For the specific smooth approximation with a Gaussian admixture, [ClassicalUpgrade.tilted_limit](../FengWangKac/BoltzmannHSUcLimit.lean) also proves pointwise convergence of both spatial derivatives in operator norm.
+
 ## Continuation at the critical Lebesgue exponent
 
 Suppose $\gamma+\nu\le-2$ and retain the initial data, power law and sphere assumptions above. Write
@@ -1133,3 +1139,41 @@ $$
 Since $M r^{3+\gamma}=d X^{-3}r^{-\nu}$, [first choosing $d$, then $\varepsilon$](../FengWangKac/BoltzmannMorreyCoefficient.lean) gives [absorption](../FengWangKac/BoltzmannMorreyAbsorption.lean) and $Q(g,g)(v)\le 2\beta_2(s_0/2)^\gamma M$. The same [stopping argument](../FengWangKac/BoltzmannCriticalExtension.lean) proves global continuation.
 
 [Morrey.concentration](../FengWangKac/BoltzmannMorreyCriterion.lean) records the converse obstruction. Failure of the global conclusions forces some fixed $\varepsilon,T>0$ for which arbitrarily high maxima with arbitrarily large relative growth violate the displayed mass bound at arbitrarily small radii. Excluding this concentration from the initial hypotheses in the strictly supercritical range remains open.
+
+## Reduction to curvature production for a single density
+
+In the strictly supercritical case let $2<\kappa=-(\gamma+\nu)<2p<3$. Put $H_f=-D^2\log f$ and
+
+$$
+\Phi_p(H)=\max_{(e_i)\text{ orthonormal}}\sum_{i=1}^3
+    (\langle H e_i,e_i\rangle_+)^p,\qquad
+J_p(f)=\int f(v)\Phi_p(H_f(v))\,dv.
+$$
+
+[The definition](../FengWangKac/BoltzmannHSEhPhi.lean) uses compactness of the space of frames. Only the positive part of the curvature enters. For any fixed coordinate direction $i$, [integration by parts](../FengWangKac/BoltzmannHSLhPrice.lean) yields
+
+$$
+\int f |\partial_i\log f|^{2p}\le
+(2p-1)^p \int f(-\partial_{ii}\log f)_+^p .
+$$
+
+The [Hardy estimate](../FengWangKac/BoltzmannHSLhHardy.lean) then gives a [ball bound](../FengWangKac/BoltzmannHSLhMass.lean) of order $r^{2p}$. Interpolation with high moments gives the factor $\langle v\rangle^{-6}$ while keeping an exponent larger than $\kappa$. Thus [Clipped.rates](../FengWangKac/BoltzmannHSLhCriterion.lean) only requires uniform bounds on the three diagonal integrals on stopped intervals.
+
+For a maximizing frame let $h_i=(H_f(e_i,e_i))_+$ and $\ell=D\log f(v)$. The [support at $v$](../FengWangKac/BoltzmannHessianSupport.lean) is the linear expression
+
+$$
+\mathcal L_v(g)=\sum_i p h_i^{p-1}\left(2\ell(e_i)D_{e_i}g-
+  \ell(e_i)^2 g-D^2_{e_i,e_i}g\right)-(p-1)\sum_i h_i^p g.
+$$
+
+For another positive smooth density $g$, this expression is bounded by $g(v)\Phi_p(H_g(v))$ and equality holds for $g=f$. A [measurable maximizing frame](../FengWangKac/BoltzmannHSEhSelection.lean) exists. [Differentiating simultaneous translations of both velocities](../FengWangKac/BoltzmannHSUhTransfer.lean) expresses the integral of $\mathcal L_v(Q(f,f))$ as a collision integral for cutoff kernels.
+
+**Remaining inequality.** For some $p$ as above and a fixed $K\ge0$, one needs the following upper bound for the tilted angular cutoffs $b_\epsilon$, or a different estimate that excludes concentration,
+
+$$
+\int\mathcal L_v\big(Q_{b_\epsilon,\gamma}(f,f)\big)\,dv\le K(1+J_p(f)).
+$$
+
+[Static](../FengWangKac/BoltzmannHessianCriterion.lean) allows the cutoff threshold to depend on the Gaussian and logarithmic constants of the class of smooth profiles. The same $K$ must work for all these classes. [Production](../FengWangKac/BoltzmannHessianProduction.lean) also permits an integrable majorant with this bound and a pointwise choice of supporting frames.
+
+[Hessian.rates](../FengWangKac/BoltzmannHessianRates.lean) proves the implication from this stationary hypothesis to a global classical solution and the particle conclusions. The argument uses [one-sided comparison](../FengWangKac/BoltzmannHessianSlope.lean) on smooth cutoff orbits to get $1+J_p(f_t)\le(1+J_p(f_0))e^{(K+1)t}$. The [approximation theorem](../FengWangKac/BoltzmannHessianApproximation.lean) keeps the orbits and their initial mixtures. [Convergence of the curvature functional](../FengWangKac/BoltzmannHessianLimit.lean) passes the estimate to every stopped solution. The stationary inequality itself remains unproved.
