@@ -2884,9 +2884,11 @@ import FengWangKac.BoltzmannRadialTax
 import FengWangKac.BoltzmannRadialTraceArcs
 import FengWangKac.BoltzmannRadialTraceAverage
 import FengWangKac.BoltzmannRadialTraceBand
+import FengWangKac.BoltzmannRadialTraceBills
 import FengWangKac.BoltzmannRadialTraceComparison
 import FengWangKac.BoltzmannRadialTraceDerivative
 import FengWangKac.BoltzmannRadialTraceDilation
+import FengWangKac.BoltzmannRadialTraceDrift
 import FengWangKac.BoltzmannRadialTraceEndpoints
 import FengWangKac.BoltzmannRadialTraceEnergy
 import FengWangKac.BoltzmannRadialTraceEnvelope
@@ -2901,9 +2903,11 @@ import FengWangKac.BoltzmannRadialTraceMeter
 import FengWangKac.BoltzmannRadialTraceNear
 import FengWangKac.BoltzmannRadialTracePrices
 import FengWangKac.BoltzmannRadialTraceProbe
+import FengWangKac.BoltzmannRadialTraceRates
 import FengWangKac.BoltzmannRadialTraceReverse
 import FengWangKac.BoltzmannRadialTraceShellEnergy
 import FengWangKac.BoltzmannRadialTraceSum
+import FengWangKac.BoltzmannRadialTraceTravel
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRareCluster
 import FengWangKac.BoltzmannRate
