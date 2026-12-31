@@ -1457,6 +1457,10 @@ import FengWangKac.BoltzmannHSLwrQuarter
 import FengWangKac.BoltzmannHSLwrRate
 import FengWangKac.BoltzmannHSLwrUniform
 import FengWangKac.BoltzmannHSLwrWeight
+import FengWangKac.BoltzmannHSLwsFactor
+import FengWangKac.BoltzmannHSLwsPair
+import FengWangKac.BoltzmannHSLwsTensor
+import FengWangKac.BoltzmannHSLwsTrace
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
