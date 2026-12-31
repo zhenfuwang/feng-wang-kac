@@ -2893,6 +2893,7 @@ import FengWangKac.BoltzmannRadialTraceEndpoints
 import FengWangKac.BoltzmannRadialTraceEnergy
 import FengWangKac.BoltzmannRadialTraceEnvelope
 import FengWangKac.BoltzmannRadialTraceExcess
+import FengWangKac.BoltzmannRadialTraceGlobal
 import FengWangKac.BoltzmannRadialTraceGrid
 import FengWangKac.BoltzmannRadialTraceIntegrated
 import FengWangKac.BoltzmannRadialTraceJump
@@ -2901,6 +2902,7 @@ import FengWangKac.BoltzmannRadialTraceLimit
 import FengWangKac.BoltzmannRadialTraceMean
 import FengWangKac.BoltzmannRadialTraceMeter
 import FengWangKac.BoltzmannRadialTraceNear
+import FengWangKac.BoltzmannRadialTracePersistence
 import FengWangKac.BoltzmannRadialTracePrices
 import FengWangKac.BoltzmannRadialTraceProbe
 import FengWangKac.BoltzmannRadialTraceRates
