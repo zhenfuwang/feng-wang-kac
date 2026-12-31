@@ -1464,6 +1464,12 @@ import FengWangKac.BoltzmannHSLwsFactor
 import FengWangKac.BoltzmannHSLwsPair
 import FengWangKac.BoltzmannHSLwsTensor
 import FengWangKac.BoltzmannHSLwsTrace
+import FengWangKac.BoltzmannHSLwtCutoff
+import FengWangKac.BoltzmannHSLwtDual
+import FengWangKac.BoltzmannHSLwtHierarchy
+import FengWangKac.BoltzmannHSLwtPrimitive
+import FengWangKac.BoltzmannHSLwtProduct
+import FengWangKac.BoltzmannHSLwtProject
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
