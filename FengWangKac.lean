@@ -1318,6 +1318,11 @@ import FengWangKac.BoltzmannHSUqStep
 import FengWangKac.BoltzmannHSUrPreceding
 import FengWangKac.BoltzmannHSUrRegularity
 import FengWangKac.BoltzmannHSUrSlope
+import FengWangKac.BoltzmannHSUsDrift
+import FengWangKac.BoltzmannHSUsHeight
+import FengWangKac.BoltzmannHSUsIntegral
+import FengWangKac.BoltzmannHSUsLimit
+import FengWangKac.BoltzmannHSUsUniform
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
