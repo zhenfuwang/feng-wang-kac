@@ -380,6 +380,29 @@ $$
 $$
 Choose $R=Lr$. For larger speeds use the angular power $\delta<A$ and choose $L$ with $L^{\delta-A}\le\eta$. After fixing $L$, choose $m$ large. This gives the [same uniform little-o loss](../FengWangKac/BoltzmannRadialTracePersistence.lean) as in the strict case. The proof uses only the integrability of $B$ in time. It does not require uniform absolute continuity in time of the approximating dissipations.
 
+#### Averaging over scales of concentration
+
+[MassTime.test_iff](../FengWangKac/BoltzmannMassTimeGlobal.lean) gives another equivalent test throughout $\sigma=A-\nu>0$, including $\gamma^2=4\Lambda$. It only uses masses over intervals of time. Fix $s>0$, let $r_n=2^{-n}$ and put
+$$
+ J_t(w,R)=\int e^{-|v-w|/R}u_t(v)\,dv .
+$$
+Choose $T>s$ and $A\le b_*<1$. For $R\in[r_{n+1},r_n]$ consider every interval $[\tau,\tau+h]\subset[s,T]$ with $h>0$ on which
+$$
+ \forall t\in[\tau,\tau+h]\quad\exists w\in\mathbb R^3\qquad
+ X R^2\le e J_t(w,R).
+$$
+The level $X>0$ is fixed on the interval. The center may vary freely with time. The [condition on this scale](../FengWangKac/BoltzmannMassTimeIntervals.lean) is $hX^{b_*}\le P_n R^A$ for all these choices. The [test](../FengWangKac/BoltzmannMassTimeTransfer.lean) at $s$ requires some $T,b_*$ and nonnegative costs with
+$$
+ \sup_{N\ge1}N^{-1}\sum_{n=0}^{N-1}P_n<\infty .
+$$
+At a first finite loss the test fails for every choice of $T$ and $b_*$. When $0<\sigma<\nu$ it detects every singular time. A [finite weak norm](../FengWangKac/BoltzmannMassTimeWeak.lean) gives constant costs at $b_*=A$. The implication from the averaged bound uses the following argument.
+
+Choose $\sigma<p<1$, $b_*<q<1$ with $pq<\sigma$ and put $a=A-pq$. Let $Y_t(R)$ be the maximum over translations of the mass tested by $(1-|v|^2/R^2)_+$. For $r=r_{n+1}$ suppose $Y_t(\rho)\le K\rho^{2+p}$ for $2r\le\rho\le1$, $K\ge1$, on $[s,s+D(2r)^a]$, where $D=2^a/(2^a-1)$. On $r\le R\le2r$ write $X=KR^p$. Monotonicity gives the same bound at a cost of a factor eight. [Interpolation with Hardy's inequality](../FengWangKac/BoltzmannMassTimeBall.lean) gives the ball bound $C X^q\rho^2(\rho/R)^{pq}$ for $\rho\ge R$. Thus the [exterior potential](../FengWangKac/BoltzmannMassTimeFrequency.lean) of order $2+\sigma$ outside $4R$ is at most $C X^q R^{-\sigma}$.
+
+For $X\le1$ the [peak drift estimate](../FengWangKac/BoltzmannMassTimeDrift.lean) gives $-\partial_tY_t(R)\le C X^{1+q}R^{2-A}$ almost everywhere. A crossing of $XR^2$ before $s+Dr^a$ [persists at half level](../FengWangKac/BoltzmannMassTimeHold.lean) for $dR^A/X^q\le R^a$, with $d>0$ independent of $K$. Hence $P_n\ge d2^{-b_*}X^{b_*-q}$. For any fixed $M$, this excludes small $X$ whenever $P_n\le M$. At larger $X$ the [radial dissipation argument](../FengWangKac/BoltzmannMassTimeLarge.lean) excludes the crossing for all sufficiently large $n$, since the mass would persist on arbitrarily large fixed multiples of $R^A$. This [propagates the same constant](../FengWangKac/BoltzmannMassTimeStep.lean) down one scale on the shorter interval.
+
+Each excluded scale with $P_n>M$ costs at most a factor eight. If the means are bounded by $B$, at most $BN/M$ of the first $N$ scales are excluded. Choosing $3B/M<p-\sigma$ leaves a [power strictly above $2+\sigma$ at the initial slice](../FengWangKac/BoltzmannMassTimeGrowth.lean). The [iteration](../FengWangKac/BoltzmannMassTimeIterate.lean) also permits exceptions of sufficiently small positive upper density with no bound on their costs. The open step for unrestricted initial data is to prove suitable concentration estimates from the equation.
+
 ### One-sided weak integrability
 
 The following argument works directly with the particle hierarchy. The criterion above removes its extra angular restriction in the strict supercritical case.
