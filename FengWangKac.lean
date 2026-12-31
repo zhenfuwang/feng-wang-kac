@@ -342,12 +342,16 @@ import FengWangKac.BoltzmannCapMassBalance
 import FengWangKac.BoltzmannCapMassBand
 import FengWangKac.BoltzmannCapMassBarrier
 import FengWangKac.BoltzmannCapMassBox
+import FengWangKac.BoltzmannCapMassControl
 import FengWangKac.BoltzmannCapMassData
 import FengWangKac.BoltzmannCapMassDerivative
 import FengWangKac.BoltzmannCapMassDescent
 import FengWangKac.BoltzmannCapMassDyadic
+import FengWangKac.BoltzmannCapMassErrors
+import FengWangKac.BoltzmannCapMassExponents
 import FengWangKac.BoltzmannCapMassExterior
 import FengWangKac.BoltzmannCapMassFlux
+import FengWangKac.BoltzmannCapMassGeometry
 import FengWangKac.BoltzmannCapMassGrowth
 import FengWangKac.BoltzmannCapMassIntegral
 import FengWangKac.BoltzmannCapMassLocal
