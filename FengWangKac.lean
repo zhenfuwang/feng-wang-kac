@@ -340,12 +340,15 @@ import FengWangKac.BoltzmannCancellation
 import FengWangKac.BoltzmannCapMassBalance
 import FengWangKac.BoltzmannCapMassBand
 import FengWangKac.BoltzmannCapMassBox
+import FengWangKac.BoltzmannCapMassDerivative
 import FengWangKac.BoltzmannCapMassDyadic
 import FengWangKac.BoltzmannCapMassExterior
+import FengWangKac.BoltzmannCapMassFlux
 import FengWangKac.BoltzmannCapMassIntegral
 import FengWangKac.BoltzmannCapMassLocal
 import FengWangKac.BoltzmannCapMassLoss
 import FengWangKac.BoltzmannCapMassLower
+import FengWangKac.BoltzmannCapMassMaximum
 import FengWangKac.BoltzmannCapMassNear
 import FengWangKac.BoltzmannCapMassProbe
 import FengWangKac.BoltzmannCapMassShell
