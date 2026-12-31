@@ -723,6 +723,8 @@ import FengWangKac.BoltzmannEntropyLipschitz
 import FengWangKac.BoltzmannEntropyObservable
 import FengWangKac.BoltzmannEntropyRemoval
 import FengWangKac.BoltzmannEntropySum
+import FengWangKac.BoltzmannEntropySupportOrder
+import FengWangKac.BoltzmannEntropySupportVariance
 import FengWangKac.BoltzmannEntropyTail
 import FengWangKac.BoltzmannEntropyTangent
 import FengWangKac.BoltzmannEntropyTime
