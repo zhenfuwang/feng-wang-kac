@@ -881,6 +881,11 @@ import FengWangKac.BoltzmannHSEoScheme
 import FengWangKac.BoltzmannHSEoTrade
 import FengWangKac.BoltzmannHSEpFloor
 import FengWangKac.BoltzmannHSEpScheme
+import FengWangKac.BoltzmannHSEqAngle
+import FengWangKac.BoltzmannHSEqBand
+import FengWangKac.BoltzmannHSEqRadial
+import FengWangKac.BoltzmannHSEqTranslate
+import FengWangKac.BoltzmannHSEqWeights
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
