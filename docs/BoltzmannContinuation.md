@@ -237,3 +237,27 @@ Here $K$ is symmetric and centered. Require also the same integrable majorants a
 $\sum_{i<j}(h_i+h_j)=(N-1)\sum_i h_i$ and yields the time-window hypothesis with $J=1026 Z$.
 
 These are sufficient conditions. Establishing them for every viscosity limit beyond the critical line remains open.
+
+### Removing a local power singularity from the tail test
+
+[LocalPart.chaos](../FengWangKac/BoltzmannLocalPartChaos.lean) needs the square and tail estimates only for the part of the kernel supported on $|v-w|>r$, for some fixed $0<r<1$ on each positive time interval. Here and below the restriction is on relative speed. The following local assumptions replace the two estimates at smaller speeds.
+
+Choose $1\le\alpha<3/2$. At almost every time write $g=f_t$, $z=v-w$, $P=g(v)g(w)$, $W=|z|^\gamma b$, and suppose
+$$
+ g\le M,\qquad
+ \left|\int W(P'/P-1)\,d\sigma\right|\le K|z|^{-\alpha},
+ \qquad
+ \frac1P\int W\,\frac{(P'-P)^2}{2(P'+P)}\,d\sigma\le L
+ \quad(0<|z|\le r).
+$$
+Take $B=1+4\pi M/3$, $I_\alpha=\int_{|x|<1}|x|^{-2\alpha}\,dx$. These constants may depend on time. The [local bounds](../FengWangKac/BoltzmannLocalPartPower.lean) require the same positive integrable scale $R$ as in the estimate away from the diagonal, with
+$$
+ R\ge4K,\qquad R\ge4BL,\qquad R^2\ge16BM I_\alpha K^2.
+$$
+
+For $\nu<1$, an explicit way to obtain the two angular bounds uses $\alpha=-\gamma/2$. Assume $g$ is positive with differentiable logarithm and
+$\|\nabla\log g(v)-\nabla\log g(w)\|\le H|v-w|^{\alpha-1}$ at distances at most $2r$. The [collision chord estimate](../FengWangKac/BoltzmannLocalPartScore.lean) bounds $|\log(P'/P)|$ by $2^{\alpha-1}H|z|^\alpha\theta$. Put $D=2^{\alpha-1}H\exp(\pi 2^{\alpha-1}Hr^\alpha)$ and $B_j=\int b\theta^j\,d\sigma$. The [linear term](../FengWangKac/BoltzmannLocalPartRatio.lean) has $K=DB_1$, while [the quadratic term](../FengWangKac/BoltzmannLocalPartQuadratic.lean) has $L=D^2B_2$ since $\gamma+2\alpha=0$.
+
+To see the role of the exponent, take $\delta=N^{-1/3}$. On $|z|\le\delta$ use the quadratic charge and dominate its angular integral divided by $P$ by $L$. On $\delta<|z|\le r$ keep the original kernel. [Cancellation on each speed band](../FengWangKac/BoltzmannLocalPartSpeed.lean) and the [ball probability estimate](../FengWangKac/BoltzmannLocalPartScale.lean) give a normalized mean between zero and $1/N$. The [change in the row mean](../FengWangKac/BoltzmannLocalPartYoung.lean) is bounded by $1/\sqrt N$. The square of the centered local part after division by $R$ is bounded by $N^{2\alpha/3}$.
+
+The [finite-sample bound](../FengWangKac/BoltzmannGrowingBound.lean) permits a squared kernel bound $B_N=N^{1-a}$ with any fixed $a>0$. Its additional error is at most $C N B_N\exp(-cN/B_N)$, [small on the logarithmic scale](../FengWangKac/BoltzmannGrowingDecay.lean). Here $a=1-2\alpha/3>0$. [Separation.chaos](../FengWangKac/BoltzmannSeparationChaos.lean) combines this contribution with the independent-pair tail bound at speeds greater than $r$. The required time integrability and the estimates away from the diagonal remain hypotheses.
