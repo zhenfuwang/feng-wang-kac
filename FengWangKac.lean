@@ -767,7 +767,9 @@ import FengWangKac.BoltzmannHSEPositive
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
+import FengWangKac.BoltzmannHSLHits
 import FengWangKac.BoltzmannHSLPacket
+import FengWangKac.BoltzmannHSLReach
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUWeights
