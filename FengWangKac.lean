@@ -860,6 +860,11 @@ import FengWangKac.BoltzmannHSUUpper
 import FengWangKac.BoltzmannHSUVelocity
 import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
+import FengWangKac.BoltzmannHSUyAbsorption
+import FengWangKac.BoltzmannHSUyBand
+import FengWangKac.BoltzmannHSUyFisher
+import FengWangKac.BoltzmannHSUyLoss
+import FengWangKac.BoltzmannHSUyRecoil
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardContrast
