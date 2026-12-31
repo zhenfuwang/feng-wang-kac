@@ -2273,8 +2273,12 @@ import FengWangKac.BoltzmannRowEnvelope
 import FengWangKac.BoltzmannRowExponential
 import FengWangKac.BoltzmannRowSwap
 import FengWangKac.BoltzmannRowVariance
+import FengWangKac.BoltzmannSampleBound
 import FengWangKac.BoltzmannSampleCarre
+import FengWangKac.BoltzmannSampleClip
 import FengWangKac.BoltzmannSamplePool
+import FengWangKac.BoltzmannSampleProjection
+import FengWangKac.BoltzmannSampleRemainder
 import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannSampleSwaps
 import FengWangKac.BoltzmannSampleTail
