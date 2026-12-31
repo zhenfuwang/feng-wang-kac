@@ -382,6 +382,8 @@ import FengWangKac.BoltzmannCapMassWindow
 import FengWangKac.BoltzmannCappedLossBudget
 import FengWangKac.BoltzmannCappedLossComparison
 import FengWangKac.BoltzmannCappedLossEstimate
+import FengWangKac.BoltzmannCappedLossGlobal
+import FengWangKac.BoltzmannCappedLossPropagation
 import FengWangKac.BoltzmannCappedLossSlope
 import FengWangKac.BoltzmannCarre
 import FengWangKac.BoltzmannCarriedAverage
