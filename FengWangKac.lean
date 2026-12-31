@@ -920,6 +920,14 @@ import FengWangKac.BoltzmannHSEauBill
 import FengWangKac.BoltzmannHSEauCompare
 import FengWangKac.BoltzmannHSEauContact
 import FengWangKac.BoltzmannHSEauCosts
+import FengWangKac.BoltzmannHSEavBudget
+import FengWangKac.BoltzmannHSEavChoice
+import FengWangKac.BoltzmannHSEavFee
+import FengWangKac.BoltzmannHSEavScale
+import FengWangKac.BoltzmannHSEawArithmetic
+import FengWangKac.BoltzmannHSEawCylinder
+import FengWangKac.BoltzmannHSEawGrowth
+import FengWangKac.BoltzmannHSEawSpatial
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
