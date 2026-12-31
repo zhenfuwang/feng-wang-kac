@@ -784,7 +784,11 @@ import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
 import FengWangKac.BoltzmannHSEwDefs
+import FengWangKac.BoltzmannHSEwDomain
+import FengWangKac.BoltzmannHSEwPotential
+import FengWangKac.BoltzmannHSEwProduction
 import FengWangKac.BoltzmannHSEwTesting
+import FengWangKac.BoltzmannHSEwWeight
 import FengWangKac.BoltzmannHSEwWork
 import FengWangKac.BoltzmannHSExBarrier
 import FengWangKac.BoltzmannHSExCap
