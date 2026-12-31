@@ -2960,11 +2960,13 @@ import FengWangKac.BoltzmannRenewalChaos
 import FengWangKac.BoltzmannRenewalCross
 import FengWangKac.BoltzmannRenewalEndpoint
 import FengWangKac.BoltzmannRenewalEvent
+import FengWangKac.BoltzmannRenewalExceptional
 import FengWangKac.BoltzmannRenewalExcess
 import FengWangKac.BoltzmannRenewalFloor
 import FengWangKac.BoltzmannRenewalLoss
 import FengWangKac.BoltzmannRenewalPrefix
 import FengWangKac.BoltzmannRenewalShift
+import FengWangKac.BoltzmannRenewalSingular
 import FengWangKac.BoltzmannRenewalStrong
 import FengWangKac.BoltzmannRenewalSupport
 import FengWangKac.BoltzmannRenewalTail
