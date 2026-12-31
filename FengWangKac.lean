@@ -807,6 +807,9 @@ import FengWangKac.BoltzmannHSExPair
 import FengWangKac.BoltzmannHSExRatio
 import FengWangKac.BoltzmannHSExSeries
 import FengWangKac.BoltzmannHSExStopped
+import FengWangKac.BoltzmannHSEyAnnulus
+import FengWangKac.BoltzmannHSEyMass
+import FengWangKac.BoltzmannHSEyRadius
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCompare
