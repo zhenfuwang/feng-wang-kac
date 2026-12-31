@@ -2955,10 +2955,12 @@ import FengWangKac.BoltzmannRelaxationWindow
 import FengWangKac.BoltzmannRenewalApproximation
 import FengWangKac.BoltzmannRenewalCeiling
 import FengWangKac.BoltzmannRenewalCross
+import FengWangKac.BoltzmannRenewalEndpoint
 import FengWangKac.BoltzmannRenewalEvent
 import FengWangKac.BoltzmannRenewalExcess
 import FengWangKac.BoltzmannRenewalFloor
 import FengWangKac.BoltzmannRenewalLoss
+import FengWangKac.BoltzmannRenewalPrefix
 import FengWangKac.BoltzmannRenewalShift
 import FengWangKac.BoltzmannRenewalStrong
 import FengWangKac.BoltzmannRenewalSupport
