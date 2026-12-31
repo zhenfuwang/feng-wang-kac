@@ -18,7 +18,7 @@ The [approximation scheme](../FengWangKac/BoltzmannHSLmScheme.lean) adds a vanis
 
 The [weak formulation](../FengWangKac/BoltzmannHSLmGlobal.lean) includes conservation of mass, momentum and energy, Lipschitz continuity in $L^1$ in time, a uniform cubic integral and uniform bounds on every polynomial moment. The [entropy inequality](../FengWangKac/BoltzmannHSLnGlobal.lean) applies on every subinterval. [Relaxation](../FengWangKac/BoltzmannHSLnLate.lean) holds in relative entropy and in $L^1$.
 
-The [Fisher solution](../FengWangKac/BoltzmannHSLqGlobal.lean) has a Gaussian lower bound on each finite interval. At each time the [weak derivative identities](../FengWangKac/BoltzmannHSLqSob.lean) give $G_t=2\nabla\sqrt{f_t}$ and $\nabla f_t=\sqrt{f_t}G_t$. With the [center dissipation](../FengWangKac/BoltzmannHSLqCenter.lean) denoted by $D_c$, the bound is
+The [Fisher solution](../FengWangKac/BoltzmannHSLqGlobal.lean) has a representative with a [single Gaussian lower bound](../FengWangKac/BoltzmannCompactChaosFloor.lean) for all $t\ge0$. The constants are common to every approximating solution. The proof uses the angular mass near right-angle collisions retained from the original kernel, the uniform upper bound on the second angular moment and uniform relaxation in $L^1$. At each time the [weak derivative identities](../FengWangKac/BoltzmannHSLqSob.lean) give $G_t=2\nabla\sqrt{f_t}$ and $\nabla f_t=\sqrt{f_t}G_t$. With the [center dissipation](../FengWangKac/BoltzmannHSLqCenter.lean) denoted by $D_c$, the bound is
 
 $$
   2\int |G_t|^2\,dv + \int_0^t D_c(f_s,G_s)\,ds
@@ -26,6 +26,15 @@ $$
 $$
 
 In particular the center dissipation is integrable on the full half-line. The [identification theorem](../FengWangKac/BoltzmannHSLpIdentification.lean) gives agreement almost everywhere in velocity at every time in the lifespan of a regular solution with the same datum.
+
+For every such limit the [collision equation in $L^1$](../FengWangKac/BoltzmannHSLrStrong.lean) holds on the whole half-line. Its [time derivative](../FengWangKac/BoltzmannHSUtStrong.lean) is $Q(f_t,f_t)$ in $L^1$, with a right derivative at zero. When $0<\nu<1$ the [derivative is Hölder continuous](../FengWangKac/BoltzmannHSLsHolder.lean) of order $1-\nu$ and the [first-order remainder](../FengWangKac/BoltzmannHSLsTaylor.lean) is bounded by $C|t-s|^{2-\nu}$. This is time regularity with values in $L^1$. Spatial boundedness is a separate continuation question.
+
+The [physical entropy production](../FengWangKac/BoltzmannHSUuProduction.lean) is finite and continuous. Writing $\mathcal H(f)=\int f\log f$ and $P=f\otimes f$, the [exact balance](../FengWangKac/BoltzmannHSUuBalance.lean) gives
+
+$
+ \mathcal H(f_s)-\mathcal H(f_t)=\int_s^t \mathcal D(f_r)\,dr,\qquad
+ \mathcal D(f)=\frac14\int W(P'-P)(\log P'-\log P)\,dv\,dw\,d\sigma .
+$
 
 ## The exceptional set
 
@@ -60,3 +69,32 @@ Write $H_N(F\mid g)=N^{-1}H(F\mid g^{\otimes N})$. The proof of [through_first_l
    The [marginal limits](../FengWangKac/BoltzmannTerminalLimits.lean) hold uniformly on the same closed interval for each fixed particle count.
 
 This last limit is qualitative at $T_*$. The logarithmic rates are proved on each shorter closed interval. Ruling out finite loss of regularity for general data in the remaining range, and thereby extending those rates and uniform chaos to all times, remains open in this formalization.
+
+
+## The two-particle criterion for all times
+
+Fix any viscosity limit $f$ from the scheme and the canonical exchangeable particle solutions $F_N$ starting from $f_0^{\otimes N}$. The theorem [PairLimit.iff_weak_pair](../FengWangKac/BoltzmannPairLimitReverse.lean) proves the equivalence of the following assertions.
+
+1. For Lebesgue-almost every $t>0$, the two-particle marginal converges narrowly to $f_t\otimes f_t$. The [Lean definition](../FengWangKac/BoltzmannHSLtWeak.lean) tests the average over unordered pairs against every bounded continuous function of two velocities. By exchangeability the [expectation](../FengWangKac/BoltzmannHSLtRead.lean) is half the ordinary two-particle expectation.
+2. The normalized relative entropy tends to zero uniformly over $t\ge0$, and for each fixed $k\ge1$ the first $k$ marginals converge in $L^1$ uniformly on the same half-line. The [conclusions](../FengWangKac/BoltzmannPairLimitTransfer.lean) include finiteness of the entropy for every $N\ge2$ and $t\ge0$.
+
+The implication from the first assertion uses the particle dynamics. The [pair entropy bound](../FengWangKac/BoltzmannHSLtDual.lean) extends the convergence to every bounded measurable pair test. For a bounded measurable collision test $h$ let $h'$ denote its value under collision reversal. For $W_0$ obtained by cutting off small deflections, small relative speeds and large pair energies, set
+
+$$
+ J_h(v,w)=\int W_0(v,w,\sigma)(h-e^{h'}+1)\,d\sigma .
+$$
+
+For a Maxwellian $G$, write $E_N(t)=N^{-1}D(F_N(t)\mid G^{\otimes N})$. The [particle inequality](../FengWangKac/BoltzmannPairLimitFull.lean) is
+
+$$
+ E_N(s)-E_N(t)\ \ge\
+ \frac{1}{N(N-1)}\int_s^t\sum_{i<j}\mathbb E_{F_N(r)}J_h(V_i,V_j)\,dr.
+$$
+
+[Passing to the limit](../FengWangKac/BoltzmannPairLimitLaw.lean) gives a lower bound on the limiting drop for each fixed test. The [bounded logarithmic tests](../FengWangKac/BoltzmannHSUvWindow.lean) recover $\mathcal D(f_r)$ at any fixed $r$. A [finite partition of time](../FengWangKac/BoltzmannHSUvGluing.lean) and the exact entropy balance then give $\liminf_N(E_N(s)-E_N(t))\ge\mathcal H(f_s)-\mathcal H(f_t)$.
+
+At $s=0$ the initial law is a product. Conservation of energy converts the last inequality into $\limsup_N E_N(t)\le D(f_t\mid G)$. Choose a centered Maxwellian decaying at least as fast as the common Gaussian lower bound. The [one-sided truncation](../FengWangKac/BoltzmannPairLimitMarginal.lean) of $\log(f_t/G)$ now gives [entropic convergence](../FengWangKac/BoltzmannPairLimitUpper.lean) at each time where pair convergence holds.
+
+Finally, [joint convergence](../FengWangKac/BoltzmannCompactChaosZero.lean) along every sequence $N_j\to\infty$, $t_j\to t\ge0$ follows from convergence on any dense set of times. Relaxation, the time-independent Gaussian lower bound and contraction relative to equilibrium give the [uniform estimate on the half-line](../FengWangKac/BoltzmannCompactChaosTransfer.lean). The converse follows from the two-label Pinsker estimate.
+
+For general data beyond the known global classical range, the first assertion remains to be proved. The equivalence supplies a separate route to qualitative chaos that requires no rate of two-particle convergence.
