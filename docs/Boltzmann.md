@@ -1108,3 +1108,28 @@ $$
 $$
 
 [Frame averaging](../FengWangKac/BoltzmannCurvatureDifference.lean) removes the base point. For $x=e(0)$ and $y=e(s)$, the projection of $x\times\nabla g(x)-y\times\nabla g(y)$ onto $y$ selects the derivative at $x$ in the direction normal to the great circle, multiplied by $\sin s$ up to sign. The [squared projection](../FengWangKac/BoltzmannCurvatureProjection.lean) averages to the same energy as the great-circle derivative with this sine factor. The elementary inequality $(a-b)^2/(a+b)\le 2(\sqrt a-\sqrt b)^2$ and exchange of the two directions yield the [comparison at fixed separation](../FengWangKac/BoltzmannCurvatureFixed.lean). Integration uses nonnegative integrals, so the argument requires no finite angular mass.
+
+## A critical local mass criterion
+
+Write $\kappa=-(\gamma+\nu)\in(2,3)$ and $m_v(s)=\int_{\overline B(v,s)}g(w)\,dw$ for a time slice $g$. [Morrey.rates](../FengWangKac/BoltzmannMorreyCriterion.lean) proves the full family of conclusions for the integrated solution under a single smallness condition. There is a constant $\varepsilon>0$ independent of the horizon. For each $T>0$ it suffices that for some $s_0>0$ and $N_0$, uniformly over the local solutions with the prescribed datum stopped at $\tau\le T$,
+
+$$
+m_v(s)\le\varepsilon\,\langle v\rangle^{-6}s^\kappa,\qquad 0<s\le s_0,
+$$
+
+at every global maximum $M=g(v)$ satisfying both $M\ge N_0$ and $Q(g,g)(v)\ge N_0 M$. The [quantifiers in Dispersed](../FengWangKac/BoltzmannMorreyControl.lean) allow both thresholds to depend on $T$. A vanishing weighted Morrey bound uniform on finite horizons is sufficient.
+
+Put $X=\langle v\rangle$. The [choice of scale](../FengWangKac/BoltzmannMorreyScale.lean) is $Mr^3=d X^{-3}r^\kappa$ for a fixed small $d$. For $M$ large one has $4(1+R)Xr\le s_0$ and $2r\le\pi/2$. Here $R$ is fixed by the conserved energy and the cubic bound. On $r<\theta\le2r$ a [bounded collision partner](../FengWangKac/BoltzmannMorreyClip.lean) forces the recoil velocity into the ball of radius $4(1+R)Xr$ about $v$. The [single-ball estimate](../FengWangKac/BoltzmannMorreyComparison.lean) then gives the [negative term](../FengWangKac/BoltzmannMorreyCollision.lean) $-c M X^{-3}r^{-\nu}$ in the upper bound for $2Q$. The mass condition ensures $64R\,m_v(4(1+R)Xr)\le Mr^3$ once $\varepsilon$ is small compared with $d$.
+
+For the singular loss, bound the density by $M$ inside $B(v,r)$ and [sum the annuli](../FengWangKac/BoltzmannMorreyDyadic.lean) with radii doubling from $r$. The ratio is $2^{-\nu}$. The [resulting bound](../FengWangKac/BoltzmannMorreyLoss.lean) is
+
+$$
+\int |v-w|^\gamma g(w)\,dw
+\le M r^{3+\gamma}\int_{|z|<1}|z|^\gamma\,dz
++\frac{2^\kappa}{1-2^{-\nu}}\frac{\varepsilon}{X^6}r^{-\nu}
++(s_0/2)^\gamma.
+$$
+
+Since $M r^{3+\gamma}=d X^{-3}r^{-\nu}$, [first choosing $d$, then $\varepsilon$](../FengWangKac/BoltzmannMorreyCoefficient.lean) gives [absorption](../FengWangKac/BoltzmannMorreyAbsorption.lean) and $Q(g,g)(v)\le 2\beta_2(s_0/2)^\gamma M$. The same [stopping argument](../FengWangKac/BoltzmannCriticalExtension.lean) proves global continuation.
+
+[Morrey.concentration](../FengWangKac/BoltzmannMorreyCriterion.lean) records the converse obstruction. Failure of the global conclusions forces some fixed $\varepsilon,T>0$ for which arbitrarily high maxima with arbitrarily large relative growth violate the displayed mass bound at arbitrarily small radii. Excluding this concentration from the initial hypotheses in the strictly supercritical range remains open.
