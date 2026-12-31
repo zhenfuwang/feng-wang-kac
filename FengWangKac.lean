@@ -3428,8 +3428,11 @@ import FengWangKac.BoltzmannSuperlevelPeak
 import FengWangKac.BoltzmannSuperlevelPotential
 import FengWangKac.BoltzmannSuperlevelReversal
 import FengWangKac.BoltzmannSuperlevelScale
+import FengWangKac.BoltzmannSuperlevelSingular
+import FengWangKac.BoltzmannSuperlevelSpatial
 import FengWangKac.BoltzmannSuperlevelSpin
 import FengWangKac.BoltzmannSuperlevelStep
+import FengWangKac.BoltzmannSuperlevelTemporal
 import FengWangKac.BoltzmannSuperlevelTrace
 import FengWangKac.BoltzmannSuperlevelVelocity
 import FengWangKac.BoltzmannSuperlevelWindow
