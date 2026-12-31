@@ -1561,6 +1561,12 @@ import FengWangKac.BoltzmannHSLwyHigh
 import FengWangKac.BoltzmannHSLwyInformation
 import FengWangKac.BoltzmannHSLwyLimit
 import FengWangKac.BoltzmannHSLwyLow
+import FengWangKac.BoltzmannHSLwzAverages
+import FengWangKac.BoltzmannHSLwzBlock
+import FengWangKac.BoltzmannHSLwzDeFinetti
+import FengWangKac.BoltzmannHSLwzMixture
+import FengWangKac.BoltzmannHSLwzReplace
+import FengWangKac.BoltzmannHSLwzTensor
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
