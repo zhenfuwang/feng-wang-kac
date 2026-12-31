@@ -25,6 +25,32 @@ variable {ξ y z : Velocity} {η κ ρ ν δ₀ U h₀ τ₀ : ℝ} {γ₀ γ₁
 variable {Z₀ : ℝ → ℝ}
 variable {p₀ p₁ p₂ j₀ k₀ z₀ z₁ σ₀ h₁ s₀ N : ℝ}
 
+theorem radius_bound_of_flux {V : ℝ} (hγ : VerySoft γ) (hm : Measurable f)
+    (hi : Integrable (Viscosity.difference f) (full b γ).law) (hq : (∫ v, ‖Q (full b γ) f f v‖) ≤ V)
+    (hp : PositiveDensity f)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1)
+    (hg : LogSlice g c C a A L) (he : f =ᵐ[volume] g)
+    (hr : 100 ≤ R) (hs : s ∈ Ioc (0:ℝ) 1) (hK : 0 < K)
+    (hk : SquareAt (full b γ) f K)
+    (hc : Concentration (velocityLaw f) R s B) :
+    (∫ p in tube R 6, averagedGain (largeRate b γ) f p) ≤
+      ((|B|+1)*s/R^3)*K + (2*V*B + cap b γ L*B^2)*s := by
+  haveI := (plain hp).probability
+  have hr' : 0 < R := by linarith
+  have hs' := hs.1
+  have hm₀ := hc.product hr (le_refl _)
+  have hz : ((velocityLaw f).prod (velocityLaw f)).real (tube R 6) ≤
+      ((|B|+1)*s/R^3)^2 := by
+    rw [div_pow,mul_pow,← pow_mul]
+    exact hc.product hr (by nlinarith [sq_abs B,abs_nonneg B])
+  have hx := change_bound hb hγ hν hg he hp hi hr
+  have hh := change_upper hp hm hi hK hk
+    (by positivity : 0 < (|B|+1)*s/R^3) hq hr hz hc.total
+  obtain ⟨hy,hcap⟩ := tax_cap (largeRate_bounded hb hγ)
+    hg.logControl.nonneg (by linarith : 1 ≤ R)
+  have hw := cap_term measureReal_nonneg hm₀ hr' hs hy hcap
+  exact hx.trans ((add_le_add hh hw).trans_eq (by ring))
+
 theorem radius_bound (hP : P.Limit φ u) (ht : 0 ≤ t) (hp : PositiveDensity (u t))
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1)
     (hg : LogSlice g c C a A L) (he : u t =ᵐ[volume] g)
@@ -33,24 +59,10 @@ theorem radius_bound (hP : P.Limit φ u) (ht : 0 ≤ t) (hp : PositiveDensity (u
     (hc : Concentration (velocityLaw (u t)) R s B) :
     (∫ p in tube R 6, averagedGain (largeRate b γ) (u t) p) ≤
       ((|B|+1)*s/R^3)*K + (2*fluxPrice b γ f*B + cap b γ L*B^2)*s := by
-  haveI := (plain hp).probability
-  have hr' : 0 < R := by linarith
-  have hs' := hs.1
-  have hm := hc.product hr (le_refl _)
-  have hz : ((velocityLaw (u t)).prod (velocityLaw (u t))).real (tube R 6) ≤
-      ((|B|+1)*s/R^3)^2 := by
-    rw [div_pow,mul_pow,← pow_mul]
-    exact hc.product hr (by nlinarith [sq_abs B,abs_nonneg B])
-  have hi := hP.difference_integrable ht
-  have hx := change_bound hb P.soft hν hg he hp hi hr
   have hq := hP.flux_l1 ht
   rw [Viscosity.flux_eq] at hq
-  have hh := change_upper hp (hP.density _ ht).measurable hi hK hk
-    (by positivity : 0 < (|B|+1)*s/R^3) hq hr hz hc.total
-  obtain ⟨hy,hcap⟩ := tax_cap (largeRate_bounded hb P.soft)
-    hg.logControl.nonneg (by linarith : 1 ≤ R)
-  have hw := cap_term measureReal_nonneg hm hr' hs hy hcap
-  exact hx.trans ((add_le_add hh hw).trans_eq (by ring))
+  exact radius_bound_of_flux P.soft (hP.density t ht).measurable
+    (hP.difference_integrable ht) hq hp hb hν hg he hr hs hK hk hc
 
 theorem price (hB : 0 < B) (hr : 0 < R) (hs : 0 < s) (ht : 0 < t)
     (he : C*t ≤ a/2) (hu : a*s ≤ B*(t*s)/R^3*K + C*(t*s)) :
