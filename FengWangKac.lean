@@ -337,13 +337,17 @@ import FengWangKac.BoltzmannBoundedSector
 import FengWangKac.BoltzmannBoundedTests
 import FengWangKac.BoltzmannBudgetLimit
 import FengWangKac.BoltzmannCancellation
+import FengWangKac.BoltzmannCapMassBackward
 import FengWangKac.BoltzmannCapMassBalance
 import FengWangKac.BoltzmannCapMassBand
+import FengWangKac.BoltzmannCapMassBarrier
 import FengWangKac.BoltzmannCapMassBox
 import FengWangKac.BoltzmannCapMassDerivative
+import FengWangKac.BoltzmannCapMassDescent
 import FengWangKac.BoltzmannCapMassDyadic
 import FengWangKac.BoltzmannCapMassExterior
 import FengWangKac.BoltzmannCapMassFlux
+import FengWangKac.BoltzmannCapMassGrowth
 import FengWangKac.BoltzmannCapMassIntegral
 import FengWangKac.BoltzmannCapMassLocal
 import FengWangKac.BoltzmannCapMassLoss
