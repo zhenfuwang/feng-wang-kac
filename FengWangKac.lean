@@ -793,6 +793,7 @@ import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhPhi
 import FengWangKac.BoltzmannHSEhScalar
 import FengWangKac.BoltzmannHSEhSupport
+import FengWangKac.BoltzmannHSEhVelocity
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
@@ -952,6 +953,7 @@ import FengWangKac.BoltzmannHardSpheres
 import FengWangKac.BoltzmannHardSplit
 import FengWangKac.BoltzmannHermite
 import FengWangKac.BoltzmannHessianApproximation
+import FengWangKac.BoltzmannHessianSupport
 import FengWangKac.BoltzmannHessianWindows
 import FengWangKac.BoltzmannHierarchy
 import FengWangKac.BoltzmannHighCost
