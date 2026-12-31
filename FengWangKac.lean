@@ -1016,6 +1016,11 @@ import FengWangKac.BoltzmannHSEbmTime
 import FengWangKac.BoltzmannHSEbnCenter
 import FengWangKac.BoltzmannHSEbnOffer
 import FengWangKac.BoltzmannHSEbnOsc
+import FengWangKac.BoltzmannHSEboFrozen
+import FengWangKac.BoltzmannHSEboKernel
+import FengWangKac.BoltzmannHSEboMinor
+import FengWangKac.BoltzmannHSEboStock
+import FengWangKac.BoltzmannHSEboTransport
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
