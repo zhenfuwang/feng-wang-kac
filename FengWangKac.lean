@@ -1407,8 +1407,10 @@ import FengWangKac.BoltzmannHSUuProduction
 import FengWangKac.BoltzmannHSUuRate
 import FengWangKac.BoltzmannHSUuTangent
 import FengWangKac.BoltzmannHSUvDual
+import FengWangKac.BoltzmannHSUvGluing
 import FengWangKac.BoltzmannHSUvIntegrated
 import FengWangKac.BoltzmannHSUvMask
+import FengWangKac.BoltzmannHSUvResponse
 import FengWangKac.BoltzmannHSUvTrial
 import FengWangKac.BoltzmannHSUvWindow
 import FengWangKac.BoltzmannHSUyAbsorption
