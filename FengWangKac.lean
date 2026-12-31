@@ -879,6 +879,8 @@ import FengWangKac.BoltzmannHSEoPenalty
 import FengWangKac.BoltzmannHSEoScales
 import FengWangKac.BoltzmannHSEoScheme
 import FengWangKac.BoltzmannHSEoTrade
+import FengWangKac.BoltzmannHSEpFloor
+import FengWangKac.BoltzmannHSEpScheme
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
