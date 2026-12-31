@@ -809,9 +809,12 @@ import FengWangKac.BoltzmannHSEhVelocity
 import FengWangKac.BoltzmannHSEjDistance
 import FengWangKac.BoltzmannHSEjForced
 import FengWangKac.BoltzmannHSEkArc
+import FengWangKac.BoltzmannHSEkCollision
 import FengWangKac.BoltzmannHSEkCost
+import FengWangKac.BoltzmannHSEkDrift
 import FengWangKac.BoltzmannHSEkProduct
 import FengWangKac.BoltzmannHSEkRotation
+import FengWangKac.BoltzmannHSEkTime
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
