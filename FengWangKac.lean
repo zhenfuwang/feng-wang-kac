@@ -371,8 +371,10 @@ import FengWangKac.BoltzmannCapMassReturn
 import FengWangKac.BoltzmannCapMassSchedule
 import FengWangKac.BoltzmannCapMassShell
 import FengWangKac.BoltzmannCapMassShift
+import FengWangKac.BoltzmannCapMassSingular
 import FengWangKac.BoltzmannCapMassStage
 import FengWangKac.BoltzmannCapMassTail
+import FengWangKac.BoltzmannCapMassTrace
 import FengWangKac.BoltzmannCapMassWait
 import FengWangKac.BoltzmannCapMassWindow
 import FengWangKac.BoltzmannCarre
