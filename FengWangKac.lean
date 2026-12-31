@@ -1437,6 +1437,13 @@ import FengWangKac.BoltzmannHSLwqClosed
 import FengWangKac.BoltzmannHSLwqControl
 import FengWangKac.BoltzmannHSLwqDynamics
 import FengWangKac.BoltzmannHSLwqHierarchy
+import FengWangKac.BoltzmannHSLwrCompact
+import FengWangKac.BoltzmannHSLwrCut
+import FengWangKac.BoltzmannHSLwrGrowth
+import FengWangKac.BoltzmannHSLwrInitial
+import FengWangKac.BoltzmannHSLwrQuarter
+import FengWangKac.BoltzmannHSLwrRate
+import FengWangKac.BoltzmannHSLwrWeight
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
