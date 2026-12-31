@@ -2501,6 +2501,10 @@ import FengWangKac.BoltzmannPowerAverage
 import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
+import FengWangKac.BoltzmannPredictDual
+import FengWangKac.BoltzmannPredictProfile
+import FengWangKac.BoltzmannPredictSection
+import FengWangKac.BoltzmannPredictTest
 import FengWangKac.BoltzmannProductBarriers
 import FengWangKac.BoltzmannProductEnvelope
 import FengWangKac.BoltzmannProductMirror
