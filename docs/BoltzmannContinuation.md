@@ -144,6 +144,8 @@ The [collision estimate at contact](../FengWangKac/BoltzmannIntegralLossContact.
 
 ### Counting singular times by maximal ball masses
 
+[CappedLoss.from_datum](../FengWangKac/BoltzmannCappedLossAlternative.lean) gives the following count for the **same** global Fisher solution and particle laws that satisfy the classical continuation alternative. If the initial classical branch ends at $T_*$, its endpoint belongs to the set $E$ of singular times. Both the normalized entropy and every fixed marginal error still converge uniformly to zero on $[0,T_*]$. On every $[0,s]$ with $0<s<T_*$ the quantitative estimate has order $(1+\log N)^4/N$ with a constant depending on $s$. The alternative leaves existence of such a finite endpoint undecided.
+
 Take any viscosity limit $u$ and $\sigma\ge0$. At radius $r_i=2^{-i}$ define
 $$
  p_i(t)=r_i^\gamma\sup_{x\in\mathbb R^3}
