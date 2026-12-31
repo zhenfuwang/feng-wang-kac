@@ -1303,6 +1303,7 @@ import FengWangKac.BoltzmannHSUqOutside
 import FengWangKac.BoltzmannHSUqPositive
 import FengWangKac.BoltzmannHSUqRates
 import FengWangKac.BoltzmannHSUqRepresentative
+import FengWangKac.BoltzmannHSUqStability
 import FengWangKac.BoltzmannHSUqStep
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
