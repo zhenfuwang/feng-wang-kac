@@ -754,6 +754,7 @@ import FengWangKac.BoltzmannGreatCircleShift
 import FengWangKac.BoltzmannGridCompact
 import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
+import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHalfAngle
 import FengWangKac.BoltzmannHalfChain
 import FengWangKac.BoltzmannHardContrast
