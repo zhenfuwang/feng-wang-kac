@@ -1111,6 +1111,12 @@ import FengWangKac.BoltzmannHSLqTensor
 import FengWangKac.BoltzmannHSLqTime
 import FengWangKac.BoltzmannHSLqUnique
 import FengWangKac.BoltzmannHSLqVector
+import FengWangKac.BoltzmannHSLrAngular
+import FengWangKac.BoltzmannHSLrFatou
+import FengWangKac.BoltzmannHSLrFlux
+import FengWangKac.BoltzmannHSLrFrame
+import FengWangKac.BoltzmannHSLrOrbit
+import FengWangKac.BoltzmannHSLrPrices
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
