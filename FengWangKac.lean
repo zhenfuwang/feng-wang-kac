@@ -3010,6 +3010,7 @@ import FengWangKac.BoltzmannRevealBlock
 import FengWangKac.BoltzmannRevealIntegral
 import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannRightPeakBudget
 import FengWangKac.BoltzmannRightPeakChange
 import FengWangKac.BoltzmannRightPeakChoice
 import FengWangKac.BoltzmannRightPeakClassical
@@ -3017,6 +3018,7 @@ import FengWangKac.BoltzmannRightPeakCompare
 import FengWangKac.BoltzmannRightPeakContradiction
 import FengWangKac.BoltzmannRightPeakDrift
 import FengWangKac.BoltzmannRightPeakDrop
+import FengWangKac.BoltzmannRightPeakFatou
 import FengWangKac.BoltzmannRightPeakFlux
 import FengWangKac.BoltzmannRightPeakGlobal
 import FengWangKac.BoltzmannRightPeakHardy
@@ -3027,6 +3029,7 @@ import FengWangKac.BoltzmannRightPeakInterpolation
 import FengWangKac.BoltzmannRightPeakLayers
 import FengWangKac.BoltzmannRightPeakLocal
 import FengWangKac.BoltzmannRightPeakLow
+import FengWangKac.BoltzmannRightPeakMargin
 import FengWangKac.BoltzmannRightPeakPowers
 import FengWangKac.BoltzmannRightPeakRadial
 import FengWangKac.BoltzmannRightPeakRatio
