@@ -790,6 +790,9 @@ import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
 import FengWangKac.BoltzmannHSEhAxes
+import FengWangKac.BoltzmannHSEhCharge
+import FengWangKac.BoltzmannHSEhConvergence
+import FengWangKac.BoltzmannHSEhOrbit
 import FengWangKac.BoltzmannHSEhPhi
 import FengWangKac.BoltzmannHSEhScalar
 import FengWangKac.BoltzmannHSEhSupport
