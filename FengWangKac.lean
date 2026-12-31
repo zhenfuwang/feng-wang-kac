@@ -875,6 +875,14 @@ import FengWangKac.BoltzmannHSEahBudget
 import FengWangKac.BoltzmannHSEahIntegrated
 import FengWangKac.BoltzmannHSEahNear
 import FengWangKac.BoltzmannHSEahSupport
+import FengWangKac.BoltzmannHSEaiError
+import FengWangKac.BoltzmannHSEaiSpeed
+import FengWangKac.BoltzmannHSEaiTranslate
+import FengWangKac.BoltzmannHSEaiTurn
+import FengWangKac.BoltzmannHSEajApprox
+import FengWangKac.BoltzmannHSEajFixed
+import FengWangKac.BoltzmannHSEajPortion
+import FengWangKac.BoltzmannHSEajPrice
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
