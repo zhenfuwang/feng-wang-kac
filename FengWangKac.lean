@@ -411,11 +411,14 @@ import FengWangKac.BoltzmannCollisionEstimate
 import FengWangKac.BoltzmannCollisionTerm
 import FengWangKac.BoltzmannCompactChaosBound
 import FengWangKac.BoltzmannCompactChaosDense
+import FengWangKac.BoltzmannCompactChaosFloor
 import FengWangKac.BoltzmannCompactChaosJoint
 import FengWangKac.BoltzmannCompactChaosMoment
 import FengWangKac.BoltzmannCompactChaosPoint
+import FengWangKac.BoltzmannCompactChaosSpread
 import FengWangKac.BoltzmannCompactChaosTilt
 import FengWangKac.BoltzmannCompactChaosZero
+import FengWangKac.BoltzmannCompactChaosZone
 import FengWangKac.BoltzmannCompareSector
 import FengWangKac.BoltzmannComparisonDefect
 import FengWangKac.BoltzmannCondition
