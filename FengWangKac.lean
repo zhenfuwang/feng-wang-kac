@@ -1767,10 +1767,12 @@ import FengWangKac.BoltzmannSpreadVolume
 import FengWangKac.BoltzmannSquarePair
 import FengWangKac.BoltzmannStabilityApproximation
 import FengWangKac.BoltzmannStabilityBarrier
+import FengWangKac.BoltzmannStabilityCrossing
 import FengWangKac.BoltzmannStabilityDistance
 import FengWangKac.BoltzmannStabilityGrowth
 import FengWangKac.BoltzmannStabilityKernel
 import FengWangKac.BoltzmannStabilityLoss
+import FengWangKac.BoltzmannStabilityNeighborhood
 import FengWangKac.BoltzmannStabilityTransform
 import FengWangKac.BoltzmannStaticAbsorb
 import FengWangKac.BoltzmannStaticCharge
