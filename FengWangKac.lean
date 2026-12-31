@@ -1753,6 +1753,8 @@ import FengWangKac.BoltzmannSpreadSurplus
 import FengWangKac.BoltzmannSpreadTime
 import FengWangKac.BoltzmannSpreadVolume
 import FengWangKac.BoltzmannSquarePair
+import FengWangKac.BoltzmannStabilityKernel
+import FengWangKac.BoltzmannStabilityLoss
 import FengWangKac.BoltzmannStaticAbsorb
 import FengWangKac.BoltzmannStaticCharge
 import FengWangKac.BoltzmannStaticChargeRow
