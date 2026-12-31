@@ -1079,6 +1079,7 @@ import FengWangKac.BoltzmannHSLpPower
 import FengWangKac.BoltzmannHSLpResidual
 import FengWangKac.BoltzmannHSLpStability
 import FengWangKac.BoltzmannHSLqCenter
+import FengWangKac.BoltzmannHSLqCompact
 import FengWangKac.BoltzmannHSLqDerivative
 import FengWangKac.BoltzmannHSLqFatou
 import FengWangKac.BoltzmannHSLqFour
@@ -1093,6 +1094,7 @@ import FengWangKac.BoltzmannHSLqShield
 import FengWangKac.BoltzmannHSLqSmooth
 import FengWangKac.BoltzmannHSLqSob
 import FengWangKac.BoltzmannHSLqTensor
+import FengWangKac.BoltzmannHSLqUnique
 import FengWangKac.BoltzmannHSLqVector
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
