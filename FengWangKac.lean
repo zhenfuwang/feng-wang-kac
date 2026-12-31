@@ -1171,8 +1171,12 @@ import FengWangKac.BoltzmannHSLsTrajectories
 import FengWangKac.BoltzmannHSLsUniform
 import FengWangKac.BoltzmannHSLtApprox
 import FengWangKac.BoltzmannHSLtDual
+import FengWangKac.BoltzmannHSLtEmpirical
 import FengWangKac.BoltzmannHSLtEnvelope
+import FengWangKac.BoltzmannHSLtFamily
 import FengWangKac.BoltzmannHSLtRead
+import FengWangKac.BoltzmannHSLtTests
+import FengWangKac.BoltzmannHSLtVariance
 import FengWangKac.BoltzmannHSLtWeak
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
