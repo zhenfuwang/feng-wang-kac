@@ -511,6 +511,8 @@ import FengWangKac.BoltzmannCutoffUnique
 import FengWangKac.BoltzmannCutoffWeak
 import FengWangKac.BoltzmannCutoffWeakIdentity
 import FengWangKac.BoltzmannCutoffWeakTests
+import FengWangKac.BoltzmannDampingCollision
+import FengWangKac.BoltzmannDampingWeight
 import FengWangKac.BoltzmannData
 import FengWangKac.BoltzmannDecayAngular
 import FengWangKac.BoltzmannDecayBackground
