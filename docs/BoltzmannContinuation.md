@@ -162,6 +162,17 @@ Let $r_i=2^{-i}$, let $W_i\ge W(r_i)$, and set $q=1+1/m>1$. Both of the followin
 
 Indeed $B(r_i)$ is [bounded by](../FengWangKac/BoltzmannCriticalTraceSum.lean) $B_i=1+128\cdot2^\kappa\sum_{k<i}W_k$. Failure of the test forces $W_i B_i^m\ge\varepsilon$ for every $i$. Summing this gives [polynomial growth](../FengWangKac/BoltzmannCriticalTraceNecessary.lean) $B_N\ge(\varepsilon N)^{1/(1+m)}$. Also $W_i/B_i\le\varepsilon^{-1/m}W_i^q$, so the product of the ratios $B_{i+1}/B_i$ is bounded by $\exp(C\sum_{i<N} W_i^q)$. Together these imply [logarithmic divergence](../FengWangKac/BoltzmannCriticalTraceLogarithm.lean) at exponent $q$. Conversely every bounded slice admits [geometrically decaying bounds](../FengWangKac/BoltzmannCriticalTraceReverse.lean) by the moment estimates.
 
+#### A critical Lorentz test
+
+Set $p_c=3/(3-\kappa)$ and take the same $n>0$ and $q>1$ as above. [LorentzTrace.lorentz_iff](../FengWangKac/BoltzmannLorentzTraceGlobal.lean) uses the large-value part of the weighted Lorentz condition $F(v)=\langle v\rangle^n u_t(v)\in L^{p_c,q}$. It is imposed separately at each $t>0$, without time uniformity. The [exact dyadic formulation](../FengWangKac/BoltzmannLorentzTraceQuantiles.lean) requires levels $L_i\ge0$ with
+$$
+ |\{F>L_i\}|\le r_i^3,\qquad
+ z_i=L_i r_i^{3-\kappa},\qquad \sum_{i\ge0} z_i^q<\infty .
+$$
+Here $r_i=2^{-i}$. The low-value part is controlled by the velocity moments. The code uses these distribution inequalities directly. This condition is equivalent to the global conclusion when tested at every positive time, and to regularity of the tested time when $0<\sigma<\nu$.
+
+Write $Y_i=r_i^{-\kappa}\int_{\{F>L_i\}}F$. [Splitting at level $L_{i+1}$](../FengWangKac/BoltzmannLorentzTraceLayer.lean) gives $Y_i\le 2^{3-\kappa}z_{i+1}+2^{-\kappa}Y_{i+1}$. Absolute continuity gives $r_i^\kappa Y_i\to0$. Since $z$ is bounded, [backward iteration](../FengWangKac/BoltzmannLorentzTraceRemainder.lean) first bounds $Y$ uniformly. Raising the inequality to power $q$ gives a coefficient at most $1/2$ on $Y_{i+1}^q$ because $\kappa\ge2$. Thus [the normalized tails are summable to power $q$](../FengWangKac/BoltzmannLorentzTraceTail.lean). The [localized cap estimate](../FengWangKac/BoltzmannLorentzTraceBall.lean) allows $W_i=3^n((4\pi/3)z_i+Y_i)$. Conversely a bounded slice satisfies the [quantile test by Chebyshev's inequality and high moments](../FengWangKac/BoltzmannLorentzTraceBounded.lean). A proof of the quantile test from general initial data remains open.
+
 ## Entropic chaos at the endpoint
 
 Write $H_N(F\mid g)=N^{-1}H(F\mid g^{\otimes N})$. The proof of [through_first_loss](../FengWangKac/BoltzmannTerminalEndpoint.lean) works even when $\sigma\ge\nu$. No regularity of the one-particle solution at the terminal time is assumed.
