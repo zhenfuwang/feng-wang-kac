@@ -844,6 +844,7 @@ import FengWangKac.BoltzmannHSLStages
 import FengWangKac.BoltzmannHSLStep
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
+import FengWangKac.BoltzmannHSLhDefs
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
