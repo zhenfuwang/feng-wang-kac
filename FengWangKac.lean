@@ -855,6 +855,13 @@ import FengWangKac.BoltzmannHSEaeProbe
 import FengWangKac.BoltzmannHSEaeSlab
 import FengWangKac.BoltzmannHSEaeSlice
 import FengWangKac.BoltzmannHSEaeTest
+import FengWangKac.BoltzmannHSEafCharge
+import FengWangKac.BoltzmannHSEafPolar
+import FengWangKac.BoltzmannHSEafSplit
+import FengWangKac.BoltzmannHSEagAction
+import FengWangKac.BoltzmannHSEagCost
+import FengWangKac.BoltzmannHSEagPair
+import FengWangKac.BoltzmannHSEagReversal
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
