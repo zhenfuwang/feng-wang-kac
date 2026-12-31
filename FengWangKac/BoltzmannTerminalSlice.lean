@@ -24,9 +24,9 @@ variable {seq : ℕ → Velocity → ℝ} {ι : Type*} {φ : ℕ → ℕ} {h : V
 open Viscosity Partial Partial.Smoothing
 variable {P : Scheme b γ f} {times : ℕ → ℝ}
 
-theorem common_base (h : P.Limit φ u) (hT : 0 < T) :
+theorem common_interval (h : P.Limit φ u) (hT : 0 < T) :
     ∃ a d, (∀ t ∈ Icc 0 T, Base (version P φ t) a d) ∧
-      ∀ n v, d ≤ relativeProfile a (P.path n T) v := by
+      ∀ t ∈ Icc 0 T, ∀ n v, d ≤ relativeProfile a (P.path n t) v := by
   obtain ⟨c,hc,A,hA,hl⟩ := scheme_floor P hT.le
   let a := 1/(2*A)
   have ha : 0 < a := by unfold a; positivity
@@ -40,10 +40,16 @@ theorem common_base (h : P.Limit φ u) (hT : 0 < T) :
     field_simp [(thermalScale_pos ha).ne']
   refine ⟨a,d,fun t ht => ⟨version_density h ht.1,ha,hd,fun v => he ?_,
     ((version_limit h).relative ht.1 ha 0).1⟩,
-    fun n v => he (hl n T (right_mem_Icc.mpr hT.le) v)⟩
+    fun t ht n v => he (hl n t ht v)⟩
   refine (le_ciInf ?_).trans (le_max_right _ _)
   exact fun n => hl n _ ⟨le_min (Nat.cast_nonneg n) (le_max_right _ _),
     (min_le_right _ _).trans (max_le ht.2 hT.le)⟩ v
+
+theorem common_base (h : P.Limit φ u) (hT : 0 < T) :
+    ∃ a d, (∀ t ∈ Icc 0 T, Base (version P φ t) a d) ∧
+      ∀ n v, d ≤ relativeProfile a (P.path n T) v := by
+  obtain ⟨a,d,hu,hp⟩ := common_interval h hT
+  exact ⟨a,d,hu,hp T (right_mem_Icc.mpr hT.le)⟩
 
 theorem reference (h : P.Limit φ u) (hT : 0 < T) (hε : 0 < ε) :
     ∃ a d g m L, (∀ t ∈ Icc 0 T, Base (version P φ t) a d) ∧
