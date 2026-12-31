@@ -1256,6 +1256,8 @@ import FengWangKac.BoltzmannHSLwFull
 import FengWangKac.BoltzmannHSLwResolvent
 import FengWangKac.BoltzmannHSLwSmooth
 import FengWangKac.BoltzmannHSLwTail
+import FengWangKac.BoltzmannHSLwaLift
+import FengWangKac.BoltzmannHSLwaSmooth
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
