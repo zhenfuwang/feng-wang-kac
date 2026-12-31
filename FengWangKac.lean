@@ -817,6 +817,7 @@ import FengWangKac.BoltzmannHSLStep
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSLxAngularRoot
+import FengWangKac.BoltzmannHSLxErrors
 import FengWangKac.BoltzmannHSLxGrowth
 import FengWangKac.BoltzmannHSLxMismatch
 import FengWangKac.BoltzmannHSLxRadial
