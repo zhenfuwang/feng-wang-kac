@@ -1291,9 +1291,15 @@ import FengWangKac.BoltzmannHSUpFull
 import FengWangKac.BoltzmannHSUpInformation
 import FengWangKac.BoltzmannHSUpInterval
 import FengWangKac.BoltzmannHSUpTrace
+import FengWangKac.BoltzmannHSUqCollision
 import FengWangKac.BoltzmannHSUqDistance
 import FengWangKac.BoltzmannHSUqFamily
 import FengWangKac.BoltzmannHSUqInterpolation
+import FengWangKac.BoltzmannHSUqLocal
+import FengWangKac.BoltzmannHSUqOpen
+import FengWangKac.BoltzmannHSUqOutside
+import FengWangKac.BoltzmannHSUqPositive
+import FengWangKac.BoltzmannHSUqRates
 import FengWangKac.BoltzmannHSUqRepresentative
 import FengWangKac.BoltzmannHSUqStep
 import FengWangKac.BoltzmannHSUyAbsorption

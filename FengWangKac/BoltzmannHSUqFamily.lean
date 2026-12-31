@@ -29,7 +29,7 @@ variable {L₁ L₂ M₁ M₂ : ℝ} {I : Set ℝ}
 variable {φ : ℕ → ℕ} {S : Viscosity.Scheme b γ f}
 variable {seq : ℕ → Velocity → ℝ} {flows : ℕ → ℝ → Velocity → ℝ}
 /-- Uniform estimates in the index and in time. -/
-def Family (I : Set ℝ) (flows : ℕ → ℝ → Velocity → ℝ) : Prop :=
+def RegularFamily (I : Set ℝ) (flows : ℕ → ℝ → Velocity → ℝ) : Prop :=
   ∀ k d, ∃ M ≥ 0, ∀ n, ∀ t ∈ I, Shape k d M (flows n t)
 
 /-- Simultaneous convergence in every weighted mixed difference. -/
@@ -43,7 +43,7 @@ theorem branch_limit (he : ∀ v, Tendsto (fun n => seq n v) atTop (𝓝 (g v)))
   | nil => exact he v
   | cons x xs ih => exact (ih (v+x)).sub (ih v)
 
-theorem Family.bound (h : Family I flows)
+theorem RegularFamily.bound (h : RegularFamily I flows)
     (he : ∀ t ∈ I, ∀ v, Tendsto (fun n => flows n t v) atTop (𝓝 (u t v))) :
     ∀ k d, ∃ M ≥ 0, (∀ n, ∀ t ∈ I, Shape k d M (flows n t)) ∧
       ∀ t ∈ I, Shape k d M (u t) := by
@@ -53,19 +53,19 @@ theorem Family.bound (h : Family I flows)
   exact le_of_tendsto' (branch_limit (seq := fun n => flows n t) (he t ht) xs v).abs
     (fun n => hm n t ht hw hn v)
 
-theorem Family.uniform (h : Family I flows)
+theorem RegularFamily.uniform (h : RegularFamily I flows)
     (he : ∀ t ∈ I, ∀ v, Tendsto (fun n => flows n t v) atTop (𝓝 (u t v))) :
     Uniform I u := fun k d => by
   obtain ⟨M,hM,_,hm⟩ := h.bound he k d
   exact ⟨M,hM,hm⟩
 
-theorem Family.pointwise (h : Family I (S.path ∘ φ)) (hi : I ⊆ Ici 0) (hu : S.Limit φ u)
+theorem RegularFamily.pointwise (h : RegularFamily I (S.path ∘ φ)) (hi : I ⊆ Ici 0) (hu : S.Limit φ u)
     (t : ℝ) (ht : t ∈ I) (v : Velocity) :
     Tendsto (fun n => S.path (φ n) t v) atTop (𝓝 (S.representative φ t v)) := by
   obtain ⟨_,_,hm⟩ := h 0 1
   exact canonical_pointwise hu (hi ht) (fun n => hm n t ht) v
 
-theorem Family.strongly (h : Family I flows) (hu : Uniform I u)
+theorem RegularFamily.strongly (h : RegularFamily I flows) (hu : Uniform I u)
     (he : ∀ ε > (0:ℝ), ∀ᶠ n in atTop, ∀ t ∈ I, ∀ v, |flows n t v - u t v| ≤ ε) :
     Strongly I flows u := by
   intro k d ε hε
@@ -75,7 +75,7 @@ theorem Family.strongly (h : Family I flows) (hu : Uniform I u)
   filter_upwards [he δ hδ] with n hn t ht
   exact hd (hn t ht) (shape_sub (hm n t ht) (hk t ht))
 
-theorem Family.convergence (h : Family I (S.path ∘ φ)) (hi : I ⊆ Icc 0 T)
+theorem RegularFamily.convergence (h : RegularFamily I (S.path ∘ φ)) (hi : I ⊆ Icc 0 T)
     (hu : S.Limit φ u) : Strongly I (S.path ∘ φ) (S.representative φ) := by
   have he := h.pointwise (fun _ ht => (hi ht).1) hu
   obtain ⟨M,hM,hm,hz⟩ := h.bound he 4 2
