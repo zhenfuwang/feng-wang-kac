@@ -384,6 +384,8 @@ import FengWangKac.BoltzmannCappedLossComparison
 import FengWangKac.BoltzmannCappedLossDyadic
 import FengWangKac.BoltzmannCappedLossEstimate
 import FengWangKac.BoltzmannCappedLossGlobal
+import FengWangKac.BoltzmannCappedLossLocal
+import FengWangKac.BoltzmannCappedLossMorrey
 import FengWangKac.BoltzmannCappedLossPropagation
 import FengWangKac.BoltzmannCappedLossSlope
 import FengWangKac.BoltzmannCappedLossThreshold
