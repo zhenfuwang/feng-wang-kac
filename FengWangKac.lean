@@ -3024,6 +3024,7 @@ import FengWangKac.BoltzmannRightPeakEscape
 import FengWangKac.BoltzmannRightPeakFatou
 import FengWangKac.BoltzmannRightPeakFinite
 import FengWangKac.BoltzmannRightPeakFlux
+import FengWangKac.BoltzmannRightPeakGain
 import FengWangKac.BoltzmannRightPeakGlobal
 import FengWangKac.BoltzmannRightPeakHardy
 import FengWangKac.BoltzmannRightPeakHigh
@@ -3048,6 +3049,7 @@ import FengWangKac.BoltzmannRightPeakSelect
 import FengWangKac.BoltzmannRightPeakSelection
 import FengWangKac.BoltzmannRightPeakShort
 import FengWangKac.BoltzmannRightPeakSplit
+import FengWangKac.BoltzmannRightPeakStrict
 import FengWangKac.BoltzmannRightPeakTime
 import FengWangKac.BoltzmannRightPeakTrade
 import FengWangKac.BoltzmannRightPeakTravel
