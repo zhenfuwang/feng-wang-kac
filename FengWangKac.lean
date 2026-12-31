@@ -353,9 +353,11 @@ import FengWangKac.BoltzmannCapMassErrors
 import FengWangKac.BoltzmannCapMassExponents
 import FengWangKac.BoltzmannCapMassExterior
 import FengWangKac.BoltzmannCapMassFlux
+import FengWangKac.BoltzmannCapMassForward
 import FengWangKac.BoltzmannCapMassGeometry
 import FengWangKac.BoltzmannCapMassGrowth
 import FengWangKac.BoltzmannCapMassIntegral
+import FengWangKac.BoltzmannCapMassIteration
 import FengWangKac.BoltzmannCapMassLocal
 import FengWangKac.BoltzmannCapMassLoss
 import FengWangKac.BoltzmannCapMassLower
@@ -363,9 +365,12 @@ import FengWangKac.BoltzmannCapMassMaximum
 import FengWangKac.BoltzmannCapMassNear
 import FengWangKac.BoltzmannCapMassProbe
 import FengWangKac.BoltzmannCapMassReturn
+import FengWangKac.BoltzmannCapMassSchedule
 import FengWangKac.BoltzmannCapMassShell
 import FengWangKac.BoltzmannCapMassShift
+import FengWangKac.BoltzmannCapMassStage
 import FengWangKac.BoltzmannCapMassTail
+import FengWangKac.BoltzmannCapMassWait
 import FengWangKac.BoltzmannCapMassWindow
 import FengWangKac.BoltzmannCarre
 import FengWangKac.BoltzmannCarriedAverage
