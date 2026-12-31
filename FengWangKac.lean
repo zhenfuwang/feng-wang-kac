@@ -1703,6 +1703,12 @@ import FengWangKac.BoltzmannHSLxoSmooth
 import FengWangKac.BoltzmannHSLxoWeight
 import FengWangKac.BoltzmannHSLxpProduct
 import FengWangKac.BoltzmannHSLxpProject
+import FengWangKac.BoltzmannHSLxqAngle
+import FengWangKac.BoltzmannHSLxqEstimate
+import FengWangKac.BoltzmannHSLxqVariation
+import FengWangKac.BoltzmannHSLxrCombination
+import FengWangKac.BoltzmannHSLxrDynamics
+import FengWangKac.BoltzmannHSLxrObserve
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
