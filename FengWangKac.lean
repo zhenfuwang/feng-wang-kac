@@ -766,6 +766,7 @@ import FengWangKac.BoltzmannGridCompact
 import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
 import FengWangKac.BoltzmannHSECone
+import FengWangKac.BoltzmannHSEGlobal
 import FengWangKac.BoltzmannHSEJoin
 import FengWangKac.BoltzmannHSELocal
 import FengWangKac.BoltzmannHSEOperator
