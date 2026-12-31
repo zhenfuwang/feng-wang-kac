@@ -1890,6 +1890,8 @@ import FengWangKac.BoltzmannHSUbcVariance
 import FengWangKac.BoltzmannHSUbdChaos
 import FengWangKac.BoltzmannHSUbdOsgood
 import FengWangKac.BoltzmannHSUbdRows
+import FengWangKac.BoltzmannHSUbeDraw
+import FengWangKac.BoltzmannHSUbeTurn
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
