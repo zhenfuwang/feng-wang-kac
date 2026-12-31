@@ -3322,6 +3322,7 @@ import FengWangKac.BoltzmannTranslateIntegral
 import FengWangKac.BoltzmannTransportCancellation
 import FengWangKac.BoltzmannTransportChaos
 import FengWangKac.BoltzmannTransportConservation
+import FengWangKac.BoltzmannTransportConservative
 import FengWangKac.BoltzmannTransportCut
 import FengWangKac.BoltzmannTransportDrift
 import FengWangKac.BoltzmannTransportEnergy
