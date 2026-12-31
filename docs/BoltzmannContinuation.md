@@ -200,6 +200,25 @@ Then $0\le a_N\le1$ for $N\ge2$, and uniform entropic chaos is equivalent to $a_
 
 For $\nu<1$, [Fisher control of the physical particle laws](../FengWangKac/BoltzmannHSLwkParticles.lean) gives a [compactness theorem for the marginals](../FengWangKac/BoltzmannHSLwqHierarchy.lean). Along a common subsequence every fixed marginal converges on compact time intervals in [weighted $L^1$](../FengWangKac/BoltzmannHSLwrUniform.lean) with weight $1+\sum_i |v_i|^2$. Its limit solves the infinite hierarchy. At each fixed time the [de Finetti representation](../FengWangKac/BoltzmannHSLwzDeFinetti.lean) gives a mixture of product densities and preserves the initial Fisher bound in expectation. It does not imply that the mixture is concentrated on a single density. [Factorization of all pair limits](../FengWangKac/BoltzmannHSLwsFactor.lean) is equivalent to uniform entropic chaos in the setting of the two-particle criterion. [Pair uniqueness in the hierarchy](../FengWangKac/BoltzmannHSLwtHierarchy.lean) is a sufficient condition.
 
+### A sufficient uniqueness theorem for the one-particle equation
+
+Fix a viscosity limit $u$ and $0<\nu<1$. For each $T>0$, consider a jointly measurable family $g$ of probability densities defined almost everywhere on $(0,T)$ with
+$$
+ \int_0^T \left(I(g_s)+\int \langle v\rangle^4 g_s(v)\,dv\right)\,ds<\infty .
+$$
+Here the [Fisher bound](../FengWangKac/BoltzmannHSLxxSlice.lean) is the variational one, with a measurable integrable majorant for both terms. The [weak equation](../FengWangKac/BoltzmannTransportEquation.lean) holds for every nonnegative bounded Lipschitz $C^2$ test $\psi$ on a common full-measure set of times,
+$$
+ \int \psi\,g_t=\int\psi\,f_0+
+ \int_0^t\iiint(\psi(v')-\psi(v))\,|v-w|^\gamma b\,g_s(v)g_s(w)\,d\sigma\,dw\,dv\,ds .
+$$
+It also holds for signed compactly supported $C^2$ tests.
+
+If some subsequential marginal at a positive time differs from the corresponding tensor of $u$, [Transport.from_limit](../FengWangKac/BoltzmannTransportChaos.lean) constructs such a $g$ differing from $u$ on a set of times of positive measure. The proof uses the hierarchy to select [approximate trajectories](../FengWangKac/BoltzmannHSLxxFatou.lean) on a countable family of tests, passes to the limit in the [collision drift](../FengWangKac/BoltzmannTransportDrift.lean), and [retains a terminal discrepancy](../FengWangKac/BoltzmannTransportGap.lean).
+
+[Equation.conserves](../FengWangKac/BoltzmannTransportConservation.lean) gives the initial mass, momentum and kinetic energy almost everywhere in time. For $a=|v-x|^2$, use $\psi_\delta(v)=a/(1+\delta a)$. The [sum of both increments](../FengWangKac/BoltzmannTransportCancellation.lean) is bounded in absolute value by $16 |v-w|\,|v'-v|$, independently of $\delta$ and $x$. [Exchange symmetry and the Fisher bound](../FengWangKac/BoltzmannTransportPairDrift.lean) permit dominated convergence first in the collision variables and then in time. Varying $x$ recovers all momentum components.
+
+Consequently [ConservativeUniqueness.chaos](../FengWangKac/BoltzmannTransportConservative.lean) gives uniform entropic chaos if every such conservative solution equals $u$ almost everywhere in time and velocity. This uniqueness statement remains open in the general supercritical case.
+
 ### A sufficient stability condition on the reference solution
 
 For $0<\nu<1$, [Rows.chaos](../FengWangKac/BoltzmannHSUbdChaos.lean) gives uniform entropic chaos from a time-integrable bound uniform in the fixed partner velocity, for all sufficiently fine collision cutoffs at almost every time. One [sufficient potential estimate](../FengWangKac/BoltzmannHSUbhCriterion.lean) takes $A=-2-\gamma>0$, $A\le b_0\le 2A$ and $\nu<2-2A/b_0$. On each finite time interval one needs $K<\infty$ and a positive function $Z$ with $Z^A$ integrable such that for almost every $t$,
