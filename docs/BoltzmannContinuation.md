@@ -31,10 +31,10 @@ For every such limit the [collision equation in $L^1$](../FengWangKac/BoltzmannH
 
 The [physical entropy production](../FengWangKac/BoltzmannHSUuProduction.lean) is finite and continuous. Writing $\mathcal H(f)=\int f\log f$ and $P=f\otimes f$, the [exact balance](../FengWangKac/BoltzmannHSUuBalance.lean) gives
 
-$
+$$
  \mathcal H(f_s)-\mathcal H(f_t)=\int_s^t \mathcal D(f_r)\,dr,\qquad
  \mathcal D(f)=\frac14\int W(P'-P)(\log P'-\log P)\,dv\,dw\,d\sigma .
-$
+$$
 
 ## The exceptional set
 
