@@ -3409,6 +3409,7 @@ import FengWangKac.BoltzmannSubgaussian
 import FengWangKac.BoltzmannSubrateDrift
 import FengWangKac.BoltzmannSubsetGaussian
 import FengWangKac.BoltzmannSuperlevelAngular
+import FengWangKac.BoltzmannSuperlevelBand
 import FengWangKac.BoltzmannSuperlevelComparison
 import FengWangKac.BoltzmannSuperlevelContinuity
 import FengWangKac.BoltzmannSuperlevelCut
@@ -3423,6 +3424,7 @@ import FengWangKac.BoltzmannSuperlevelPeak
 import FengWangKac.BoltzmannSuperlevelPotential
 import FengWangKac.BoltzmannSuperlevelReversal
 import FengWangKac.BoltzmannSuperlevelSpin
+import FengWangKac.BoltzmannSuperlevelVelocity
 import FengWangKac.BoltzmannSuperlevelWindow
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
