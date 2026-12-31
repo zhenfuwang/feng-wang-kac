@@ -1002,6 +1002,10 @@ import FengWangKac.BoltzmannHSEbkWait
 import FengWangKac.BoltzmannHSEblFlat
 import FengWangKac.BoltzmannHSEblOrders
 import FengWangKac.BoltzmannHSEblPrice
+import FengWangKac.BoltzmannHSEbmEstimate
+import FengWangKac.BoltzmannHSEbmInterior
+import FengWangKac.BoltzmannHSEbmOpen
+import FengWangKac.BoltzmannHSEbmTime
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
