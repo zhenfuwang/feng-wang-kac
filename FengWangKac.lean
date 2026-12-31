@@ -794,12 +794,14 @@ import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCompare
 import FengWangKac.BoltzmannHSLCore
 import FengWangKac.BoltzmannHSLDuhamel
+import FengWangKac.BoltzmannHSLFill
 import FengWangKac.BoltzmannHSLGate
 import FengWangKac.BoltzmannHSLHits
 import FengWangKac.BoltzmannHSLMass
 import FengWangKac.BoltzmannHSLPacket
 import FengWangKac.BoltzmannHSLPigeonhole
 import FengWangKac.BoltzmannHSLReach
+import FengWangKac.BoltzmannHSLRight
 import FengWangKac.BoltzmannHSLSeed
 import FengWangKac.BoltzmannHSLWeak
 import FengWangKac.BoltzmannHSLWindow
@@ -808,6 +810,7 @@ import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUDistortion
 import FengWangKac.BoltzmannHSUGain
 import FengWangKac.BoltzmannHSUGeometry
+import FengWangKac.BoltzmannHSULoss
 import FengWangKac.BoltzmannHSUMoment
 import FengWangKac.BoltzmannHSUPovzner
 import FengWangKac.BoltzmannHSUSector
