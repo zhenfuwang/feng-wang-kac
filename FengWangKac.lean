@@ -1482,6 +1482,8 @@ import FengWangKac.BoltzmannHSUwTaylor
 import FengWangKac.BoltzmannHSUwTruncate
 import FengWangKac.BoltzmannHSUxBackward
 import FengWangKac.BoltzmannHSUxBudget
+import FengWangKac.BoltzmannHSUxDiscrepancy
+import FengWangKac.BoltzmannHSUxMaster
 import FengWangKac.BoltzmannHSUxPenalty
 import FengWangKac.BoltzmannHSUxReadout
 import FengWangKac.BoltzmannHSUxTensor
