@@ -1911,6 +1911,13 @@ import FengWangKac.BoltzmannHSUbdOsgood
 import FengWangKac.BoltzmannHSUbdRows
 import FengWangKac.BoltzmannHSUbeDraw
 import FengWangKac.BoltzmannHSUbeTurn
+import FengWangKac.BoltzmannHSUbfArc
+import FengWangKac.BoltzmannHSUbfClose
+import FengWangKac.BoltzmannHSUbgFar
+import FengWangKac.BoltzmannHSUbgLimit
+import FengWangKac.BoltzmannHSUbgRadial
+import FengWangKac.BoltzmannHSUbgSlope
+import FengWangKac.BoltzmannHSUbgYoung
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
