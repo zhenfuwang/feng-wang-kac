@@ -940,6 +940,8 @@ import FengWangKac.BoltzmannHSUcStrip
 import FengWangKac.BoltzmannHSUcThrough
 import FengWangKac.BoltzmannHSUcUniform
 import FengWangKac.BoltzmannHSUcVolume
+import FengWangKac.BoltzmannHSUhCenter
+import FengWangKac.BoltzmannHSUhTransfer
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
