@@ -1323,6 +1323,9 @@ import FengWangKac.BoltzmannHSLwgSum
 import FengWangKac.BoltzmannHSLwhApprox
 import FengWangKac.BoltzmannHSLwhMajorant
 import FengWangKac.BoltzmannHSLwhTube
+import FengWangKac.BoltzmannHSLwiMix
+import FengWangKac.BoltzmannHSLwiSet
+import FengWangKac.BoltzmannHSLwiStable
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
