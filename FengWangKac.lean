@@ -1335,6 +1335,9 @@ import FengWangKac.BoltzmannHSLwhTube
 import FengWangKac.BoltzmannHSLwiMix
 import FengWangKac.BoltzmannHSLwiSet
 import FengWangKac.BoltzmannHSLwiStable
+import FengWangKac.BoltzmannHSLwjBound
+import FengWangKac.BoltzmannHSLwjDual
+import FengWangKac.BoltzmannHSLwjTest
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
