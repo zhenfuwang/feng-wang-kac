@@ -1240,6 +1240,9 @@ import FengWangKac.BoltzmannHSLvProjection
 import FengWangKac.BoltzmannHSLvStable
 import FengWangKac.BoltzmannHSLvStep
 import FengWangKac.BoltzmannHSLvSum
+import FengWangKac.BoltzmannHSLwAverage
+import FengWangKac.BoltzmannHSLwEquation
+import FengWangKac.BoltzmannHSLwFinite
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
