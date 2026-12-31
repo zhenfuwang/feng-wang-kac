@@ -942,6 +942,11 @@ import FengWangKac.BoltzmannHSEbaBlend
 import FengWangKac.BoltzmannHSEbaCompare
 import FengWangKac.BoltzmannHSEbaMean
 import FengWangKac.BoltzmannHSEbaOscillation
+import FengWangKac.BoltzmannHSEbbBounds
+import FengWangKac.BoltzmannHSEbbHolder
+import FengWangKac.BoltzmannHSEbbLebesgue
+import FengWangKac.BoltzmannHSEbbPoint
+import FengWangKac.BoltzmannHSEbbSum
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
