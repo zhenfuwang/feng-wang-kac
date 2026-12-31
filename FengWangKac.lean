@@ -3413,7 +3413,9 @@ import FengWangKac.BoltzmannSuperlevelComparison
 import FengWangKac.BoltzmannSuperlevelContinuity
 import FengWangKac.BoltzmannSuperlevelCut
 import FengWangKac.BoltzmannSuperlevelDual
+import FengWangKac.BoltzmannSuperlevelExit
 import FengWangKac.BoltzmannSuperlevelFlux
+import FengWangKac.BoltzmannSuperlevelKick
 import FengWangKac.BoltzmannSuperlevelLeak
 import FengWangKac.BoltzmannSuperlevelPair
 import FengWangKac.BoltzmannSuperlevelPayment
