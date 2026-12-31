@@ -895,7 +895,7 @@ The proof fixes an arbitrary $0<s<a_0$ before choosing the interval. [The tail d
 
 [ISV.corollary](../FengWangKac/BoltzmannISVCorollary.lean) uses the [existence and smoothing input](../FengWangKac/BoltzmannISVExistence.lean) corresponding to [Imbert, Silvestre and Villani, Theorems 1.6, 2.1 and Section 10](https://arxiv.org/abs/2409.01183). The input is an explicit proposition. It supplies a bounded classical solution with an initial trace and derivative decay on positive-time strips for data satisfying all polynomial weights.
 
-This existence input remains unproved here. For $\gamma+\nu\le-2$, the [direct global construction](#global-construction-in-the-subcritical-range) does not apply.
+This classical existence and smoothing input remains unproved here. For $\gamma+\nu\ge-2$, [Continuation.through_critical](../FengWangKac/BoltzmannCriticalTheorem.lean) obtains global existence and the particle conclusions directly in the time-integrated class.
 
 The [initial weight estimate](../FengWangKac/BoltzmannISVWeights.lean) works for every real exponent. For $\alpha(r)=(2r)^\gamma$ the [radial derivative ratio](../FengWangKac/BoltzmannISVPower.lean) is $|\gamma|$. We take $s=\nu/2$ and impose the stated two-sided comparison with $|\sin\theta|^{-2-\nu}$ and the sphere criterion on the unfolded kernel. [Folding the reflected collision integral](../FengWangKac/BoltzmannISVFolding.lean) transfers the solution to the equation used throughout this project.
 
@@ -1023,6 +1023,41 @@ The half-angle change of variables leaves a nonnegative deficit $M-f(v+\mathrm{r
 
 On the [angular band](../FengWangKac/BoltzmannContinuationBand.lean) $U/M<\theta\le 2U/M$, the [remaining deficit](../FengWangKac/BoltzmannContinuationCuts.lean) is at least $c M\langle v\rangle^{-3}$. The band has measure at least $c' M^\nu$. Since $\alpha<\nu$, [absorption](../FengWangKac/BoltzmannContinuationPeaks.lean) gives $Q(f,f)(v)\le 2\beta_2 M$ above a height threshold depending only on the data, kernel and horizon. An [exponential barrier](../FengWangKac/BoltzmannContinuationBarrier.lean) then [excludes early stopping](../FengWangKac/BoltzmannContinuationInterval.lean). Uniqueness identifies the resulting trajectories on overlaps.
 
+## Global construction on the critical line
+
+Assume $\gamma+\nu=-2$. Then $0<\nu<1$. Under the same hypotheses on the initial datum and the angular law, [Continuation.critical](../FengWangKac/BoltzmannCriticalTheorem.lean) gives all the conclusions of the subcritical theorem. Here the argument uses both refinements of the Fisher estimate. At a global maximum $M=f(v)$ of a time slice write $X=\langle v\rangle$.
+
+**Large velocities.** Set $Z=MX^4$. The [weighted cubic estimate](../FengWangKac/BoltzmannWFIUniform.lean) allows a [narrower angular band](../FengWangKac/BoltzmannHSUyBand.lean) of width proportional to $Z^{-1}$. The [singular convolution](../FengWangKac/BoltzmannHSUyLoss.lean) is at most $1+C Z^\nu/X^4$. After division by $M$, the angular deficit is at least $cZ^\nu/X^3$. Thus [absorption](../FengWangKac/BoltzmannHSUyAbsorption.lean) gives $Q(f,f)(v)\le2\beta_2 M$ for $X$ and $M$ sufficiently large.
+
+**Bounded velocities.** Fix the radius beyond which the previous argument applies. On the remaining ball any sufficiently large maximum with $Q(f,f)(v)>0$ must have [a fixed amount of Fisher information nearby](../FengWangKac/BoltzmannHSEyPeaks.lean). More precisely, with $B_s=B(v,s)$,
+
+$$
+\int_{B_{U/M}} f(w)|\nabla\log f(w)|^2\,dw\ge c_0>0.
+$$
+
+One first localizes the [singular integral](../FengWangKac/BoltzmannHSEyLoss.lean) and then uses a [local Sobolev estimate](../FengWangKac/BoltzmannHSEySobolev.lean). The constants are uniform over stopped solutions on a fixed finite horizon.
+
+**Local estimate.** For $0<\delta\le1/4$, the [local Fisher inequality](../FengWangKac/BoltzmannHSUzFisher.lean) reads
+
+$$
+\int_{B_\delta} f|\nabla\log f|^2
+\le C\left(\delta^\nu D_c(f)+\delta^2+
+  \delta^{-2}\int_{B_{C'\delta}}f\right).
+$$
+
+The [transverse comparison](../FengWangKac/BoltzmannHSUzPair.lean) averages over collision partners separated from the center and uses the cubic bound to exclude narrow cones. At fixed center of mass and relative speed, integrate the angular derivative of $F$ against a cutoff in a cap about the outgoing direction. This [bounds the tangential score](../FengWangKac/BoltzmannHSLzCap.lean) using $P-P'$, the partner score and the derivative of the cutoff. [Integration in the shell variables](../FengWangKac/BoltzmannHSUzShell.lean) and the angular lower bound give the displayed estimate.
+
+There is a [choice of radius](../FengWangKac/BoltzmannHSEyRadius.lean) between $U/M$ and $U'/M$ for which the last term is arbitrarily small. Here $U'$ depends on the desired smallness and the cubic bound. Taking $M$ large makes the middle term small too. It follows that $M^\nu\le C D_c(f)$ at every such growing peak.
+
+**Continuation.** The two regions give a common [relative growth estimate](../FengWangKac/BoltzmannCriticalRelative.lean) at large maxima,
+
+$$
+Q(f,f)(v) < d(1+D_c(f))M.
+$$
+
+The [exponential barrier](../FengWangKac/BoltzmannCriticalBudget.lean) has exponent $d(t+\int_0^t D_c(f_s)\,ds)$, bounded above by $d(T+2I(f_0))$ on $[0,T]$. The [stopping argument](../FengWangKac/BoltzmannCriticalExtension.lean) now gives a solution on every finite interval.
+
+
 ## Continuation at the critical Lebesgue exponent
 
 Suppose $\gamma+\nu\le-2$ and retain the initial data, power law and sphere assumptions above. Write
@@ -1059,7 +1094,7 @@ $$
 
 The [identity](../FengWangKac/BoltzmannCriticalRadius.lean) $M r^{3+\gamma}=d^{3+\gamma}M^{p\nu/3}X^{-3}$ makes the powers agree. [First choose $d$ small](../FengWangKac/BoltzmannCriticalThreshold.lean), then fix $L$, then increase the peak threshold. This gives $Q(g,g)(v)\le 2\beta_2 M$ and the same continuation argument applies.
 
-The Fisher estimate gives a uniform cubic integral. Here $p\ge3$, so interpolation with polynomial moments alone does not yield the strict bound. Establishing the tail condition from the initial assumptions remains open in this range.
+The Fisher estimate gives a uniform cubic integral. Here $p\ge3$, so interpolation with polynomial moments alone does not yield the strict bound. For $\gamma+\nu<-2$, establishing the tail condition from the initial assumptions remains open. The case of equality is covered by the [direct argument](#global-construction-on-the-critical-line).
 
 ## A universal sphere bound in three dimensions
 
