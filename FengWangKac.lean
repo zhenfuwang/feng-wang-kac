@@ -627,7 +627,9 @@ import FengWangKac.BoltzmannDiscountedPairs
 import FengWangKac.BoltzmannDiscreteIntegral
 import FengWangKac.BoltzmannDissipationCS
 import FengWangKac.BoltzmannDissipationTest
+import FengWangKac.BoltzmannDissipativeAdvance
 import FengWangKac.BoltzmannDissipativeChain
+import FengWangKac.BoltzmannDissipativeChaos
 import FengWangKac.BoltzmannDissipativeCharge
 import FengWangKac.BoltzmannDissipativeContinuity
 import FengWangKac.BoltzmannDissipativeDerivative
