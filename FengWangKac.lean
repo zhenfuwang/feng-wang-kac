@@ -837,6 +837,7 @@ import FengWangKac.BoltzmannHSLxPartners
 import FengWangKac.BoltzmannHSLxRadial
 import FengWangKac.BoltzmannHSLxScore
 import FengWangKac.BoltzmannHSLxShell
+import FengWangKac.BoltzmannHSLxShellGap
 import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
