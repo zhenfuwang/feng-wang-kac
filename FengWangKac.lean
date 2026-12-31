@@ -2138,6 +2138,8 @@ import FengWangKac.BoltzmannLargeGain
 import FengWangKac.BoltzmannLargeMass
 import FengWangKac.BoltzmannLargeTimeCompare
 import FengWangKac.BoltzmannLargeTimeCriterion
+import FengWangKac.BoltzmannLargeTimeLimits
+import FengWangKac.BoltzmannLargeTimeResult
 import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLinearGibbs
 import FengWangKac.BoltzmannLinearLaw
