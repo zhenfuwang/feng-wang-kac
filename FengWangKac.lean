@@ -1196,6 +1196,7 @@ import FengWangKac.BoltzmannMorreyCoefficient
 import FengWangKac.BoltzmannMorreyCollision
 import FengWangKac.BoltzmannMorreyComparison
 import FengWangKac.BoltzmannMorreyControl
+import FengWangKac.BoltzmannMorreyCriterion
 import FengWangKac.BoltzmannMorreyDyadic
 import FengWangKac.BoltzmannMorreyLoss
 import FengWangKac.BoltzmannMorreyScale
