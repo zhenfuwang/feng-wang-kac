@@ -1157,6 +1157,13 @@ import FengWangKac.BoltzmannHSEcoLower
 import FengWangKac.BoltzmannHSEcoNear
 import FengWangKac.BoltzmannHSEcoShell
 import FengWangKac.BoltzmannHSEcoWeight
+import FengWangKac.BoltzmannHSEcpPressure
+import FengWangKac.BoltzmannHSEcpShadow
+import FengWangKac.BoltzmannHSEcpTransfer
+import FengWangKac.BoltzmannHSEcpVariation
+import FengWangKac.BoltzmannHSEcqKernel
+import FengWangKac.BoltzmannHSEcqPressure
+import FengWangKac.BoltzmannHSEcqScale
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
