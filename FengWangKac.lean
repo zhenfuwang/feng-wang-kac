@@ -791,10 +791,13 @@ import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
+import FengWangKac.BoltzmannHSEhChoose
 import FengWangKac.BoltzmannHSEhConvergence
 import FengWangKac.BoltzmannHSEhOrbit
 import FengWangKac.BoltzmannHSEhPhi
+import FengWangKac.BoltzmannHSEhProximity
 import FengWangKac.BoltzmannHSEhScalar
+import FengWangKac.BoltzmannHSEhSelection
 import FengWangKac.BoltzmannHSEhSupport
 import FengWangKac.BoltzmannHSEhVelocity
 import FengWangKac.BoltzmannHSEwCubic
