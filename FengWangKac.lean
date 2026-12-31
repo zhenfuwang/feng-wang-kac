@@ -1360,8 +1360,13 @@ import FengWangKac.BoltzmannHSUsHeight
 import FengWangKac.BoltzmannHSUsIntegral
 import FengWangKac.BoltzmannHSUsLimit
 import FengWangKac.BoltzmannHSUsUniform
+import FengWangKac.BoltzmannHSUtContinuity
+import FengWangKac.BoltzmannHSUtFlux
+import FengWangKac.BoltzmannHSUtOrbit
 import FengWangKac.BoltzmannHSUtQuartic
+import FengWangKac.BoltzmannHSUtRadial
 import FengWangKac.BoltzmannHSUtRotation
+import FengWangKac.BoltzmannHSUtStrong
 import FengWangKac.BoltzmannHSUtWeighted
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
