@@ -462,6 +462,7 @@ import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCovarianceGap
 import FengWangKac.BoltzmannCriticalBarrier
 import FengWangKac.BoltzmannCriticalBudget
+import FengWangKac.BoltzmannCriticalClassical
 import FengWangKac.BoltzmannCriticalClip
 import FengWangKac.BoltzmannCriticalCollision
 import FengWangKac.BoltzmannCriticalExtension
