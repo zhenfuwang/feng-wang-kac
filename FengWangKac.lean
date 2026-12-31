@@ -728,6 +728,8 @@ import FengWangKac.BoltzmannEntropySupportCenter
 import FengWangKac.BoltzmannEntropySupportClosed
 import FengWangKac.BoltzmannEntropySupportCloud
 import FengWangKac.BoltzmannEntropySupportDepth
+import FengWangKac.BoltzmannEntropySupportDepthPair
+import FengWangKac.BoltzmannEntropySupportDepthTest
 import FengWangKac.BoltzmannEntropySupportEntropy
 import FengWangKac.BoltzmannEntropySupportEvent
 import FengWangKac.BoltzmannEntropySupportExcess
@@ -741,6 +743,7 @@ import FengWangKac.BoltzmannEntropySupportOrder
 import FengWangKac.BoltzmannEntropySupportPartition
 import FengWangKac.BoltzmannEntropySupportProbe
 import FengWangKac.BoltzmannEntropySupportProducts
+import FengWangKac.BoltzmannEntropySupportScale
 import FengWangKac.BoltzmannEntropySupportSelect
 import FengWangKac.BoltzmannEntropySupportTail
 import FengWangKac.BoltzmannEntropySupportVariance
