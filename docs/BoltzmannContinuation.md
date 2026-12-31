@@ -258,6 +258,24 @@ The [speed split](../FengWangKac/BoltzmannEntropySupportScale.lean) uses $|z|^{\
 
 [EntropyUniqueness.chaos](../FengWangKac/BoltzmannEntropySupportChaos.lean) reduces uniform entropic chaos to uniqueness among conservative trajectories with all the preceding bounds. This uniqueness problem remains open for general supercritical data.
 
+### Restarting entropy control at a rough slice
+
+Suppose the specific entropy $H_N(s)$ relative to $u_s^{\otimes N}$ tends to zero at one time $s\ge0$, where $u$ denotes the positive representative of a viscosity limit. For $G$ as above and $D_s=D(u_s\mid G)$, every $\delta>0$ admits a $q>0$ such that for all $t\ge s$, all $N\ge2$ and every event $B$,
+$$
+ F_N(t)(B)\le e^{N(D_s+\delta)}G^{\otimes N}(B)
+      +\frac{H_N(s)+1/N}{q}+e^{-Nq}.
+$$
+The constants can depend on the slice $u_s$. Its exponential velocity moment and cubic bound give a [small positive Rényi tilt](../FengWangKac/BoltzmannRenewalTilt.lean). [Comparison of likelihoods](../FengWangKac/BoltzmannRenewalCeiling.lean) controls the excess of $F_N(s)$ above the new threshold. The [order-preserving particle evolution](../FengWangKac/BoltzmannRenewalEvent.lean) then gives the displayed bound. No upper bound on $u_s$ is needed. At every fixed $t\ge s$, [later_entropy](../FengWangKac/BoltzmannRenewalSupport.lean) gives $D(h\mid G)\le D_s$ almost surely in any directing law of the limiting hierarchy.
+
+[Shifting the hierarchy](../FengWangKac/BoltzmannRenewalShift.lean) to this time preserves the evolution equation. If factorization fails at $s+T$, [later_witness](../FengWangKac/BoltzmannRenewalWitness.lean) yields a weak trajectory $g$ on $(0,T]$ starting at $u_s$ and differing from $u_{s+\cdot}$ on a set of times of positive measure. It conserves the initial mass, momentum and energy, has all polynomial moments bounded on this interval, and satisfies $D(g_r\mid G)\le D_s$ for almost every $r$. It also satisfies
+$$
+ \operatorname*{ess\,lim}_{r\downarrow0}\|g_r-u_s\|_1=0,\qquad
+ \operatorname*{ess\,lim}_{r\downarrow0}D(g_r\mid u_s)=0.
+$$
+For the [first limit](../FengWangKac/BoltzmannRenewalStrong.lean), choose one smooth bounded test almost attaining the entropy variational formula for $u_s$. Both densities are close in total variation to the same tilted Gaussian for small $r$. The [second limit](../FengWangKac/BoltzmannRenewalTrace.lean) uses the Gaussian floor of $u_s$, conservation and a [lower estimate for nonnegative tests](../FengWangKac/BoltzmannRenewalTail.lean).
+
+[Renewal.chaos_of_local](../FengWangKac/BoltzmannRenewalChaos.lean) shows that it suffices to have one-sided local uniqueness in [this class](../FengWangKac/BoltzmannRenewalTrajectory.lean) after each positive time. In fact, if uniform entropic chaos fails, there exists $s>0$ with entropy chaos at every time in $[0,s]$ and competing trajectories on arbitrarily short intervals to its right. The proof uses [pair convergence only up to the endpoint](../FengWangKac/BoltzmannPairLimitUpper.lean) and [closure of a half-open interval of chaotic times](../FengWangKac/BoltzmannRenewalPrefix.lean).
+
 ### A sufficient stability condition on the reference solution
 
 For $0<\nu<1$, [Rows.chaos](../FengWangKac/BoltzmannHSUbdChaos.lean) gives uniform entropic chaos from a time-integrable bound uniform in the fixed partner velocity, for all sufficiently fine collision cutoffs at almost every time. One [sufficient potential estimate](../FengWangKac/BoltzmannHSUbhCriterion.lean) takes $A=-2-\gamma>0$, $A\le b_0\le 2A$ and $\nu<2-2A/b_0$. On each finite time interval one needs $K<\infty$ and a positive function $Z$ with $Z^A$ integrable such that for almost every $t$,
@@ -280,6 +298,8 @@ $$
 This permits a singular value at $s$ and does not require an estimate from the left. Neither condition is known here for all the data of the manuscript.
 
 The proof discards relative speeds below $\rho_n=2\cdot4^{-n/(\gamma+3)}$. [The discarded contribution](../FengWangKac/BoltzmannOsgoodScales.lean) is bounded by a constant times $4^{-n}$. Set $B=4^{A/(\gamma+3)}$. The estimate on the remaining speeds follows by combining [the Fisher bound](../FengWangKac/BoltzmannOsgoodTruncated.lean) with the peak bound, giving a rate at most $C\min(Z^A,B^n)$. Summing [geometric layers](../FengWangKac/BoltzmannOsgoodTail.lean) bounds its integral by $C(t-s+nB\varepsilon)$. Choose $\varepsilon$ small and then $n$ large. The [comparison estimate](../FengWangKac/BoltzmannOsgoodInterval.lean) amplifies the error by at most $2^n$, so agreement at $s$ extends throughout this interval. A [one-sided bound on growth](../FengWangKac/BoltzmannOsgoodGrowth.lean) then [propagates agreement on the whole half-line](../FengWangKac/BoltzmannOsgoodRight.lean).
+
+In the same angular range, [Renewal.chaos_off_control](../FengWangKac/BoltzmannRenewalSingular.lean) requires one-sided uniqueness only at **singular times where the weak peak test above fails**. If also $0<\sigma<\nu$, [Renewal.exceptional](../FengWangKac/BoltzmannRenewalExceptional.lean) puts every such obstruction in a compact null set of Hausdorff dimension at most $\sigma/\nu$. The small size of the set alone does not establish uniqueness.
 
 ## Almost invariant particle laws at selected times
 
