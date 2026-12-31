@@ -937,6 +937,11 @@ import FengWangKac.BoltzmannHSEayWindows
 import FengWangKac.BoltzmannHSEazGap
 import FengWangKac.BoltzmannHSEazHomogeneous
 import FengWangKac.BoltzmannHSEazLow
+import FengWangKac.BoltzmannHSEbaArea
+import FengWangKac.BoltzmannHSEbaBlend
+import FengWangKac.BoltzmannHSEbaCompare
+import FengWangKac.BoltzmannHSEbaMean
+import FengWangKac.BoltzmannHSEbaOscillation
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
