@@ -3408,9 +3408,11 @@ import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
 import FengWangKac.BoltzmannSubrateDrift
 import FengWangKac.BoltzmannSubsetGaussian
+import FengWangKac.BoltzmannSuperlevelAngular
 import FengWangKac.BoltzmannSuperlevelPair
 import FengWangKac.BoltzmannSuperlevelPotential
 import FengWangKac.BoltzmannSuperlevelReversal
+import FengWangKac.BoltzmannSuperlevelSpin
 import FengWangKac.BoltzmannSupportedGain
 import FengWangKac.BoltzmannSurvival
 import FengWangKac.BoltzmannSwapAxes
