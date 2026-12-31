@@ -795,6 +795,10 @@ import FengWangKac.BoltzmannHSERates
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
+import FengWangKac.BoltzmannHSEaaDyadic
+import FengWangKac.BoltzmannHSEaaKernel
+import FengWangKac.BoltzmannHSEaaShell
+import FengWangKac.BoltzmannHSEaaWindow
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
