@@ -3136,6 +3136,8 @@ import FengWangKac.BoltzmannRightCostBound
 import FengWangKac.BoltzmannRightCostBounded
 import FengWangKac.BoltzmannRightCostBurst
 import FengWangKac.BoltzmannRightCostClock
+import FengWangKac.BoltzmannRightCostClosed
+import FengWangKac.BoltzmannRightCostEscape
 import FengWangKac.BoltzmannRightCostGlobal
 import FengWangKac.BoltzmannRightCostGrowth
 import FengWangKac.BoltzmannRightCostPotential
