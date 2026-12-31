@@ -817,6 +817,9 @@ import FengWangKac.BoltzmannHSEyPeaks
 import FengWangKac.BoltzmannHSEyRadius
 import FengWangKac.BoltzmannHSEySmall
 import FengWangKac.BoltzmannHSEySobolev
+import FengWangKac.BoltzmannHSEzGrowth
+import FengWangKac.BoltzmannHSEzLocal
+import FengWangKac.BoltzmannHSEzModerate
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCompare
