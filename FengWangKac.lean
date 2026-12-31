@@ -2351,6 +2351,9 @@ import FengWangKac.BoltzmannInformationBound
 import FengWangKac.BoltzmannInformationTime
 import FengWangKac.BoltzmannInitialCorrection
 import FengWangKac.BoltzmannIntegralAE
+import FengWangKac.BoltzmannIntegralLossClosure
+import FengWangKac.BoltzmannIntegralLossPrimitive
+import FengWangKac.BoltzmannIntegralLossSlope
 import FengWangKac.BoltzmannInvariantCollision
 import FengWangKac.BoltzmannInvariantFlow
 import FengWangKac.BoltzmannInvariantFlux
