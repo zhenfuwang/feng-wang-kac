@@ -381,6 +381,7 @@ import FengWangKac.BoltzmannCapMassWait
 import FengWangKac.BoltzmannCapMassWindow
 import FengWangKac.BoltzmannCappedLossBudget
 import FengWangKac.BoltzmannCappedLossComparison
+import FengWangKac.BoltzmannCappedLossCounting
 import FengWangKac.BoltzmannCappedLossCriterion
 import FengWangKac.BoltzmannCappedLossDyadic
 import FengWangKac.BoltzmannCappedLossEstimate
