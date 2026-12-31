@@ -764,11 +764,13 @@ import FengWangKac.BoltzmannGridCompact
 import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
 import FengWangKac.BoltzmannHSECone
+import FengWangKac.BoltzmannHSEJoin
 import FengWangKac.BoltzmannHSELocal
 import FengWangKac.BoltzmannHSEOperator
 import FengWangKac.BoltzmannHSEPicard
 import FengWangKac.BoltzmannHSEPositive
 import FengWangKac.BoltzmannHSEStrip
+import FengWangKac.BoltzmannHSEUnique
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLHits
