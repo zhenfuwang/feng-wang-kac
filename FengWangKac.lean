@@ -863,8 +863,11 @@ import FengWangKac.BoltzmannHSLzDefs
 import FengWangKac.BoltzmannHSLzDensity
 import FengWangKac.BoltzmannHSLzFlow
 import FengWangKac.BoltzmannHSLzIntegral
+import FengWangKac.BoltzmannHSLzKernel
+import FengWangKac.BoltzmannHSLzLocalized
 import FengWangKac.BoltzmannHSLzMoment
 import FengWangKac.BoltzmannHSLzPolar
+import FengWangKac.BoltzmannHSLzRestricted
 import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
