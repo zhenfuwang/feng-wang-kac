@@ -831,6 +831,14 @@ import FengWangKac.BoltzmannHSEacHardy
 import FengWangKac.BoltzmannHSEacMoving
 import FengWangKac.BoltzmannHSEacStack
 import FengWangKac.BoltzmannHSEacWeights
+import FengWangKac.BoltzmannHSEadContinuity
+import FengWangKac.BoltzmannHSEadCover
+import FengWangKac.BoltzmannHSEadEnvelope
+import FengWangKac.BoltzmannHSEadLebesgue
+import FengWangKac.BoltzmannHSEadStack
+import FengWangKac.BoltzmannHSEadTail
+import FengWangKac.BoltzmannHSEadTrace
+import FengWangKac.BoltzmannHSEadVanishing
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
