@@ -1680,6 +1680,16 @@ import FengWangKac.BoltzmannHSUaoChange
 import FengWangKac.BoltzmannHSUaoJoint
 import FengWangKac.BoltzmannHSUaoNear
 import FengWangKac.BoltzmannHSUaoRadial
+import FengWangKac.BoltzmannHSUapAngle
+import FengWangKac.BoltzmannHSUapFlow
+import FengWangKac.BoltzmannHSUapReverse
+import FengWangKac.BoltzmannHSUapTail
+import FengWangKac.BoltzmannHSUaqAction
+import FengWangKac.BoltzmannHSUaqContinuity
+import FengWangKac.BoltzmannHSUaqImpact
+import FengWangKac.BoltzmannHSUaqRough
+import FengWangKac.BoltzmannHSUaqShift
+import FengWangKac.BoltzmannHSUaqStable
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
