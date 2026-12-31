@@ -1145,6 +1145,11 @@ import FengWangKac.BoltzmannHSEcnDrift
 import FengWangKac.BoltzmannHSEcnEstimate
 import FengWangKac.BoltzmannHSEcnEvent
 import FengWangKac.BoltzmannHSEcnPotential
+import FengWangKac.BoltzmannHSEcoDifference
+import FengWangKac.BoltzmannHSEcoLower
+import FengWangKac.BoltzmannHSEcoNear
+import FengWangKac.BoltzmannHSEcoShell
+import FengWangKac.BoltzmannHSEcoWeight
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
