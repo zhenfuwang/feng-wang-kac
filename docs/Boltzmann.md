@@ -977,6 +977,44 @@ The half-angle change of variables leaves a nonnegative deficit $M-f(v+\mathrm{r
 
 On the [angular band](../FengWangKac/BoltzmannContinuationBand.lean) $U/M<\theta\le 2U/M$, the [remaining deficit](../FengWangKac/BoltzmannContinuationCuts.lean) is at least $c M\langle v\rangle^{-3}$. The band has measure at least $c' M^\nu$. Since $\alpha<\nu$, [absorption](../FengWangKac/BoltzmannContinuationPeaks.lean) gives $Q(f,f)(v)\le 2\beta_2 M$ above a height threshold depending only on the data, kernel and horizon. An [exponential barrier](../FengWangKac/BoltzmannContinuationBarrier.lean) then [excludes early stopping](../FengWangKac/BoltzmannContinuationInterval.lean). Uniqueness identifies the resulting trajectories on overlaps.
 
+## Continuation at the critical Lebesgue exponent
+
+Suppose $\gamma+\nu\le-2$ and retain the initial data, power law and sphere assumptions above. Write
+
+$$
+p=\frac{3}{3+\gamma+\nu},\qquad \chi=\frac{9}{3+\gamma}.
+$$
+
+For each finite $T>0$, consider the family of all time slices $g=u_t$ of solutions in the integrated logarithmic class starting from $f_0$, with $0\le t\le \tau\le T$ and $u$ defined through $\tau$. Assume that for this family
+
+$$
+\lim_{L\to\infty}\sup_g
+\int_{\langle w\rangle^3g(w)\ge L}\langle w\rangle^\chi g(w)^p\,dw=0.
+$$
+
+[Critical.rates](../FengWangKac/BoltzmannCriticalPeaks.lean) constructs a unique global solution in the same class and proves the particle estimates and uniform chaos. [Critical.strict](../FengWangKac/BoltzmannCriticalStrict.lean) gives the same conclusion under a uniform $L^q$ bound on each such family for some $q>p$ that may depend on $T$. Indeed, interpolation with a sufficiently high even moment gives a bound at $p+\delta$ with weight $\chi+3\delta$ for $0<\delta<q-p$. [Truncation](../FengWangKac/BoltzmannCriticalInterpolation.lean) gains $L^{-\delta}$.
+
+To see the role of the exponent, let $M=g(v)=\max g$ and $X=\langle v\rangle$. A [fixed truncation](../FengWangKac/BoltzmannCriticalTail.lean) gives a uniform bound on $\int(2g)^p$. In the [angular comparison](../FengWangKac/BoltzmannCriticalClip.lean) one can then use a band of width comparable to $M^{-p/3}$. Its [negative contribution](../FengWangKac/BoltzmannCriticalCollision.lean) to $2Q(g,g)(v)$ has magnitude at least $c M^{1+p\nu/3}X^{-3}$ for large $M$.
+
+For the loss term choose $d>0$ and $r=d M^{-p/3} X^{-3/(3+\gamma)}$. Take $L$ large enough that the tail above is at most $d^3/2^\chi$. The [rescaled majorant](../FengWangKac/BoltzmannCriticalKernel.lean)
+
+$$
+k(y)=|y|^\gamma\mathbf1_{|y|<1}
+       +|y|^{\gamma p/(p-1)}\mathbf1_{|y|>1/2}
+$$
+
+is integrable since $\gamma p/(p-1)<-3$. [Splitting the convolution](../FengWangKac/BoltzmannCriticalLoss.lean) at $|v-w|=1$ and applying Young's inequality in the high-density region yields
+
+$$
+\int |v-w|^\gamma g(w)\,dw
+\le 1+ X^{-3}\big(C_\gamma L+
+d^{3+\gamma}(1+\|k\|_1) M^{p\nu/3}\big).
+$$
+
+The [identity](../FengWangKac/BoltzmannCriticalRadius.lean) $M r^{3+\gamma}=d^{3+\gamma}M^{p\nu/3}X^{-3}$ makes the powers agree. [First choose $d$ small](../FengWangKac/BoltzmannCriticalThreshold.lean), then fix $L$, then increase the peak threshold. This gives $Q(g,g)(v)\le 2\beta_2 M$ and the same continuation argument applies.
+
+The Fisher estimate gives a uniform cubic integral. Here $p\ge3$, so interpolation with polynomial moments alone does not yield the strict bound. Establishing the tail condition from the initial assumptions remains open in this range.
+
 ## A universal sphere bound in three dimensions
 
 [Curvature.sphere_gap](../FengWangKac/BoltzmannCurvatureUniversal.lean) proves the Imbert–Silvestre–Villani inequality with $\Lambda=1$ for every angular kernel in the project. At $\gamma=-2$, [Curvature.endpoint](../FengWangKac/BoltzmannCurvatureEndpoint.lean) therefore gives the global construction and uniform entropic chaos from the initial datum and angular power law alone.

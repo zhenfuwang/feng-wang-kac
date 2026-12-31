@@ -38,9 +38,11 @@ The [local entropy guide](docs/SharpLocal.md) covers the [smoothing and comparis
 
 ## Boltzmann results still open in Lean
 
-Work on the [Boltzmann manuscript](docs/Boltzmann.md) is paused. The following two parts of the proof still require results from continuum theory.
+The [Boltzmann manuscript](docs/Boltzmann.md) has two remaining problems in continuum theory.
 
 ### Hard spheres
+
+[Local construction](FengWangKac/BoltzmannHSELocal.lean) gives a conservative solution from measurable Gaussian data with lifetime depending only on the upper envelope. The [restart argument](FengWangKac/BoltzmannHSEJoin.lean) and [uniqueness](FengWangKac/BoltzmannHSEUnique.lean) apply on compact intervals. A [Gaussian moment](FengWangKac/BoltzmannHSUMoment.lean) is uniform over the available intervals.
 
 The missing steps are to construct a global conservative mild solution from $c_0e^{-A_0|v|^2}\le f_0\le C_0e^{-a_0|v|^2}$ and to derive the [uniform upper and late lower Gaussian bounds](FengWangKac/BoltzmannSphereBounds.lean). The lower bound at late times is needed only for $t\ge1$.
 
@@ -51,6 +53,8 @@ The finite-time rate, the uniform bound $\sup_{t\ge0}H_N(t)\le P e^{-r\sqrt{\log
 For $-3<\gamma\le-2$, $0<\nu<2$ and $\gamma+\nu\le-2$, the global corollary under the Imbert–Silvestre–Villani hypotheses still requires [ISV.Existence](FengWangKac/BoltzmannISVExistence.lean). This input supplies a bounded classical solution, its $L^1$ trace at zero and rapid decay of spatial derivatives on positive-time strips.
 
 Deriving the rates on every finite interval, $\lim_{N\to\infty}\sup_{t\ge0}H_N(t)=0$ and uniform $L^1$ convergence of each fixed marginal **from the initial and angular hypotheses alone** remains open in Lean for this range. [Relaxation.corollary](FengWangKac/BoltzmannRelaxationUniform.lean) proves these consequences with the existence input.
+
+[Critical.rates](FengWangKac/BoltzmannCriticalPeaks.lean) gives the particle conclusions in the integrated class under a [weighted tail criterion](docs/Boltzmann.md#continuation-at-the-critical-lebesgue-exponent) at $p_c=3/(3+\gamma+\nu)$. An unweighted $L^p$ bound for some $p>p_c$ on each finite horizon also [suffices](FengWangKac/BoltzmannCriticalStrict.lean). Both conditions concern local solutions up to their stopping times. Deriving either bound solely from the initial hypotheses remains open here.
 
 In the same very soft potential class with $\gamma+\nu>-2$, [Continuation.subcritical](FengWangKac/BoltzmannContinuationRates.lean) constructs a global solution in the time-integrated class under the angular power law and the sphere inequality with $\gamma^2\le4\Lambda$. The [continuation proof](docs/Boltzmann.md#global-construction-in-the-subcritical-range) gives the rates and uniform chaos directly. At $\gamma=-2$, [Curvature.endpoint](FengWangKac/BoltzmannCurvatureEndpoint.lean) supplies the [sphere inequality](docs/Boltzmann.md#a-universal-sphere-bound-in-three-dimensions). The stronger classical solution and smoothing statement still uses the external existence input.
 
