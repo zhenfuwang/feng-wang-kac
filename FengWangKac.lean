@@ -1132,6 +1132,10 @@ import FengWangKac.BoltzmannHSEclRadius
 import FengWangKac.BoltzmannHSEclReturn
 import FengWangKac.BoltzmannHSEcmDamping
 import FengWangKac.BoltzmannHSEcmReserve
+import FengWangKac.BoltzmannHSEcnDrift
+import FengWangKac.BoltzmannHSEcnEstimate
+import FengWangKac.BoltzmannHSEcnEvent
+import FengWangKac.BoltzmannHSEcnPotential
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
