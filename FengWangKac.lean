@@ -2133,9 +2133,15 @@ import FengWangKac.BoltzmannTaylor
 import FengWangKac.BoltzmannTensor
 import FengWangKac.BoltzmannTensorLaplace
 import FengWangKac.BoltzmannTermRule
+import FengWangKac.BoltzmannTerminalApproximation
+import FengWangKac.BoltzmannTerminalCap
+import FengWangKac.BoltzmannTerminalCharge
 import FengWangKac.BoltzmannTerminalFlux
 import FengWangKac.BoltzmannTerminalParticles
+import FengWangKac.BoltzmannTerminalPrice
+import FengWangKac.BoltzmannTerminalProfile
 import FengWangKac.BoltzmannTerminalSector
+import FengWangKac.BoltzmannTerminalSlice
 import FengWangKac.BoltzmannTerminalSquare
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
