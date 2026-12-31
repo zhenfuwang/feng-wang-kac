@@ -1221,6 +1221,8 @@ import FengWangKac.BoltzmannHSLuProbe
 import FengWangKac.BoltzmannHSLuReduce
 import FengWangKac.BoltzmannHSLuSmooth
 import FengWangKac.BoltzmannHSLuWeighted
+import FengWangKac.BoltzmannHSLvProjection
+import FengWangKac.BoltzmannHSLvStep
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
