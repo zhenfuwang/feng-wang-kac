@@ -918,11 +918,15 @@ import FengWangKac.BoltzmannHSEvWinner
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
+import FengWangKac.BoltzmannHSEwInduction
+import FengWangKac.BoltzmannHSEwInterior
 import FengWangKac.BoltzmannHSEwLimits
 import FengWangKac.BoltzmannHSEwPotential
 import FengWangKac.BoltzmannHSEwProduction
 import FengWangKac.BoltzmannHSEwPropagation
+import FengWangKac.BoltzmannHSEwReady
 import FengWangKac.BoltzmannHSEwResidual
+import FengWangKac.BoltzmannHSEwScheme
 import FengWangKac.BoltzmannHSEwSobolev
 import FengWangKac.BoltzmannHSEwTesting
 import FengWangKac.BoltzmannHSEwTime
