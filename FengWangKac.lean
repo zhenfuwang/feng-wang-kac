@@ -1272,6 +1272,15 @@ import FengWangKac.BoltzmannHSUoSingular
 import FengWangKac.BoltzmannHSUoSlice
 import FengWangKac.BoltzmannHSUoTracking
 import FengWangKac.BoltzmannHSUoUniform
+import FengWangKac.BoltzmannHSUpBlowup
+import FengWangKac.BoltzmannHSUpBranch
+import FengWangKac.BoltzmannHSUpComparison
+import FengWangKac.BoltzmannHSUpCriterion
+import FengWangKac.BoltzmannHSUpCusp
+import FengWangKac.BoltzmannHSUpFull
+import FengWangKac.BoltzmannHSUpInformation
+import FengWangKac.BoltzmannHSUpInterval
+import FengWangKac.BoltzmannHSUpTrace
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
