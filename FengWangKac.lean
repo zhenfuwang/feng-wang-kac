@@ -2502,8 +2502,11 @@ import FengWangKac.BoltzmannPowerFlux
 import FengWangKac.BoltzmannPowerLevel
 import FengWangKac.BoltzmannPowerReversal
 import FengWangKac.BoltzmannPredictDual
+import FengWangKac.BoltzmannPredictFisher
 import FengWangKac.BoltzmannPredictProfile
+import FengWangKac.BoltzmannPredictRotate
 import FengWangKac.BoltzmannPredictSection
+import FengWangKac.BoltzmannPredictSite
 import FengWangKac.BoltzmannPredictTest
 import FengWangKac.BoltzmannProductBarriers
 import FengWangKac.BoltzmannProductEnvelope
