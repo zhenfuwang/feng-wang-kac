@@ -710,12 +710,15 @@ import FengWangKac.BoltzmannFactorBounds
 import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFifthAction
+import FengWangKac.BoltzmannFifthAverage
 import FengWangKac.BoltzmannFifthCollect
+import FengWangKac.BoltzmannFifthCoordinate
 import FengWangKac.BoltzmannFifthExpected
 import FengWangKac.BoltzmannFifthHardy
 import FengWangKac.BoltzmannFifthLimit
 import FengWangKac.BoltzmannFifthMirror
 import FengWangKac.BoltzmannFifthPair
+import FengWangKac.BoltzmannFifthPower
 import FengWangKac.BoltzmannFifthProbe
 import FengWangKac.BoltzmannFifthRadial
 import FengWangKac.BoltzmannFifthShare
@@ -724,6 +727,7 @@ import FengWangKac.BoltzmannFifthTangent
 import FengWangKac.BoltzmannFifthTest
 import FengWangKac.BoltzmannFifthTime
 import FengWangKac.BoltzmannFifthTotal
+import FengWangKac.BoltzmannFifthUnweight
 import FengWangKac.BoltzmannFifthWeight
 import FengWangKac.BoltzmannFifthWeighted
 import FengWangKac.BoltzmannFiniteFlux
