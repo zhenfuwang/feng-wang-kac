@@ -1123,11 +1123,15 @@ import FengWangKac.BoltzmannHSLqTime
 import FengWangKac.BoltzmannHSLqUnique
 import FengWangKac.BoltzmannHSLqVector
 import FengWangKac.BoltzmannHSLrAngular
+import FengWangKac.BoltzmannHSLrCut
 import FengWangKac.BoltzmannHSLrFatou
 import FengWangKac.BoltzmannHSLrFlux
 import FengWangKac.BoltzmannHSLrFrame
 import FengWangKac.BoltzmannHSLrOrbit
 import FengWangKac.BoltzmannHSLrPrices
+import FengWangKac.BoltzmannHSLrStrong
+import FengWangKac.BoltzmannHSLrTesting
+import FengWangKac.BoltzmannHSLrTime
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
