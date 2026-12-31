@@ -772,12 +772,14 @@ import FengWangKac.BoltzmannGridCompact
 import FengWangKac.BoltzmannGridInvariant
 import FengWangKac.BoltzmannGridLimit
 import FengWangKac.BoltzmannHSECone
+import FengWangKac.BoltzmannHSEContinuum
 import FengWangKac.BoltzmannHSEGlobal
 import FengWangKac.BoltzmannHSEJoin
 import FengWangKac.BoltzmannHSELocal
 import FengWangKac.BoltzmannHSEOperator
 import FengWangKac.BoltzmannHSEPicard
 import FengWangKac.BoltzmannHSEPositive
+import FengWangKac.BoltzmannHSERates
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
