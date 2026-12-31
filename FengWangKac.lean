@@ -953,10 +953,12 @@ import FengWangKac.BoltzmannHSUcUniform
 import FengWangKac.BoltzmannHSUcVolume
 import FengWangKac.BoltzmannHSUdAngle
 import FengWangKac.BoltzmannHSUdBarrier
+import FengWangKac.BoltzmannHSUdClassical
 import FengWangKac.BoltzmannHSUdCollision
 import FengWangKac.BoltzmannHSUdContact
 import FengWangKac.BoltzmannHSUdCross
 import FengWangKac.BoltzmannHSUdCube
+import FengWangKac.BoltzmannHSUdDyadic
 import FengWangKac.BoltzmannHSUdEvent
 import FengWangKac.BoltzmannHSUdLoss
 import FengWangKac.BoltzmannHSUdLower
@@ -965,6 +967,7 @@ import FengWangKac.BoltzmannHSUdProduct
 import FengWangKac.BoltzmannHSUdRadial
 import FengWangKac.BoltzmannHSUdRadius
 import FengWangKac.BoltzmannHSUdScale
+import FengWangKac.BoltzmannHSUdSmooth
 import FengWangKac.BoltzmannHSUdTent
 import FengWangKac.BoltzmannHSUhCenter
 import FengWangKac.BoltzmannHSUhExchange
