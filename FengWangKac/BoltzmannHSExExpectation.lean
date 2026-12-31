@@ -9,7 +9,7 @@ open scoped ENNReal InnerProductSpace Topology ContDiff
 namespace FengWangKac.Boltzmann.Continuation.Exponential
 open JointEntropyPair Sharp Sums InformationTheory LongTime Appendix Relaxation
 
-variable {c C a A L B K M R T r s d δ ε τ γ l D ν₀ Λ α : ℝ}
+variable {c C a a₀ A L B K M R T r s d δ ε τ γ l D ν₀ Λ α : ℝ}
 variable {f g : Velocity → ℝ} {v w : Velocity} {b : Angular} {β : ℝ → ℝ}
 variable {u : ℝ → Velocity → ℝ} {N k j : ℕ} {p : Pair} {σ : Direction}
 variable {X Y x y z t : ℝ}
@@ -27,7 +27,7 @@ theorem cost_measurable (hm : Measurable f) (N : ℕ) (a γ : ℝ) :
 def pressure (N : ℕ) (a γ : ℝ) (f : Velocity → ℝ) (B : ℝ) :=
   2 * mean N a f + radialCost γ B
 
-theorem cost_expectation (hf : LogSlice f c C a A L) (hγ : VerySoft γ)
+theorem cost_expectation (hf : LogSlice f c C a₀ A L) (hγ : VerySoft γ)
     (hB : Expected volume (fun w => f w^3) B) (N : ℕ) (ha : 0 ≤ a) :
     Expected volume (cost N a γ f) (pressure N a γ f B * reserve N a f) := by
   have hm := cost_measurable hf.continuous.measurable N a γ
@@ -53,7 +53,7 @@ theorem cost_expectation (hf : LogSlice f c C a A L) (hγ : VerySoft γ)
   refine ⟨hh,?_⟩
   exact (integral_prod _ hh).trans_le ((integral_mono hk hj he).trans_eq (integral_const_mul _ _))
 
-theorem majorant_expectation (hf : LogSlice f c C a A L) (hγ : VerySoft γ)
+theorem majorant_expectation (hf : LogSlice f c C a₀ A L) (hγ : VerySoft γ)
     (hB : Expected volume (fun w => f w^3) B) (b : Angular) (N : ℕ) (ha : 0 ≤ a) :
     Expected events (majorant N a γ f b)
       (4 * (a^2 * b.betaTwo * pressure N a γ f B * reserve N a f)) := by

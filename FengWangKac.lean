@@ -781,14 +781,17 @@ import FengWangKac.BoltzmannHSEPositive
 import FengWangKac.BoltzmannHSEStrip
 import FengWangKac.BoltzmannHSETight
 import FengWangKac.BoltzmannHSEUnique
+import FengWangKac.BoltzmannHSExBarrier
 import FengWangKac.BoltzmannHSExCap
 import FengWangKac.BoltzmannHSExCut
+import FengWangKac.BoltzmannHSExDerivative
 import FengWangKac.BoltzmannHSExExpectation
 import FengWangKac.BoltzmannHSExKernel
 import FengWangKac.BoltzmannHSExMean
 import FengWangKac.BoltzmannHSExPair
 import FengWangKac.BoltzmannHSExRatio
 import FengWangKac.BoltzmannHSExSeries
+import FengWangKac.BoltzmannHSExStopped
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
 import FengWangKac.BoltzmannHSLCompare

@@ -9,7 +9,7 @@ open scoped ENNReal InnerProductSpace Topology ContDiff
 namespace FengWangKac.Boltzmann.Continuation.Exponential
 open JointEntropyPair Sharp Sums InformationTheory LongTime Appendix Relaxation
 
-variable {c C a A L B K M R T r s d δ ε τ γ l D ν₀ Λ α : ℝ}
+variable {c C a a₀ A L B K M R T r s d δ ε τ γ l D ν₀ Λ α : ℝ}
 variable {f g : Velocity → ℝ} {v w : Velocity} {b : Angular} {β : ℝ → ℝ}
 variable {u : ℝ → Velocity → ℝ} {N k j : ℕ} {p : Pair} {σ : Direction}
 variable {X Y x y z t : ℝ}
@@ -39,7 +39,7 @@ theorem charged_succ (N : ℕ) (a : ℝ) (f : Velocity → ℝ) (v : Velocity) :
   rw [pow_succ _ (N+1)]
   ring
 
-theorem weighted_int (hf : LogSlice f c C a A L) (N : ℕ) (a : ℝ) :
+theorem weighted_int (hf : LogSlice f c C a₀ A L) (N : ℕ) (a : ℝ) :
     Integrable (weighted N a f) := by
   induction N with
   | zero => simpa only [show weighted 0 a f = f from funext (weighted_zero f a)]
@@ -48,7 +48,7 @@ theorem weighted_int (hf : LogSlice f c C a A L) (N : ℕ) (a : ℝ) :
     rw [funext (weighted_succ N a f)]
     exact ih.add ((weight_int hf (by omega : 0 < 2*(N+1))).const_mul _)
 
-theorem charged_int (hf : LogSlice f c C a A L) (N : ℕ) (a : ℝ) :
+theorem charged_int (hf : LogSlice f c C a₀ A L) (N : ℕ) (a : ℝ) :
     Integrable (charged N a f) := by
   induction N with
   | zero =>
@@ -64,25 +64,25 @@ theorem mean_zero (hf : PositiveDensity f) (a : ℝ) : mean 0 a f = 1 := by
 theorem reserve_zero (f : Velocity → ℝ) (a : ℝ) : reserve 0 a f = moment 2 f := by
   simp only [reserve,charged_zero,moment]
 
-theorem mean_succ (hf : LogSlice f c C a A L) (N : ℕ) (a : ℝ) :
+theorem mean_succ (hf : LogSlice f c C a₀ A L) (N : ℕ) (a : ℝ) :
     mean (N+1) a f = mean N a f + term (N+1) a * moment (2*(N+1)) f := by
   unfold mean moment
   rw [funext (weighted_succ N a f),integral_add (weighted_int hf N a)
     ((weight_int hf (by omega : 0 < 2*(N+1))).const_mul _),integral_const_mul]
 
-theorem reserve_succ (hf : LogSlice f c C a A L) (N : ℕ) (a : ℝ) :
+theorem reserve_succ (hf : LogSlice f c C a₀ A L) (N : ℕ) (a : ℝ) :
     reserve (N+1) a f = reserve N a f + term (N+1) a * moment (2*(N+2)) f := by
   unfold reserve moment
   rw [funext (charged_succ N a f),integral_add (charged_int hf N a)
     ((weight_int hf (by omega : 0 < 2*(N+2))).const_mul _),integral_const_mul]
 
-theorem mean_mono (hf : LogSlice f c C a A L) (ha : 0 ≤ a) :
+theorem mean_mono (hf : LogSlice f c C a₀ A L) (ha : 0 ≤ a) :
     Monotone (fun N => mean N a f) := by
   refine monotone_nat_of_le_succ fun n => ?_
   rw [mean_succ hf]
   exact le_add_of_nonneg_right (mul_nonneg (term_nonneg ha _) (moment_nonneg hf.density _))
 
-theorem reserve_mono (hf : LogSlice f c C a A L) (ha : 0 ≤ a) :
+theorem reserve_mono (hf : LogSlice f c C a₀ A L) (ha : 0 ≤ a) :
     Monotone (fun N => reserve N a f) := by
   refine monotone_nat_of_le_succ fun n => ?_
   rw [reserve_succ hf]
