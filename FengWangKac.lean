@@ -1078,9 +1078,11 @@ import FengWangKac.BoltzmannHSLpPersistence
 import FengWangKac.BoltzmannHSLpPower
 import FengWangKac.BoltzmannHSLpResidual
 import FengWangKac.BoltzmannHSLpStability
+import FengWangKac.BoltzmannHSLqCanonical
 import FengWangKac.BoltzmannHSLqCenter
 import FengWangKac.BoltzmannHSLqCompact
 import FengWangKac.BoltzmannHSLqDerivative
+import FengWangKac.BoltzmannHSLqDiss
 import FengWangKac.BoltzmannHSLqFatou
 import FengWangKac.BoltzmannHSLqFour
 import FengWangKac.BoltzmannHSLqHilbert
