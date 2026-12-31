@@ -901,8 +901,11 @@ import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
+import FengWangKac.BoltzmannHSUcBarrier
 import FengWangKac.BoltzmannHSUcCoefficients
 import FengWangKac.BoltzmannHSUcCollision
+import FengWangKac.BoltzmannHSUcCommon
+import FengWangKac.BoltzmannHSUcContact
 import FengWangKac.BoltzmannHSUcData
 import FengWangKac.BoltzmannHSUcDifferences
 import FengWangKac.BoltzmannHSUcGaussian
@@ -913,6 +916,7 @@ import FengWangKac.BoltzmannHSUcProduct
 import FengWangKac.BoltzmannHSUcProfile
 import FengWangKac.BoltzmannHSUcPulse
 import FengWangKac.BoltzmannHSUcResponse
+import FengWangKac.BoltzmannHSUcStrip
 import FengWangKac.BoltzmannHSUcThrough
 import FengWangKac.BoltzmannHSUcVolume
 import FengWangKac.BoltzmannHSUyAbsorption
