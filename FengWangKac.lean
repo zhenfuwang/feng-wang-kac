@@ -1631,6 +1631,11 @@ import FengWangKac.BoltzmannHSUamHardy
 import FengWangKac.BoltzmannHSUamLow
 import FengWangKac.BoltzmannHSUamPrice
 import FengWangKac.BoltzmannHSUamRemote
+import FengWangKac.BoltzmannHSUanExchange
+import FengWangKac.BoltzmannHSUanKernel
+import FengWangKac.BoltzmannHSUanMass
+import FengWangKac.BoltzmannHSUanPairing
+import FengWangKac.BoltzmannHSUanShell
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
 import FengWangKac.BoltzmannHSUcBarrier
