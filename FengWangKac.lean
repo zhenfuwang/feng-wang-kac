@@ -903,6 +903,11 @@ import FengWangKac.BoltzmannHSEtFields
 import FengWangKac.BoltzmannHSEtMixed
 import FengWangKac.BoltzmannHSEtTail
 import FengWangKac.BoltzmannHSEtTrade
+import FengWangKac.BoltzmannHSEuAbsorb
+import FengWangKac.BoltzmannHSEuCollision
+import FengWangKac.BoltzmannHSEuDrift
+import FengWangKac.BoltzmannHSEuPartner
+import FengWangKac.BoltzmannHSEuRemainder
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
