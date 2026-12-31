@@ -977,7 +977,14 @@ import FengWangKac.BoltzmannHSUdSmooth
 import FengWangKac.BoltzmannHSUdTent
 import FengWangKac.BoltzmannHSUeAverage
 import FengWangKac.BoltzmannHSUeAxis
+import FengWangKac.BoltzmannHSUeBranches
+import FengWangKac.BoltzmannHSUeCross
 import FengWangKac.BoltzmannHSUeGrid
+import FengWangKac.BoltzmannHSUeHolder
+import FengWangKac.BoltzmannHSUeIndices
+import FengWangKac.BoltzmannHSUeLeibniz
+import FengWangKac.BoltzmannHSUeMirror
+import FengWangKac.BoltzmannHSUePowers
 import FengWangKac.BoltzmannHSUeRecoil
 import FengWangKac.BoltzmannHSUeRotate
 import FengWangKac.BoltzmannHSUhCenter
