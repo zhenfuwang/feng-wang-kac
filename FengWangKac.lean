@@ -1449,6 +1449,15 @@ import FengWangKac.BoltzmannHSUvMask
 import FengWangKac.BoltzmannHSUvResponse
 import FengWangKac.BoltzmannHSUvTrial
 import FengWangKac.BoltzmannHSUvWindow
+import FengWangKac.BoltzmannHSUwChain
+import FengWangKac.BoltzmannHSUwLimit
+import FengWangKac.BoltzmannHSUwRecursion
+import FengWangKac.BoltzmannHSUwSections
+import FengWangKac.BoltzmannHSUwSplit
+import FengWangKac.BoltzmannHSUwStat
+import FengWangKac.BoltzmannHSUwTail
+import FengWangKac.BoltzmannHSUwTaylor
+import FengWangKac.BoltzmannHSUwTruncate
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
