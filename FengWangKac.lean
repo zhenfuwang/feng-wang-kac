@@ -1492,6 +1492,10 @@ import FengWangKac.BoltzmannHSLwtHierarchy
 import FengWangKac.BoltzmannHSLwtPrimitive
 import FengWangKac.BoltzmannHSLwtProduct
 import FengWangKac.BoltzmannHSLwtProject
+import FengWangKac.BoltzmannHSLwuDefs
+import FengWangKac.BoltzmannHSLwuExtension
+import FengWangKac.BoltzmannHSLwuSample
+import FengWangKac.BoltzmannHSLwuSequence
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
