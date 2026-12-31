@@ -1674,6 +1674,14 @@ import FengWangKac.BoltzmannHSLxkBound
 import FengWangKac.BoltzmannHSLxkCloud
 import FengWangKac.BoltzmannHSLxkDini
 import FengWangKac.BoltzmannHSLxkSelection
+import FengWangKac.BoltzmannHSLxlAverage
+import FengWangKac.BoltzmannHSLxlKernels
+import FengWangKac.BoltzmannHSLxlProduct
+import FengWangKac.BoltzmannHSLxlTransmit
+import FengWangKac.BoltzmannHSLxmBounded
+import FengWangKac.BoltzmannHSLxmClosed
+import FengWangKac.BoltzmannHSLxmLinear
+import FengWangKac.BoltzmannHSLxmPerturb
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
