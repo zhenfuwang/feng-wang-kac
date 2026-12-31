@@ -2274,9 +2274,14 @@ import FengWangKac.BoltzmannRestartEvents
 import FengWangKac.BoltzmannRestartExcess
 import FengWangKac.BoltzmannRestartIteration
 import FengWangKac.BoltzmannRestartLog
+import FengWangKac.BoltzmannRestartNormalize
+import FengWangKac.BoltzmannRestartPairChaos
+import FengWangKac.BoltzmannRestartPairTails
+import FengWangKac.BoltzmannRestartRoot
 import FengWangKac.BoltzmannRestartScale
 import FengWangKac.BoltzmannRestartShift
 import FengWangKac.BoltzmannRestartSigned
+import FengWangKac.BoltzmannRestartSmall
 import FengWangKac.BoltzmannRestartTransfer
 import FengWangKac.BoltzmannRestrictedProduct
 import FengWangKac.BoltzmannRestrictedRows
