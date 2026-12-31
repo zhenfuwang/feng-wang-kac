@@ -1975,13 +1975,17 @@ import FengWangKac.BoltzmannJumpDuality
 import FengWangKac.BoltzmannJumpEntropy
 import FengWangKac.BoltzmannJumpForm
 import FengWangKac.BoltzmannJumpGapBudget
+import FengWangKac.BoltzmannJumpGapCompare
 import FengWangKac.BoltzmannJumpGapCost
 import FengWangKac.BoltzmannJumpGapFull
 import FengWangKac.BoltzmannJumpGapLocal
 import FengWangKac.BoltzmannJumpGapObservable
+import FengWangKac.BoltzmannJumpGapRemainder
 import FengWangKac.BoltzmannJumpGapSector
 import FengWangKac.BoltzmannJumpGapSize
+import FengWangKac.BoltzmannJumpGapSmallAngles
 import FengWangKac.BoltzmannJumpGapSquare
+import FengWangKac.BoltzmannJumpGapSurface
 import FengWangKac.BoltzmannJumpIntegral
 import FengWangKac.BoltzmannJumpScore
 import FengWangKac.BoltzmannJumpTangent
