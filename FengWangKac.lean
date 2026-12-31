@@ -830,6 +830,9 @@ import FengWangKac.BoltzmannFlowApproximation
 import FengWangKac.BoltzmannFlowLimit
 import FengWangKac.BoltzmannFluxDerivative
 import FengWangKac.BoltzmannFluxDomination
+import FengWangKac.BoltzmannFocusCover
+import FengWangKac.BoltzmannFocusNear
+import FengWangKac.BoltzmannFocusShift
 import FengWangKac.BoltzmannForm
 import FengWangKac.BoltzmannFormSymmetry
 import FengWangKac.BoltzmannForwardStep
