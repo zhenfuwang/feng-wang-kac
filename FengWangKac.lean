@@ -631,10 +631,12 @@ import FengWangKac.BoltzmannDissipativeCharge
 import FengWangKac.BoltzmannDissipativeContinuity
 import FengWangKac.BoltzmannDissipativeEdge
 import FengWangKac.BoltzmannDissipativeKernel
+import FengWangKac.BoltzmannDissipativeMaster
 import FengWangKac.BoltzmannDissipativePrice
 import FengWangKac.BoltzmannDissipativeProbe
 import FengWangKac.BoltzmannDissipativeReversal
 import FengWangKac.BoltzmannDissipativeSquare
+import FengWangKac.BoltzmannDissipativeSum
 import FengWangKac.BoltzmannDissipativeTangent
 import FengWangKac.BoltzmannDominated
 import FengWangKac.BoltzmannDoubleStat
