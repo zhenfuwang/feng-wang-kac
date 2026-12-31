@@ -972,6 +972,10 @@ import FengWangKac.BoltzmannHSEbdPair
 import FengWangKac.BoltzmannHSEbdProbe
 import FengWangKac.BoltzmannHSEbdProfile
 import FengWangKac.BoltzmannHSEbdTaylor
+import FengWangKac.BoltzmannHSEbeCross
+import FengWangKac.BoltzmannHSEbeNear
+import FengWangKac.BoltzmannHSEbeOrder
+import FengWangKac.BoltzmannHSEbeSymmetry
 import FengWangKac.BoltzmannHSEhAxes
 import FengWangKac.BoltzmannHSEhCharge
 import FengWangKac.BoltzmannHSEhChoose
