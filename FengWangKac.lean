@@ -895,6 +895,9 @@ import FengWangKac.BoltzmannHSLiRadial
 import FengWangKac.BoltzmannHSLjContinuity
 import FengWangKac.BoltzmannHSLjEnvelope
 import FengWangKac.BoltzmannHSLjLimit
+import FengWangKac.BoltzmannHSLkCurvature
+import FengWangKac.BoltzmannHSLkJensen
+import FengWangKac.BoltzmannHSLkShape
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
