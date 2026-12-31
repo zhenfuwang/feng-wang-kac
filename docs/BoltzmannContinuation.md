@@ -284,7 +284,54 @@ $$
 $$
 In particular, when $\nu<\min(1,2(\gamma+3))$, [PeakControl.chaos](../FengWangKac/BoltzmannHSUbiChaos.lean) applies if $\|f_t\|_\infty$ has a majorant $Z$ of this integrability. These sufficient conditions involve only the reference limit.
 
+### A one-sided criterion for singular times
+
+Let $A=-2-\gamma$, $\sigma=A-\nu>0$ and $\kappa=2+\sigma$. For the chosen viscosity limit $u$, the following conditions are equivalent.
+
+1. The classical solution is global, agrees with $u$ on every time slice up to velocity null sets, and satisfies the quantitative conclusions, including uniform entropic chaos.
+2. For every $s>0$ there is a $t>s$ and a positive measurable majorant $Z(r)\ge\|u_r\|_\infty$ almost everywhere on $(s,t]$ such that
+   $$
+   \sup_{\lambda>0}\lambda\,|\{r\in(s,t]:Z(r)^A>\lambda\}|\le\varepsilon_* .
+   $$
+3. At each $s\ge0$ the same estimate holds for arbitrarily small positive thresholds, with $t$ and $Z$ allowed to depend on the threshold.
+4. For every $s\ge0$, the essential right limit of $(r-s)\|u_r\|_\infty^A$ is zero.
+
+[RightPeak.small_iff](../FengWangKac/BoltzmannRightPeakClassical.lean) supplies a **single** $\varepsilon_*>0$ for condition 2. The proof of [weak_iff and decay_iff](../FengWangKac/BoltzmannRightPeakGlobal.lean) applies throughout the strict supercritical range. At a finite first loss of classical regularity the estimate in condition 2 must fail on **every** right interval. Proving it from the initial hypotheses for general data remains open.
+
+**Proof of the mass estimate.** Choose $p,q,\theta,\delta$ with
+$$
+ \sigma<p<1,\qquad A<q<1,\qquad
+ pq<\theta<\sigma,\qquad \delta=A-\theta>\nu.
+$$
+These [choices](../FengWangKac/BoltzmannRightPeakPowers.lean) are possible since $0<A<1$. For a center $w$, radius $r>0$ and time $y$, put
+$$
+ J_y(w,r)=\int e^{-|v-w|/r}u_y(v)\,dv,\qquad X_y(w,r)=J_y(w,r)/(C_0r^2),
+$$
+where $C_0=\max(1,2I(f_0))$. [Hardy's inequality](../FengWangKac/BoltzmannRightPeakHardy.lean) gives $0\le X\le1$. Fix the interval $(s,T]$ in condition 2. For $\rho>0$ [select a point](../FengWangKac/BoltzmannRightPeakChoice.lean) attaining at least half the supremum over all $s\le y<T,w,r$ of
+$$
+ \frac{(T-y)^{1/A} X_y(w,r)}{\max(\rho,r)^p}.
+$$
+Suppose the supremum is large. At the selected point write $X=X_y(w,r)$ and $a=r/X$. There is [room](../FengWangKac/BoltzmannRightPeakRoom.lean) for the interval $[y,y+Ka^A]$ inside the first half of $[y,T]$, with $K$ fixed below. On this interval [comparison of the ratios](../FengWangKac/BoltzmannRightPeakCompare.lean) and [interpolation](../FengWangKac/BoltzmannRightPeakInterpolation.lean) give
+$$
+ J_z(w,r)\le C Xr^2,\qquad
+ \int_{B_R(x)} u_z\le C X^q R^2\max(1,R/r)^{pq}
+$$
+for every $x$ and $R>0$.
+
+Set $\ell=r/\max(1,aZ(z))$. The [distribution of $\ell/|v-x|$](../FengWangKac/BoltzmannRightPeakVelocity.lean) under $u_z$ has tail bounded by $CX^q\ell^2 L^{-(2+pq)}$ at levels $L\le1$ and by $CX^q\ell^2 L^{-3}$ at $L\ge1$, using the height bound for the latter. [Integration](../FengWangKac/BoltzmannRightPeakScale.lean) at power $2+\theta$ yields
+$$
+ \sup_x\int |v-x|^{-2-\theta}u_z(v)\,dv
+ \le C X^q r^{-\theta}(1+(aZ(z))^\theta).
+$$
+The [collision bound](../FengWangKac/BoltzmannRightPeakFlux.lean) uses the angular moment of order $\delta$. Since $\theta<A$, a [second integration of distribution tails](../FengWangKac/BoltzmannRightPeakTime.lean) controls the time integral of $1+(aZ)^\theta$ by $C K a^A$ when $\varepsilon_*\le K$. The resulting [drop of $J$](../FengWangKac/BoltzmannRightPeakDrop.lean) on the interval is at most $C K X^{q-A}Xr^2$. Choose $K$ so this is at most $Xr^2/4$. For sufficiently small $\varepsilon_*$ the weak estimate also [selects a later time](../FengWangKac/BoltzmannRightPeakSelect.lean) with $J\le Xr^2/4$, contradicting the initial $J\ge Xr^2$. The bound on the supremum is independent of $\rho$. Taking $\rho=r$ gives [ball mass growth](../FengWangKac/BoltzmannRightPeakWeak.lean) with exponent $2+p>\kappa$ at $s$.
+
+**Detection of singular times.** In the intermediate range $0<\sigma<\nu$, at every $s>0$ each of conditions 2–4 tested at $s$ alone [characterizes regularity at $s$](../FengWangKac/BoltzmannRightPeakLocal.lean). Equivalently, $u_s$ has [finite essential height](../FengWangKac/BoltzmannSliceBoundSingular.lean), or satisfies the [single weighted inverse moment test](../FengWangKac/BoltzmannSliceBoundCriterion.lean). This includes singular times after the first one. The essential step is a [uniform peak drift bound](../FengWangKac/BoltzmannSliceBoundDrift.lean) for the approximating equations, valid below each fixed stopping height. A [moving barrier](../FengWangKac/BoltzmannSliceBoundBarrier.lean) propagates a bounded slice across the interval of improved ball growth. Thus any burst despite a good terminal trace would [persist throughout a preceding interval](../FengWangKac/BoltzmannSliceBoundPersistence.lean), contradicting the nullity of the burst set in this parameter range.
+
+For all $\sigma>0$, a first failure of entropic chaos would force [simultaneous obstructions](../FengWangKac/BoltzmannRenewalSimultaneous.lean) at the same positive time for every viscosity sequence converging to $u$. These include a burst, failure of the [one-sided gradient test](../FengWangKac/BoltzmannRenewalWeakGradient.lean), and competing weak trajectories. For $0<\sigma<\nu$ this time belongs to the compact singular set of Hausdorff dimension at most $\sigma/\nu$.
+
 ### One-sided weak integrability
+
+The following argument works directly with the particle hierarchy. The criterion above removes its extra angular restriction in the strict supercritical case.
 
 For $-3<\gamma<-2$ and $0<\nu<\min(1,2(\gamma+3))$, [WeakPeak.chaos](../FengWangKac/BoltzmannOsgoodPeak.lean) relaxes the time-integrability hypothesis. Write $A=-\gamma-2$. For every $s\ge0$ and $\varepsilon>0$ it suffices to have some $t>s$ and a positive measurable majorant $Z(r)\ge\|f_r\|_\infty$ for almost all $r\in(s,t]$ satisfying
 $$
@@ -295,7 +342,7 @@ $$
  \operatorname*{ess\,lim}_{r\downarrow s}(r-s)\|f_r\|_\infty^A=0
  \qquad\text{for every }s\ge0.
 $$
-This permits a singular value at $s$ and does not require an estimate from the left. Neither condition is known here for all the data of the manuscript.
+This hypothesis tests only times strictly to the right of $s$. Neither condition is known here for all the data of the manuscript.
 
 The proof discards relative speeds below $\rho_n=2\cdot4^{-n/(\gamma+3)}$. [The discarded contribution](../FengWangKac/BoltzmannOsgoodScales.lean) is bounded by a constant times $4^{-n}$. Set $B=4^{A/(\gamma+3)}$. The estimate on the remaining speeds follows by combining [the Fisher bound](../FengWangKac/BoltzmannOsgoodTruncated.lean) with the peak bound, giving a rate at most $C\min(Z^A,B^n)$. Summing [geometric layers](../FengWangKac/BoltzmannOsgoodTail.lean) bounds its integral by $C(t-s+nB\varepsilon)$. Choose $\varepsilon$ small and then $n$ large. The [comparison estimate](../FengWangKac/BoltzmannOsgoodInterval.lean) amplifies the error by at most $2^n$, so agreement at $s$ extends throughout this interval. A [one-sided bound on growth](../FengWangKac/BoltzmannOsgoodGrowth.lean) then [propagates agreement on the whole half-line](../FengWangKac/BoltzmannOsgoodRight.lean).
 
