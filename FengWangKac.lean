@@ -1303,6 +1303,14 @@ import FengWangKac.BoltzmannHSLweRelation
 import FengWangKac.BoltzmannHSLwfDirections
 import FengWangKac.BoltzmannHSLwfEven
 import FengWangKac.BoltzmannHSLwfProfile
+import FengWangKac.BoltzmannHSLwgBudget
+import FengWangKac.BoltzmannHSLwgDecompose
+import FengWangKac.BoltzmannHSLwgIntegrate
+import FengWangKac.BoltzmannHSLwgStep
+import FengWangKac.BoltzmannHSLwgSum
+import FengWangKac.BoltzmannHSLwhApprox
+import FengWangKac.BoltzmannHSLwhMajorant
+import FengWangKac.BoltzmannHSLwhTube
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
