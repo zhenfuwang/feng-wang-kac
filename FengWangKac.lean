@@ -2597,6 +2597,9 @@ import FengWangKac.BoltzmannNormComparison
 import FengWangKac.BoltzmannNormalizedGibbs
 import FengWangKac.BoltzmannOccupancy
 import FengWangKac.BoltzmannOperator
+import FengWangKac.BoltzmannOsgoodGrowth
+import FengWangKac.BoltzmannOsgoodInterval
+import FengWangKac.BoltzmannOsgoodRight
 import FengWangKac.BoltzmannOuterBand
 import FengWangKac.BoltzmannOuterGain
 import FengWangKac.BoltzmannOuterPower
