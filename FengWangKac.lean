@@ -915,7 +915,9 @@ import FengWangKac.BoltzmannHSUcContact
 import FengWangKac.BoltzmannHSUcData
 import FengWangKac.BoltzmannHSUcDifferences
 import FengWangKac.BoltzmannHSUcGaussian
+import FengWangKac.BoltzmannHSUcHessian
 import FengWangKac.BoltzmannHSUcInitial
+import FengWangKac.BoltzmannHSUcLimit
 import FengWangKac.BoltzmannHSUcMean
 import FengWangKac.BoltzmannHSUcPartner
 import FengWangKac.BoltzmannHSUcProduct
@@ -925,6 +927,7 @@ import FengWangKac.BoltzmannHSUcResponse
 import FengWangKac.BoltzmannHSUcStep
 import FengWangKac.BoltzmannHSUcStrip
 import FengWangKac.BoltzmannHSUcThrough
+import FengWangKac.BoltzmannHSUcUniform
 import FengWangKac.BoltzmannHSUcVolume
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
