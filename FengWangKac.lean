@@ -897,6 +897,12 @@ import FengWangKac.BoltzmannHSErShift
 import FengWangKac.BoltzmannHSEsDerivative
 import FengWangKac.BoltzmannHSEsIterate
 import FengWangKac.BoltzmannHSEsShape
+import FengWangKac.BoltzmannHSEtDerivative
+import FengWangKac.BoltzmannHSEtFamily
+import FengWangKac.BoltzmannHSEtFields
+import FengWangKac.BoltzmannHSEtMixed
+import FengWangKac.BoltzmannHSEtTail
+import FengWangKac.BoltzmannHSEtTrade
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
