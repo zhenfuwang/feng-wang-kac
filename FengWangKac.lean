@@ -1818,6 +1818,8 @@ import FengWangKac.BoltzmannWFIChord
 import FengWangKac.BoltzmannWFIEstimate
 import FengWangKac.BoltzmannWFIPair
 import FengWangKac.BoltzmannWFIPayment
+import FengWangKac.BoltzmannWFIReversal
+import FengWangKac.BoltzmannWFISide
 import FengWangKac.BoltzmannWFISplit
 import FengWangKac.BoltzmannWFISquare
 import FengWangKac.BoltzmannWFIVariation

@@ -37,7 +37,7 @@ theorem payment_nonneg (f : Velocity → ℝ) (p q : Pair) : 0 ≤ payment f p q
   mul_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (speed_nonneg _)) (scoreSq_nonneg _ _))
     (norm_nonneg _)
 
-theorem transport_bound (f : Velocity → ℝ) (hc : center q₀ = center p)
+theorem transport_payment (f : Velocity → ℝ) (hc : center q₀ = center p)
     (hr : speed q₀ = speed p) (he : energy q₀ = energy p) :
     transportError f p q₀ ≤ 18 * payment f p q₀ := by
   have h := (le_abs_self _).trans (transport_size f hc hr he)

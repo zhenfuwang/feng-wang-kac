@@ -18,14 +18,14 @@ variable {ν₀ l : ℝ} {β : ℝ → ℝ}
 variable {q p : Pair} {b : Angular} {W : Pair → ℝ} {S : Shell}
 
 
-def price (γ : ℝ) := 1 + (∫ z, localPower (reduced γ) z) + sobolevFactor^6
+def radialPrice (γ : ℝ) := 1 + (∫ z, localPower (reduced γ) z) + sobolevFactor^6
 
-theorem price_pos (γ : ℝ) : 0 < price γ := by
+theorem radialPrice_pos (γ : ℝ) : 0 < radialPrice γ := by
   have hi : 0 ≤ ∫ z, localPower (reduced γ) z := integral_nonneg (localPower_nonneg (reduced γ))
-  unfold price; positivity
+  unfold radialPrice; positivity
 
 theorem partner_control (hf : Datum f C a L) (γ : ℝ) :
-    partnerMean γ f ≤ price γ * (1 + information f)^3 * (1 + Relaxation.moment 4 f)^3 := by
+    partnerMean γ f ≤ radialPrice γ * (1 + information f)^3 * (1 + Relaxation.moment 4 f)^3 := by
   let X := ∫ v, energyDensity (amplitude f) v
   let Y := Relaxation.moment 4 f
   let Z := ∫ z, localPower (reduced γ) z
@@ -47,12 +47,12 @@ theorem partner_control (hf : Datum f C a L) (γ : ℝ) :
   linarith only [hs,hz,he,hh]
 
 theorem single_charge (hf : Datum f C a L) (hγ : VerySoft γ) (hk : 0 ≤ K) :
-    K * (∫ p, weightedCost f major γ p) ≤ charge (36*K*price γ) 3 f := by
+    K * (∫ p, weightedCost f major γ p) ≤ charge (36*K*radialPrice γ) 3 f := by
   have hi := info_nonneg f
   refine (mul_le_mul_of_nonneg_left (major_bound hf hγ) hk).trans ?_
   have hp := mul_le_mul_of_nonneg_right (partner_control hf γ) hi
-  have hh : 0 ≤ price γ * (1 + information f)^3 * (1 + Relaxation.moment 4 f)^3 := by
-    have hP := price_pos γ
+  have hh : 0 ≤ radialPrice γ * (1 + information f)^3 * (1 + Relaxation.moment 4 f)^3 := by
+    have hP := radialPrice_pos γ
     have hm := Relaxation.moment_nonneg hf.density 4
     have hx : 0 ≤ information f :=
       mul_nonneg (by norm_num) (integral_nonneg fun _ => sq_nonneg _)
@@ -71,8 +71,8 @@ theorem error_bound (hγ : VerySoft γ)
   have hp : 0 < b.betaTwo / 4 := div_pos b.second_pos (by norm_num)
   have ha := angleMoment_nonneg b 1
   have hj : 0 < J := add_pos_of_pos_of_nonneg hp ha
-  have hk := price_pos γ
-  refine ⟨36*J*price γ,by positivity,3,?_⟩
+  have hk := radialPrice_pos γ
+  refine ⟨36*J*radialPrice γ,by positivity,3,?_⟩
   intro C a L f hf
   have hm := single_charge hf hγ hj.le
   have hi : 0 ≤ ∫ p, weightedCost f major γ p := integral_nonneg (weightedCost_nonneg hf major_nonneg γ)
