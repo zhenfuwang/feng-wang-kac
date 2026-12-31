@@ -961,6 +961,15 @@ import FengWangKac.BoltzmannHSLkTest
 import FengWangKac.BoltzmannHSLkTime
 import FengWangKac.BoltzmannHSLkUniform
 import FengWangKac.BoltzmannHSLkWeak
+import FengWangKac.BoltzmannHSLlContact
+import FengWangKac.BoltzmannHSLlCorollary
+import FengWangKac.BoltzmannHSLlEntropy
+import FengWangKac.BoltzmannHSLlGlobal
+import FengWangKac.BoltzmannHSLlHeight
+import FengWangKac.BoltzmannHSLlMix
+import FengWangKac.BoltzmannHSLlNear
+import FengWangKac.BoltzmannHSLlPeak
+import FengWangKac.BoltzmannHSLlSegment
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
