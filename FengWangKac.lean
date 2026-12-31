@@ -946,11 +946,16 @@ import FengWangKac.BoltzmannHSUcStrip
 import FengWangKac.BoltzmannHSUcThrough
 import FengWangKac.BoltzmannHSUcUniform
 import FengWangKac.BoltzmannHSUcVolume
+import FengWangKac.BoltzmannHSUdAngle
+import FengWangKac.BoltzmannHSUdCollision
 import FengWangKac.BoltzmannHSUdCross
 import FengWangKac.BoltzmannHSUdCube
 import FengWangKac.BoltzmannHSUdEvent
+import FengWangKac.BoltzmannHSUdLoss
 import FengWangKac.BoltzmannHSUdMirror
 import FengWangKac.BoltzmannHSUdProduct
+import FengWangKac.BoltzmannHSUdRadial
+import FengWangKac.BoltzmannHSUdTent
 import FengWangKac.BoltzmannHSUhCenter
 import FengWangKac.BoltzmannHSUhExchange
 import FengWangKac.BoltzmannHSUhMeasure
