@@ -779,6 +779,7 @@ import FengWangKac.BoltzmannHSExRatio
 import FengWangKac.BoltzmannHSExSeries
 import FengWangKac.BoltzmannHSLBelt
 import FengWangKac.BoltzmannHSLCap
+import FengWangKac.BoltzmannHSLCompare
 import FengWangKac.BoltzmannHSLCore
 import FengWangKac.BoltzmannHSLGate
 import FengWangKac.BoltzmannHSLHits
@@ -787,6 +788,7 @@ import FengWangKac.BoltzmannHSLPacket
 import FengWangKac.BoltzmannHSLPigeonhole
 import FengWangKac.BoltzmannHSLReach
 import FengWangKac.BoltzmannHSLWeak
+import FengWangKac.BoltzmannHSLWindow
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUDistortion
