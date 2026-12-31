@@ -38,7 +38,13 @@ theorem real_production (h : S.Limit φ u) :
   (StrongLimit.diagonal_continuous h).neg.congr fun _ hr =>
     (neg_eq_iff_eq_neg.mpr (StrongLimit.rate_eq h hr)).symm
 
-theorem restricted (h : S.Limit φ u) (he : Lower b γ u e) (hs : 0 ≤ s)
+def LowerOn (b : Angular) (γ : ℝ) (u : ℝ → Velocity → ℝ) (e : ℕ → ℝ → ℝ)
+    (s t : ℝ) : Prop :=
+  ∀ (H : Event → ℝ) (M : ℝ), Test H M → ∀ δ ∈ Ioc (0:ℝ) (π/2),
+    ∀ R : ℝ, ∀ ε > (0:ℝ), ∀ᶠ n in atTop,
+      (∫ r in s..t, response (u r) (observable (window b γ δ R) H)) - ε ≤ e n s - e n t
+
+theorem restricted_on (h : S.Limit φ u) (he : LowerOn b γ u e s t) (hs : 0 ≤ s)
     (ht : s ≤ t) (ha : 0 ≤ a)
     (hh : ∀ r ∈ Icc s t, (Viscosity.production b γ (u r)).toReal - δ ≤ readout b γ u a j r)
     (hε : 0 < ε) :
@@ -52,7 +58,7 @@ theorem restricted (h : S.Limit φ u) (he : Lower b γ u e) (hs : 0 ≤ s)
   have hd := integral_mono_ae (h₂.sub hi)
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le ht).mp h₁)
     ((ae_restrict_mem measurableSet_Ioc).mono (fun r hr => hh r ⟨hr.1.le,hr.2⟩))
-  have hj := he s t hs ht _ _ (exactTest_test (h.density a ha).measurable j)
+  have hj := he _ _ (exactTest_test (h.density a ha).measurable j)
     (fraction j) (fraction_small j) j ε hε
   filter_upwards [hj] with n hn
   rw [intervalIntegral.integral_of_le ht] at hn
@@ -62,10 +68,16 @@ theorem restricted (h : S.Limit φ u) (he : Lower b γ u e) (hs : 0 ≤ s)
   rw [integral_sub h₂ hi,setIntegral_const,volume_real_Ioc_of_le ht,smul_eq_mul,
     StrongLimit.entropy_balance_real h hs ht,mul_comm δ]
 
-theorem gluing {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
-    (he : ∀ s t : ℝ, 0 ≤ s → s ≤ t → ∀ (H : Event → ℝ) (M : ℝ), Test H M →
-      ∀ δ ∈ Ioc (0:ℝ) (π/2), ∀ R : ℝ, ∀ ε > (0:ℝ), ∀ᶠ n in atTop,
-        (∫ r in s..t, response (u r) (observable (window b γ δ R) H)) - ε ≤ e n s - e n t)
+theorem restricted (h : S.Limit φ u) (he : Lower b γ u e) (hs : 0 ≤ s)
+    (ht : s ≤ t) (ha : 0 ≤ a)
+    (hh : ∀ r ∈ Icc s t, (Viscosity.production b γ (u r)).toReal - δ ≤ readout b γ u a j r)
+    (hε : 0 < ε) :
+    ∀ᶠ n in atTop,
+      boltzmannEntropy (u s) - boltzmannEntropy (u t) - δ * (t-s) - ε ≤ e n s - e n t :=
+  restricted_on h (he s t hs ht) hs ht ha hh hε
+
+theorem gluing_on {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
+    (he : ∀ x y : ℝ, 0 ≤ x → x ≤ y → y ≤ t → LowerOn b γ u e x y)
     (hs : 0 ≤ s) (ht : s ≤ t) (hε : 0 < ε) :
     ∀ᶠ n in atTop, boltzmannEntropy (u s) - boltzmannEntropy (u t) - ε ≤ e n s - e n t := by
   let δ := ε/(2*(1+(t-s)))
@@ -104,7 +116,8 @@ theorem gluing {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
         have hr' : r ∈ Icc s t :=
           ⟨(p k).property.1.trans hr.1,hr.2.trans (p (k+1)).property.2⟩
         exact (hi (a := ⟨r,hr'⟩) ⟨hr.1,hr.2⟩).le
-      have hj := restricted h he (sub (p k).property) hv (sub i.1.property) hx (half_pos hy)
+      have hj := restricted_on h (he _ _ (sub (p k).property) hv (p (k+1)).property.2)
+        (sub (p k).property) hv (sub i.1.property) hx (half_pos hy)
       filter_upwards [ih (y/2) (half_pos hy),hj] with n hl hr
       linarith only [hl,hr]
   have hct : δ*(t-s) ≤ ε/2 := by
@@ -113,5 +126,13 @@ theorem gluing {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
   filter_upwards [reach m (ε/2) (half_pos hε)] with n hn
   rw [hm m le_rfl] at hn
   linarith only [hn,hct]
+
+theorem gluing {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
+    (he : ∀ s t : ℝ, 0 ≤ s → s ≤ t → ∀ (H : Event → ℝ) (M : ℝ), Test H M →
+      ∀ δ ∈ Ioc (0:ℝ) (π/2), ∀ R : ℝ, ∀ ε > (0:ℝ), ∀ᶠ n in atTop,
+        (∫ r in s..t, response (u r) (observable (window b γ δ R) H)) - ε ≤ e n s - e n t)
+    (hs : 0 ≤ s) (ht : s ≤ t) (hε : 0 < ε) :
+    ∀ᶠ n in atTop, boltzmannEntropy (u s) - boltzmannEntropy (u t) - ε ≤ e n s - e n t :=
+  gluing_on h (fun x y hx hxy _ => he x y hx hxy) hs ht hε
 
 end FengWangKac.Boltzmann.Continuation.PairLimit

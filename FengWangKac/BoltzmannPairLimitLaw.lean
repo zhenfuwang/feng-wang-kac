@@ -29,8 +29,9 @@ def PairConvergence (Z : ∀ n, ℝ → State n) (u : ℝ → Velocity → ℝ) 
 def PairLimitAE (Z : ∀ n, ℝ → State n) (u : ℝ → Velocity → ℝ) : Prop :=
   ∀ᵐ r ∂volume.restrict (Ioi (0:ℝ)), PairConvergence Z u r
 
-theorem integrated (hf : LogSlice f c C a A L) (hg : Stationary g d C' a' A')
-    (hb : b.Folded) (hγ : VerySoft γ) (hp : PairLimitAE (particles hf hb hγ) u)
+theorem integrated_on (hf : LogSlice f c C a A L) (hg : Stationary g d C' a' A')
+    (hb : b.Folded) (hγ : VerySoft γ)
+    (hp : ∀ᵐ r ∂volume.restrict (Ioc s t), PairConvergence (particles hf hb hγ) u r)
     (hs : 0 ≤ s) (hst : s ≤ t) (hJ : Test H M)
     (hδ : δ ∈ Ioc (0:ℝ) (π/2)) (R : ℝ) (hε : 0 < ε) :
     let J := observable (window b γ δ R) H
@@ -48,11 +49,21 @@ theorem integrated (hf : LogSlice f c C a A L) (hg : Stationary g d C' a' A')
     ((eventually_ge_atTop 2).mono fun n hn r hr => by
       have hu := law hf hb hγ hn (hs.trans hr.1.le)
       exact mean_le hm hn hu.integrable (hu.bounds.mono fun _ h => h.1) hu.mass.le)
-    (ae_restrict_of_ae_restrict_of_subset (fun _ hr => hs.trans_lt hr.1)
-      (hp.mono fun _ h => h J _ hm))).2
+    (hp.mono fun _ h => h J _ hm)).2
   filter_upwards [eventually_ge_atTop 2,hl.eventually (lt_mem_nhds
     (sub_lt_self (∫ r in s..t, A r) hε))] with n hn he
   exact he.le.trans (ha n hn).2
+
+theorem integrated (hf : LogSlice f c C a A L) (hg : Stationary g d C' a' A')
+    (hb : b.Folded) (hγ : VerySoft γ) (hp : PairLimitAE (particles hf hb hγ) u)
+    (hs : 0 ≤ s) (hst : s ≤ t) (hJ : Test H M)
+    (hδ : δ ∈ Ioc (0:ℝ) (π/2)) (R : ℝ) (hε : 0 < ε) :
+    let J := observable (window b γ δ R) H
+    let Z := particles hf hb hγ
+    ∀ᶠ n in atTop, (∫ r in s..t, 1/2 * ∫ p, product (u r) (u r) p * J p) - ε ≤
+      stationaryAt Z g n s - stationaryAt Z g n t :=
+  integrated_on hf hg hb hγ (ae_restrict_of_ae_restrict_of_subset
+    (fun _ hr => hs.trans_lt hr.1) hp) hs hst hJ hδ R hε
 
 end Continuation.PairLimit
 end FengWangKac.Boltzmann
