@@ -1593,6 +1593,14 @@ import FengWangKac.BoltzmannHSLxRadial
 import FengWangKac.BoltzmannHSLxScore
 import FengWangKac.BoltzmannHSLxShell
 import FengWangKac.BoltzmannHSLxShellGap
+import FengWangKac.BoltzmannHSLxaPower
+import FengWangKac.BoltzmannHSLxaPrice
+import FengWangKac.BoltzmannHSLxaSite
+import FengWangKac.BoltzmannHSLxaTransfer
+import FengWangKac.BoltzmannHSLxaUpper
+import FengWangKac.BoltzmannHSLxbCompact
+import FengWangKac.BoltzmannHSLxbLimit
+import FengWangKac.BoltzmannHSLxbOne
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
