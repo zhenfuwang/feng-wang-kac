@@ -897,7 +897,9 @@ import FengWangKac.BoltzmannHSUcDifferences
 import FengWangKac.BoltzmannHSUcGaussian
 import FengWangKac.BoltzmannHSUcInitial
 import FengWangKac.BoltzmannHSUcMean
+import FengWangKac.BoltzmannHSUcPartner
 import FengWangKac.BoltzmannHSUcProfile
+import FengWangKac.BoltzmannHSUcVolume
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
