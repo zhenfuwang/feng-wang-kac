@@ -1695,6 +1695,11 @@ import FengWangKac.BoltzmannHSLxmPerturb
 import FengWangKac.BoltzmannHSLxnBridge
 import FengWangKac.BoltzmannHSLxnPolynomial
 import FengWangKac.BoltzmannHSLxnPowers
+import FengWangKac.BoltzmannHSLxoApprox
+import FengWangKac.BoltzmannHSLxoSmooth
+import FengWangKac.BoltzmannHSLxoWeight
+import FengWangKac.BoltzmannHSLxpProduct
+import FengWangKac.BoltzmannHSLxpProject
 import FengWangKac.BoltzmannHSLzAngular
 import FengWangKac.BoltzmannHSLzArchimedes
 import FengWangKac.BoltzmannHSLzAverage
