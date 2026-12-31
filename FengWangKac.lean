@@ -1323,7 +1323,9 @@ import FengWangKac.BoltzmannHSUVelocity
 import FengWangKac.BoltzmannHSUWeak
 import FengWangKac.BoltzmannHSUWeights
 import FengWangKac.BoltzmannHSUaaArc
+import FengWangKac.BoltzmannHSUaaDual
 import FengWangKac.BoltzmannHSUaaEffort
+import FengWangKac.BoltzmannHSUaaLoss
 import FengWangKac.BoltzmannHSUaaRadial
 import FengWangKac.BoltzmannHSUcAngular
 import FengWangKac.BoltzmannHSUcAverage
