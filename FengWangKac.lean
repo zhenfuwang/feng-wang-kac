@@ -3669,6 +3669,7 @@ import FengWangKac.BoltzmannWeightedRieszInterpolation
 import FengWangKac.BoltzmannWeightedRieszInverse
 import FengWangKac.BoltzmannWeightedRieszSlice
 import FengWangKac.BoltzmannWeightedRieszSplit
+import FengWangKac.BoltzmannWeightedRieszTime
 import FengWangKac.BoltzmannWeightedTest
 import FengWangKac.BoltzmannWildCovariance
 import FengWangKac.BoltzmannWildDensity
