@@ -3414,7 +3414,9 @@ import FengWangKac.BoltzmannSuperlevelContinuity
 import FengWangKac.BoltzmannSuperlevelCut
 import FengWangKac.BoltzmannSuperlevelDual
 import FengWangKac.BoltzmannSuperlevelFlux
+import FengWangKac.BoltzmannSuperlevelLeak
 import FengWangKac.BoltzmannSuperlevelPair
+import FengWangKac.BoltzmannSuperlevelPayment
 import FengWangKac.BoltzmannSuperlevelPeak
 import FengWangKac.BoltzmannSuperlevelPotential
 import FengWangKac.BoltzmannSuperlevelReversal
