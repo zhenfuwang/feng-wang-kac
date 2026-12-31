@@ -59,6 +59,8 @@ $$
 
 Here $I(f_{T_*-})$ denotes the left limit of the information along the classical branch.
 
+At $\sigma=\nu$, [local regularity on bounded velocity sets](../FengWangKac/BoltzmannHSEcjClassical.lean) holds on an open set of positive times of full measure for each fixed velocity ball. A representative is locally $1/2$-Hölder in velocity and continuously differentiable in time there. The collision integral is absolutely convergent and gives the derivative. The open set can depend on the ball.
+
 ### What the first singular time would look like
 
 Put $\kappa=2+\sigma$ and $\alpha=\nu+\sigma$. Consider the averages
@@ -81,6 +83,37 @@ Suppose this supremum is finite. Choose $\alpha<\delta\le1$, $0<p<(\nu-\sigma)/(
 The [combined estimate](../FengWangKac/BoltzmannBackwardInterpolate.lean) and [polynomial moments](../FengWangKac/BoltzmannBackwardWeight.lean) give the weighted Morrey smallness needed to [bound the relative growth](../FengWangKac/BoltzmannBackwardSlope.lean), a contradiction.
 
 When $(2+\sigma)(\nu+\sigma)<3(\nu-\sigma)$ the first singular slice itself must be essentially unbounded. [Backward.slice_iff](../FengWangKac/BoltzmannBackwardCriterion.lean) shows that an essential upper bound at each positive time suffices for global classical existence and the full chaos estimates. The bound may depend arbitrarily on the time. Excluding such exceptional slices for arbitrary data remains open.
+
+### A criterion on each time slice for the full range
+
+Let $\sigma\ge0$, $\kappa=2+\sigma=-\gamma-\nu$, and let $f_t$ be any viscosity limit for the given data. Thus $2\le\kappa<3$ and $0<\nu<1$. The [three equivalences](../FengWangKac/BoltzmannCapMassCriterion.lean) characterize global classical solvability with the particle conclusions and agreement with this limit at every nonnegative time. Each of the following conditions suffices, and each is necessary.
+
+* For every $t>0$, $f_t$ is essentially bounded.
+* For every $t>0$ there are $m_t>\kappa$ and $K_t<\infty$ such that $\int_{\overline B(x,r)} f_t\le K_t r^{m_t}$ for every center and every $0<r\le1$.
+* For every $t>0$ and every positive integer $n$, the [critical trace condition](../FengWangKac/BoltzmannHSEcrWindow.lean) holds. There exists $B<\infty$ such that for each $\varepsilon>0$ one can choose **one radius** $0<a\le1$ satisfying both inequalities below simultaneously for all $x$.
+
+$$
+\int\frac{f_t(v)}{\max(a,|x-v|)^\kappa}\,dv\le B,\qquad
+(1+|x|)^n\int\left(1-\frac{|v-x|^2}{a^2}\right)_+ f_t(v)\,dv
+ \le\varepsilon a^\kappa.
+$$
+
+The bounds may depend arbitrarily on $t$. The time quantifier includes exceptional times. By the [concentration alternative](../FengWangKac/BoltzmannCapMassAlternative.lean), if the first singular time $T_*$ is finite, then $f_{T_*}$ is essentially unbounded. For every $m>\kappa$, every $K>0$ and every $R>0$, some ball of radius $0<r\le R$ contains mass greater than $Kr^m$ at that very time. These conclusions impose no additional relation between $\sigma$ and $\nu$.
+
+#### Proof of the critical trace criterion
+
+Write $Z_r(t)$ for the maximum over $x$ of the integral against the quadratic cap $(1-|v-x|^2/r^2)_+$. At a maximizing center $x$, [second differences in the three coordinate directions](../FengWangKac/BoltzmannCapMassShell.lean) bound the mass in the shell $\bigl||v-x|-r\bigr|\le s$ by $C(s/r)Z_r(t)$ for $0<s\le r/2$. When both labels and their postcollisional images are inside the ball, conservation of momentum and energy cancels the sum of the two quadratic increments. For small relative speeds the remaining integral is localized to the shell. The [near contribution](../FengWangKac/BoltzmannCapMassNear.lean) is bounded by $C L^6 r^\gamma Z_r(t)^2$ for partners within $Lr$, using $\gamma+3>0$.
+
+The [backward argument](../FengWangKac/BoltzmannHSEcrBackward.lean) propagates the truncated potential estimate on a window of length $\delta a^\nu$ ending at $T_*$. A [localized comparison](../FengWangKac/BoltzmannHSEcrWeight.lean) transfers smallness at radius $a$ to this window. Both the potential bound and $\delta>0$ can be fixed before the small tolerance is chosen.
+
+For $\kappa<j<3$ the [far collision estimate](../FengWangKac/BoltzmannHSEcnEstimate.lean) gives [negative drift](../FengWangKac/BoltzmannCapMassDamping.lean) at a maximum above $a^\kappa\rho^j$ at radius $a\rho$, provided the estimates at larger relative radii are available. The [induction in radius](../FengWangKac/BoltzmannCapMassForward.lean) yields
+$$
+ Z_{a\rho}(t)\le a^\kappa\rho^j \qquad
+ (0<\rho\le1,\quad T_*-\delta a^\nu/2\le t\le T_*).
+$$
+This gives a [common interval of improved growth](../FengWangKac/BoltzmannCapMassInterval.lean). The [Morrey continuation argument](../FengWangKac/BoltzmannCapMassExclusion.lean) now contradicts maximality. Conversely, a power improvement on a single slice implies the trace condition by [summing the truncated potential and using high moments at distant centers](../FengWangKac/BoltzmannCapMassTrace.lean).
+
+The missing step for arbitrary data is to deduce one of the three conditions from the evolution at every positive time.
 
 ## Entropic chaos at the endpoint
 
@@ -139,6 +172,14 @@ Then $0\le a_N\le1$ for $N\ge2$, and uniform entropic chaos is equivalent to $a_
 ### Particle hierarchies and conditional laws
 
 For $\nu<1$, [Fisher control of the physical particle laws](../FengWangKac/BoltzmannHSLwkParticles.lean) gives a [compactness theorem for the marginals](../FengWangKac/BoltzmannHSLwqHierarchy.lean). Along a common subsequence every fixed marginal converges on compact time intervals in [weighted $L^1$](../FengWangKac/BoltzmannHSLwrUniform.lean) with weight $1+\sum_i |v_i|^2$. Its limit solves the infinite hierarchy. At each fixed time the [de Finetti representation](../FengWangKac/BoltzmannHSLwzDeFinetti.lean) gives a mixture of product densities and preserves the initial Fisher bound in expectation. It does not imply that the mixture is concentrated on a single density. [Factorization of all pair limits](../FengWangKac/BoltzmannHSLwsFactor.lean) is equivalent to uniform entropic chaos in the setting of the two-particle criterion. [Pair uniqueness in the hierarchy](../FengWangKac/BoltzmannHSLwtHierarchy.lean) is a sufficient condition.
+
+### A sufficient stability condition on the reference solution
+
+For $0<\nu<1$, [Rows.chaos](../FengWangKac/BoltzmannHSUbdChaos.lean) gives uniform entropic chaos from a time-integrable bound uniform in the fixed partner velocity, for all sufficiently fine collision cutoffs at almost every time. One [sufficient potential estimate](../FengWangKac/BoltzmannHSUbhCriterion.lean) takes $A=-2-\gamma>0$, $A\le b_0\le 2A$ and $\nu<2-2A/b_0$. On each finite time interval one needs $K<\infty$ and a positive function $Z$ with $Z^A$ integrable such that for almost every $t$,
+$$
+ \sup_w\int |z|^{-2-b_0} f_t(w-z)\,dz\le K Z(t)^{b_0}.
+$$
+In particular, when $\nu<\min(1,2(\gamma+3))$, [PeakControl.chaos](../FengWangKac/BoltzmannHSUbiChaos.lean) applies if $\|f_t\|_\infty$ has a majorant $Z$ of this integrability. These sufficient conditions involve only the reference limit.
 
 ## Almost invariant particle laws at selected times
 
