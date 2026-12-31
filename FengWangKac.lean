@@ -1472,6 +1472,11 @@ import FengWangKac.BoltzmannHSUwStat
 import FengWangKac.BoltzmannHSUwTail
 import FengWangKac.BoltzmannHSUwTaylor
 import FengWangKac.BoltzmannHSUwTruncate
+import FengWangKac.BoltzmannHSUxBackward
+import FengWangKac.BoltzmannHSUxBudget
+import FengWangKac.BoltzmannHSUxPenalty
+import FengWangKac.BoltzmannHSUxReadout
+import FengWangKac.BoltzmannHSUxTensor
 import FengWangKac.BoltzmannHSUyAbsorption
 import FengWangKac.BoltzmannHSUyBand
 import FengWangKac.BoltzmannHSUyFisher
