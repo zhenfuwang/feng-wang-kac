@@ -726,6 +726,8 @@ import FengWangKac.BoltzmannEntropySum
 import FengWangKac.BoltzmannEntropySupportCeiling
 import FengWangKac.BoltzmannEntropySupportCenter
 import FengWangKac.BoltzmannEntropySupportEvent
+import FengWangKac.BoltzmannEntropySupportGibbs
+import FengWangKac.BoltzmannEntropySupportHalfline
 import FengWangKac.BoltzmannEntropySupportInsert
 import FengWangKac.BoltzmannEntropySupportLimit
 import FengWangKac.BoltzmannEntropySupportOrder
