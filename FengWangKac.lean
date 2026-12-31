@@ -1866,8 +1866,12 @@ import FengWangKac.BoltzmannPairEntropy
 import FengWangKac.BoltzmannPairEnvelope
 import FengWangKac.BoltzmannPairForm
 import FengWangKac.BoltzmannPairLimitDual
+import FengWangKac.BoltzmannPairLimitExhaust
+import FengWangKac.BoltzmannPairLimitFull
 import FengWangKac.BoltzmannPairLimitKernel
+import FengWangKac.BoltzmannPairLimitLimit
 import FengWangKac.BoltzmannPairLimitParticle
+import FengWangKac.BoltzmannPairLimitSector
 import FengWangKac.BoltzmannPairLimitStatistic
 import FengWangKac.BoltzmannPairMajorant
 import FengWangKac.BoltzmannPairMean
