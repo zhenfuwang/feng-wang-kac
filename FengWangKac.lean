@@ -826,6 +826,7 @@ import FengWangKac.BoltzmannHSLxGrowth
 import FengWangKac.BoltzmannHSLxMismatch
 import FengWangKac.BoltzmannHSLxRadial
 import FengWangKac.BoltzmannHSLxShell
+import FengWangKac.BoltzmannHSUBalance
 import FengWangKac.BoltzmannHSUBarrier
 import FengWangKac.BoltzmannHSUCaps
 import FengWangKac.BoltzmannHSUControl
@@ -842,6 +843,7 @@ import FengWangKac.BoltzmannHSUSector
 import FengWangKac.BoltzmannHSUTail
 import FengWangKac.BoltzmannHSUTest
 import FengWangKac.BoltzmannHSUTransport
+import FengWangKac.BoltzmannHSUUnique
 import FengWangKac.BoltzmannHSUUpper
 import FengWangKac.BoltzmannHSUVelocity
 import FengWangKac.BoltzmannHSUWeak
