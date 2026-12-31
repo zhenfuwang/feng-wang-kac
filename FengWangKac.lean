@@ -3131,8 +3131,11 @@ import FengWangKac.BoltzmannRevealBlock
 import FengWangKac.BoltzmannRevealIntegral
 import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannRightCostBill
 import FengWangKac.BoltzmannRightCostBound
+import FengWangKac.BoltzmannRightCostBounded
 import FengWangKac.BoltzmannRightCostClock
+import FengWangKac.BoltzmannRightCostGlobal
 import FengWangKac.BoltzmannRightCostGrowth
 import FengWangKac.BoltzmannRightCostPotential
 import FengWangKac.BoltzmannRightCostProbe
