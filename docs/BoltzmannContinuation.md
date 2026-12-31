@@ -198,3 +198,42 @@ $$
 Here $c,C>0$ are universal. The [exchange identity](../FengWangKac/BoltzmannSamplePool.lean) writes the squared coefficient bound for the symmetrized statistic as eight times the exchange average of $\sum_{i<j} h(V_i,V_j)^2$. The [conditional sign estimate](../FengWangKac/BoltzmannSampleSwaps.lean) handles small squared sums. The large sums are controlled by [centering the clipped square](../FengWangKac/BoltzmannSampleClip.lean), bounding its [one-site projection](../FengWangKac/BoltzmannSampleProjection.lean), and [integrating the remainder](../FengWangKac/BoltzmannSampleRemainder.lean) under the two-site law.
 
 Taking $r=4kL_N$ gives the preceding criterion with $J=1024Z$. The single-pair condition can be stringent near $v=w$ for very soft potentials. No such tail bound for arbitrary viscosity limits is asserted.
+
+## Retaining dissipation near equal velocities
+
+For a backward cutoff observable $0\le B\le1$, [Dissipative.chaos](../FengWangKac/BoltzmannDissipativeChaos.lean) uses $q(t)=\int f_t^{\otimes N} B(t)^2$ in the positive-time argument. Set $P=f_t(v)f_t(w)$ and $P'=f_t(v')f_t(w')$. A [charge](../FengWangKac/BoltzmannDissipativeCharge.lean) $d$ is a measurable function of the collision with $|d|\le |P'-P|$ and
+
+$$
+ 2\{P x(y-x)+P'y(x-y)\}\le d\,x^2+d'\,y^2
+ \qquad(x,y\in\mathbb R),
+$$
+
+where the prime on $d$ denotes collision reversal. For any measurable reversal-invariant set of events one can take
+
+$$
+ d=\frac{(P'-P)^2}{2(P'+P)}
+$$
+
+on that set and $d=P'-P$ elsewhere. In particular [the set can be defined by a bound on relative speed](../FengWangKac/BoltzmannDissipativeKernel.lean). The [generator estimate](../FengWangKac/BoltzmannDissipativeMaster.lean) follows by pairing the two orientations. The [derivative estimate](../FengWangKac/BoltzmannDissipativeDerivative.lean) now involves
+
+$$
+ A(v,w)=\frac{\int W d\,d\sigma}{P}
+ -\frac{Q(f_t,f_t)(v)}{f_t(v)}-\frac{Q(f_t,f_t)(w)}{f_t(w)} .
+$$
+
+The [time-window hypothesis](../FengWangKac/BoltzmannDissipativeAdvance.lean) uses the same decay as the restart criterion, with $(S_N(A)-rJ(t))_+$ in place of the original excess. More precisely, for each fixed $k>0$, all sufficiently large $N$, $r=kL_N$, and almost every time, one may choose a charge with expected excess at most $E_{r,N}(t)$. The majorants must be nonnegative and integrable and satisfy $2^{3kL_N}\int_s^T E_{2kL_N,N}(t)\,dt\to0$. The [proof](../FengWangKac/BoltzmannDissipativeChain.lean) does not require a measurable selection of charges. At the restart time Cauchy–Schwarz transfers the bound from the square to the observable.
+
+### Separating the single-particle correction
+
+[Screen.chaos](../FengWangKac/BoltzmannScreenChaos.lean) reduces this condition to a [decomposition](../FengWangKac/BoltzmannScreenWindow.lean) under $\mu(dv)=f_t(v)\,dv$. On each positive time interval take a nonnegative integrable $Z(t)$. For all sufficiently large $N$ and almost every time, suppose that a charge and functions $K,h$ satisfy
+
+$$
+ A(v,w)\le Z(t)(K(v,w)+h(v)+h(w)),\qquad
+ \int K^2\,d\mu^{\otimes2}\le1,\qquad
+ \int e^h\,d\mu\le e^{2/N}.
+$$
+
+Here $K$ is symmetric and centered. Require also the same integrable majorants and rapid decay as in the two-velocity criterion for $Z(t)\int(K^2-\sqrt N)_+\,d\mu^{\otimes2}$. The [one-site condition](../FengWangKac/BoltzmannScreenProjection.lean) follows from $|h|\le1$, $\int h\,d\mu\le1/N$ and $\int h^2\,d\mu\le1/N$. In particular, the bias need not vanish. The [finite-sample bound](../FengWangKac/BoltzmannScreenStatistic.lean) uses the identity
+$\sum_{i<j}(h_i+h_j)=(N-1)\sum_i h_i$ and yields the time-window hypothesis with $J=1026 Z$.
+
+These are sufficient conditions. Establishing them for every viscosity limit beyond the critical line remains open.
