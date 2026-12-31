@@ -1393,6 +1393,11 @@ import FengWangKac.BoltzmannHSLwnAngle
 import FengWangKac.BoltzmannHSLwnBudget
 import FengWangKac.BoltzmannHSLwnIdentity
 import FengWangKac.BoltzmannHSLwnMask
+import FengWangKac.BoltzmannHSLwoAlgebra
+import FengWangKac.BoltzmannHSLwoBounds
+import FengWangKac.BoltzmannHSLwoFinite
+import FengWangKac.BoltzmannHSLwoRates
+import FengWangKac.BoltzmannHSLwoSelect
 import FengWangKac.BoltzmannHSLxAngularRoot
 import FengWangKac.BoltzmannHSLxBase
 import FengWangKac.BoltzmannHSLxCharge
