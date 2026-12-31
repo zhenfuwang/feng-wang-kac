@@ -908,6 +908,13 @@ import FengWangKac.BoltzmannHSEuCollision
 import FengWangKac.BoltzmannHSEuDrift
 import FengWangKac.BoltzmannHSEuPartner
 import FengWangKac.BoltzmannHSEuRemainder
+import FengWangKac.BoltzmannHSEvBarrier
+import FengWangKac.BoltzmannHSEvBounds
+import FengWangKac.BoltzmannHSEvFrame
+import FengWangKac.BoltzmannHSEvJoint
+import FengWangKac.BoltzmannHSEvPeak
+import FengWangKac.BoltzmannHSEvThreshold
+import FengWangKac.BoltzmannHSEvWinner
 import FengWangKac.BoltzmannHSEwCubic
 import FengWangKac.BoltzmannHSEwDefs
 import FengWangKac.BoltzmannHSEwDomain
