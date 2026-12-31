@@ -379,6 +379,7 @@ import FengWangKac.BoltzmannCapMassTail
 import FengWangKac.BoltzmannCapMassTrace
 import FengWangKac.BoltzmannCapMassWait
 import FengWangKac.BoltzmannCapMassWindow
+import FengWangKac.BoltzmannCappedLossAlternative
 import FengWangKac.BoltzmannCappedLossBudget
 import FengWangKac.BoltzmannCappedLossComparison
 import FengWangKac.BoltzmannCappedLossCounting
