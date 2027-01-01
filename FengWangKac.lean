@@ -631,6 +631,7 @@ import FengWangKac.BoltzmannCriticalBandExclude
 import FengWangKac.BoltzmannCriticalBandFar
 import FengWangKac.BoltzmannCriticalBandHigh
 import FengWangKac.BoltzmannCriticalBandHit
+import FengWangKac.BoltzmannCriticalBandIncrement
 import FengWangKac.BoltzmannCriticalBandInterval
 import FengWangKac.BoltzmannCriticalBandLower
 import FengWangKac.BoltzmannCriticalBandMass
@@ -644,6 +645,7 @@ import FengWangKac.BoltzmannCriticalBandScales
 import FengWangKac.BoltzmannCriticalBandShade
 import FengWangKac.BoltzmannCriticalBandShell
 import FengWangKac.BoltzmannCriticalBandShift
+import FengWangKac.BoltzmannCriticalBandSpatial
 import FengWangKac.BoltzmannCriticalBandSum
 import FengWangKac.BoltzmannCriticalBandTail
 import FengWangKac.BoltzmannCriticalBandUpper
