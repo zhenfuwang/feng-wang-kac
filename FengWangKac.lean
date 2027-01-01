@@ -773,6 +773,7 @@ import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelayedCriterion
 import FengWangKac.BoltzmannDelayedEnvelope
 import FengWangKac.BoltzmannDelayedExact
+import FengWangKac.BoltzmannDelayedExcess
 import FengWangKac.BoltzmannDelayedGap
 import FengWangKac.BoltzmannDelayedGradient
 import FengWangKac.BoltzmannDelayedGrid
@@ -792,6 +793,7 @@ import FengWangKac.BoltzmannDelayedSeries
 import FengWangKac.BoltzmannDelayedSlope
 import FengWangKac.BoltzmannDelayedSmall
 import FengWangKac.BoltzmannDelayedSquare
+import FengWangKac.BoltzmannDelayedThreshold
 import FengWangKac.BoltzmannDelayedTotal
 import FengWangKac.BoltzmannDelayedVanishing
 import FengWangKac.BoltzmannDelayedVariable
