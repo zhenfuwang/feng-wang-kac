@@ -203,6 +203,53 @@ all the fixed bounds. This does not give the full range $\sigma>0$.
    common positive time. [Continuation of the original solution](../FengWangKac/BoltzmannUniformDataRestart.lean)
    preserves the particle problem with its original initial law.
 
+### Fisher creation at the diffusion rate
+
+Fix $-3<\gamma_0\le\gamma\le-2$, a power angular law of order
+$0<\nu<1$, and the sphere inequality $\gamma^2\le4\Lambda$.
+For each integer $j\ge0$ there is a moment order $m$ such that
+[RapidFisher.initial_rate](../FengWangKac/BoltzmannRapidFisherInitial.lean)
+gives the following estimate for a smooth logarithmic solution up to any
+stopping time $0<T\le1$.
+Assume a common Gaussian lower bound at time zero, $M_m(f_0)\le N$,
+and $\int f_t^3\,dv\le B$ for $0\le t\le T$. Then
+$$
+ T^{2/\nu}\left(1+
+    \int \langle v\rangle^{2(j+1)} f_T|\nabla\log f_T|^2\,dv\right)
+ \le C_j .
+$$
+The constant is uniform in $\gamma$ on this range and independent of
+the initial Fisher information, peak height, upper Gaussian and derivative
+bounds. The order $m$ may depend on $j$. The cubic bound is available
+along each regular evolution by Fisher monotonicity. For a family with
+no common initial Fisher bound one needs a separate common cubic bound.
+
+The proof uses the [translated local mass](../FengWangKac/BoltzmannRapidFisherAverage.lean)
+$U_\rho(x)=\int_{|y|\le20} f(x+\rho y)\,dy$.
+Its integral in $x$ is the volume of the radius-twenty ball for every
+$\rho>0$. Write $Z=(1+U_\rho)^{1/4}$ and $X=\langle x\rangle$.
+On an angular band of radius $\rho/X^n$, the three
+[shifted logarithms](../FengWangKac/BoltzmannRapidFisherBound.lean)
+can all be estimated after subtracting $4\log Z$ and using the lower
+Gaussian. The resulting square error has a factor
+$\rho^{-2}X^{10+8n}f Z^2$. For $Y\ge1$,
+$Y f Z^2\le 2Y^4 f+f^3+U_\rho$.
+Thus [weighted interpolation](../FengWangKac/BoltzmannRapidFisherWeighted.lean)
+gives $I_j\le C_j\rho^\nu D_c+C_j'\rho^{-2}$ when the floor, cubic
+integral and a sufficiently high moment are controlled.
+
+At a positive maximum of $t^{2/\nu} I(f_t)$, the center dissipation
+satisfies $tD_c\le(4/\nu) I(f_t)$. Choosing $\rho=r t^{1/\nu}$
+with fixed small $r$ proves [unweighted creation](../FengWangKac/BoltzmannRapidFisherCreation.lean).
+Averaging $D_c$ on $[T/2,T]$ and using $\rho=T^{1/\nu}/2$ gives
+[a time in this interval](../FengWangKac/BoltzmannRapidFisherSlice.lean)
+where $I_j\le C_j T^{-2/\nu}$.
+The [weighted production estimate](../FengWangKac/BoltzmannCubicChargeProduction.lean)
+keeps $\int f^3$ in the collision partner integral. This makes the
+[exponential growth factor](../FengWangKac/BoltzmannRapidFisherTransfer.lean)
+independent of the initial Fisher information, so the same exponent
+holds [at the terminal time](../FengWangKac/BoltzmannRapidFisherTerminal.lean).
+
 ## Global weak evolution
 
 The [approximation scheme](../FengWangKac/BoltzmannHSLmScheme.lean) adds a vanishing angular component of higher order. Moving $\gamma$ slightly toward zero keeps the spherical inequality available even at equality. Compactness gives a subsequence converging in $L^1$ at each time. The construction makes no uniqueness assertion for arbitrary weak solutions.
