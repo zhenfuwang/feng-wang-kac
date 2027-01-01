@@ -527,6 +527,70 @@ with an absolutely convergent collision integral. On a [time interval about $a$]
 
 The [first step](../FengWangKac/BoltzmannEndpointStripBase.lean) converts the essential bound into a uniform ball growth estimate for every power below three. The [iteration](../FengWangKac/BoltzmannEndpointStripHolder.lean) reserves the same waiting time for each velocity radius. This strengthens the [earlier local result](../FengWangKac/BoltzmannHSEcjClassical.lean), which allowed the exceptional times to depend on the velocity ball. The proof gives no pointwise equation at a singular time.
 
+### Logarithmic covers of the singular times
+
+Put $\sigma=-2-\gamma-\nu>0$ and $r_i=2^{-i}$. The following estimates
+hold under the original very soft assumptions on any viscosity limit.
+
+**A simultaneous endpoint bound.** For any $m>0$,
+[ScaleSum.time](../FengWangKac/BoltzmannScaleSumTime.lean) gives
+$$
+ \sum_{i\ge0}\int_s^t r_i^{-2-\nu}
+    \sup_x\left(\langle x\rangle^m\int_{\overline B(x,r_i)}u_a(v)\,dv\right)da
+ \le C_m(1+t-s),\qquad 0\le s\le t .
+$$
+This permits independent choices of center at every time and every scale.
+Take $2+\nu<2p<3$. On a regularized slice $f$, localize the Hardy field
+$(v-x_i)(r_i^2+|v-x_i|^2)^{-p}$ by a cutoff on the ball of radius two,
+equal to one on the unit ball. Multiply by
+$\langle x_i\rangle^m r_i^{2p-2-\nu}$.
+The [differentiated cutoff](../FengWangKac/BoltzmannScaleSumLocal.lean)
+costs a geometric series times an ordinary moment.
+Writing $z=|\nabla\log f|$, after absorbing part of the divergence the
+[scale error](../FengWangKac/BoltzmannScaleSumBand.lean) is bounded by a
+constant times
+$$
+ \langle v\rangle^k f(v)\,z
+ \min\{r_i^{-1-\nu}, z^{2p-1} r_i^{2p-2-\nu}\},\qquad k\ge m .
+$$
+Splitting at $r_i z=1$ gives the [weighted score cost](../FengWangKac/BoltzmannScaleSumStatic.lean)
+of order $2+\nu$. Pass to the physical slice for any fixed finite
+family by [lower semicontinuity](../FengWangKac/BoltzmannScaleSumLimit.lean),
+then select the centers independently before integrating in time.
+
+**The covering estimate.** For any decreasing positive sequence $w_i$
+with $\sum_i w_i=\infty$, any $n$ and any $\varepsilon>0$,
+[TimeContent.fine](../FengWangKac/BoltzmannTimeContentFine.lean) gives a finite
+cover of the singular set by intervals of radii $2r_i^\nu$, $i\ge n$,
+with
+$$
+ \sum_{\text{intervals}} r_i^\sigma/w_i<\varepsilon .
+$$
+Indices can repeat. In particular [choosing $w_i=1/(i+1)$](../FengWangKac/BoltzmannTimeContentLogarithmic.lean)
+gives the logarithmic gauge $h^{\sigma/\nu}(1+|\log h|)$ for small lengths
+$h$. The improvement over the power gauge is relevant when $0<\sigma\le\nu$,
+including $\sigma=\nu$. For $\sigma>\nu$ this gauge alone cannot even rule
+out an interval of singular times.
+
+Indeed suppose a finite time measure satisfies
+$w_i\mu([x,x+H r_i^\nu))\le C r_i^\sigma$ for all $x,i$.
+By [Fubini](../FengWangKac/BoltzmannScaleSumObserved.lean), the endpoint
+estimate makes $\sum_i w_i b_i(T,H)$ finite for $\mu$-almost every
+positive $T$, using the [nested integrals](#summability-on-nested-time-intervals).
+At any singular time the partial sums of $b_i$ eventually dominate a
+positive multiple of the number of scales. [Summation by parts](../FengWangKac/BoltzmannScaleSumDiscount.lean)
+would give a divergent weighted series. Thus
+[the measure vanishes on the singular set](../FengWangKac/BoltzmannScaleSumSingular.lean).
+For the converse covering argument take the infimum of covering costs
+for the portion of the compact singular set up to time $x$.
+The [Stieltjes measure](../FengWangKac/BoltzmannTimeContentSupport.lean) of
+the right limits is supported on the singular set. Extending a cover by
+one interval bounds the increment by the cost of that interval. Taking
+$H=r_n^\nu$ and shifting the weights by $n$ therefore makes this measure
+zero. Its total mass equals the infimum for the full set, giving the
+[finite covers](../FengWangKac/BoltzmannTimeContentCompact.lean).
+Such covers do not imply emptiness of the singular set.
+
 ### Endpoint peak estimates and singular intervals
 
 For $\sigma>0$ write $k=(1-\sigma)^{-1}$, $p=\sigma k$, $q=\nu k$ and $M(t)=\|f_t\|_\infty$. The [peak estimate](../FengWangKac/BoltzmannSharpPeakSmall.lean) on each regularized path $f^n$, at any maximum $v$ of height $M_n$, is
