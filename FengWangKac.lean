@@ -3769,6 +3769,9 @@ import FengWangKac.BoltzmannUniformDerivative
 import FengWangKac.BoltzmannUniformEntropy
 import FengWangKac.BoltzmannUniformEquation
 import FengWangKac.BoltzmannUniformHard
+import FengWangKac.BoltzmannUniformInteriorBarrier
+import FengWangKac.BoltzmannUniformInteriorInduction
+import FengWangKac.BoltzmannUniformInteriorStrip
 import FengWangKac.BoltzmannUniformL1
 import FengWangKac.BoltzmannUniformPair
 import FengWangKac.BoltzmannUniformProbability
