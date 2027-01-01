@@ -339,8 +339,11 @@ import FengWangKac.BoltzmannBackwardTrace
 import FengWangKac.BoltzmannBackwardVolume
 import FengWangKac.BoltzmannBackwardWeight
 import FengWangKac.BoltzmannBackwardWindow
+import FengWangKac.BoltzmannBalanceTailClipped
 import FengWangKac.BoltzmannBalanceTailDistribution
 import FengWangKac.BoltzmannBalanceTailGrowth
+import FengWangKac.BoltzmannBalanceTailLow
+import FengWangKac.BoltzmannBalanceTailRates
 import FengWangKac.BoltzmannBalanceTailSlice
 import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
