@@ -3935,6 +3935,10 @@ import FengWangKac.BoltzmannSpatialFraction
 import FengWangKac.BoltzmannSpatialFrozen
 import FengWangKac.BoltzmannSpatialIteration
 import FengWangKac.BoltzmannSpatialLocation
+import FengWangKac.BoltzmannSpatialMomentBill
+import FengWangKac.BoltzmannSpatialMomentKernel
+import FengWangKac.BoltzmannSpatialMomentResponse
+import FengWangKac.BoltzmannSpatialMomentUniform
 import FengWangKac.BoltzmannSpatialNear
 import FengWangKac.BoltzmannSpatialOrbit
 import FengWangKac.BoltzmannSpatialOrders
