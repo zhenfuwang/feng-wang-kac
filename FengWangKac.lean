@@ -1139,6 +1139,7 @@ import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFarDecayAggregate
 import FengWangKac.BoltzmannFarDecayAway
 import FengWangKac.BoltzmannFarDecayCarry
+import FengWangKac.BoltzmannFarDecayChaos
 import FengWangKac.BoltzmannFarDecayChoice
 import FengWangKac.BoltzmannFarDecayContraction
 import FengWangKac.BoltzmannFarDecayCutoff
@@ -1147,6 +1148,7 @@ import FengWangKac.BoltzmannFarDecayDiscount
 import FengWangKac.BoltzmannFarDecayErrors
 import FengWangKac.BoltzmannFarDecayFee
 import FengWangKac.BoltzmannFarDecayGear
+import FengWangKac.BoltzmannFarDecayGlobal
 import FengWangKac.BoltzmannFarDecayInterval
 import FengWangKac.BoltzmannFarDecayMoment
 import FengWangKac.BoltzmannFarDecayMotion
