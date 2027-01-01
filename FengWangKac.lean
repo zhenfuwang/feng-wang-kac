@@ -651,6 +651,9 @@ import FengWangKac.BoltzmannCriticalTraceSummed
 import FengWangKac.BoltzmannCriticalTraceThreshold
 import FengWangKac.BoltzmannCriticalTraceTrade
 import FengWangKac.BoltzmannCriticalTraceWindow
+import FengWangKac.BoltzmannCriticalWindowContact
+import FengWangKac.BoltzmannCriticalWindowDescent
+import FengWangKac.BoltzmannCriticalWindowOuter
 import FengWangKac.BoltzmannCrossCost
 import FengWangKac.BoltzmannCrossIdentity
 import FengWangKac.BoltzmannCrossKernel
