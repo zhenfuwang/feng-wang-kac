@@ -967,6 +967,8 @@ import FengWangKac.BoltzmannFramePair
 import FengWangKac.BoltzmannFrameSurface
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
+import FengWangKac.BoltzmannFullRangeClassical
+import FengWangKac.BoltzmannFullRangeSolution
 import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainCriterion
 import FengWangKac.BoltzmannGainDebit
