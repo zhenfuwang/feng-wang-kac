@@ -3523,6 +3523,8 @@ import FengWangKac.BoltzmannSamplingDiscrete
 import FengWangKac.BoltzmannSamplingPair
 import FengWangKac.BoltzmannSamplingPropagate
 import FengWangKac.BoltzmannSamplingTrace
+import FengWangKac.BoltzmannScaleSumBand
+import FengWangKac.BoltzmannScaleSumLocal
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
