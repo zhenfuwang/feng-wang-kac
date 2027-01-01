@@ -3759,6 +3759,7 @@ import FengWangKac.BoltzmannWeightedDissScheme
 import FengWangKac.BoltzmannWeightedDissSide
 import FengWangKac.BoltzmannWeightedDissTangent
 import FengWangKac.BoltzmannWeightedDissTime
+import FengWangKac.BoltzmannWeightedEndpointEscape
 import FengWangKac.BoltzmannWeightedEndpointLimit
 import FengWangKac.BoltzmannWeightedEndpointLower
 import FengWangKac.BoltzmannWeightedEndpointRegular
