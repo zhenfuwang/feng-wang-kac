@@ -121,6 +121,33 @@ Each of the two integrals is at most $H_k(t)$. This result uses $0<\nu<1$ and pe
 
 Put $p_*=3/(-1-\gamma)$. When $\sigma\ge0$, the evolution is [continuously differentiable in $L^p$](../FengWangKac/BoltzmannHSUajRegularity.lean) for $1\le p<p_*$. The derivative is the physical collision operator. At $p_*$ the [global Lipschitz estimate](../FengWangKac/BoltzmannHSUakLipschitz.lean) holds for $\sigma>0$. The [temporal Fisher integral](../FengWangKac/BoltzmannHSUafTemporal.lean) controls the [Hellinger distance](../FengWangKac/BoltzmannHSUagHellinger.lean) between two time slices.
 
+## Eventual regularity for all supercritical powers
+
+Let $\sigma\ge0$. Every viscosity limit has a [compact exceptional set](../FengWangKac/BoltzmannTailRegularityLate.lean) $E\subset(0,\infty)$ of times where local essential boundedness fails. There is a finite $T>0$ such that the density is uniformly bounded on $[T,\infty)$ in all velocities. This conclusion holds even for $\sigma>\nu$, where the nullity of $E$ remains open.
+
+**One observation time.** Put $\kappa=-(\gamma+\nu)$. Fix $\tau>0$, $m>\kappa$ and $K\ge1$. For all sufficiently small $a>0$ there are $d,M>0$ such that for any $s\ge\tau$ the [single-slice condition](../FengWangKac/BoltzmannTailRegularityRadius.lean)
+$$
+ \sup_x\int \psi_r(v-x) f_s(v)\,dv\le K r^m\qquad(a\le r\le1)
+$$
+implies $\|f_t\|_\infty\le M$ for $|t-s|\le d$. Here $\psi_r$ is the [cap probe](../FengWangKac/BoltzmannCapMassProbe.lean). The constants can depend on $a$ and the trajectory. There is no assumption on scales below $a$.
+
+The truncated critical potential is bounded by summing over radii above $a$. The positive gap $m-\kappa$ and high ordinary moments give the required [small weighted mass](../FengWangKac/BoltzmannTailRegularityCutoff.lean) at radius $a$. The [backward estimate](../FengWangKac/BoltzmannTailRegularityWindow.lean) uses $s\ge\tau$ to fix a common time factor. The [iteration to smaller radii](../FengWangKac/BoltzmannTailRegularityGain.lean) produces growth of order $j$ with $-\gamma<j<3$ on a left interval. This bounds the full loss potential there. [Uniform smoothing](../FengWangKac/BoltzmannTailRegularitySmoothing.lean) and forward propagation give the two-sided assertion.
+
+**Stability and relaxation.** If $g$ is a density with growth constant $K$ at all radii up to one and $\|f_s-g\|_1\le a^m$, the same condition holds with $K+1$. In particular, each [singular slice is separated in $L^1$](../FengWangKac/BoltzmannTailRegularityStability.lean) from probability densities with a prescribed common essential bound. Apply the criterion to the Maxwellian $\mathcal M$ and use [relaxation in $L^1$](../FengWangKac/BoltzmannHSLnLate.lean). Together with the initial regular interval and closedness this gives compactness.
+
+For a possibly larger $T$, [one Hölder exponent $\alpha>\nu$ and one constant](../FengWangKac/BoltzmannTailRegularityPointwise.lean) work on the entire half-line $[T,\infty)$ in the [pointwise equation and modulus estimates](#velocity-regularity-on-bounded-strips). The representative $g_t$ given by cone averages satisfies
+$$
+ \lim_{t\to\infty}\left(\sup_v|g_t(v)-\mathcal M(v)|
+       +\sup_v|Q(g_t,g_t)(v)|\right)=0 .
+$$
+For the density, [average over a fixed small ball](../FengWangKac/BoltzmannTailRegularityUniform.lean) and use the common modulus. For the collision integral, [compare to a short forward difference](../FengWangKac/BoltzmannTailRegularityRelaxation.lean) and apply the uniform temporal Hölder estimate for the derivative.
+
+### Finite intervals for the pair test
+
+Let $\sigma>0$. The [right-sided test](../FengWangKac/BoltzmannRenewalNeighborhood.lean) is equivalent to uniform entropic chaos and uniform convergence of each fixed marginal in $L^1$. It asks for narrow convergence of the pair marginal to $f_t\otimes f_t$ for almost every time in some right interval of each $s\in E$. Indeed, any first loss occurs at a singular time with entropy chaos still valid at that instant. The [open-interval pair criterion](../FengWangKac/BoltzmannWindowWeak.lean) would extend the conclusion strictly beyond it.
+
+By compactness it suffices to test a [finite union of open intervals](../FengWangKac/BoltzmannRenewalFiniteTest.lean) centered at points of $E$. The intervals can be chosen before testing convergence. Their radii can be arbitrarily small and the measure of the union can be arbitrarily close to $|E|$. In particular when $0<\sigma\le\nu$ the union can have arbitrarily small measure. This is an equivalence. It leaves the pair convergence on those intervals to be proved.
+
 ## The exceptional set
 
 For $0<\sigma\le\nu$, [WeightedEndpoint.from_datum](../FengWangKac/BoltzmannWeightedEndpointAlternative.lean) gives a global Fisher solution with a **closed null set** of positive times at which local essential boundedness fails. On every compact subset of its positive-time complement one essential bound works on the whole velocity space. The same solution satisfies the particle conclusions through the first possible loss of classical regularity.
