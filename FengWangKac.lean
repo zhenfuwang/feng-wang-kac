@@ -4133,6 +4133,9 @@ import FengWangKac.BoltzmannWeakCurvature
 import FengWangKac.BoltzmannWeakGain
 import FengWangKac.BoltzmannWeakLimit
 import FengWangKac.BoltzmannWeakLinear
+import FengWangKac.BoltzmannWeakNeighborhoodEntry
+import FengWangKac.BoltzmannWeakNeighborhoodInterval
+import FengWangKac.BoltzmannWeakNeighborhoodPowers
 import FengWangKac.BoltzmannWeakRateLimit
 import FengWangKac.BoltzmannWeakTail
 import FengWangKac.BoltzmannWeakTimeLimit
