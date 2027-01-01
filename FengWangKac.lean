@@ -784,9 +784,11 @@ import FengWangKac.BoltzmannDelayedPrice
 import FengWangKac.BoltzmannDelayedRemainder
 import FengWangKac.BoltzmannDelayedScaling
 import FengWangKac.BoltzmannDelayedSchedule
+import FengWangKac.BoltzmannDelayedSeries
 import FengWangKac.BoltzmannDelayedSlope
 import FengWangKac.BoltzmannDelayedSmall
 import FengWangKac.BoltzmannDelayedSquare
+import FengWangKac.BoltzmannDelayedVanishing
 import FengWangKac.BoltzmannDelayedVariable
 import FengWangKac.BoltzmannDelayedWitness
 import FengWangKac.BoltzmannDelete
