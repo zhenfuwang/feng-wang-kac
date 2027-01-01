@@ -2404,7 +2404,9 @@ import FengWangKac.BoltzmannHighTailIncrement
 import FengWangKac.BoltzmannHighTailPrice
 import FengWangKac.BoltzmannHighTailPropagation
 import FengWangKac.BoltzmannHighTailSum
+import FengWangKac.BoltzmannHighTailTypeII
 import FengWangKac.BoltzmannHighTailVolume
+import FengWangKac.BoltzmannHighTailWeak
 import FengWangKac.BoltzmannISVCorollary
 import FengWangKac.BoltzmannISVExistence
 import FengWangKac.BoltzmannISVFolding
