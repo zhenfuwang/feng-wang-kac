@@ -2900,7 +2900,9 @@ import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalExpansion
 import FengWangKac.BoltzmannLocalFisherApproximation
 import FengWangKac.BoltzmannLocalFisherAverage
+import FengWangKac.BoltzmannLocalFisherConcentration
 import FengWangKac.BoltzmannLocalFisherCriterion
+import FengWangKac.BoltzmannLocalFisherGlobal
 import FengWangKac.BoltzmannLocalFisherGradient
 import FengWangKac.BoltzmannLocalFisherHessian
 import FengWangKac.BoltzmannLocalFisherMass
