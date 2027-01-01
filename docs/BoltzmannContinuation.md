@@ -836,6 +836,54 @@ At a possible [failure of descent](../FengWangKac/BoltzmannCriticalTailStep.lean
 
 For the [volume version](../FengWangKac/BoltzmannCriticalTailLight.lean), take $(P-1)/2<d<e/a$. At a time $T-M^{-ad}<t<T$, all the volume bounds for levels between $M$ and $M^d$ apply. Sum the dyadic inequalities $E_L\le L V_L+E_{2L}$ up to $M^d$. Uniform weighted cubic estimates bound the remainder by $C U^{-3P}M^{-2d}$. They also control $V_M$ by $C_n U^{-n}M^{-3}$ for any integer $n$, which [removes the region](../FengWangKac/BoltzmannCriticalTailExterior.lean) $U\ge M^\varepsilon$.
 
+### Critical ball masses on the angular time scale
+
+Let $\kappa=-\gamma-\nu>2$ and fix any $H>0$. There is a $\delta>0$,
+independent of $T>0$, such that [regularity at time $T$](../FengWangKac/BoltzmannWindowMassGlobal.lean)
+is equivalent to the following condition for some $z>0$ and all sufficiently
+small $r>0$:
+$$
+ \langle x\rangle^{9/\nu}\int_{\overline B(x,r)}u_t(v)\,dv\le\delta r^\kappa,
+ \qquad T-Hr^\nu<t<T,\quad \langle x\rangle< r^{-z}.
+$$
+The test uses just one radius for each time window. It permits the choice
+of $z$ and the upper cutoff on $r$ to vary with $T$. The threshold can
+depend on $H$. The proof of necessity works for every $\delta>0$.
+The [high velocity moments](../FengWangKac/BoltzmannWindowMassRemote.lean)
+supply the estimate outside the tested region.
+
+Testing at all positive times is equivalent to global classical continuation
+with the particle conclusions. If time-uniform entropic chaos fails, there
+is one positive $T$ with entropy chaos throughout $[0,T]$ for which, for
+every $H>0$, there is $\delta>0$ such that every $z>0$ admits violations
+at arbitrarily small radii. The test remains to be verified from general
+initial data alone.
+
+**Local escape.** Set $h=3-\kappa$, $M=\eta r^{-h}$, and fix a partner
+cutoff $R$ from the uniform second moment and cubic integral. At velocity
+$x$ use the angular band $(a,2a]$ with
+$a=r/(2(1+R)\langle x\rangle^{3/\nu})$.
+When the partner bracket is bounded by $R$, the displacement stays in
+$\overline B(0,r)$. The [local return estimate](../FengWangKac/BoltzmannWindowMassTarget.lean)
+therefore needs at most $M^{-1}\int_{\overline B(x,r)}u_t$ for the
+volume of the target set. First integrate over the band depending on $x$,
+then over velocities. Its angular mass compensates the factor
+$\langle x\rangle^{-3}$ in the kinetic lower bound. This gives
+[an escape term](../FengWangKac/BoltzmannWindowMassLeak.lean)
+at least $c r^{-\nu}E_M(t,1)$ if $\delta$ is small relative to $\eta$.
+
+**Descent.** Inside the ball, the potential clipped at $M$ costs at most
+$C_\gamma\eta r^{-\nu}$. On larger balls the test holds on longer
+intervals. The [doubling estimate](../FengWangKac/BoltzmannWindowMassPressure.lean)
+costs a geometric sum with ratio $2^{-\nu}$ plus a fixed outer contribution.
+For a fixed $Q>3/h$, choose $\eta$ and then $\delta$ small enough for
+[negative drift](../FengWangKac/BoltzmannWindowMassSteep.lean)
+when $E_M\ge XM^{1-Q}$ and $E_{M/2}\le X(M/2)^{1-Q}$.
+An [iteration in height](../FengWangKac/BoltzmannWindowMassStep.lean)
+with waiting times proportional to $r^\nu$ yields $E_M(T,1)\le XM^{1-Q}$
+and hence regularity. [Enlarging the tested radius](../FengWangKac/BoltzmannWindowMassExpand.lean)
+by a fixed factor allows arbitrarily short windows.
+
 ### Time averages at the critical scale
 
 Keep $P=3/(3+\gamma+\nu)$ and $e=P\nu/3$, and fix any $c>0$. [CriticalWindow.criterion](../FengWangKac/BoltzmannCriticalWindowMean.lean) gives $\eta>0$ independent of $T>0$ for which regularity at $T$ is equivalent to
