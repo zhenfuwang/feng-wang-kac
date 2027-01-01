@@ -2702,6 +2702,9 @@ import FengWangKac.BoltzmannLorentzTraceSequence
 import FengWangKac.BoltzmannLorentzTraceTail
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
+import FengWangKac.BoltzmannLossWindowAverage
+import FengWangKac.BoltzmannLossWindowBackward
+import FengWangKac.BoltzmannLossWindowBall
 import FengWangKac.BoltzmannLossWindowEndpoint
 import FengWangKac.BoltzmannLossWindowInterval
 import FengWangKac.BoltzmannLossWindowPersistence
