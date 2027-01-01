@@ -3998,6 +3998,10 @@ import FengWangKac.BoltzmannTrialConditioning
 import FengWangKac.BoltzmannTrilinear
 import FengWangKac.BoltzmannTrilinearDerivative
 import FengWangKac.BoltzmannTruncatedWeight
+import FengWangKac.BoltzmannTruncatedWindowEnvelope
+import FengWangKac.BoltzmannTruncatedWindowLayers
+import FengWangKac.BoltzmannTruncatedWindowLower
+import FengWangKac.BoltzmannTruncatedWindowSum
 import FengWangKac.BoltzmannTruncationCost
 import FengWangKac.BoltzmannTwoGaussians
 import FengWangKac.BoltzmannTwoPoint
