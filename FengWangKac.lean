@@ -3795,6 +3795,7 @@ import FengWangKac.BoltzmannWildTime
 import FengWangKac.BoltzmannWindowEstimate
 import FengWangKac.BoltzmannWindowJoint
 import FengWangKac.BoltzmannWindowUniform
+import FengWangKac.BoltzmannWindowWeak
 import FengWangKac.BoltzmannWords
 import FengWangKac.BoundedEntropyCore
 import FengWangKac.BoundedEntropyCoreBasic
