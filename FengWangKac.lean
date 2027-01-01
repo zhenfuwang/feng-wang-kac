@@ -3749,6 +3749,8 @@ import FengWangKac.BoltzmannUniformScoreDerivative
 import FengWangKac.BoltzmannUniformScoreDisintegrate
 import FengWangKac.BoltzmannUniformScoreFrame
 import FengWangKac.BoltzmannUniformScoreInterpolation
+import FengWangKac.BoltzmannUniformScoreIntervals
+import FengWangKac.BoltzmannUniformScoreLimit
 import FengWangKac.BoltzmannUniformScoreLog
 import FengWangKac.BoltzmannUniformScoreMaximum
 import FengWangKac.BoltzmannUniformScoreScale
