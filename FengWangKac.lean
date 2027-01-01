@@ -748,6 +748,7 @@ import FengWangKac.BoltzmannCriticalExtension
 import FengWangKac.BoltzmannCriticalInterpolation
 import FengWangKac.BoltzmannCriticalKernel
 import FengWangKac.BoltzmannCriticalLoss
+import FengWangKac.BoltzmannCriticalMissAllHeights
 import FengWangKac.BoltzmannCriticalMissCriterion
 import FengWangKac.BoltzmannCriticalMissCut
 import FengWangKac.BoltzmannCriticalMissDetect
@@ -759,7 +760,9 @@ import FengWangKac.BoltzmannCriticalMissGlobal
 import FengWangKac.BoltzmannCriticalMissGrid
 import FengWangKac.BoltzmannCriticalMissGridCriterion
 import FengWangKac.BoltzmannCriticalMissGridGlobal
+import FengWangKac.BoltzmannCriticalMissGridLevel
 import FengWangKac.BoltzmannCriticalMissIntervals
+import FengWangKac.BoltzmannCriticalMissLevel
 import FengWangKac.BoltzmannCriticalMissMoment
 import FengWangKac.BoltzmannCriticalMissMomentGlobal
 import FengWangKac.BoltzmannCriticalMissOccupation
