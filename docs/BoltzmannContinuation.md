@@ -142,6 +142,34 @@ $$
 $$
 For the density, [average over a fixed small ball](../FengWangKac/BoltzmannTailRegularityUniform.lean) and use the common modulus. For the collision integral, [compare to a short forward difference](../FengWangKac/BoltzmannTailRegularityRelaxation.lean) and apply the uniform temporal Hölder estimate for the derivative.
 
+### Smooth convergence on closed sets of regular times
+
+Write $E$ for the exceptional set and $f^{(i)}$ for the smooth approximations. The convergence of any defining subsequence to its limit $f$ is [uniform in $L^1$ over all $t\ge0$](../FengWangKac/BoltzmannFullRangeDistance.lean). On bounded time intervals this follows from the common time modulus. For the tail use uniform relaxation in relative entropy and Pinsker's inequality.
+
+For every $\sigma\ge0$ the positive representative of $f$ is [jointly smooth and solves the pointwise equation](../FengWangKac/BoltzmannFullRangeClassical.lean) on $\big((0,\infty)\setminus E\big)\times\mathbb R^3$. On the second endpoint $\gamma+2\nu=-2$ this yields [one open set of full measure for all orders](../FengWangKac/BoltzmannFullRangeSolution.lean). For every closed $J\subset\mathbb R$ contained in $(0,\infty)\setminus E$, the defining subsequence satisfies
+$$
+\sup_{t\in J,v\in\mathbb R^3}\langle v\rangle^k
+\left|\partial_v^\alpha\partial_t^m(f^{(i)}_t-f_t)(v)\right|\longrightarrow0,
+\qquad m=0,1.
+$$
+Here $k$ and the multi-index $\alpha$ are arbitrary. The [closed-set theorem](../FengWangKac/BoltzmannFullRangeConvergence.lean) allows $J=[T,\infty)$ for all sufficiently large $T$. The convergence of $f^{(i)}$ concerns the viscosity construction. The limit of the particle marginals is a separate question.
+
+**A bound independent of the approximation.** Both kinetic and angular powers may change along the approximating sequence. Write the angular laws as $b_i=b+\varepsilon_i b_{\rm add}$. For all large $i$, [decompose](../FengWangKac/BoltzmannApproxCapsMixture.lean)
+$$
+b_i=(1-\theta_i)b+\theta_i b_0,\qquad
+\theta_i=\varepsilon_i/\varepsilon_0\le\tfrac12.
+$$
+Fix $-\gamma<j<3$. Use the same comparison exponent $-\gamma$ for both laws, paying at most one unit of mass in the [exterior estimate](../FengWangKac/BoltzmannApproxCapsCosts.lean). Their [radius exponents](../FengWangKac/BoltzmannApproxCapsParameters.lean) agree. The additional component has nonpositive drift at contact, leaving [at least half the damping](../FengWangKac/BoltzmannApproxCapsDecay.lean) of the original law. The resulting [iteration](../FengWangKac/BoltzmannApproxCapsIteration.lean) gives growth $O(r^j)$ down to zero and bounds the [collision frequency](../FengWangKac/BoltzmannApproxCapsLoss.lean).
+
+More precisely, fix a delay $d>0$ and a height $K\ge0$. If at every time in $[t-d,t]$ the approximation is sufficiently close in $L^1$ to some probability density bounded by $K$, then its [height at $t$](../FengWangKac/BoltzmannApproxHeightWindow.lean) is bounded independently of $i$ and $t$. The comparison density may depend on time. Under a frequency bound, a [large maximum $M$](../FengWangKac/BoltzmannApproxHeightDamping.lean) has collision term at most $-M^{1+\nu/5}$. The [waiting time](../FengWangKac/BoltzmannApproxHeightDelay.lean) is independent of the initial maximum. In particular [singular times coincide with local blowup of the approximation heights](../FengWangKac/BoltzmannApproxHeightCompact.lean).
+
+**Relaxation in Schwartz space.** The common Gaussian lower bound and the [interior derivative estimates on translated strips](../FengWangKac/BoltzmannUniformInteriorStrip.lean) control every weighted spatial order uniformly on a late half-line. Interpolation upgrades uniform convergence in velocity to [all spatial seminorms](../FengWangKac/BoltzmannFullRangeThermal.lean). The equation gives bounded higher time derivatives there. A uniform Taylor estimate then gives [decay in every mixed order](../FengWangKac/BoltzmannFullRangeLayers.lean)
+$$
+\lim_{t\to\infty}\sup_{v\in\mathbb R^3}\langle v\rangle^k
+\left|\partial_v^\alpha\partial_t^m(f_t-\mathcal M)(v)\right|=0,
+\qquad k,m\in\mathbb N.
+$$
+
 ### Finite intervals for the pair test
 
 Let $\sigma>0$. The [right-sided test](../FengWangKac/BoltzmannRenewalNeighborhood.lean) is equivalent to uniform entropic chaos and uniform convergence of each fixed marginal in $L^1$. It asks for narrow convergence of the pair marginal to $f_t\otimes f_t$ for almost every time in some right interval of each $s\in E$. Indeed, any first loss occurs at a singular time with entropy chaos still valid at that instant. The [open-interval pair criterion](../FengWangKac/BoltzmannWindowWeak.lean) would extend the conclusion strictly beyond it.
