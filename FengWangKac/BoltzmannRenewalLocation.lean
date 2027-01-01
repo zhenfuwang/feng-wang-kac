@@ -66,7 +66,7 @@ open Continuation.Partial
 theorem concentrated (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
     (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
-    (hc : γ+ν₀ < -2) (hr : ν₀*(1-ν₀) < 2*(γ+3))
+    (hc : γ+ν₀ < -2)
     (hn : ¬ UniformChaos (particles hf.slice hb.folded hγ) u₀) :
     ∃ s ∈ singular u₀, (¬ RightPeak.FiniteOnRight (-γ-2) u₀ s) ∧
       (∀ r ∈ Icc 0 s, CompactChaos.Point (particles hf.slice hb.folded hγ) u₀ r) ∧
@@ -75,7 +75,7 @@ theorem concentrated (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
   obtain ⟨s,hs,hp,hh,h⟩ := simultaneous hl hf hb hν hγ hg hd hn
   have hu : ¬ LocallyBounded u₀ s := by
     intro hb'
-    obtain ⟨t,ht,he⟩ := WeightedRow.local_control hl hb hc hr hs.le hb'
+    obtain ⟨t,ht,he⟩ := Spatial.local_control hl hb hν hs hb'
     obtain ⟨T,hT,hf'⟩ := hh (t-s) (sub_pos.mpr ht)
     exact hf' (factors_after hl hf hb hν hγ hg hd hs.le (hp _ (right_mem_Icc.mpr hs.le))
       (le_add_of_nonneg_right hT.1.le)
@@ -90,23 +90,23 @@ theorem concentrated (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
 theorem chaos_of_singular (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
     (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
-    (hc : γ+ν₀ < -2) (hr : ν₀*(1-ν₀) < 2*(γ+3))
+    (hc : γ+ν₀ < -2)
     (h : ∀ s ∈ singular u₀, UniqueAfter b γ (version S σ) s) :
     UniformChaos (particles hf.slice hb.folded hγ) u₀ := by
   by_contra hn
-  obtain ⟨s,hs,_,_,_,he⟩ := concentrated hl hf hb hν hγ hg hd hc hr hn
+  obtain ⟨s,hs,_,_,_,he⟩ := concentrated hl hf hb hν hγ hg hd hc hn
   exact (he S σ hl).competing (h s hs)
 
 theorem endpoint_chaos (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
     (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
-    (he : γ+2*ν₀ = -2) (hr : ν₀*(1-ν₀) < 2*(γ+3)) :
+    (he : γ+2*ν₀ = -2) :
     IsClosed (singular u₀) ∧ volume (singular u₀) = 0 ∧
       ((∀ s ∈ singular u₀, UniqueAfter b γ (version S σ) s) →
         UniformChaos (particles hf.slice hb.folded hγ) u₀) := by
   have hc : γ+ν₀ < -2 := by linarith only [he,hb.exponent.1]
   exact ⟨WeightedEndpoint.singular_closed hl hb,WeightedEndpoint.singular_null hl hb he,
-    chaos_of_singular hl hf hb hν hγ hg hd hc hr⟩
+    chaos_of_singular hl hf hb hν hγ hg hd hc⟩
 
 end Renewal
 end FengWangKac.Boltzmann

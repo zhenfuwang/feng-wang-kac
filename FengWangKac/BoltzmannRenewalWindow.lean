@@ -1,5 +1,5 @@
 import FengWangKac.BoltzmannWindowUniform
-import FengWangKac.BoltzmannWeightedRowBounded
+import FengWangKac.BoltzmannSpatialControl
 import FengWangKac.BoltzmannRenewalSimultaneous
 
 /-! # Renewal of uniform entropic chaos from any positive starting time -/
@@ -91,7 +91,6 @@ theorem interval_of_control (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
 theorem regular_interval (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
     (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
-    (hc : γ+ν₀ < -2) (hrow : ν₀*(1-ν₀) < 2*(γ+3))
     (hs : 0 < s) (ht : s < t) (hp : CompactChaos.Point (particles hf.slice hb.folded hγ) u₀ s)
     (h : Ico s t ⊆ smoothTimes u₀) :
     Chaos (particles hf.slice hb.folded hγ) u₀ s t := by
@@ -99,17 +98,17 @@ theorem regular_interval (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
   have h₀ : Icc s r ⊆ smoothTimes u₀ := fun _ hu => h ⟨hu.1,hu.2.trans_lt hr.2⟩
   exact factors_after hl hf hb hν hγ hg hd hs.le hp hr.1.le
-    (WeightedRow.compact_control hl hb hc hrow hs hr.1.le h₀)
+    (Spatial.compact_control hl hb hν hs hr.1.le h₀)
 
 theorem right_interval (hl : S.Limit σ u₀) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
     (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
-    (hc : γ+ν₀ < -2) (hrow : ν₀*(1-ν₀) < 2*(γ+3))
+    (hc : γ+ν₀ ≤ -2)
     (hs : 0 < s) (hp : CompactChaos.Point (particles hf.slice hb.folded hγ) u₀ s)
     (hh : SliceBound.FiniteHeight (u₀ s)) :
     ∃ t > s, Chaos (particles hf.slice hb.folded hγ) u₀ s t := by
-  obtain ⟨t,ht,h⟩ := WeightedRow.local_control hl hb hc hrow hs.le
-    ((Superlevel.regular_height_iff hl hb hc.le hs).mpr hh)
+  obtain ⟨t,ht,h⟩ := Spatial.local_control hl hb hν hs
+    ((Superlevel.regular_height_iff hl hb hc hs).mpr hh)
   exact ⟨t,ht,interval_of_control hl hf hb hν hγ hg hd hs ht hp h⟩
 
 end Renewal
