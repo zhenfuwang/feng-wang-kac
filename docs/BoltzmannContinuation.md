@@ -1085,6 +1085,73 @@ At a possible [failure of descent](../FengWangKac/BoltzmannCriticalTailStep.lean
 
 For the [volume version](../FengWangKac/BoltzmannCriticalTailLight.lean), take $(P-1)/2<d<e/a$. At a time $T-M^{-ad}<t<T$, all the volume bounds for levels between $M$ and $M^d$ apply. Sum the dyadic inequalities $E_L\le L V_L+E_{2L}$ up to $M^d$. Uniform weighted cubic estimates bound the remainder by $C U^{-3P}M^{-2d}$. They also control $V_M$ by $C_n U^{-n}M^{-3}$ for any integer $n$, which [removes the region](../FengWangKac/BoltzmannCriticalTailExterior.lean) $U\ge M^\varepsilon$.
 
+### Unweighted ball occupation on angular time windows
+
+Fix $\kappa=-\gamma-\nu>2$, $T>0$ and $H>0$. Write
+$$
+ I_r=(T-Hr^\nu,T),\qquad
+ E_r(A)=\left\{t\in I_r\ \middle|\ \exists x,\,
+                 \int_{\overline B(x,r)}u_t(v)\,dv>A\right\}.
+$$
+For each viscosity limit the following are equivalent.
+
+* $T$ is regular.
+* $\displaystyle\lim_{r\downarrow0}r^{-\kappa-\nu}\sup_{A>0} A\,|E_r(A)|=0$.
+* For every $\delta>0$, for all sufficiently small $r>0$, every open interval
+  $(s,t)\subset E_r(A)$ at every height $A>0$ satisfies $A(t-s)\le\delta r^{\kappa+\nu}$.
+
+The [two equivalences](../FengWangKac/BoltzmannFreeConeCriterion.lean) use no
+velocity weight. The last condition tests one interval at a time. The center
+may vary throughout the interval. The proof also gives equivalence with
+uniform vanishing of $r^{-\kappa}$ times the ball masses in the cone.
+The [global result](../FengWangKac/BoltzmannFreeConeGlobal.lean) uses the last
+test at every positive time. For time-uniform entropy chaos it suffices to
+check the test at times $T$ with pointwise chaos throughout $[0,T]$.
+Failure of time-uniform chaos would give a single such $T$ and sustained
+exceedances at arbitrarily small radii for every choice of $H>0$.
+The argument leaves open how to exclude these exceedances for arbitrary data.
+
+**Persistence of a peak.** Write $P_r(t)$ for the supremum of
+$\int(1-|v-x|^2/r^2)_+u_t(v)\,dv$ over the centers. Put $\alpha=\nu/12$.
+Given $W\ge1$, a bound $P_s\le W r^{-\alpha}s^{\kappa+\alpha}$
+for $2r\le s\le1$ gives the [upper derivative estimate](../FengWangKac/BoltzmannFreeConeMotion.lean)
+$$
+ r^\nu P'_r\le C W^2 r^\kappa
+$$
+almost everywhere at the relevant times and sufficiently small radii.
+Near partners cost at most a constant times $r^\gamma P_r^2$ before
+rescaling. At a peak the grazing term has a sign. For distant partners the
+[choice of angular cutoff](../FengWangKac/BoltzmannFreeConePartner.lean)
+gains $2\alpha$ powers of the ratio of the radius to the separation.
+This pays for the loss $\alpha$ in the [coarse mass bound](../FengWangKac/BoltzmannFreeConeSum.lean).
+
+Use $W(r)=1+Xr^\alpha$, where $X$ absorbs all radii above the starting
+scale. The [descent](../FengWangKac/BoltzmannFreeConeDescent.lean)
+works on the shorter closed cone of width $(H/2)r^\nu$. A violation of
+$P_r\le\eta W(r)r^\kappa$, with $0<\eta\le1$, forces a
+[whole interval](../FengWangKac/BoltzmannFreeConePulse.lean) of length
+$d r^\nu/W(r)$ above half the threshold. Here $d>0$ is independent of $X$.
+Only radii $s\ge2r$ enter the derivative estimate, so the larger cones
+supply the extra time. The two factors $W(r)$ cancel in the product of
+the height and length. Taking $r$ small gives [pointwise decay](../FengWangKac/BoltzmannFreeConeAttenuation.lean)
+at every prescribed positive level.
+
+**High velocities.** Even a finite uniform bound on $r^{-\kappa}P_r$
+on the cone gives [rapid decay in the center](../FengWangKac/BoltzmannAngularWindowTail.lean).
+For every $m>0$ and $\epsilon>0$, at sufficiently large $|y|$ the cap
+centered at $y$ has mass at most $\epsilon\langle y\rangle^{-m}r^\kappa$
+uniformly on that cone. To see this, fix $Y=4+|y|$ and use the comparison
+radius $Rr=Y^b r$ and angular parameter $K=Y^k$ with $(b-k)\nu>3$.
+[High moments](../FengWangKac/BoltzmannAngularWindowEntry.lean) handle the
+entry radii. The localized maximum decays over a time proportional to
+$(Rr)^\nu$, gaining a factor $\exp(-cY^{(b-k)\nu-3})$ that
+[absorbs every polynomial](../FengWangKac/BoltzmannAngularWindowDelay.lean).
+The [nested neighborhoods](../FengWangKac/BoltzmannAngularWindowRegion.lean)
+keep the same $Y$ through the [recursion](../FengWangKac/BoltzmannAngularWindowDecay.lean).
+Thus the finite cone bound plus vanishing on each bounded set of centers
+already [gives regularity](../FengWangKac/BoltzmannAngularWindowRegular.lean)
+by recovery of the weighted estimate below.
+
 ### Critical ball masses on the angular time scale
 
 Let $\kappa=-\gamma-\nu>2$ and fix any $H>0$. There is a $\delta>0$,
