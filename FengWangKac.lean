@@ -3294,6 +3294,11 @@ import FengWangKac.BoltzmannSampleSquares
 import FengWangKac.BoltzmannSampleSwaps
 import FengWangKac.BoltzmannSampleTail
 import FengWangKac.BoltzmannSampling
+import FengWangKac.BoltzmannSamplingAfter
+import FengWangKac.BoltzmannSamplingCriterion
+import FengWangKac.BoltzmannSamplingPair
+import FengWangKac.BoltzmannSamplingPropagate
+import FengWangKac.BoltzmannSamplingTrace
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
