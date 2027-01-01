@@ -778,8 +778,10 @@ import FengWangKac.BoltzmannDelayedGradient
 import FengWangKac.BoltzmannDelayedGrid
 import FengWangKac.BoltzmannDelayedGrowth
 import FengWangKac.BoltzmannDelayedIteration
+import FengWangKac.BoltzmannDelayedLogLoss
 import FengWangKac.BoltzmannDelayedLogarithmic
 import FengWangKac.BoltzmannDelayedLoss
+import FengWangKac.BoltzmannDelayedMaximum
 import FengWangKac.BoltzmannDelayedMoving
 import FengWangKac.BoltzmannDelayedObstruction
 import FengWangKac.BoltzmannDelayedPrice
