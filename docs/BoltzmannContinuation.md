@@ -1366,6 +1366,61 @@ $$
 
 The [global and particle consequences](../FengWangKac/BoltzmannAdaptiveMeanGlobal.lean) require the finite mean at every positive time for the classical solution with the quantitative conclusions. For uniform entropic chaos the condition need only be checked at times preceded by pointwise entropic chaos on $[0,T]$. A proof of finiteness for every admissible datum remains open.
 
+### A spatial criterion on bounded slabs
+
+Let $\kappa=-\gamma-\nu>2$ and $P=3/(3-\kappa)$. Given a unit vector
+$e$, a center $x$, an aspect ratio $J\ge1$ and $r>0$, write
+$$
+ S(x,e,J,r)=\{v: |v-x|\le 2Jr,\quad |e\cdot(v-x)|\le 2r\}.
+$$
+For any viscosity limit and $T>0$,
+[RibbonPatch.plane_iff](../FengWangKac/BoltzmannRibbonPatchPlaneCriterion.lean)
+characterizes regularity at $T$ by the following condition. There is
+$0\le s<T$ such that for each $\eta>0$ one can choose $J\ge1$ so that
+for every $r>0$, at almost every $t\in(s,T]$,
+
+$$
+ \sup_{x,e}\int_{S(x,e,J,r)} u_t(v)\,dv\le\eta J^2 r^\kappa .
+$$
+
+The exceptional set of times may depend on $r$. The aspect ratio is
+fixed before choosing $r$. There is no velocity weight. The
+[equivalent excess criterion](../FengWangKac/BoltzmannRibbonPatchCriterion.lean)
+replaces the density by $(u_t-\delta r^{\kappa-3})_+$, with $J$ now
+chosen after $\delta,\eta>0$. Translating a half-ball gives
+$|S|\le 504(4\pi/3)J^2r^3$, which pays for the discarded density.
+Both statements give global equivalences on testing every $T>0$.
+For time-uniform entropic chaos one may restrict the test to terminal
+times of intervals on which pointwise entropic chaos holds.
+
+**Critical weak Morrey bounds.** Fix any $P/3<p\le P$ and let
+$\lambda=3-(3-\kappa)p\in[0,2)$. Another
+[equivalent criterion](../FengWangKac/BoltzmannRibbonPatchWeakCriterion.lean)
+is a finite bound of arbitrary size for
+$$
+ \operatorname*{ess\,sup}_{s<t<T}\ \sup_{x\in\mathbb R^3,\ R,M>0}
+ R^{-\lambda} M^p |\{v\in B_R(x):u_t(v)>M\}|,
+$$
+where $x$ ranges over all velocities. The [global and chaos statements](../FengWangKac/BoltzmannRibbonPatchMorrey.lean)
+allow the choice of $p$ and $s$ to depend on $T$. To prove sufficiency,
+integrate the distribution on the ball of radius $2Jr$. Its contribution
+to the normalized excess is bounded by a constant times
+$\delta^{1-p}J^{\lambda-2}$. This tends to zero as $J$ grows.
+The case $p=P/3$ is outside this argument.
+
+**Grazing return estimate.** The return to a cap of radius $r$ from
+distance $d=|x-w|$ in the angular band $(Jr/d,2Jr/d]$ costs at most
+$512D(Jr/d)^{-\nu}J^{-2}$ per unit of returning mass.
+The [latitude average](../FengWangKac/BoltzmannRibbonPatchAverage.lean)
+gives one power of $J^{-1}$ in addition to the restriction on the polar
+angle. For $d\ge J^2r$ the normal displacement is the squared length
+of the shift divided by $d$. Thus [only the slab](../FengWangKac/BoltzmannRibbonPatchPlane.lean)
+can contribute. This yields a strictly negative angular contribution
+at a large cap. The [pressure argument](../FengWangKac/BoltzmannRibbonPatchPressure.lean)
+implies decay at bounded velocities. The angular time window estimate
+controls the remaining centers. Establishing the geometric condition
+for unrestricted data is still open.
+
 ### A finite unweighted weak bound at the critical exponent
 
 Assume $\gamma+\nu<-2$ and put $P=3/(3+\gamma+\nu)>3$. For every viscosity limit in the project and every $T>0$, [CriticalBand.criterion](../FengWangKac/BoltzmannCriticalBandEndpoint.lean) proves
