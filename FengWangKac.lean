@@ -2905,6 +2905,7 @@ import FengWangKac.BoltzmannLocalFisherConcentration
 import FengWangKac.BoltzmannLocalFisherContraction
 import FengWangKac.BoltzmannLocalFisherCriterion
 import FengWangKac.BoltzmannLocalFisherDescent
+import FengWangKac.BoltzmannLocalFisherDuration
 import FengWangKac.BoltzmannLocalFisherGlobal
 import FengWangKac.BoltzmannLocalFisherGradient
 import FengWangKac.BoltzmannLocalFisherHessian

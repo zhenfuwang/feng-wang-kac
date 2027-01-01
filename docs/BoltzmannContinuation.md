@@ -1482,7 +1482,19 @@ every $T>0$ is equivalent to a global classical representative with the
 quantitative conclusions. For uniform entropic chaos one need only test
 endpoints $T$ of intervals $[0,T]$ on which pointwise entropic chaos holds.
 Failure would give such a $T$ where for every $H>0$ the limsup in test 3
-is strictly positive. The available total Fisher bound gives only $O(r^\nu)$
+is strictly positive. In fact
+[LocalFisher.duration](../FengWangKac/BoltzmannLocalFisherDuration.lean)
+gives a single threshold. For every $H>0$ there would be a fixed
+$\delta>0$ and arbitrarily small $r>0$ with
+$$
+ I(f_0)\left|\{t\in W_r:\ \exists x,\ F_t(x,4r)>(\delta/H)r^\sigma\}\right|
+ >\delta r^{\sigma+\nu}.
+$$
+Indeed any successful threshold in the weak time lower bound exceeds
+$(\delta/H)r^\sigma$ by the window length, and is at most $I(f_0)$ by
+global Fisher control.
+
+The available total Fisher bound gives only $O(r^\nu)$
 for the unnormalized weak time size. Test 3 requires $o(r^{\nu+\sigma})$.
 Deriving this additional decay for unrestricted data remains open.
 
