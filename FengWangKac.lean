@@ -3728,6 +3728,7 @@ import FengWangKac.BoltzmannWeakRateLimit
 import FengWangKac.BoltzmannWeakTail
 import FengWangKac.BoltzmannWeakTimeLimit
 import FengWangKac.BoltzmannWeightedAngular
+import FengWangKac.BoltzmannWeightedDissBudget
 import FengWangKac.BoltzmannWeightedDissChannels
 import FengWangKac.BoltzmannWeightedDissContinuity
 import FengWangKac.BoltzmannWeightedDissGrazing
