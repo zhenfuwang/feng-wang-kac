@@ -122,8 +122,10 @@ import FengWangKac.BoltzmannAngularWindowDecay
 import FengWangKac.BoltzmannAngularWindowDelay
 import FengWangKac.BoltzmannAngularWindowEntry
 import FengWangKac.BoltzmannAngularWindowRegion
+import FengWangKac.BoltzmannAngularWindowRegular
 import FengWangKac.BoltzmannAngularWindowStep
 import FengWangKac.BoltzmannAngularWindowTail
+import FengWangKac.BoltzmannAngularWindowWeighted
 import FengWangKac.BoltzmannAngularYoung
 import FengWangKac.BoltzmannAppendixAbsolute
 import FengWangKac.BoltzmannAppendixAbsorptionRules
@@ -1306,7 +1308,9 @@ import FengWangKac.BoltzmannFrameSurface
 import FengWangKac.BoltzmannFreeConeAttenuation
 import FengWangKac.BoltzmannFreeConeChange
 import FengWangKac.BoltzmannFreeConeCoarse
+import FengWangKac.BoltzmannFreeConeCriterion
 import FengWangKac.BoltzmannFreeConeDescent
+import FengWangKac.BoltzmannFreeConeGlobal
 import FengWangKac.BoltzmannFreeConeMotion
 import FengWangKac.BoltzmannFreeConePartner
 import FengWangKac.BoltzmannFreeConePulse
