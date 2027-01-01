@@ -62,7 +62,10 @@ import FengWangKac.BoltzmannAdaptivePrice
 import FengWangKac.BoltzmannAdaptiveRatio
 import FengWangKac.BoltzmannAdaptiveSeed
 import FengWangKac.BoltzmannAdaptiveSpatial
+import FengWangKac.BoltzmannAdaptiveTransport
 import FengWangKac.BoltzmannAdaptiveVariation
+import FengWangKac.BoltzmannAdaptiveWiden
+import FengWangKac.BoltzmannAdaptiveWidth
 import FengWangKac.BoltzmannAdaptiveWindow
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
