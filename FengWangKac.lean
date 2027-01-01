@@ -1138,11 +1138,15 @@ import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
 import FengWangKac.BoltzmannFarDecayAggregate
 import FengWangKac.BoltzmannFarDecayAway
+import FengWangKac.BoltzmannFarDecayChoice
+import FengWangKac.BoltzmannFarDecayCutoff
 import FengWangKac.BoltzmannFarDecayDiscount
 import FengWangKac.BoltzmannFarDecayErrors
 import FengWangKac.BoltzmannFarDecayFee
+import FengWangKac.BoltzmannFarDecayGear
 import FengWangKac.BoltzmannFarDecayMotion
 import FengWangKac.BoltzmannFarDecayPartner
+import FengWangKac.BoltzmannFarDecayPosition
 import FengWangKac.BoltzmannFarDecayPowers
 import FengWangKac.BoltzmannFarDecayShell
 import FengWangKac.BoltzmannFarDecaySummable
