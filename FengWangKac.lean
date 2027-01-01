@@ -770,6 +770,8 @@ import FengWangKac.BoltzmannDecayingGronwall
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDeflectionMoment
+import FengWangKac.BoltzmannDelayedGradient
+import FengWangKac.BoltzmannDelayedGrowth
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityError
 import FengWangKac.BoltzmannDensityGainAverage
