@@ -4311,6 +4311,9 @@ import FengWangKac.BoltzmannWildSeries
 import FengWangKac.BoltzmannWildTime
 import FengWangKac.BoltzmannWindowEstimate
 import FengWangKac.BoltzmannWindowJoint
+import FengWangKac.BoltzmannWindowMassExit
+import FengWangKac.BoltzmannWindowMassFiber
+import FengWangKac.BoltzmannWindowMassTarget
 import FengWangKac.BoltzmannWindowUniform
 import FengWangKac.BoltzmannWindowWeak
 import FengWangKac.BoltzmannWords
