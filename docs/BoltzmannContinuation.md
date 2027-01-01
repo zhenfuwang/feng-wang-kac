@@ -73,11 +73,41 @@ $$
 $$
 In particular, the same majorant works for all centers and belongs to [strong $L^{\nu/\delta}$ in time](../FengWangKac/BoltzmannWeightedRieszTime.lean). To remove the factor $\langle x\rangle^{22}$ in the [endpoint estimate](../FengWangKac/BoltzmannHSEaaRiesz.lean), choose $m(1-\delta/\nu)\ge k+22$. [Split the integral](../FengWangKac/BoltzmannWeightedRieszSplit.lean) according as $|v-x|^{-\nu}/(2+D_*)$ is at most $\langle v\rangle^m$ or larger. The first region uses the weighted Hardy and Fisher bounds of order $k+m$. In the second, $\langle x\rangle\le2\langle v\rangle$ and the extra power absorbs the center dependence.
 
+### The weighted endpoint
+
+At $\delta=\nu$ the interpolation exponent above vanishes. A separate argument gives the [endpoint estimate](../FengWangKac/BoltzmannWeightedEndpointLimit.lean). For each integer $k\ge0$ and $0<T<\infty$ there is a positive measurable function $H_{k,T}\in L^1(0,T)$ such that for almost every $t\in(0,T]$ and every $x\in\mathbb R^3$,
+$$
+ \int \frac{\langle v\rangle^k}{|v-x|^\nu}
+ \left(\frac{f_t(v)}{|v-x|^2}+|G_t(v)|^2\right)\,dv
+ \le 2H_{k,T}(t).
+$$
+Each of the two integrals is at most $H_{k,T}(t)$. This result uses $0<\nu<1$ and permits $\gamma^2=4\Lambda$.
+
+1. Put $p=(v,w)$, $q=(v',w')$, $S_v=\nabla\log f(v)$ and $P(p)=S_v+S_w$. Write $\Delta$ for the incoming value minus the outgoing one. At order $j$ let $a(v)=\langle v\rangle^{2(j+1)}$ and let $h$ be the [common shell weight](../FengWangKac/BoltzmannPowerWeightMatrix.lean). The [four-event inequality](../FengWangKac/BoltzmannWeightedDissQuartet.lean) retains the nonnegative cost
+   $$
+    f(v)f(w)\left(\frac h2|\Delta P|^2+
+       \frac{a(v')-h}{4}|S_v-S_{v'}|^2\right).
+   $$
+   Its collision integral $\mathcal D_j$ controls the [unweighted translation loss](../FengWangKac/BoltzmannWeightedDissCenter.lean) by $D_c\le16\mathcal D_j$. Its [time integral on finite intervals](../FengWangKac/BoltzmannWeightedDissScheme.lean) is bounded independently of the regularization.
+2. The [reference gradient](../FengWangKac/BoltzmannWeightedCapChoice.lean) is $P(q)$ if $a(v')\le2h$ and $S_{v'}$ otherwise. This choice is fixed during angular integration by parts. The [cap estimate](../FengWangKac/BoltzmannWeightedCapAngular.lean) gains a factor $(2/\langle x\rangle)^{2(j+1)}$ in front of the cost when the corresponding velocity patch is small enough. [Summing the angular windows](../FengWangKac/BoltzmannWeightedCapWindows.lean) charges the full cost only once.
+3. Take $j=k+21$. A [dilation](../FengWangKac/BoltzmannWeightedCapRadii.lean) by $\langle x\rangle^{k+33}$ balances the losses of orders $11$ and $22$. For a starting radius $s=(A\langle x\rangle^L)^{-1}$, the [dyadic Fisher bound](../FengWangKac/BoltzmannWeightedCapStacks.lean) is
+   $$
+   \langle x\rangle^k\sum_{i=0}^{n-1}r_i^{-\nu}
+   \int_{|v-x|\le r_i} f(v)|S_v|^2\,dv\le C(1+\mathcal D_j),
+   \qquad r_i=2^{-i}s .
+   $$
+   The [localized Hardy inequality](../FengWangKac/BoltzmannWeightedCapHardy.lean) transfers this bound to the density. The derivative of the cutoff contributes only on $1\le |v-x|\le2$. Polynomial moments control this term and the initial radius. This proves the [uniform estimate on regular slices](../FengWangKac/BoltzmannWeightedCapEndpoint.lean).
+4. The [measurable lower limit](../FengWangKac/BoltzmannWeightedDissBudget.lean) of the weighted costs is finite almost everywhere. [Lower semicontinuity](../FengWangKac/BoltzmannWeightedEndpointLower.lean) along a subsequence of bounded cost gives both estimates at each such time.
+
 ### Time regularity of the weak solution
 
 Put $p_*=3/(-1-\gamma)$. When $\sigma\ge0$, the evolution is [continuously differentiable in $L^p$](../FengWangKac/BoltzmannHSUajRegularity.lean) for $1\le p<p_*$. The derivative is the physical collision operator. At $p_*$ the [global Lipschitz estimate](../FengWangKac/BoltzmannHSUakLipschitz.lean) holds for $\sigma>0$. The [temporal Fisher integral](../FengWangKac/BoltzmannHSUafTemporal.lean) controls the [Hellinger distance](../FengWangKac/BoltzmannHSUagHellinger.lean) between two time slices.
 
 ## The exceptional set
+
+For $0<\sigma\le\nu$, [WeightedEndpoint.from_datum](../FengWangKac/BoltzmannWeightedEndpointAlternative.lean) gives a global Fisher solution with a **closed null set** of positive times at which local essential boundedness fails. On every compact subset of its positive-time complement one essential bound works on the whole velocity space. The same solution satisfies the particle conclusions through the first possible loss of classical regularity.
+
+At $\sigma=\nu$, the identity $2+\nu=-(\gamma+\nu)$ allows the [weighted endpoint bound](#the-weighted-endpoint) to be used directly in the [single-slice criterion](../FengWangKac/BoltzmannSuperlevelTrace.lean). This proves [nullity](../FengWangKac/BoltzmannWeightedEndpointRegular.lean) without an estimate on the Hausdorff dimension below one. At every exceptional time $s$ and each admissible integer $n$, the [weighted dissipation of order $n+22$](../FengWangKac/BoltzmannWeightedEndpointEscape.lean) tends to infinity as the approximation index tends to infinity and $t\to s$ jointly. This mechanism allows a null set of singular times.
 
 Suppose $0<\sigma<\nu$, or equivalently $\gamma+\nu<-2<\gamma+2\nu$. For the solution constructed by [global_regular_parts](../FengWangKac/BoltzmannHSUrRegularity.lean), the times of failure of local essential boundedness form a compact null set $E\subset(0,\infty)$ with
 
