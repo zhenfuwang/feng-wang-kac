@@ -3347,8 +3347,10 @@ import FengWangKac.BoltzmannSpatialCoefficients
 import FengWangKac.BoltzmannSpatialCommutator
 import FengWangKac.BoltzmannSpatialControl
 import FengWangKac.BoltzmannSpatialDamping
+import FengWangKac.BoltzmannSpatialDiscount
 import FengWangKac.BoltzmannSpatialError
 import FengWangKac.BoltzmannSpatialEvent
+import FengWangKac.BoltzmannSpatialFraction
 import FengWangKac.BoltzmannSpatialFrozen
 import FengWangKac.BoltzmannSpatialIteration
 import FengWangKac.BoltzmannSpatialLocation
