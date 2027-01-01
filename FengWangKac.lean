@@ -625,6 +625,7 @@ import FengWangKac.BoltzmannCriticalBandAperture
 import FengWangKac.BoltzmannCriticalBandArc
 import FengWangKac.BoltzmannCriticalBandAttenuation
 import FengWangKac.BoltzmannCriticalBandBackward
+import FengWangKac.BoltzmannCriticalBandBase
 import FengWangKac.BoltzmannCriticalBandChoice
 import FengWangKac.BoltzmannCriticalBandChord
 import FengWangKac.BoltzmannCriticalBandComparison
@@ -632,6 +633,7 @@ import FengWangKac.BoltzmannCriticalBandConfigured
 import FengWangKac.BoltzmannCriticalBandDamping
 import FengWangKac.BoltzmannCriticalBandDegree
 import FengWangKac.BoltzmannCriticalBandDerivative
+import FengWangKac.BoltzmannCriticalBandDescend
 import FengWangKac.BoltzmannCriticalBandDilation
 import FengWangKac.BoltzmannCriticalBandDynamic
 import FengWangKac.BoltzmannCriticalBandEvolution
@@ -651,6 +653,7 @@ import FengWangKac.BoltzmannCriticalBandLoss
 import FengWangKac.BoltzmannCriticalBandLower
 import FengWangKac.BoltzmannCriticalBandMargin
 import FengWangKac.BoltzmannCriticalBandMass
+import FengWangKac.BoltzmannCriticalBandMoment
 import FengWangKac.BoltzmannCriticalBandMotion
 import FengWangKac.BoltzmannCriticalBandNet
 import FengWangKac.BoltzmannCriticalBandParameters
