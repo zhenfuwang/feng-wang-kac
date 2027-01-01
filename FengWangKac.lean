@@ -2819,10 +2819,13 @@ import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedTrilinear
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixedVariation
+import FengWangKac.BoltzmannMixedWindowActive
+import FengWangKac.BoltzmannMixedWindowDistribution
 import FengWangKac.BoltzmannMixedWindowDuration
 import FengWangKac.BoltzmannMixedWindowExclusion
 import FengWangKac.BoltzmannMixedWindowFraction
 import FengWangKac.BoltzmannMixedWindowMean
+import FengWangKac.BoltzmannMixedWindowScaling
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannModeratelySoft
