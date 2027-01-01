@@ -44,8 +44,10 @@ import FengWangKac.BoltzmannAccumulatedStep
 import FengWangKac.BoltzmannAccumulatedSum
 import FengWangKac.BoltzmannAccumulatedTest
 import FengWangKac.BoltzmannActiveLog
+import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveFrozen
 import FengWangKac.BoltzmannAdaptiveGrowth
+import FengWangKac.BoltzmannAdaptiveIncrement
 import FengWangKac.BoltzmannAdaptiveOuter
 import FengWangKac.BoltzmannAdaptivePartner
 import FengWangKac.BoltzmannAdaptivePotential
