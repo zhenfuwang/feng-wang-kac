@@ -970,8 +970,11 @@ import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannFullRangeClassical
 import FengWangKac.BoltzmannFullRangeClosed
 import FengWangKac.BoltzmannFullRangeConvergence
+import FengWangKac.BoltzmannFullRangeDerivative
 import FengWangKac.BoltzmannFullRangeDistance
+import FengWangKac.BoltzmannFullRangeLayers
 import FengWangKac.BoltzmannFullRangeSolution
+import FengWangKac.BoltzmannFullRangeThermal
 import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainCriterion
 import FengWangKac.BoltzmannGainDebit
