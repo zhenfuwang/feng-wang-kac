@@ -3347,8 +3347,10 @@ import FengWangKac.BoltzmannSpatialDamping
 import FengWangKac.BoltzmannSpatialError
 import FengWangKac.BoltzmannSpatialEvent
 import FengWangKac.BoltzmannSpatialFrozen
+import FengWangKac.BoltzmannSpatialLocation
 import FengWangKac.BoltzmannSpatialNear
 import FengWangKac.BoltzmannSpatialOrbit
+import FengWangKac.BoltzmannSpatialParameters
 import FengWangKac.BoltzmannSpatialReturn
 import FengWangKac.BoltzmannSpatialRim
 import FengWangKac.BoltzmannSpatialShadow
@@ -3357,6 +3359,7 @@ import FengWangKac.BoltzmannSpatialSides
 import FengWangKac.BoltzmannSpatialSpot
 import FengWangKac.BoltzmannSpatialTax
 import FengWangKac.BoltzmannSpatialTranslation
+import FengWangKac.BoltzmannSpatialWaiting
 import FengWangKac.BoltzmannSpatialWeak
 import FengWangKac.BoltzmannSpeedProduction
 import FengWangKac.BoltzmannSpeedRate
