@@ -3533,8 +3533,10 @@ import FengWangKac.BoltzmannSymmetricLoss
 import FengWangKac.BoltzmannSymmetry
 import FengWangKac.BoltzmannTailRegularityCutoff
 import FengWangKac.BoltzmannTailRegularityGain
+import FengWangKac.BoltzmannTailRegularityLate
 import FengWangKac.BoltzmannTailRegularityRadius
 import FengWangKac.BoltzmannTailRegularitySmoothing
+import FengWangKac.BoltzmannTailRegularityStability
 import FengWangKac.BoltzmannTailRegularityWindow
 import FengWangKac.BoltzmannTailTest
 import FengWangKac.BoltzmannTailYoung
