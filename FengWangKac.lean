@@ -749,6 +749,7 @@ import FengWangKac.BoltzmannCriticalInterpolation
 import FengWangKac.BoltzmannCriticalKernel
 import FengWangKac.BoltzmannCriticalLoss
 import FengWangKac.BoltzmannCriticalMissCriterion
+import FengWangKac.BoltzmannCriticalMissCut
 import FengWangKac.BoltzmannCriticalMissDetect
 import FengWangKac.BoltzmannCriticalMissDuration
 import FengWangKac.BoltzmannCriticalMissEdge
@@ -756,7 +757,9 @@ import FengWangKac.BoltzmannCriticalMissFirst
 import FengWangKac.BoltzmannCriticalMissGain
 import FengWangKac.BoltzmannCriticalMissGlobal
 import FengWangKac.BoltzmannCriticalMissIntervals
+import FengWangKac.BoltzmannCriticalMissMoment
 import FengWangKac.BoltzmannCriticalMissOccupation
+import FengWangKac.BoltzmannCriticalMissPower
 import FengWangKac.BoltzmannCriticalMissPulse
 import FengWangKac.BoltzmannCriticalPeaks
 import FengWangKac.BoltzmannCriticalRadius
