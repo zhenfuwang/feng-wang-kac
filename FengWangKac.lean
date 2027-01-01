@@ -3777,6 +3777,11 @@ import FengWangKac.BoltzmannRevealBlock
 import FengWangKac.BoltzmannRevealIntegral
 import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
+import FengWangKac.BoltzmannRibbonPatchArea
+import FengWangKac.BoltzmannRibbonPatchAverage
+import FengWangKac.BoltzmannRibbonPatchHit
+import FengWangKac.BoltzmannRibbonPatchLanding
+import FengWangKac.BoltzmannRibbonPatchLatitude
 import FengWangKac.BoltzmannRightCostBill
 import FengWangKac.BoltzmannRightCostBound
 import FengWangKac.BoltzmannRightCostBounded
