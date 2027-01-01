@@ -12,6 +12,41 @@ This guide supplements the [Boltzmann proof index](Boltzmann.md). The declaratio
 
 [Finite-time stability](../FengWangKac/BoltzmannStabilityNeighborhood.lean) controls simultaneous changes in the datum and the kinetic exponent. The passage to all times combines [uniform moment estimates](../FengWangKac/BoltzmannHSLkUniform.lean), [damping at a large maximum](../FengWangKac/BoltzmannDampingCollision.lean), [control of the loss integral](../FengWangKac/BoltzmannDampingLoss.lean) and [late-time stability](../FengWangKac/BoltzmannHSUjTheorem.lean). A regular solution is [jointly smooth](../FengWangKac/BoltzmannHSUgGlobal.lean) for positive times and [smooth as a curve in Schwartz space](../FengWangKac/BoltzmannHSUgStrong.lean) on the open half-line.
 
+### Small entropy without a common peak or Fisher bound
+
+Fix the collision parameters in the strictly supercritical range and choose
+
+$$
+ \frac{3}{3+\gamma+\nu}<p<\frac{3}{3+\gamma}.
+$$
+
+There is an even moment order $m$ such that the following bounds on a family of initial data suffice for a [common positive classical lifespan](../FengWangKac/BoltzmannThermalTailLocal.lean):
+
+$$
+ \sup_{M\ge1}M^p|\{v:f_0(v)>M\}|\le W,\qquad
+ \int\langle v\rangle^m f_0(v)\,dv\le N .
+$$
+
+Here $W,N$ can be arbitrarily large. Every datum still satisfies the original regularity and Gaussian assumptions individually. The constants $C,a,L$ can vary freely within the family. In particular the common lifespan requires no uniform estimate on the initial maximum or the Fisher information.
+
+For each temperature $\tau>0$, [ISV.near_weak](../FengWangKac/BoltzmannThermalTailChaos.lean) gives $\eta>0$ and $X'>0$ uniform in this family and the mean $w$. If $H(f_0\mid M_{\tau,w})\le\eta$, then the classical solution exists globally, satisfies the particle rates and time-uniform entropic chaos, relaxes to equilibrium and admits a time-independent Gaussian lower bound. In addition,
+
+$$
+ \sup_{t\ge0}\ \sup_{M>0} M^p|\{v:f_t(v)>M\}|\le X'.
+$$
+
+The particle rate constants and the Gaussian lower bound may depend on the individual datum. The entropy condition for this global conclusion is essential to the proof.
+
+**Proof.** Put $E_M(t)=\int (f_t-M)_+$. Choose $X$ large enough that $E_M(0)\le 2^{-p}X M^{1-p}$ for every $M>0$. The target $E_M(t)\le X M^{1-p}$ implies a [cubic bound](../FengWangKac/BoltzmannThermalTailLayer.lean)
+
+$$
+ \int f_t^3\le B=4+\frac{64X}{1-2^{3-p}} .
+$$
+
+Indeed the increase from clipping at $2M$ to clipping at $4M$ is at most $64M^2 E_M(t)$. Start with $M=1$ and sum over dyadic levels. Until the cubic integral reaches $B+1$, [the moment estimate](../FengWangKac/BoltzmannHSLkCubic.lean) bounds the needed velocity moment using only $N,B$ and the kinetic exponent. With these constants the [angular escape comparison](../FengWangKac/BoltzmannThermalTailStep.lean) propagates the target at every level above one fixed $V$ provided it holds up through $V$. At levels at most one the clipped potential uses [only the mass](../FengWangKac/BoltzmannThermalTailLoss.lean).
+
+The intermediate levels are controlled on a short interval by the moving threshold estimate. For the global assertion, take $X\ge \|M_{\tau,w}\|_\infty^{p-1}$ as well. Below the thermal peak the mass suffices. Above it and up to $V$, [entropy monotonicity and Pinsker's inequality](../FengWangKac/BoltzmannThermalTailGlobal.lean) give $E_M(t)\le\sqrt{2\eta}\le V^{1-p}$. Thus the [first contact with the cubic ceiling](../FengWangKac/BoltzmannThermalTailBootstrap.lean) is impossible. If the lifespan were finite within the interval of control, continuity in $L^1$ would give the [same excess bound at the terminal slice](../FengWangKac/BoltzmannThermalTailContinue.lean). This contradicts the concentration necessary there, since $3-3/p>-\gamma-\nu$.
+
 ## Global weak evolution
 
 The [approximation scheme](../FengWangKac/BoltzmannHSLmScheme.lean) adds a vanishing angular component of higher order. Moving $\gamma$ slightly toward zero keeps the spherical inequality available even at equality. Compactness gives a subsequence converging in $L^1$ at each time. The construction makes no uniqueness assertion for arbitrary weak solutions.
