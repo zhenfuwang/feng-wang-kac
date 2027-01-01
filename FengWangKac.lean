@@ -3296,6 +3296,7 @@ import FengWangKac.BoltzmannSampleTail
 import FengWangKac.BoltzmannSampling
 import FengWangKac.BoltzmannSamplingAfter
 import FengWangKac.BoltzmannSamplingCriterion
+import FengWangKac.BoltzmannSamplingDiscrete
 import FengWangKac.BoltzmannSamplingPair
 import FengWangKac.BoltzmannSamplingPropagate
 import FengWangKac.BoltzmannSamplingTrace
@@ -3329,7 +3330,11 @@ import FengWangKac.BoltzmannSharpGapCovers
 import FengWangKac.BoltzmannSharpGapFine
 import FengWangKac.BoltzmannSharpGapHausdorff
 import FengWangKac.BoltzmannSharpGapIncrement
+import FengWangKac.BoltzmannSharpGapLine
+import FengWangKac.BoltzmannSharpGapMinimal
 import FengWangKac.BoltzmannSharpGapPacking
+import FengWangKac.BoltzmannSharpGapRegular
+import FengWangKac.BoltzmannSharpGapSamples
 import FengWangKac.BoltzmannSharpGapSingular
 import FengWangKac.BoltzmannSharpGapTail
 import FengWangKac.BoltzmannSharpPeakBand
