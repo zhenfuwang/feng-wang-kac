@@ -12,6 +12,30 @@ This guide supplements the [Boltzmann proof index](Boltzmann.md). The declaratio
 
 [Finite-time stability](../FengWangKac/BoltzmannStabilityNeighborhood.lean) controls simultaneous changes in the datum and the kinetic exponent. The passage to all times combines [uniform moment estimates](../FengWangKac/BoltzmannHSLkUniform.lean), [damping at a large maximum](../FengWangKac/BoltzmannDampingCollision.lean), [control of the loss integral](../FengWangKac/BoltzmannDampingLoss.lean) and [late-time stability](../FengWangKac/BoltzmannHSUjTheorem.lean). A regular solution is [jointly smooth](../FengWangKac/BoltzmannHSUgGlobal.lean) for positive times and [smooth as a curve in Schwartz space](../FengWangKac/BoltzmannHSUgStrong.lean) on the open half-line.
 
+### A uniform entropy threshold from initial ball masses
+
+Fix $\kappa=-\gamma-\nu\ge 2$, $\kappa<j<3$, and a reference Maxwellian $M_{\tau,w}$. Write $m_t(x,r)=\int_{B_r(x)} f_t$. The theorem [ISV.near_morrey](../FengWangKac/BoltzmannMorreyDataChaos.lean) chooses an even moment order $m$ before the size of the data is specified. Given arbitrary finite $W,N$, there are positive $X,\eta$ and a finite $M$ such that
+
+$$
+ \sup_{x,\,0<r\le1}r^{-j}m_0(x,r)\le W,\qquad
+ \int\langle v\rangle^m f_0(v)\,dv\le N,\qquad H(f_0\mid M_{\tau,w})\le\eta
+$$
+
+imply global classical regularity, uniqueness in the stated class, relaxation, a time-independent Gaussian lower bound, the particle estimates and time-uniform entropic chaos. In addition,
+
+$$
+ \sup_{t\ge0,\,x,\,0<r\le1} r^{-j}m_t(x,r)\le X,\qquad
+ \sup_{t\ge0}\int\langle v\rangle^m f_t(v)\,dv\le M.
+$$
+
+The initial regularity and Gaussian hypotheses apply to each datum separately. The constants $X,\eta,M$ require no common density maximum, Fisher information, weak distribution bound or Gaussian parameters. The reference mean is fixed here. The particle rate constants and the Gaussian lower bound can depend on the individual datum.
+
+**Proof.** A [collision reserve](../FengWangKac/BoltzmannElasticFloorThermal.lean) survives small total variation perturbations of the Maxwellian. In each of two fixed balls at least half the volume carries a fixed positive lower bound. At a maximizing center the grazing term is nonpositive on the discarded part. Integrating the loss over the remaining part and bounding the return by its full-ball estimate gives [half of the original dissipation coefficient](../FengWangKac/BoltzmannElasticFloorEstimate.lean).
+
+At radii $r\ge a$ up to one, a total variation error at most $a^3$ gives a cubic ball bound independent of $a$. At radii $a\rho$ below $a$ we propagate a smooth cap bound $a^\kappa\rho^j$. The initial inequality follows from $Wa^{j-\kappa}\le1$. The [induction on radii](../FengWangKac/BoltzmannMorreyDataPropagate.lean) begins at time zero. The combined estimates give quadratic cap growth with a constant depending only on the temperature, independent of the choice of $a$.
+
+This independence closes the argument. For $-3<\alpha<\gamma$, the singular partner weight has inverse power $-2(\alpha+2)<2$. Quadratic cap growth bounds its integral and yields a [uniform increment estimate for high moments](../FengWangKac/BoltzmannSpatialMomentUniform.lean). First choose the moment ceiling strictly above this bound. Then [choose the starting radius](../FengWangKac/BoltzmannMorreyDataRadius.lean) using that ceiling for the velocity tails. Finally choose the entropy tolerance by Pinsker's inequality and entropy dissipation. A [first contact with the moment ceiling](../FengWangKac/BoltzmannMorreyDataBootstrap.lean) is impossible. Continuity of each cap up to a putative first singular time [contradicts terminal concentration](../FengWangKac/BoltzmannMorreyDataContinue.lean). The step $Wa^{j-\kappa}\le1$ and the iteration both use the strict gap in the exponent.
+
 ### Small entropy without a common peak or Fisher bound
 
 Fix the collision parameters in the strictly supercritical range and choose
