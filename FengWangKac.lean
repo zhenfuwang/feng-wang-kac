@@ -2898,7 +2898,9 @@ import FengWangKac.BoltzmannLocalDrift
 import FengWangKac.BoltzmannLocalEvolution
 import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalExpansion
+import FengWangKac.BoltzmannLocalFisherApproximation
 import FengWangKac.BoltzmannLocalFisherAverage
+import FengWangKac.BoltzmannLocalFisherGradient
 import FengWangKac.BoltzmannLocalFisherMass
 import FengWangKac.BoltzmannLocalFisherScale
 import FengWangKac.BoltzmannLocalFisherThin
