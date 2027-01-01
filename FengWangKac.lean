@@ -3580,13 +3580,16 @@ import FengWangKac.BoltzmannStaticChain
 import FengWangKac.BoltzmannStaticCharge
 import FengWangKac.BoltzmannStaticChargeRow
 import FengWangKac.BoltzmannStaticCompact
+import FengWangKac.BoltzmannStaticCost
 import FengWangKac.BoltzmannStaticDensity
 import FengWangKac.BoltzmannStaticEnergy
 import FengWangKac.BoltzmannStaticEntropy
 import FengWangKac.BoltzmannStaticEstimate
+import FengWangKac.BoltzmannStaticEvolution
 import FengWangKac.BoltzmannStaticFlux
 import FengWangKac.BoltzmannStaticHits
 import FengWangKac.BoltzmannStaticInputs
+import FengWangKac.BoltzmannStaticKinetic
 import FengWangKac.BoltzmannStaticLog
 import FengWangKac.BoltzmannStaticMarginal
 import FengWangKac.BoltzmannStaticMixture
