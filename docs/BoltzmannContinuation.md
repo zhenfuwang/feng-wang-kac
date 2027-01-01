@@ -341,6 +341,19 @@ $$
 
 Weak lower semicontinuity for the multiplied gradients bounds $(2+\nu)\int W_N |G|^2$ by twice the lower limit of the score moments plus $\nu\int W_N |G|^2$. [Cancellation and removal of the truncation](../FengWangKac/BoltzmannScorePowerLower.lean) preserve the constant. Apply this on the slices with finite lower dissipation cost, then integrate in time.
 
+### The Sobolev endpoint for the physical density
+
+For $0<\nu<1$, let $p=2+\nu$ and $q=3/(1-\nu)$. For each nonnegative integer $k$, [ScoreSobolev.time](../FengWangKac/BoltzmannScoreSobolevTime.lean) proves that $\langle v\rangle^k u_t$ is in strong $L^q_v$ at almost every positive time, with
+
+$$
+ \int_s^t \|\langle v\rangle^k u_\tau\|_{L^q_v}\,d\tau
+ \le C_k(1+t-s),\qquad 0\le s\le t.
+$$
+
+Indeed $(pq)^{-1}=p^{-1}-1/3$. Apply the [three-dimensional Sobolev inequality](../FengWangKac/BoltzmannScoreSobolevCompact.lean) to compact truncations of $g=\langle v\rangle^{2(k+1)} f^{1/p}$ on an approximating slice. The [derivative estimate](../FengWangKac/BoltzmannScoreSobolevEnergy.lean) bounds the $p$-th power of the gradient by a constant times $\langle v\rangle^{6(k+1)} f(1+|\nabla\log f|^p)$, uniformly in the truncation radius. Since $g^p\ge\langle v\rangle^k f$, [removing the truncation](../FengWangKac/BoltzmannScoreSobolevBound.lean) gives a bound linear in the weighted moment and the score integral. [Passing to the physical slice](../FengWangKac/BoltzmannScoreSobolevLimit.lean) along indices of bounded dissipation cost gives the stated spatial exponent, with the time bound inherited from the dissipation estimate.
+
+When $\sigma=-2-\gamma-\nu>0$, the kinetic potential has order $-\gamma=2+\nu+\sigma$. The new spatial norm gives the ball mass exponent $2+\nu$. The remaining difference $\sigma$ matters for continuation and for the time-integrated comparison in the chaos estimates.
+
 ### Strong mixed density estimates beyond the cubic
 
 Let $0<\nu<1$ and $p=1+2/(1-\nu)$. For every nonnegative integer $j$, [DensityGain.intervals](../FengWangKac/BoltzmannDensityGainExponent.lean) proves that $\langle v\rangle^j u_t$ belongs to $L^p_v$ for almost every $t>0$, and for all $0\le s\le t$,
