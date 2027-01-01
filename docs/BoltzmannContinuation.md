@@ -611,6 +611,22 @@ The thresholds in the [marginal](../FengWangKac/BoltzmannSharpTransferGlobal.lea
 
 For the proof, keep the low-speed cutoff $\rho$ in the integral of $|z|^{-2}$. The Fisher and cubic bounds control the average of a translated absolute gradient against a second density. [Integrating in $z$](../FengWangKac/BoltzmannSharpTransferAverage.lean) gains a factor of $\rho$. In the [hierarchy comparison](../FengWangKac/BoltzmannSharpTransferUniform.lean) the coefficient of the variation gap is $O(\rho^{-A})$ and the additive error is $O(\rho^{2-A})$. With $\rho=(t-s)^{1/A}$ the [integrated inequality](../FengWangKac/BoltzmannSharpTransferTime.lean) gives $D_{\lambda_t}(f_t)\le C(t-s)^{2/A}$ if the gap was zero at $s$. The [overlap of product densities](../FengWangKac/BoltzmannSharpTransferMarginal.lean) gives the factor $2k$ multiplying this gap. For the entropy, optimize $R^{-m}+R\min(1,(t-s)^{2/A})$ by a [finite choice of scales at each tolerance](../FengWangKac/BoltzmannStaticYoung.lean). This gives the exponent $(2/A)m/(m+1)$ for every $m\ge1$. The estimates allow nonzero departure immediately after a singular time. Whether $\mathcal C=[0,\infty)$ remains open for general strictly supercritical data.
 
+#### Improvement at a fixed starting time
+
+For a fixed $s\in\mathcal C$ the [full sequence](../FengWangKac/BoltzmannArrivalMarginal.lean) satisfies a stronger bound. For each $k\ge1$ and $\eta>0$ there exists $\delta>0$ such that for every $\varepsilon>0$ and all sufficiently large $N$,
+$$
+ \|F_N^{(k)}(t)-f_t^{\otimes k}\|_1 \le \eta(t-s)^{2/A}+\varepsilon
+ \qquad(s\le t\le s+\delta).
+$$
+In particular the upper limit as $N\to\infty$ is $o((t-s)^{2/A})$ from the right. The choice of $\delta$ may depend on $s$.
+
+At any fixed $s\ge0$, including possible singular times, [the excess above $c/r$](../FengWangKac/BoltzmannArrivalCone.lean) is $o(r^2)$ uniformly on $[s,s+Hr^A]$ for each fixed $c,H>0$. Indeed, choose $z>0$ small enough that $2z\le c$ and the superlevel estimate propagates the excess at level $z/r$ through this interval. The initial excess is bounded by $(r/z)^2\int_{\{f_s>z/r\}}f_s^3$. Letting $c$ decrease gives
+$$
+ \sup_{\substack{t\ge0,\ |t-s|\le Hr^A\\x\in\mathbb R^3}}
+ r^{-2}\int_{B_r(x)} f_t(v)\,dv \longrightarrow 0 .
+$$
+The [two-sided statement](../FengWangKac/BoltzmannArrivalMass.lean) uses the earlier backward estimate for $t<s$. On the forward interval, split the integral of $|v-x|^{-2-2A}f_t(v)$ over $|v-x|\ge r$ at $Lr$. For fixed $L>1$ the near part is $o(r^{-2A})$. The Hardy bound controls the outer part by $C(Lr)^{-2A}$. Thus the [growth coefficient](../FengWangKac/BoltzmannArrivalSmall.lean) at cutoff $2r$ is $o(r^{-A})$. The [amplification factor](../FengWangKac/BoltzmannArrivalBound.lean) can be taken equal to four for every fixed $H$ once $r$ is sufficiently small. Choosing $r=c(t-s)^{1/A}$ and then letting $c$ decrease proves [little-o contact of the mixture gap](../FengWangKac/BoltzmannArrivalContact.lean) whenever it vanishes at $s$.
+
 ### A scalar test for the remaining convergence
 
 [PairLimit.Action.iff_aggregate](../FengWangKac/BoltzmannHSLuAggregate.lean) gives another equivalent condition. Enumerate the [fixed compactly supported $C^2$ tests](../FengWangKac/BoltzmannHSLuDense.lean) paired with all nonnegative integer horizons as $(\psi_j,T_j)_{j\ge0}$. With $\mu_N$ the empirical velocity measure, set
