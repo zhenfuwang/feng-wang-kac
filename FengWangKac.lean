@@ -2911,7 +2911,10 @@ import FengWangKac.BoltzmannLocalFisherHessian
 import FengWangKac.BoltzmannLocalFisherMass
 import FengWangKac.BoltzmannLocalFisherRegular
 import FengWangKac.BoltzmannLocalFisherScale
+import FengWangKac.BoltzmannLocalFisherSpikes
 import FengWangKac.BoltzmannLocalFisherThin
+import FengWangKac.BoltzmannLocalFisherWeakCriterion
+import FengWangKac.BoltzmannLocalFisherWeakGlobal
 import FengWangKac.BoltzmannLocalFisherWindows
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalIntegral
