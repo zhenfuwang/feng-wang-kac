@@ -59,7 +59,7 @@ theorem step (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   have hg := (edge_gap hM h.delay h.increase T).trans_le hτ
   refine ⟨?_,hc t ht hg.le⟩
   rcases le_total M U with hm|hm
-  · exact h.initial hl ht.1 hM hm
+  · exact h.initial t ht.1 M ⟨hM,hm⟩
   let s := edge T γ P H (M/2)
   have hs : 0 ≤ s := h.start _ hm
   have hs' : s ∈ Ico (0:ℝ) T := ⟨hs,hg.trans ht.2⟩

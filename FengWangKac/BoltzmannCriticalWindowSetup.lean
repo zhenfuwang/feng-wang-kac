@@ -47,7 +47,8 @@ structure Setup (b : Angular) (u : ℝ → Velocity → ℝ)
   delay : 0 < H
   lag : 2^Q ≤ b.betaTwo*K*H*(2^(P*ν₀/3)-1)
   base : 1 ≤ U
-  starting : U^(Q-1) ≤ X
+  level : 1 ≤ X
+  initial : ∀ t ≥ 0, ∀ M ∈ Ioc (0:ℝ) U, tail M (u t) ≤ X*M^(1-Q)
   reserve : ∀ t ≥ 0, Ready (u t) γ R
   start : ∀ M ≥ U, 0 ≤ edge T γ P H (M/2)
   bound : ∀ M ≥ U, test u (edge T γ P H (M/2)) T P (P*ν₀/3) W₀ (limit b K Q δ) M
@@ -61,21 +62,10 @@ namespace Setup
 variable (h : Setup b u γ ν₀ l T R K P Q L δ H U X W₀ (Fisher.information f))
 include h
 
-theorem level : 1 ≤ X :=
-  (Real.one_le_rpow h.base (by linarith only [h.power] : 0 ≤ Q-1)).trans h.starting
-
-theorem initial (hl : S.Limit φ u) (ht : 0 ≤ t) (hM : 0 < M) (hm : M ≤ U) :
-    tail M (u t) ≤ X*M^(1-Q) := by
-  have he := (Real.rpow_le_rpow hM.le hm (by linarith only [h.power] : 0 ≤ Q-1)).trans h.starting
-  refine (tail_le_one (hl.density _ ht) hM).trans ?_
-  rw [show 1-Q = -(Q-1) by ring,Real.rpow_neg hM.le,← div_eq_mul_inv,
-    one_le_div (by positivity)]
-  exact he
-
 theorem small (hl : S.Limit φ u) (hM : 0 < M) (hm : M ≤ 1) :
     Layer u γ P Q X K T H M := by
   intro t ht _
-  exact ⟨h.initial hl ht.1 hM (hm.trans h.base),h.prices.small S.soft h.power
+  exact ⟨h.initial t ht.1 M ⟨hM,hm.trans h.base⟩,h.prices.small S.soft h.power
     (hl.density t ht.1) (inverse_of_limit hl ht.1) h.level hM hm⟩
 
 end Setup

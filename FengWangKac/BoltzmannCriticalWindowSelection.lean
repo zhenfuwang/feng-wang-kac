@@ -35,6 +35,10 @@ open HighTail (index index_mem)
 variable {F₁ : ℝ → ℝ} {e W₂ D₂ a₃ X₁ H₃ ζ₀ : ℝ}
 
 /-- It suffices to test one velocity cutoff at each level on a sequence of starting scales. -/
+def Route (X₀ : ℝ → ℝ) (u : ℝ → Velocity → ℝ) (T P e c W₀ Q δ A : ℝ) : Prop :=
+  ∃ᶠ U : ℝ in atTop, ∀ M ≥ U, test u (T-c/M^e) T P e W₀ A M
+    (speed δ (X₀ U*M^(P-Q)) W₀)
+
 def Along (u : ℝ → Velocity → ℝ) (T P e c W₀ Q δ A : ℝ) : Prop :=
   ∃ᶠ U : ℝ in atTop, ∀ M ≥ U, test u (T-c/M^e) T P e W₀ A M
     (speed δ (U^(Q-1)*M^(P-Q)) W₀)
@@ -46,12 +50,14 @@ theorem shrinking (hT : 0 < T) (he : 0 < e) (c : ℝ) :
   filter_upwards [ht.eventually (gt_mem_nhds hT),eventually_gt_atTop 0] with M hm hM
   rwa [Real.rpow_neg hM.le,← div_eq_mul_inv] at hm
 
-theorem selection (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
+theorem flexible (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hc : γ+ν₀ < -2)
     (hP : 0 < P) (he : P*(3+γ+ν₀) = 3) (hc' : 0 < c)
-    (hQ : P < Q) (hq : 0 < BalanceTail.exponent γ Q) :
+    (hQ : P < Q) (hq : 0 < BalanceTail.exponent γ Q)
+    (X₀ : ℝ → ℝ) (hx₀ : ∀ U ≥ (1:ℝ), 1 ≤ X₀ U ∧
+      ∀ t ≥ 0, ∀ M ∈ Ioc (0:ℝ) U, tail M (u t) ≤ X₀ U*M^(1-Q)) :
     ∃ δ > (0:ℝ), ∃ A > (0:ℝ), ∀ T > (0:ℝ),
-      Along u T P (P*ν₀/3) c (3/ν₀) Q δ A → LocallyBounded u T := by
+      Route X₀ u T P (P*ν₀/3) c (3/ν₀) Q δ A → LocallyBounded u T := by
   have hν := hb.exponent.1
   let e := P*ν₀/3
   have hp : 0 < e := by unfold e; positivity
@@ -68,9 +74,9 @@ theorem selection (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   obtain ⟨U,hu,h₀,h₁⟩ := (h.and_eventually
     ((eventually_ge_atTop 1).and (eventually_ge_atTop m))).exists
   have h₂ := exponent_eq he
-  have hx : Setup b u γ ν₀ l T R K P Q L δ (c/2^e) U (U^(Q-1)) (3/ν₀)
+  have hx : Setup b u γ ν₀ l T R K P Q L δ (c/2^e) U (X₀ U) (3/ν₀)
       (Fisher.information f) := by
-    refine ⟨hP,he,hz,h₂.symm ▸ hp,hw,hi,hk,hd,hh,hk',h₀,le_rfl,hr,?_,?_⟩
+    refine ⟨hP,he,hz,h₂.symm ▸ hp,hw,hi,hk,hd,hh,hk',h₀,(hx₀ U h₀).1,(hx₀ U h₀).2,hr,?_,?_⟩
     · intro M hM
       rw [edge_eq (one_pos.trans_le (h₀.trans hM)) h₂.symm]
       exact sub_nonneg.mpr (hm M (h₁.trans hM)).le
@@ -78,6 +84,23 @@ theorem selection (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     rw [edge_eq (one_pos.trans_le (h₀.trans hM)) h₂.symm]
     exact hu M hM
   exact hx.regular hl hb hc ht hQ
+
+theorem selection (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hc : γ+ν₀ < -2)
+    (hP : 0 < P) (he : P*(3+γ+ν₀) = 3) (hc' : 0 < c)
+    (hQ : P < Q) (hq : 0 < BalanceTail.exponent γ Q) :
+    ∃ δ > (0:ℝ), ∃ A > (0:ℝ), ∀ T > (0:ℝ),
+      Along u T P (P*ν₀/3) c (3/ν₀) Q δ A → LocallyBounded u T := by
+  apply flexible hl hb hc hP he hc' hQ hq (fun U => U^(Q-1))
+  intro U hU
+  have hz : 3 ≤ Q := by linarith only [he,mul_lt_mul_of_pos_left hc hP,hQ]
+  have hn : 0 ≤ Q-1 := by linarith
+  refine ⟨Real.one_le_rpow hU hn,fun t ht M hm => ?_⟩
+  have hp := hm.1
+  refine (tail_le_one (hl.density _ ht) hp).trans ?_
+  rw [show 1-Q = -(Q-1) by ring,Real.rpow_neg hp.le,← div_eq_mul_inv,
+    one_le_div (by positivity)]
+  exact Real.rpow_le_rpow hp.le hm.2 hn
 
 end CriticalWindow
 end FengWangKac.Boltzmann.Continuation.Viscosity
