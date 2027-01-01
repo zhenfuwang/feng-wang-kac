@@ -43,33 +43,48 @@ theorem variation (hP : P.Limit φ u) (hT : 0 ≤ T)
   rw [sub_self,abs_zero,mul_zero] at hh
   exact squeeze_zero (fun n => velocityL1_nonneg _ _) (fun n => hP.lipschitz (ht n) hT) hh
 
-theorem joint_pos (hP : P.Limit φ u) (hf : Datum f C a L) (hb : b.Folded)
-    (hγ : VerySoft γ) (hd : DenseTimes (particles hf.slice hb hγ) (version P φ))
+theorem joint_from (hP : P.Limit φ u) (hf : Datum f C a L) (hb : b.Folded)
+    (hγ : VerySoft γ)
     (hT : 0 < T) (ht : ∀ n, 0 ≤ times n) (hl : Tendsto times atTop (𝓝 T))
-    (hi : Tendsto idx atTop atTop) (hε : 0 < ε) :
+    (hi : Tendsto idx atTop atTop) (hε : 0 < ε)
+    (hd : ∀ a m L g, RegularSlice g a m L → charge (version P φ T) g < ε →
+      ∃ s ≥ (0:ℝ), (∀ᶠ n in atTop, s ≤ times n) ∧
+        Point (particles hf.slice hb hγ) (version P φ) s ∧
+        2 * (velocityEntropy (version P φ s) g + (T-s)*Terminal.drift m L b) +
+          log (∫ v, g v ^ 2 / version P φ T v) < ε) :
     ∀ᶠ n in atTop, entropyAt (particles hf.slice hb hγ) (version P φ) (idx n) (times n) < ε := by
   obtain ⟨a',d,g,m,L',hu,hg,hc⟩ := interior_reference hP hT (lt_add_one _).le hε
   let w := version P φ
   have hw := version_limit hP
   have hv := hu T ⟨hT.le,(lt_add_one T).le⟩
-  obtain ⟨s,hs,hp,hk⟩ := select hw hd hT hg hc
-  have he := (frozen hP hf hb hγ hs.1.le hp hg.density hg.bounds).comp hi
+  obtain ⟨s,hs,hs₀,hp,hk⟩ := hd _ _ _ _ hg hc
+  have he := (frozen hP hf hb hγ hs hp hg.density hg.bounds).comp hi
   let J := ∫ v, g v ^ 2 / w T v
   have hj : 0 < J := (enclosed hv hg).sq_pos (hv.min hg.floor)
   have hlog := (((variation hw hT.le ht hl).const_mul ((L'/d)^2)).const_add J).log
     (by simpa only [mul_zero,add_zero] using hj.ne')
   have h' := ((he.add ((hl.sub_const s).mul_const (Terminal.drift m L' b))).const_mul 2).add hlog
   simp only [mul_zero,add_zero] at h'
-  filter_upwards [hi.eventually (eventually_ge_atTop 2),hl.eventually (lt_mem_nhds hs.2),
+  filter_upwards [hi.eventually (eventually_ge_atTop 2),hs₀,
     hl.eventually (gt_mem_nhds (lt_add_one T)),h'.eventually (gt_mem_nhds hk)] with n hn hs' ht' hn'
   have hx := hu (times n) ⟨ht n,ht'.le⟩
   have hF := (law hf.slice hb hγ hn (ht n)).entropy_reference hf.amplitude hf.decay
     hg.density hg.bounds
   have hh := (product_switch hx hg (by omega : 0 < idx n) hF).2
   refine hh.trans_lt (lt_of_le_of_lt ?_ hn')
-  exact add_le_add (mul_le_mul_of_nonneg_left (entropy_growth hf.slice hb hγ hg hn hs.1.le hs'.le)
+  exact add_le_add (mul_le_mul_of_nonneg_left (entropy_growth hf.slice hb hγ hg hn hs hs')
     zero_le_two) (log_le_log ((enclosed hx hg).sq_pos (hx.min hg.floor))
       (quotient_change hx hv hg))
+
+theorem joint_pos (hP : P.Limit φ u) (hf : Datum f C a L) (hb : b.Folded)
+    (hγ : VerySoft γ) (hd : DenseTimes (particles hf.slice hb hγ) (version P φ))
+    (hT : 0 < T) (ht : ∀ n, 0 ≤ times n) (hl : Tendsto times atTop (𝓝 T))
+    (hi : Tendsto idx atTop atTop) (hε : 0 < ε) :
+    ∀ᶠ n in atTop, entropyAt (particles hf.slice hb hγ) (version P φ) (idx n) (times n) < ε := by
+  apply joint_from hP hf hb hγ hT ht hl hi hε
+  intro _ _ _ _ hg hc
+  obtain ⟨s,hs,hp,hk⟩ := select (version_limit hP) hd hT hg hc
+  exact ⟨s,hs.1.le,(hl.eventually (lt_mem_nhds hs.2)).mono fun _ h => h.le,hp,hk⟩
 
 end Continuation.CompactChaos
 end FengWangKac.Boltzmann
