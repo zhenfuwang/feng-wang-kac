@@ -3508,6 +3508,7 @@ import FengWangKac.BoltzmannScorePowerScheme
 import FengWangKac.BoltzmannScorePowerSplit
 import FengWangKac.BoltzmannScorePowerStatic
 import FengWangKac.BoltzmannScorePowerSupport
+import FengWangKac.BoltzmannScorePowerTime
 import FengWangKac.BoltzmannScorePowerTranslate
 import FengWangKac.BoltzmannScorePowerWindow
 import FengWangKac.BoltzmannScorePowerYoung
