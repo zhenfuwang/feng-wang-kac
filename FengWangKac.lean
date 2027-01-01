@@ -304,6 +304,7 @@ import FengWangKac.BoltzmannArcIntegration
 import FengWangKac.BoltzmannArrivalBound
 import FengWangKac.BoltzmannArrivalCone
 import FengWangKac.BoltzmannArrivalContact
+import FengWangKac.BoltzmannArrivalMarginal
 import FengWangKac.BoltzmannArrivalMass
 import FengWangKac.BoltzmannArrivalRim
 import FengWangKac.BoltzmannArrivalSmall
