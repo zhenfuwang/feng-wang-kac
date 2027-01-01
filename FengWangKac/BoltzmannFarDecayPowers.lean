@@ -45,7 +45,7 @@ structure Tuning (κ ν₀ : ℝ) where
   p : ℝ
   n : ℕ
   band : 0 < k
-  radius : k+2 = b
+  radius : k+2 ≤ b
   far : b < j
   gains : b*κ+3 < 3*k
   discount : b*κ+3+k*ν₀ < j*ν₀
@@ -56,13 +56,13 @@ structure Tuning (κ ν₀ : ℝ) where
   width : s+b*κ < 2*b*n
   index : 3 ≤ n
 
-theorem tuning (hk : κ ∈ Ico (2:ℝ) 3) (hν : 0 < ν₀) (P : ℝ) :
-    ∃ w₀ : Tuning κ ν₀, P < w₀.s := by
-  obtain ⟨k,hk'⟩ := exists_gt ((2*κ+3)/(3-κ))
+theorem tuning_offset (hq : 2 ≤ q) (hk : κ ∈ Ico (2:ℝ) 3) (hν : 0 < ν₀) (P : ℝ) :
+    ∃ w₀ : Tuning κ ν₀, P < w₀.s ∧ w₀.b = w₀.k+q := by
+  obtain ⟨k,hk'⟩ := exists_gt ((q*κ+3)/(3-κ))
   have hh := hk.1
   have hu := sub_pos.mpr hk.2
   have hk₀ : 0 < k := lt_trans (by positivity) hk'
-  let b := k+2
+  let b := k+q
   have hb : 1 < b := by unfold b; linarith
   obtain ⟨j,hj,hj'⟩ := exists_gt (max b ((b*κ+3+k*ν₀)/ν₀)) |>.imp
     fun _ h => max_lt_iff.mp h
@@ -71,10 +71,15 @@ theorem tuning (hk : κ ∈ Ico (2:ℝ) 3) (hν : 0 < ν₀) (P : ℝ) :
   obtain ⟨p,hp,hp'⟩ := exists_gt (max (6*j) (s/ν₀)) |>.imp fun _ h => max_lt_iff.mp h
   obtain ⟨n,hn⟩ := exists_nat_gt (max 3 ((s+b*κ)/(2*b)))
   have hn' := (max_lt_iff.mp hn).1.le
-  exact ⟨⟨k,b,j,s,p,n,hk₀,rfl,hj,by unfold b; linarith only [(div_lt_iff₀ hu).mp hk'],
+  exact ⟨⟨k,b,j,s,p,n,hk₀,by unfold b; linarith,hj,by unfold b; linarith only [(div_lt_iff₀ hu).mp hk'],
     (div_lt_iff₀ hν).mp hj',(max_lt_iff.mp hs).1,hs',hp,(div_lt_iff₀ hν).mp hp',
     (div_lt_iff₀' (by linarith : 0 < 2*b)).mp (max_lt_iff.mp hn).2,by exact_mod_cast hn'⟩,
-    (max_lt_iff.mp hs).2⟩
+    (max_lt_iff.mp hs).2,rfl⟩
+
+theorem tuning (hk : κ ∈ Ico (2:ℝ) 3) (hν : 0 < ν₀) (P : ℝ) :
+    ∃ w₀ : Tuning κ ν₀, P < w₀.s := by
+  obtain ⟨w₀,h,_⟩ := tuning_offset (le_refl 2) hk hν P
+  exact ⟨w₀,h⟩
 
 theorem lower_power {F : ℝ → ℝ} (h : LocalMass.Power F α) (he : α < δ) (hε : 0 < ε) :
     ∀ᶠ Y in atTop, F Y ≤ ε*Y^δ := by

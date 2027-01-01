@@ -47,7 +47,7 @@ theorem contracts (hf : Density f) (hγ : VerySoft γ)
       (rate c₀ (l/2) ν₀ Y) ε R K J L Q Z₁ r)
     (hr : 0 < r) (hB₀ : 1 ≤ B) (hα : 6*α = ν₀) (hy : 2+‖y‖ ≤ Y)
     (hi : Integrable (CapMass.test f x r) (full b γ).law) (hF : Reservoir f c₀)
-    (hB : CapMass.Growth f (2*r) B κ)
+    (hB : CapMass.Growth f (R*r) B κ)
     (hh : ∀ z, ‖z-y‖ ≤ 5*(Q*(R*r)) → sample (CapMass.cap (R*r)) f z ≤ 2*ε*(R*r)^κ)
     (hx : Peak n (Q*r) r y f x) (hz : ε*r^κ ≤ focused n (Q*r) r y f x) :
     CapMass.motion b γ f x r ≤
@@ -76,7 +76,7 @@ theorem contracts (hf : Density f) (hγ : VerySoft γ)
     rw [sub_add_cancel] at ht
     linarith
   have hP : CapMass.Growth f (L*r) B κ := fun a ha hl hu =>
-    hB a ha ((mul_le_mul_of_nonneg_right (le_trans (by norm_num) hG.cover) hr.le).trans hl) hu
+    hB a ha ((mul_le_mul_of_nonneg_right (by linarith only [hG.radius,hG.window,hG.spread] : R ≤ L) hr.le).trans hl) hu
   have hm := both ho hi hf hb hg hν hγ hk' he hc hF hB₀ hP hα hw.radius hw.width
     hw.aperture hw.root hw.remote hG hr hu hY hx hs h₀
   exact above_level hr (zero_lt_one.trans_le hG.band)

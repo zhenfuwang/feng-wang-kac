@@ -74,7 +74,8 @@ theorem Tuning.geometry (h : 64 ≤ Y) (hz : Y^w₀.p ≤ Z₁) :
     push_cast
     rfl
   refine ⟨⟨hh,Real.one_le_rpow hh w₀.band.le,?_,hj,?_,?_⟩,by linarith,hz',he⟩
-  · rw [← w₀.radius,Real.rpow_add hy,Real.rpow_ofNat,mul_comm (Y^w₀.k)]
+  · refine le_trans ?_ (Real.rpow_le_rpow_of_exponent_le hh w₀.radius)
+    rw [Real.rpow_add hy,Real.rpow_ofNat,mul_comm (Y^w₀.k)]
     exact mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
   · rw [he]; exact long (by linarith)
   exact (mul_le_mul_of_nonneg_left hL (by norm_num : (0:ℝ) ≤ 16)).trans

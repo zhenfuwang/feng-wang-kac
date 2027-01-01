@@ -60,16 +60,15 @@ theorem Gear.control (hw : Gear n κ ν₀ α N H C G c₀ B Y d ε R K J L Q Z�
     ((mul_le_mul_of_nonneg_left (le_mul_of_one_le_left hr.le hw.geometry.radius) hq).trans h),h⟩
 
 theorem Gear.caps (hw : Gear n κ ν₀ α N H C G c₀ B Y d ε R K J L Q Z₁ r) (hf : Density f)
-    (hr : 0 < r) (hp : CapMass.Growth f (2*r) B κ) (z : Velocity) :
+    (hr : 0 < r) (hp : CapMass.Growth f (R*r) B κ) (z : Velocity) :
     sample (CapMass.cap (R*r)) f z ≤ remoteSize B R κ*r^κ := by
   have hR := zero_lt_one.trans_le hw.geometry.radius
-  have ha := mul_le_mul_of_nonneg_right hw.strict hr.le
   have hu := (le_mul_of_one_le_left (mul_pos hR hr).le hw.geometry.wide).trans (hw.control hr).2
-  have h := (CapMass.sample_peak hf (mul_pos hR hr) z).trans (hp _ (mul_pos hR hr) ha hu)
+  have h := (CapMass.sample_peak hf (mul_pos hR hr) z).trans (hp _ (mul_pos hR hr) le_rfl hu)
   rwa [Real.mul_rpow hR.le hr.le,← mul_assoc] at h
 
 theorem Gear.small (hw : Gear n κ ν₀ α N H C G c₀ B Y d ε R K J L Q Z₁ r) (hf : Density f)
-    (hr : 0 < r) (hp : CapMass.Growth f (2*r) B κ) (z : Velocity) :
+    (hr : 0 < r) (hp : CapMass.Growth f (R*r) B κ) (z : Velocity) :
     sample (CapMass.cap r) f z ≤ remoteSize B R κ*r^κ :=
   (CapMass.sample_mono hf hr (le_mul_of_one_le_left hr.le hw.geometry.radius) z).trans
     (hw.caps hf hr hp z)
