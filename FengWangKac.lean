@@ -4237,6 +4237,9 @@ import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTimeGain
 import FengWangKac.BoltzmannTimeGrid
 import FengWangKac.BoltzmannTinyProduction
+import FengWangKac.BoltzmannTraceLocalDescent
+import FengWangKac.BoltzmannTraceLocalRegion
+import FengWangKac.BoltzmannTraceLocalSteps
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
