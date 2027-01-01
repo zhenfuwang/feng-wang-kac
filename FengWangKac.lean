@@ -44,6 +44,9 @@ import FengWangKac.BoltzmannAccumulatedStep
 import FengWangKac.BoltzmannAccumulatedSum
 import FengWangKac.BoltzmannAccumulatedTest
 import FengWangKac.BoltzmannActiveLog
+import FengWangKac.BoltzmannAdaptiveAdvance
+import FengWangKac.BoltzmannAdaptiveCoarse
+import FengWangKac.BoltzmannAdaptiveCone
 import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveFrozen
 import FengWangKac.BoltzmannAdaptiveGrowth
@@ -54,6 +57,7 @@ import FengWangKac.BoltzmannAdaptivePotential
 import FengWangKac.BoltzmannAdaptivePower
 import FengWangKac.BoltzmannAdaptivePrice
 import FengWangKac.BoltzmannAdaptiveRatio
+import FengWangKac.BoltzmannAdaptiveSeed
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
 import FengWangKac.BoltzmannAdditiveEnergy
