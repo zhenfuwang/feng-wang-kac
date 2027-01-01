@@ -71,6 +71,60 @@ $$
 
 with a fixed geometric factor in the ball radius. In fact the ball radius used in the proof is at most $F^{-k}$. For $3-1/k<m<3-3/p$, [interpolation with the velocity moment](../FengWangKac/BoltzmannThermalCoolingMass.lean) gives $\langle v\rangle^{3j}\int_{B(v,s)} f_t\le C s^m$ for $0<s\le1$. Since $-km<1-3k$, this suffices uniformly in $v$. The resulting [peak drift](../FengWangKac/BoltzmannThermalCoolingDrift.lean) is at most $-F^{1+\alpha}$ for large $F$. A [linear barrier for $f^{-\alpha}$](../FengWangKac/BoltzmannThermalCoolingInverse.lean) yields the estimate.
 
+### Perturbing the initial law and kinetic exponent together
+
+Fix the angular law and an exponent $\gamma_1$ with $\gamma_1+\nu\le-2$.
+Let $q^0$ be any global classical solution at $\gamma_1$ whose initial
+density satisfies the datum assumptions. Assume the sphere inequality at
+$\gamma_1$. Choose
+
+$$
+\frac{3}{3+\gamma_1+\nu}<p<\frac{3}{3+\gamma_1}.
+$$
+
+[ISV.weak_neighborhood](../FengWangKac/BoltzmannWeakNeighborhoodChaos.lean)
+selects a single moment order $2(n+6)$. For any $W,N$ there is $X>0$.
+Given $\varepsilon>0$, there are $\delta,d>0$ such that the following
+hypotheses suffice, in addition to the original datum, angular and
+sphere hypotheses at the perturbed exponent:
+
+$$
+\begin{aligned}
+&|\gamma-\gamma_1|<d,\qquad \gamma+\nu<-2,\qquad
+\|f-q^0_0\|_1\le\delta,\\
+&\sup_{M\ge1}M^p|\{f>M\}|\le W,\qquad
+\int\langle v\rangle^{2(n+6)}f(v)\,dv\le N .
+\end{aligned}
+$$
+
+The perturbed solution is global and classical. It satisfies the particle
+estimates, relaxation, a uniform Gaussian lower bound and time-uniform
+entropic chaos. For **every** $t\ge0$,
+
+$$
+\|q_t-q^0_t\|_1\le\varepsilon,\qquad
+\sup_{M>0}M^p|\{q_t>M\}|\le X.
+$$
+
+The perturbed laws need no common peak, Fisher information, Gaussian
+parameters or derivative bounds. The constants in the particle estimates
+can still depend on the individual law. At $\gamma_1+\nu=-2$,
+[ISV.weak_crossing](../FengWangKac/BoltzmannWeakNeighborhoodCritical.lean)
+constructs the reference from **arbitrary admissible data**. The width
+of the strictly supercritical interval may depend on those data.
+
+The [reference estimates](../FengWangKac/BoltzmannWeakNeighborhoodReference.lean)
+follow from uniqueness on regular intervals and eventual regularity.
+The [choice of constants](../FengWangKac/BoltzmannWeakNeighborhoodInterval.lean)
+uses a closed kinetic interval strictly inside the two inequalities for $p$.
+[Finite-time comparison](../FengWangKac/BoltzmannWeakNeighborhoodDistance.lean)
+keeps the solution close up to a time when the reference is near its
+Maxwellian. At that time the [entropy estimate](../FengWangKac/BoltzmannWeakNeighborhoodEntry.lean)
+uses the common cubic and fourth moment bounds. Monotonicity and Pinsker's
+inequality then [extend the comparison](../FengWangKac/BoltzmannWeakNeighborhoodHorizon.lean)
+to all subsequent times. The [continuation argument](../FengWangKac/BoltzmannWeakNeighborhoodStability.lean)
+closes the bounds on stopped solutions before passing to a global trajectory.
+
 ## Global weak evolution
 
 The [approximation scheme](../FengWangKac/BoltzmannHSLmScheme.lean) adds a vanishing angular component of higher order. Moving $\gamma$ slightly toward zero keeps the spherical inequality available even at equality. Compactness gives a subsequence converging in $L^1$ at each time. The construction makes no uniqueness assertion for arbitrary weak solutions.
