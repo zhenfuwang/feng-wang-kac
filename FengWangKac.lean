@@ -3866,9 +3866,12 @@ import FengWangKac.BoltzmannThermalLimit
 import FengWangKac.BoltzmannThermalMoments
 import FengWangKac.BoltzmannThermalSemigroup
 import FengWangKac.BoltzmannThermalTailBootstrap
+import FengWangKac.BoltzmannThermalTailChoice
+import FengWangKac.BoltzmannThermalTailContinue
 import FengWangKac.BoltzmannThermalTailCubic
 import FengWangKac.BoltzmannThermalTailGuard
 import FengWangKac.BoltzmannThermalTailLayer
+import FengWangKac.BoltzmannThermalTailLocal
 import FengWangKac.BoltzmannThermalTailLoss
 import FengWangKac.BoltzmannThermalTailStep
 import FengWangKac.BoltzmannThermalTailSupply
