@@ -32,7 +32,7 @@ variable {e₁' e₂' : Direction} {I₁ I₂ : Set ℝ} {S₁ : Set Direction}
 variable {η₁ η₂ D₁ D₂ N₁ N₂ P₂ X₂ W₂ U₂ μ₂ q₁ q₂ s₁ s₂ r₂ r₃ a₂ a₃ b₁' c₁ c₂ e₂ e₄ : ℝ}
 
 def Level (f : Velocity → ℝ) (κ δ η J r : ℝ) :=
-  ∀ x, (∫ v in closedBall x (2*J*r), Superlevel.excess (δ*r^(κ-3)) f v) ≤ η*J^2*r^κ
+  ∀ x e, (∫ v in plate x e J r, Superlevel.excess (δ*r^(κ-3)) f v) ≤ η*J^2*r^κ
 
 /-- The time exceptional set may depend on the radius. -/
 def Thin (u : ℝ → Velocity → ℝ) (s T κ : ℝ) :=
@@ -70,7 +70,8 @@ theorem prepare (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G
 theorem loss (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hf : Density f) (hw : Level f κ δ η J r)
     (hc : Margin l D ν₀ G ε δ η J ξ)
-    (hr : 0 < r) (hd : 0 < ‖x-w‖) (hs : s = J*r/‖x-w‖) (hu : 2*s ≤ 1)
+    (hr : 0 < r) (hd : 0 < ‖x-w‖) (hfar : J^2*r ≤ ‖x-w‖)
+    (hs : s = J*r/‖x-w‖) (hu : 2*s ≤ 1)
     (hz : ε*r^κ ≤ sample (CapMass.cap r) f x) :
     (∫ σ, ribbon b (incoming (x,w)) s σ *
       LocalMass.step (1+‖x‖) (CapMass.cap r) f x w σ ∂surface) ≤
@@ -78,7 +79,8 @@ theorem loss (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
   have hj := zero_lt_one.trans_le hc.ratio
   have hs' : 0 < s := by rw [hs]; positivity
   have hδ := hc.cut
-  have hi := gain hb hg hf (show 0 < δ*r^(κ-3) by positivity) hs' hu hd hr hc.ratio hs (hw x)
+  have hi := gain hb hg hf (show 0 < δ*r^(κ-3) by positivity) hs' hu hd hr hc.ratio hs
+    hfar (hw x (incoming (x,w)))
   have hh : s^(-ν₀)*(D*512/J^2)*(η*J^2*r^κ) = s^(-ν₀)*(D*512*η)*r^κ := by field_simp
   rw [scaled_volume hr,hh] at hi
   refine hi.trans ((sub_le_sub le_rfl

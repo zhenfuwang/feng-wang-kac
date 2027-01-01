@@ -34,13 +34,14 @@ variable {η₁ η₂ D₁ D₂ N₁ N₂ P₂ X₂ W₂ U₂ μ₂ q₁ q₂ s�
 theorem incoming_bound (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hf : Density f) (hM : 0 < M) (hu : 2*s ≤ 1)
     (hd : 0 < ‖x-w‖) (hr : 0 < r) (hj : 1 ≤ J) (he : s = J*r/‖x-w‖)
-    (hz : (∫ v in closedBall x (2*J*r), Superlevel.excess M f v) ≤ Z) :
+    (hd' : J^2*r ≤ ‖x-w‖)
+    (hz : (∫ v in plate x (incoming (x,w)) J r, Superlevel.excess M f v) ≤ Z) :
     Expected surface (fun σ => ribbon b (incoming (x,w)) s σ *
       sample (CapMass.cap r) (Superlevel.excess M f) (x-shift (x,w) σ))
       (s^(-ν₀)*(D*512/J^2)*Z) := by
   have hm : Measurable (Superlevel.excess M f) := (hf.measurable.sub measurable_const).max measurable_const
   have hi := packet_bound hb hg hm (Superlevel.excess_nn _ _)
-    (Superlevel.excess_int hf hM.le) hd hr hj he hu hz
+    (Superlevel.excess_int hf hM.le) hd hr hj he hu hd' hz
   rw [show (fun σ => ribbon b (incoming (x,w)) s σ *
       sample (CapMass.cap r) (Superlevel.excess M f) (x-shift (x,w) σ)) =
     (fun σ => ∫ v, packet b s r x w (Superlevel.excess M f) (v,σ)) from
@@ -50,7 +51,8 @@ theorem incoming_bound (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b 
 theorem gain (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hf : Density f) (hM : 0 < M) (hs : 0 < s) (hu : 2*s ≤ 1)
     (hd : 0 < ‖x-w‖) (hr : 0 < r) (hj : 1 ≤ J) (he : s = J*r/‖x-w‖)
-    (hz : (∫ v in closedBall x (2*J*r), Superlevel.excess M f v) ≤ Z) :
+    (hd' : J^2*r ≤ ‖x-w‖)
+    (hz : (∫ v in plate x (incoming (x,w)) J r, Superlevel.excess M f v) ≤ Z) :
     (∫ σ, ribbon b (incoming (x,w)) s σ *
       LocalMass.step (1+‖x‖) (CapMass.cap r) f x w σ ∂surface) ≤
     G*s^(-ν₀)*(π*4/3*r^3*M) + s^(-ν₀)*(D*512/J^2)*Z -
@@ -59,7 +61,7 @@ theorem gain (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
   let e := incoming (x,w)
   have hh := ribbon_bound hg e hs
   have ha := hh.integrable.mul_const (π*4/3*r^3*M)
-  have ht := incoming_bound hb hg hf hM hu hd hr hj he hz
+  have ht := incoming_bound hb hg hf hM hu hd hr hj he hd' hz
   have hz := hh.integrable.mul_const (sample (CapMass.cap r) f x)
   refine (integral_mono hi ((ha.add ht.integrable).sub hz) ?_).trans ?_
   swap

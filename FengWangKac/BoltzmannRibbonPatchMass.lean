@@ -54,12 +54,11 @@ theorem Level.peak_bound (h : Level f κ 1 1 J r) (hf : Density f) (hr : 0 < r)
   refine CapMass.peak_le fun x => (sample_ball hf hr x).trans
     ((ball_excess hf (by positivity : 0 < 1*r^(κ-3)) hr x).trans ?_)
   rw [scaled_volume hr,mul_one,add_mul]
-  have hh := h x
+  have hh := h x pole
   rw [one_mul (J^2)] at hh
   refine add_le_add le_rfl (le_trans ?_ hh)
   exact setIntegral_mono_set (excess_int hf (by positivity : 0 ≤ 1*r^(κ-3))).integrableOn
-    (ae_of_all _ (excess_nn _ _)) ((closedBall_subset_closedBall
-      (by nlinarith : r ≤ 2*J*r)) : closedBall x r ⊆ closedBall x (2*J*r)).eventuallyLE
+    (ae_of_all _ (excess_nn _ _)) (inside x pole hj hr).eventuallyLE
 
 theorem close {F : ℝ → ℝ} (ht : s < T) (hc : ContinuousOn F (Icc s T))
     (h : ∀ᵐ t ∂volume.restrict (Ioc s T), F t ≤ M) :

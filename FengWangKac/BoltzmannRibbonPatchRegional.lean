@@ -38,11 +38,14 @@ def Regional (f : Velocity → ℝ) (P α X : ℝ) :=
   ∀ R > (0:ℝ), ∀ x, ∀ M > (0:ℝ),
     (∫ v in closedBall x R, Superlevel.excess M f v) ≤ X*R^α*M^(1-P)
 
-theorem Regional.level (h : Regional f P α X) (he : α+(κ-3)*(1-P) = κ)
+theorem Regional.level (h : Regional f P α X) (hf : Density f) (he : α+(κ-3)*(1-P) = κ)
     (hr : 0 < r) (hj : 1 ≤ J) (hd : 0 < δ)
     (ha : X*2^α*δ^(1-P)*J^(-(2-α)) ≤ η) : Level f κ δ η J r := by
   have hj' := one_pos.trans_le hj
-  intro x
+  intro x e
+  refine (setIntegral_mono_set
+    (excess_int hf (by positivity : 0 ≤ δ*r^(κ-3))).integrableOn (ae_of_all _ (excess_nn _ _))
+    (show plate x e J r ⊆ closedBall x (2*J*r) from inter_subset_left).eventuallyLE).trans ?_
   refine (h (2*J*r) (by positivity) x _ (show 0 < δ*r^(κ-3) by positivity)).trans ?_
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right ha (sq_nonneg J)) (Real.rpow_nonneg hr.le κ))
@@ -55,13 +58,15 @@ theorem Regional.level (h : Regional f P α X) (he : α+(κ-3)*(1-P) = κ)
   rw [mul_assoc _ (J^(-(2-α))) (J^2),h₂,← h₁]
   ring
 
-theorem thin_of_regional (he : α+(κ-3)*(1-P) = κ) (ha : α < 2)
+theorem thin_of_regional (hl : S.Limit φ u) (hs : 0 ≤ s) (he : α+(κ-3)*(1-P) = κ) (ha : α < 2)
     (h : ∀ᵐ t ∂volume.restrict (Ioc s T), Regional (u t) P α X) :
     Thin u s T κ := by
   intro δ hd η hη
   obtain ⟨J,hJ,hJ'⟩ := ((eventually_ge_atTop (1:ℝ)).and
     (large_cost (sub_pos.mpr ha) hη (X*2^α*δ^(1-P)))).exists
-  exact ⟨J,hJ,fun _ hr => h.mono fun _ hu => hu.level he hr hJ hd hJ'⟩
+  refine ⟨J,hJ,fun _ hr => ?_⟩
+  filter_upwards [h,ae_restrict_mem measurableSet_Ioc] with t ht ht'
+  exact ht.level (hl.density _ (hs.trans ht'.1.le)) he hr hJ hd hJ'
 
 theorem regional_zero (hf : Density f) (hw : BalanceTail.Decay f P X) : Regional f P 0 X := by
   intro R _ x M hm

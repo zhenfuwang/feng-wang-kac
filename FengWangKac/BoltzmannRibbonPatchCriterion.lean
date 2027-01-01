@@ -45,7 +45,7 @@ theorem criterion (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   intro hh
   have h₁ := (CriticalBand.criterion hl hb hc ht).mpr hh
   obtain ⟨s,hs,X,hX⟩ := h₁.closed hl (by linarith [exponent_gt S.soft hb.exponent.1 hc])
-  refine ⟨s,hs,thin_of_regional (α := 0) (P := CriticalBand.exponent γ ν₀) (X := X)
+  refine ⟨s,hs,thin_of_regional (α := 0) (P := CriticalBand.exponent γ ν₀) (X := X) hl hs.1
     (by rw [zero_add,CriticalBand.balance S.soft hb.exponent.1]) (by norm_num) ?_⟩
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht'
   exact regional_zero (hl.density _ (hs.1.trans ht'.1.le)) (hX t (Ioc_subset_Icc_self ht'))

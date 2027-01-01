@@ -60,7 +60,7 @@ theorem of_weak_balls (he : α+(κ-3)*(1-P) = κ) (ha : α < 2) (hp : 1 < P)
     (hx : 0 ≤ X) (hl : S.Limit φ u) (hs : 0 ≤ s)
     (h : ∀ᵐ t ∂volume.restrict (Ioc s T), WeakBalls (u t) P α X) :
     Thin u s T κ := by
-  apply thin_of_regional (X := sumFactor P*X) he ha
+  apply thin_of_regional (X := sumFactor P*X) hl hs he ha
   filter_upwards [h,ae_restrict_mem measurableSet_Ioc] with t ht ht'
   exact ht.excess (hl.density _ (hs.trans ht'.1.le)) hp hx
 

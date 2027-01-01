@@ -42,7 +42,7 @@ theorem penalized (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   obtain ⟨C,hC⟩ := slope_exists n
   obtain ⟨H,hH⟩ := tilt n
   obtain ⟨δ,η,J,ξ,hc,hlev⟩ := prepare hb hg hε hw
-  obtain ⟨A,L,Q,c,h⟩ := CriticalBand.scales hb.exponent.1 (zero_lt_one.trans_le hc.ratio)
+  obtain ⟨A,L,Q,c,h⟩ := wide_scales hb.exponent.1 hc.ratio
     hc.discount G (C*K) K
   have hQ : 1 ≤ Q := by linarith [h.large,h.far,h.focus]
   have hq := zero_lt_one.trans_le hQ

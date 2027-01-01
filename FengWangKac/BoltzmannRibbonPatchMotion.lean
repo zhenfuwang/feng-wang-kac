@@ -38,7 +38,7 @@ theorem motion (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
     (hm : Mass f κ K) (hw : Level f κ δ η J r)
     (hc : Margin l D ν₀ G ε δ η J ξ)
-    (hs : Slope n C) (h₀ : Tilt n H) (h : CriticalBand.Scales G (C*K) K ν₀ J ξ A L Q c)
+    (hs : Slope n C) (h₀ : Tilt n H) (h : Wide G (C*K) K ν₀ J ξ A L Q c)
     (hr : 0 < r) (hx : Peak n (Q*r) r y f x)
     (hz : ε*r^κ ≤ sample (CapMass.cap r) f x)
     (hi : Integrable (test f x r) (full b γ).law) :
@@ -65,7 +65,7 @@ theorem damping_at_peak (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b
     (hγ : VerySoft γ) (hk : 0 < κ) (hu : κ ≤ 3) (he : κ = -(γ+ν₀))
     (hm : Mass f κ K) (hw : Level f κ δ η J r)
     (hc : Margin l D ν₀ G ε δ η J ξ) (hε : 0 < ε)
-    (hs : Slope n C) (h₀ : Tilt n H) (hn : 3 ≤ n) (h : CriticalBand.Scales G (C*K) K ν₀ J ξ A L Q c)
+    (hs : Slope n C) (h₀ : Tilt n H) (hn : 3 ≤ n) (h : Wide G (C*K) K ν₀ J ξ A L Q c)
     (hr : 0 < r) (hx : Peak n (Q*r) r y f x)
     (hz : ε*r^κ ≤ maximum n (Q*r) r y f)
     (hi : Integrable (CapMass.test f x r) (full b γ).law) :

@@ -3798,6 +3798,7 @@ import FengWangKac.BoltzmannRibbonPatchPressure
 import FengWangKac.BoltzmannRibbonPatchRegional
 import FengWangKac.BoltzmannRibbonPatchRegular
 import FengWangKac.BoltzmannRibbonPatchReturn
+import FengWangKac.BoltzmannRibbonPatchVolume
 import FengWangKac.BoltzmannRibbonPatchWeak
 import FengWangKac.BoltzmannRibbonPatchWeakCriterion
 import FengWangKac.BoltzmannRightCostBill

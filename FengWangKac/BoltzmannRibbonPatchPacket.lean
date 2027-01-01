@@ -1,7 +1,8 @@
 import FengWangKac.BoltzmannRibbonPatchHit
+import FengWangKac.BoltzmannRibbonPatchPlane
 import FengWangKac.BoltzmannCriticalBandChoice
 
-/-! # Localizing the collision return to one ball of the deflection radius -/
+/-! # Localizing the collision return to a slab of the deflection radius -/
 noncomputable section
 open MeasureTheory Real Set Filter Metric
 open scoped ENNReal InnerProductSpace Topology ContDiff
@@ -36,15 +37,15 @@ theorem packet_bound (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν
     (hm : Measurable g) (hn : ∀ v, 0 ≤ g v) (hi : Integrable g)
     (hd : 0 < ‖x-w‖) (hr : 0 < r) (hj : 1 ≤ J)
     (hs : s = J*r/‖x-w‖) (hu : 2*s ≤ 1)
-    (hz : (∫ v in closedBall x (2*J*r), g v) ≤ Z) :
+    (hd' : J^2*r ≤ ‖x-w‖) (hz : (∫ v in plate x (incoming (x,w)) J r, g v) ≤ Z) :
     Expected (volume.prod surface) (packet b s r x w g)
       (s^(-ν₀)*(D*512/J^2)*Z) := by
   have hD := hb.upper_pos
   have hj' := zero_lt_one.trans_le hj
   have hs' : 0 < s := by rw [hs]; positivity
-  let I := closedBall x (2*J*r)
+  let I := plate x (incoming (x,w)) J r
   have hi' : Expected volume (I.indicator g) Z :=
-    ⟨hi.indicator measurableSet_closedBall,by rw [integral_indicator measurableSet_closedBall]; exact hz⟩
+    ⟨hi.indicator (plate_meas _ _ _ _),by rw [integral_indicator (plate_meas _ _ _ _)]; exact hz⟩
   have hprice : D*s^(-1-ν₀)*(32*r/‖x-w‖)*(16*r/‖x-w‖/s) = s^(-ν₀)*(D*512/J^2) := by
     rw [return_scale hs' hr hd hj' hs,hs]
     field_simp
@@ -59,7 +60,7 @@ theorem packet_bound (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν
     exact (h.scale (hn v)).trans (mul_comm _ _).le
   rw [indicator_of_notMem hv,mul_zero]
   have hh (σ : Direction) : hit b s r x w v σ = 0 := by
-    refine off hr (fun h' => hv (localize (σ := σ) hd hj hr ?_))
+    refine off hr (fun h' => hv (plate_landing (σ := σ) hd hj hr hd' ?_))
     rwa [← hs]
   exact ⟨(h.scale (hn v)).integrable,by simp [packet,hh]⟩
 

@@ -32,13 +32,28 @@ open LocalMass.Interior CriticalBand Packets Sharp.Rosenthal
 variable {e₁' e₂' : Direction} {I₁ I₂ : Set ℝ} {S₁ : Set Direction}
 variable {η₁ η₂ D₁ D₂ N₁ N₂ P₂ X₂ W₂ U₂ μ₂ q₁ q₂ s₁ s₂ r₂ r₃ a₂ a₃ b₁' c₁ c₂ e₂ e₄ : ℝ}
 
+structure Wide (G H K ν₀ J ξ A L Q c : ℝ) : Prop extends
+    CriticalBand.Scales G H K ν₀ J ξ A L Q c where
+  wide : J^2 ≤ L
+
+theorem wide_scales (hn : 0 < ν₀) (hj : 1 ≤ J) (hξ : 0 < ξ) (G H K : ℝ) :
+    ∃ A L Q c, Wide G H K ν₀ J ξ A L Q c := by
+  have hp := one_pos.trans_le hj
+  have hx : 0 < J^(-ν₀)*ξ/(J^2)^(-ν₀) := by positivity
+  obtain ⟨A,L,Q,c,h⟩ := CriticalBand.scales hn (show 0 < J^2 by positivity) hx G H K
+  have hg := h.cover
+  have hl := h.far
+  refine ⟨A,L,Q,c,⟨⟨h.large,by nlinarith,h.far,h.focus,h.discount,?_⟩,by nlinarith⟩⟩
+  have he := h.absorb
+  rwa [mul_div_cancel₀ _ (by positivity : (J^2)^(-ν₀) ≠ 0)] at he
+
 open CapMass
 
 theorem far (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
     (hm : Mass f κ K) (hw : Level f κ δ η J r)
     (hc : Margin l D ν₀ G ε δ η J ξ)
-    (hs : Slope n C) (h : CriticalBand.Scales G (C*K) K ν₀ J ξ A L Q c)
+    (hs : Slope n C) (h : Wide G (C*K) K ν₀ J ξ A L Q c)
     (hr : 0 < r) (hx : Peak n (Q*r) r y f x)
     (hz : ε*r^κ ≤ sample (CapMass.cap r) f x)
     (hi : Integrable (test f x r) (full b γ).law) :
@@ -62,7 +77,8 @@ theorem far (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
   have hu : 2*(J*r/‖x-w‖) ≤ 1 := by
     rw [← mul_div_assoc,← mul_assoc,div_le_iff₀ hd',one_mul]
     exact (mul_le_mul_of_nonneg_right (by linarith [h.cover] : 2*J ≤ L) hr.le).trans hd.le
-  have hh := loss hb hg hf hw hc hr hd' rfl hu hz
+  have hh := loss hb hg hf hw hc hr hd'
+    ((mul_le_mul_of_nonneg_right h.wide hr.le).trans hd.le) rfl hu hz
   exact (CriticalBand.partner hg hb.exponent.1 hγ hf hr h₃ (zero_lt_one.trans_le hc.ratio)
     h.cover ha hL hd.le hh).trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right h.absorb (by positivity))
