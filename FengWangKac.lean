@@ -45,12 +45,14 @@ import FengWangKac.BoltzmannAccumulatedSum
 import FengWangKac.BoltzmannAccumulatedTest
 import FengWangKac.BoltzmannActiveLog
 import FengWangKac.BoltzmannAdaptiveAdvance
+import FengWangKac.BoltzmannAdaptiveBarrier
 import FengWangKac.BoltzmannAdaptiveCoarse
 import FengWangKac.BoltzmannAdaptiveComparison
 import FengWangKac.BoltzmannAdaptiveCone
 import FengWangKac.BoltzmannAdaptiveConfig
 import FengWangKac.BoltzmannAdaptiveDamping
 import FengWangKac.BoltzmannAdaptiveExcess
+import FengWangKac.BoltzmannAdaptiveExclude
 import FengWangKac.BoltzmannAdaptiveFrozen
 import FengWangKac.BoltzmannAdaptiveGood
 import FengWangKac.BoltzmannAdaptiveGrowth
