@@ -3837,6 +3837,9 @@ import FengWangKac.BoltzmannSeparatedEnergy
 import FengWangKac.BoltzmannSeparationChaos
 import FengWangKac.BoltzmannSeparationSplit
 import FengWangKac.BoltzmannSeparationWindow
+import FengWangKac.BoltzmannSharpCoolingClip
+import FengWangKac.BoltzmannSharpCoolingCollision
+import FengWangKac.BoltzmannSharpCoolingReserve
 import FengWangKac.BoltzmannSharpGapCombine
 import FengWangKac.BoltzmannSharpGapCovers
 import FengWangKac.BoltzmannSharpGapFine
