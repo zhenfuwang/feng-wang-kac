@@ -3259,8 +3259,12 @@ import FengWangKac.BoltzmannRadialTraceSum
 import FengWangKac.BoltzmannRadialTraceTravel
 import FengWangKac.BoltzmannRandomScale
 import FengWangKac.BoltzmannRapidFisherAverage
+import FengWangKac.BoltzmannRapidFisherBound
+import FengWangKac.BoltzmannRapidFisherCoercive
 import FengWangKac.BoltzmannRapidFisherLeg
 import FengWangKac.BoltzmannRapidFisherLocal
+import FengWangKac.BoltzmannRapidFisherLog
+import FengWangKac.BoltzmannRapidFisherSeed
 import FengWangKac.BoltzmannRareCluster
 import FengWangKac.BoltzmannRate
 import FengWangKac.BoltzmannRateLinear
