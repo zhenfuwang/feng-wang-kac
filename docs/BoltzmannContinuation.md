@@ -948,6 +948,41 @@ with waiting times proportional to $r^\nu$ yields $E_M(T,1)\le XM^{1-Q}$
 and hence regularity. [Enlarging the tested radius](../FengWangKac/BoltzmannWindowMassExpand.lean)
 by a fixed factor allows arbitrarily short windows.
 
+### Pressure at a cap of critical mass
+
+Let $\kappa=-(\gamma+\nu)\in[2,3)$ and $P=3/(3-\kappa)$. For a viscosity limit and $0\le s<\tau\le T$, assume
+
+$$
+  \int (u_t-M)_+\,dv\le X M^{1-P}\qquad (s\le t\le T,\ M>0).
+$$
+
+The constant $X$ can be arbitrarily large. Define
+
+$$
+ Z_r(t,y)=\int(1-|v-y|^2/r^2)_+ u_t(v)\,dv,\qquad
+ \mathcal P_r(t,y)=\int\max(r,|v-y|)^{-\kappa}u_t(v)\,dv .
+$$
+
+[CriticalBand.high](../FengWangKac/BoltzmannCriticalBandHigh.lean) proves that for each $\epsilon>0$ there are $a>0$ and $B<\infty$ such that
+
+$$
+ \tau\le t\le T,\quad 0<r\le a,\quad Z_r(t,y)>\epsilon r^\kappa
+ \quad\Longrightarrow\quad \mathcal P_r(t,y)\le B
+$$
+
+for every velocity $y$. The distribution bound is an extra hypothesis. The uniform Fisher bound alone supplies an $L^3$ estimate, whereas $P>3$ in the strictly supercritical range.
+
+The proof has three parts.
+
+1. Fix the center $x$ of a high cap and a distant collision partner $w$. Put $d=|x-w|$, $s'=Jr/d$ and restrict the deflection angle to $(s',2s']$. For each velocity in the translated cap integral, the angles permitting a return have [length at most $32r/d$](../FengWangKac/BoltzmannCriticalBandHit.lean). Split the density at $\delta r^{\kappa-3}$. After dividing by $(s')^{-\nu}r^\kappa$, the incoming contribution is bounded by a constant times $\delta+X\delta^{1-P}/J$. Choose $\delta$ small and then $J$ large. This gives [strict net loss](../FengWangKac/BoltzmannCriticalBandNet.lean) for every distant partner.
+2. Let $V_r(t,y)$ be the maximum of $Z_r(t,x)(1+|x-y|^2/(Qr)^2)^{-n}$ over $x$, with $n\ge3$. Integrating the preceding inequality, estimating the other angles and accounting for the displacement of the maximizing point give [a differential inequality](../FengWangKac/BoltzmannCriticalBandEvolution.lean). For suitable $Q\ge1$, $d_0>0$ and $A$, at almost every time with $V_r\ge\epsilon r^\kappa$ one has
+
+   $$
+   r^\nu\partial_t V_r+d_0\mathcal P_r(t,y)r^\kappa\le A r^\kappa .
+   $$
+
+3. The critical ball estimate $\int_{\overline B(y,r)}u_t\le K r^\kappa$ alone gives [two-sided time comparison](../FengWangKac/BoltzmannCriticalBandWindow.lean) of $1+\mathcal P_r$ at the same center for $|t-t'|\le c r^\nu$. The proof estimates absolute variation of the localized maxima, then sums over dyadic scales with time factors $2^{-j\nu}$. If pressure at the final time were too large, the negative term would force the maximum below threshold during that interval. A separate [spatial estimate](../FengWangKac/BoltzmannCriticalBandSpatial.lean) bounds the pressure at $|x-y|\le Rr$, $R\ge1$, by $2^\kappa\mathcal P_r(t,y)+C_\alpha K R^\alpha$ for every $\alpha>0$.
+
 ### Summability on nested time intervals
 
 Let $r_i=2^{-i}$ and fix $H>0$. For a viscosity limit in the strictly
