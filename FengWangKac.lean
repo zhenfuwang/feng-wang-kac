@@ -2826,8 +2826,12 @@ import FengWangKac.BoltzmannMixedWindowDistribution
 import FengWangKac.BoltzmannMixedWindowDuration
 import FengWangKac.BoltzmannMixedWindowExclusion
 import FengWangKac.BoltzmannMixedWindowFraction
+import FengWangKac.BoltzmannMixedWindowGlobal
 import FengWangKac.BoltzmannMixedWindowMean
 import FengWangKac.BoltzmannMixedWindowScaling
+import FengWangKac.BoltzmannMixedWindowTail
+import FengWangKac.BoltzmannMixedWindowWeak
+import FengWangKac.BoltzmannMixedWindowWeighted
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannModeratelySoft
