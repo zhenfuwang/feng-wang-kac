@@ -3782,6 +3782,9 @@ import FengWangKac.BoltzmannRibbonPatchAverage
 import FengWangKac.BoltzmannRibbonPatchHit
 import FengWangKac.BoltzmannRibbonPatchLanding
 import FengWangKac.BoltzmannRibbonPatchLatitude
+import FengWangKac.BoltzmannRibbonPatchLoss
+import FengWangKac.BoltzmannRibbonPatchPacket
+import FengWangKac.BoltzmannRibbonPatchReturn
 import FengWangKac.BoltzmannRightCostBill
 import FengWangKac.BoltzmannRightCostBound
 import FengWangKac.BoltzmannRightCostBounded
