@@ -238,6 +238,29 @@ $$
 $$
 for sufficiently large $M$. The level gap controls the next superlevel volume by $2X^{1-p}/M$. This allows angles of order $X^{-k}$ and a velocity cutoff proportional to $X$, with the discarded tail controlled by the moment of order $p$. The angular gain $X^{k\nu}$ absorbs the volume factor $X^3$ and the factor $X$ from the shrinking time steps. Sending $n$ to infinity gives the height bound $2M$.
 
+### Exclusion of Type I growth
+
+Suppose $\sigma>0$ and put $A=-2-\gamma$. At every singular time $T$ the [left limit](../FengWangKac/BoltzmannLeftPeakTypeII.lean) satisfies
+$$
+ \lim_{s\uparrow T}(T-s)\|u_s\|_\infty^A=+\infty .
+$$
+The norm is the essential supremum and may be infinite. Equivalently, one sequence of earlier slices tending to $T$ on which this expression stays bounded implies regularity at $T$. No upper bound between these slices is required. This applies at any finite maximal classical lifespan. A [first loss of uniform entropic chaos](../FengWangKac/BoltzmannLeftPeakGlobal.lean) would require this divergence at a time through which pointwise entropic chaos still holds, together with failure of the right logarithmic test there.
+
+Fix $H,C>0$. For each fixed $T>0$, uniformly in $x$ and $T-Hr^A\le t\le T$ as $r\downarrow0$, we have
+$$
+ \int_{B_r(x)}u_t(v)\,dv=o(r^2),\qquad
+ \int |v-x|^\gamma\min\{u_t(v),C/r\}\,dv=o(r^{-A}).
+$$
+For the [first estimate](../FengWangKac/BoltzmannLeftPeakCubic.lean), integrate $u_T$ against $\exp(-|v-x|/r)$. The part where $u_T\le K$ contributes $O(Kr^3)$. The remaining contribution divided by $r^2$ is bounded by a constant times $\delta$ plus $\delta^{-2}\int_{\{u_T>K\}}u_T^3$ for every $\delta>0$. Choose $\delta$ small, then $K$ large. [Persistence](../FengWangKac/BoltzmannRadialTracePersistence.lean) transfers this estimate to the earlier slices. For the [second estimate](../FengWangKac/BoltzmannLeftPeakPotential.lean) split at $ar$ and $Rr$, with $0<a<1<R$. After multiplication by $r^A$, the inner part costs $O(Ca^{3+\gamma})$ and the outer part costs $O(R^{-A})$ by the inverse-square estimate. For fixed $a,R$ the middle contribution tends to zero by the first estimate at scale $Rr$.
+
+Consequently [the clipped comparison](../FengWangKac/BoltzmannLeftPeakAmplification.lean) propagates a height bound $C/r$ on any slice of this interval to a bound $DC/r$ on every later slice up to $T$, for any fixed $D>1$ and all sufficiently small $r$. The integral of the loss clipped at $DC/r$ tends to zero. Taking $r=((T-s)/H)^{1/A}$ and $C=1$ proves the asserted divergence.
+
+There is also a [left logarithmic test](../FengWangKac/BoltzmannLeftPeakLog.lean). On an interval $(s,T]$ with $0<s<T$, let $Z>0$ be a measurable majorant of the essential height almost everywhere and set
+$$
+ J_n=\int_s^T\min\{Z(t)^A,2^{An}\}\,dt .
+$$
+At a singular $T$, both $J_{n+1}-J_n$ and $J_n/n$ [tend to infinity](../FengWangKac/BoltzmannLeftPeakStep.lean). Indeed, for any $K>0$ and all sufficiently large $n$, both truncations are saturated almost everywhere on $(T-K2^{-An},T)$. This gives a lower bound $K(2^A-1)$ on the increment. An upper bound on $J_n/n$ along any unbounded subsequence for one such $Z$ is thus equivalent to regularity at $T$. Excluding Type II growth for general initial data remains open.
+
 ### Left integral of the collision potential
 
 For $s<T$ suppose $Z\ge0$ belongs to $L^1((s,T])$ and
