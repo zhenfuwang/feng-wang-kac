@@ -790,6 +790,7 @@ import FengWangKac.BoltzmannDelayedSeries
 import FengWangKac.BoltzmannDelayedSlope
 import FengWangKac.BoltzmannDelayedSmall
 import FengWangKac.BoltzmannDelayedSquare
+import FengWangKac.BoltzmannDelayedTotal
 import FengWangKac.BoltzmannDelayedVanishing
 import FengWangKac.BoltzmannDelayedVariable
 import FengWangKac.BoltzmannDelayedWitness
