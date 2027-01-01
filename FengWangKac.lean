@@ -968,6 +968,9 @@ import FengWangKac.BoltzmannFrameSurface
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannFullRangeClassical
+import FengWangKac.BoltzmannFullRangeClosed
+import FengWangKac.BoltzmannFullRangeConvergence
+import FengWangKac.BoltzmannFullRangeDistance
 import FengWangKac.BoltzmannFullRangeSolution
 import FengWangKac.BoltzmannGainComparison
 import FengWangKac.BoltzmannGainCriterion
