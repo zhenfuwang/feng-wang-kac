@@ -28,7 +28,10 @@ import FengWangKac.BoltzmannAccumulatedContact
 import FengWangKac.BoltzmannAccumulatedFlux
 import FengWangKac.BoltzmannAccumulatedFrame
 import FengWangKac.BoltzmannAccumulatedIteration
+import FengWangKac.BoltzmannAccumulatedPrice
+import FengWangKac.BoltzmannAccumulatedRoute
 import FengWangKac.BoltzmannAccumulatedStep
+import FengWangKac.BoltzmannAccumulatedTest
 import FengWangKac.BoltzmannActiveLog
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
