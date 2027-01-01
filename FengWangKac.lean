@@ -3080,6 +3080,7 @@ import FengWangKac.BoltzmannMassCrossingChoice
 import FengWangKac.BoltzmannMassCrossingConclusion
 import FengWangKac.BoltzmannMassCrossingContinuation
 import FengWangKac.BoltzmannMassCrossingControl
+import FengWangKac.BoltzmannMassCrossingCritical
 import FengWangKac.BoltzmannMassCrossingEnvelope
 import FengWangKac.BoltzmannMassCrossingFisher
 import FengWangKac.BoltzmannMassCrossingLifespan
