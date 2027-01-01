@@ -2706,11 +2706,14 @@ import FengWangKac.BoltzmannLossWindowAverage
 import FengWangKac.BoltzmannLossWindowBackward
 import FengWangKac.BoltzmannLossWindowBall
 import FengWangKac.BoltzmannLossWindowEndpoint
+import FengWangKac.BoltzmannLossWindowEscape
 import FengWangKac.BoltzmannLossWindowInterval
+import FengWangKac.BoltzmannLossWindowLarge
 import FengWangKac.BoltzmannLossWindowPersistence
 import FengWangKac.BoltzmannLossWindowRoot
 import FengWangKac.BoltzmannLossWindowSelection
 import FengWangKac.BoltzmannLossWindowShift
+import FengWangKac.BoltzmannLossWindowWitness
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMarginalRatio
