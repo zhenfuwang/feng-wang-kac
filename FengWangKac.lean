@@ -3583,12 +3583,15 @@ import FengWangKac.BoltzmannStaticEntropy
 import FengWangKac.BoltzmannStaticFlux
 import FengWangKac.BoltzmannStaticHits
 import FengWangKac.BoltzmannStaticInputs
+import FengWangKac.BoltzmannStaticLog
 import FengWangKac.BoltzmannStaticMarginal
 import FengWangKac.BoltzmannStaticOtherHit
 import FengWangKac.BoltzmannStaticProduct
 import FengWangKac.BoltzmannStaticProduction
 import FengWangKac.BoltzmannStaticProjection
+import FengWangKac.BoltzmannStaticScalar
 import FengWangKac.BoltzmannStaticScale
+import FengWangKac.BoltzmannStaticSite
 import FengWangKac.BoltzmannStaticTheorem
 import FengWangKac.BoltzmannStaticTilt
 import FengWangKac.BoltzmannStaticUniform
