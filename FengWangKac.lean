@@ -1149,9 +1149,13 @@ import FengWangKac.BoltzmannFarDecayFee
 import FengWangKac.BoltzmannFarDecayGear
 import FengWangKac.BoltzmannFarDecayMotion
 import FengWangKac.BoltzmannFarDecayPartner
+import FengWangKac.BoltzmannFarDecayPeak
 import FengWangKac.BoltzmannFarDecayPosition
 import FengWangKac.BoltzmannFarDecayPowers
+import FengWangKac.BoltzmannFarDecayRegime
 import FengWangKac.BoltzmannFarDecayShell
+import FengWangKac.BoltzmannFarDecaySmooth
+import FengWangKac.BoltzmannFarDecayStarting
 import FengWangKac.BoltzmannFarDecaySummable
 import FengWangKac.BoltzmannFarDecayThreshold
 import FengWangKac.BoltzmannFifthAction
