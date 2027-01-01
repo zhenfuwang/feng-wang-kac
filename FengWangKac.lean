@@ -783,6 +783,8 @@ import FengWangKac.BoltzmannDelayedObstruction
 import FengWangKac.BoltzmannDelayedRemainder
 import FengWangKac.BoltzmannDelayedScaling
 import FengWangKac.BoltzmannDelayedSchedule
+import FengWangKac.BoltzmannDelayedSlope
+import FengWangKac.BoltzmannDelayedVariable
 import FengWangKac.BoltzmannDelayedWitness
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityError
