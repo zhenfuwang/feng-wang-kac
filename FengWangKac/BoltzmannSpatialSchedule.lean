@@ -39,7 +39,7 @@ theorem ready (hb : PowerAngles b β ν₀ (π/2) l D)
   have hp := mem_Ioi.mp hr
   change r ≤ 1 at hu
   rw [Real.rpow_zero,mul_one] at hA
-  refine ⟨hp,Real.one_le_rpow_of_pos_of_le_one_of_nonpos hp hu (neg_nonpos.mpr Δ.gain.le),
+  refine ⟨hp,hu,Real.one_le_rpow_of_pos_of_le_one_of_nonpos hp hu (neg_nonpos.mpr Δ.gain.le),
     Real.one_le_rpow_of_pos_of_le_one_of_nonpos hp hu (neg_nonpos.mpr Δ.slide.1.le),hA,
     ⟨by positivity,Real.rpow_le_one hp.le hu Δ.cutoff.le⟩,
     ⟨hd.trans (Δ.target.2.trans Δ.order.1.le),Δ.order.2⟩,Δ.order.1,by unfold level; positivity,

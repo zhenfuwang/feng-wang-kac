@@ -3336,6 +3336,7 @@ import FengWangKac.BoltzmannSoftTaylor
 import FengWangKac.BoltzmannSoftTheorem
 import FengWangKac.BoltzmannSoftUniqueness
 import FengWangKac.BoltzmannSparseStatistic
+import FengWangKac.BoltzmannSpatialAbove
 import FengWangKac.BoltzmannSpatialAngular
 import FengWangKac.BoltzmannSpatialAxis
 import FengWangKac.BoltzmannSpatialBand

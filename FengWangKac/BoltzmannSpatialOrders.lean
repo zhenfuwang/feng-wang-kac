@@ -50,18 +50,21 @@ theorem return_low (hd : δ ≤ α) (M : ℝ) :
     mul_le_mul_of_nonneg_left hd Δ.slide.1.le]
 
 theorem cost_low (hd : δ ≤ α) (b : Angular) (M : ℝ) :
-    LowerOrder (fun r => cost b γ M δ Δ.q (r^Δ.a) r) (3+δ+Δ.η-Δ.pace) := by
+    LowerOrder (fun r => chargeCost b γ M δ Δ.q (r^Δ.a) r) (3+δ+Δ.η-Δ.pace) := by
   have hs := (Power.const (2*M)).mul ((Power.const (π*4/3)).mul
     (((Power.const 2).mul Power.linear).pow 3))
-  have hh := ((Power.const (6*M*Morrey.price γ*fractional b Δ.q)).mul
+  have hh := ((Power.const (6*M*Morrey.price γ)).mul
     (Power.base (δ-Δ.q))).mul (Power.nested Δ.a (3+γ+Δ.q))
-  have hj := (Power.const (36*M*moment b)).mul (Power.nested Δ.a γ)
-  simp only [cost,size,mul_add]
-  refine ((hs.mul hh).small ?_).add ((hs.mul hj).small ?_)
+  have hj := (Power.const (36*M*factor γ)).mul (Power.nested Δ.a γ)
+  have he := Power.const (fractional b Δ.q)
+  simp only [chargeCost,discounted,size,add_mul]
+  refine (((hs.mul hh).mul he).small ?_).add
+    ((((hs.mul hj).mul (Power.base (δ*(1-Δ.q)))).mul he).small ?_)
   · norm_num [pace]
     linarith only [Δ.near]
   norm_num [pace]
-  linarith only [hd,Δ.far]
+  have hq := Δ.target.1.trans_le (Δ.target.2.trans Δ.order.1.le)
+  linarith only [mul_le_mul_of_nonneg_right hd hq.le,Δ.far]
 
 theorem damping_eq (hr : 0 < r) (c l : ℝ) :
     2*Δ.pull c l r = damping c l ν₀ (r^(-Δ.η)) (r^(-Δ.k)) r := by

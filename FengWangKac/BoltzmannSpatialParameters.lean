@@ -1,4 +1,5 @@
 import FengWangKac.BoltzmannSpatialLocation
+import FengWangKac.BoltzmannSpatialFraction
 
 /-! # Sufficient scale inequalities for decay above a barrier -/
 noncomputable section
@@ -30,6 +31,7 @@ def Slab (u : ℝ → Velocity → ℝ) (s t c M δ : ℝ) : Prop :=
 
 structure Coupled (b : Angular) (γ l ν₀ c M δ q R X K r Y d : ℝ) : Prop where
   radius : 0 < r
+  small : r ≤ 1
   high : 1 ≤ X
   band : 1 ≤ K
   angle : 2*(K*r) ≤ π/2
@@ -39,7 +41,7 @@ structure Coupled (b : Angular) (γ l ν₀ c M δ q R X K r Y d : ℝ) : Prop w
   level : 0 < Y
   positive : 0 < d
   spread_le : spread M δ X K r ≤ core/2*Y
-  error_le : cost b γ M δ q R r ≤ d*Y
+  error_le : chargeCost b γ M δ q R r ≤ d*Y
   loss : 2*d ≤ damping c l ν₀ X K r
 
 theorem same_sample (he : g =ᵐ[volume] f) (ψ : Velocity → ℝ) (x : Velocity) :
@@ -63,7 +65,7 @@ theorem Coupled.drift (hs : Coupled b γ l ν₀ c M δ q R X K r Y d)
   rw [tapered,ho,one_mul,hz] at ht
   have hr := hs.spread_le.trans (mul_le_mul_of_nonneg_left ht (half_pos core_pos).le)
   have h₀ := hy.le.trans ht
-  have hw := spatial_drift hf hs.radius hX hs.band hh hc hl hγ hb
+  have hw := fractional_drift hf ⟨hs.radius,hs.small⟩ hX hs.band hh hc hl hγ hb
     (hs.order.trans_le hs.exponent.2) hs.angle hm h₀ hr hs.cutoff hs.exponent hs.order ha hi
   have hv := hs.error_le.trans (mul_le_mul_of_nonneg_left ht hs.positive.le)
   have hu := mul_le_mul_of_nonneg_right hs.loss h₀
