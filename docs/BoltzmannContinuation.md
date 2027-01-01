@@ -475,6 +475,34 @@ $$
 $$
 In particular, when $\nu<\min(1,2(\gamma+3))$, [PeakControl.chaos](../FengWangKac/BoltzmannHSUbiChaos.lean) applies if $\|f_t\|_\infty$ has a majorant $Z$ of this integrability. These sufficient conditions involve only the reference limit.
 
+### Uniform chaos starting at a positive time
+
+Let $0<s<t$ and assume $H_N(s)\to0$. The [interval theorem](../FengWangKac/BoltzmannWindowWeak.lean) gives an equivalence between the following two properties.
+
+* The two-particle marginals converge to $u_r^{\otimes2}$ against every bounded continuous test for almost every $r\in(s,t)$.
+* Both $\sup_{s\le r\le t}H_N(r)$ and, for each fixed $k$, $\sup_{s\le r\le t}\|F_{N,k}(r)-u_r^{\otimes k}\|_1$ tend to zero.
+
+It uses no assumptions on chaos before $s$. [Gluing entropy production on subintervals of $[s,t]$](../FengWangKac/BoltzmannHSUvGluing.lean) gives the entropy drop relative to a thermal reference. The initial entropy against this reference has the correct limit by the hypothesis at $s$. Thus [pair convergence](../FengWangKac/BoltzmannPairLimitUpper.lean) implies entropic chaos at almost every intermediate time. To include both endpoints, let particle number tend to infinity along a sequence of times converging to $r\in[s,t]$. For $r>s$ one can [approach from the left](../FengWangKac/BoltzmannWindowJoint.lean) through chaotic times. At $r=s$ one uses the hypothesis itself. The comparison against a fixed smooth approximation to $u_r$ then controls this joint limit. [Compactness and the symmetric Pinsker inequality](../FengWangKac/BoltzmannWindowUniform.lean) finish the proof.
+
+In the strict supercritical regime $\sigma=-2-\gamma-\nu>0$, suppose
+$$
+ \nu(1-\nu)<2(\gamma+3).
+$$
+If $u$ is locally essentially bounded at every time of $[s,t)$, then [Renewal.regular_interval](../FengWangKac/BoltzmannRenewalWindow.lean) gives both uniform conclusions on **$[s,t]$**. In particular the right endpoint may be singular. Finite essential height on the single slice at $s$ already gives such an interval of positive duration by the slice regularity criterion.
+
+Here is the weighted estimate behind the new range. Take $\sigma\le p\le 2\sigma$, $p<1-\nu$, $\nu<2-2\sigma/p$. These inequalities are compatible by the [exponent selection](../FengWangKac/BoltzmannWeightedRowPrice.lean). Let $H(r)$ denote the integrable function `WeightedEndpoint.major 0` for the chosen approximating sequence. Up to a fixed constant it controls the translated Fisher integral with weight $|v-w|^{-\nu}$ along an unbounded set of approximation indices at almost every time. Let
+$$
+ \sup_w\int |z|^{-2-\nu-p}u_r(w-z)\,dz\le P(r),\qquad P(r)>0.
+$$
+At relative speeds at least $\rho$, [Young's inequality](../FengWangKac/BoltzmannWeightedRowSlope.lean) pairs this Fisher weight with the density weight $|z|^{2\gamma+2+\nu}$. For scattering angle $\theta$ the [two contributions](../FengWangKac/BoltzmannWeightedRowLimit.lean) to the absolute velocity increment are bounded up to constants by
+$$
+ \rho^{p-\sigma} P(r)+\theta\left(\lambda H(r)+
+        \lambda^{-1}\rho^{p-2\sigma}P(r)\right).
+$$
+Choose $L=(P/H)^{1/p}$, $\rho=L^{-1}\theta^{2/p}$ and $\lambda=L^\sigma\theta^{1-2\sigma/p}$. The angular power is now $2-2\sigma/p>\nu$. The [integrated comparison](../FengWangKac/BoltzmannWeightedRowControl.lean) applies whenever $H^{1-\sigma/p}P^{\sigma/p}$ is integrable on the interval. On a [bounded strip](../FengWangKac/BoltzmannWeightedRowBounded.lean), $P$ can be taken constant. One applies this strip estimate to each $[s,r]$ with $r<t$.
+
+Consequently [the first possible loss](../FengWangKac/BoltzmannRenewalLocation.lean) requires a singular slice with infinite weak $L^1$ norm of the height to the power $-\gamma-2$ on every right neighborhood. In the indicated range at $\gamma+2\nu=-2$, one-sided uniqueness only on the closed null set of singular times suffices for uniform entropic chaos. The argument does not supply that uniqueness.
+
 ### A one-sided criterion for singular times
 
 Let $A=-2-\gamma$, $\sigma=A-\nu>0$ and $\kappa=2+\sigma$. For the chosen viscosity limit $u$, the following conditions are equivalent.
