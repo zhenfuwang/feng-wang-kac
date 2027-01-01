@@ -621,6 +621,7 @@ import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCovarianceGap
 import FengWangKac.BoltzmannCriticalBandAbsolute
 import FengWangKac.BoltzmannCriticalBandAbsorb
+import FengWangKac.BoltzmannCriticalBandAllBalls
 import FengWangKac.BoltzmannCriticalBandAperture
 import FengWangKac.BoltzmannCriticalBandArc
 import FengWangKac.BoltzmannCriticalBandAttenuation
@@ -682,6 +683,7 @@ import FengWangKac.BoltzmannCriticalBandVanish
 import FengWangKac.BoltzmannCriticalBandVelocity
 import FengWangKac.BoltzmannCriticalBandWait
 import FengWangKac.BoltzmannCriticalBandWatch
+import FengWangKac.BoltzmannCriticalBandWeighted
 import FengWangKac.BoltzmannCriticalBandWindow
 import FengWangKac.BoltzmannCriticalBarrier
 import FengWangKac.BoltzmannCriticalBudget
