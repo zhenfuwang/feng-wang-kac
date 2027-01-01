@@ -176,6 +176,20 @@ Let $\sigma>0$. The [right-sided test](../FengWangKac/BoltzmannRenewalNeighborho
 
 By compactness it suffices to test a [finite union of open intervals](../FengWangKac/BoltzmannRenewalFiniteTest.lean) centered at points of $E$. The intervals can be chosen before testing convergence. Their radii can be arbitrarily small and the measure of the union can be arbitrarily close to $|E|$. In particular when $0<\sigma\le\nu$ the union can have arbitrarily small measure. This is an equivalence. It leaves the pair convergence on those intervals to be proved.
 
+### Discrete pair tests
+
+Let $E$ be the compact singular set and $Z$ the given sequence of Kac laws. Write $P(t)$ for narrow convergence of the two-label law at the fixed time $t$ to $f_t\otimes f_t$. For every $\sigma>0$ the [right sample criterion](../FengWangKac/BoltzmannSamplingCriterion.lean) gives the equivalence
+
+$$
+ \text{uniform entropic chaos}
+ \quad\Longleftrightarrow\quad
+ \forall s\in E,\ \forall\delta>0,\ \exists t\in(s,s+\delta]\quad P(t).
+$$
+
+In particular failure would force a whole right interval on which $P(t)$ fails at every time. To prove the criterion, [identify the two-label density](../FengWangKac/BoltzmannSamplingPair.lean) of any limiting hierarchy at each sample. Consistency gives its one-label density. These two moments force the directing measure to be a point mass, so the [comparison argument](../FengWangKac/BoltzmannSamplingPropagate.lean) transports the identity on compact regular intervals. At a singular time equality follows from [right limits of mollified tests](../FengWangKac/BoltzmannSamplingTrace.lean). For any later regular time the [last preceding singular time](../FengWangKac/BoltzmannSamplingAfter.lean) has samples inside the intervening regular interval.
+
+In the [discrete formulation](../FengWangKac/BoltzmannSamplingDiscrete.lean), put $r_n=1/(n+1)$. At each scale fix a finite set $F_n$ of positive times. Every $s\in E$ must have a sample in $(s,s+7r_n]$, and every sample must belong to one such interval. The sets may be chosen from any prescribed dense subset of the positive half-line. Uniform entropic chaos is equivalent to $P(t)$ holding for all $t\in F_n$ for infinitely many $n$. The particle limit is taken with the scale fixed. For $0<\sigma\le\nu$ the [sample sets](../FengWangKac/BoltzmannSharpGapRegular.lean) can consist entirely of regular times and satisfy $r_n^{\sigma/\nu}\# F_n\to0$. Convergence at the selected times remains to be proved.
+
 ## The exceptional set
 
 For $0<\sigma\le\nu$, [WeightedEndpoint.from_datum](../FengWangKac/BoltzmannWeightedEndpointAlternative.lean) gives a global Fisher solution with a **closed null set** of positive times at which local essential boundedness fails. On every compact subset of its positive-time complement one essential bound works on the whole velocity space. The same solution satisfies the particle conclusions through the first possible loss of classical regularity.
@@ -190,7 +204,7 @@ $$
 
 On the complement at positive times the solution is jointly smooth and satisfies the equation pointwise. The construction uses [interior estimates of every order](../FengWangKac/BoltzmannHSEwInterior.lean) and gives convergence of the approximating solutions and collision operators in weighted spatial seminorms on compact regular time sets. The [first singular time](../FengWangKac/BoltzmannHSUpInterval.lean), if it exists, is independent of the chosen approximation.
 
-The [time integral estimate](../FengWangKac/BoltzmannHSUsLimit.lean) controls $\int_0^T\|f_t\|_\infty^p\,dt$ for every $0<p<(\nu-\sigma)/(1-\sigma)$. The [continuation criterion](../FengWangKac/BoltzmannHSLpCriterion.lean) for general viscosity limits requires $p=-2-\gamma=\nu+\sigma$ on each finite interval. The former range falls short of this exponent. A finite lifespan would force [a lower bound on the peak](../FengWangKac/BoltzmannHSUpBlowup.lean) of order $(T_*-t)^{-1/(-2-\gamma)}$. In the intermediate range it also forces the [one-sided Fisher information bound](../FengWangKac/BoltzmannHSUpTrace.lean)
+The earlier [time integral estimate](../FengWangKac/BoltzmannHSUsLimit.lean) controls $\int_0^T\|f_t\|_\infty^p\,dt$ for every $0<p<(\nu-\sigma)/(1-\sigma)$. The [continuation criterion](../FengWangKac/BoltzmannHSLpCriterion.lean) for general viscosity limits requires $p=-2-\gamma=\nu+\sigma$ on each finite interval. Even the [endpoint estimate](#endpoint-peak-estimates-and-singular-intervals) below falls short of this exponent. A finite lifespan would force [a lower bound on the peak](../FengWangKac/BoltzmannHSUpBlowup.lean) of order $(T_*-t)^{-1/(-2-\gamma)}$. In the intermediate range it also forces the [one-sided Fisher information bound](../FengWangKac/BoltzmannHSUpTrace.lean)
 
 $$
   \lim_{r\downarrow0}\frac{I(f_{T_*-r})-I(f_{T_*-})}{r^\alpha}
@@ -206,6 +220,35 @@ $$
 with an absolutely convergent collision integral. On a [time interval about $a$](../FengWangKac/BoltzmannEndpointStripEquation.lean) independent of the velocity radius, $g$ is positive, locally $1/2$-Hölder in velocity and continuously differentiable in time. The spatial Hölder constants and the positive lower bounds can depend on the velocity ball. The global upper bound is uniform on compact regular time sets.
 
 The [first step](../FengWangKac/BoltzmannEndpointStripBase.lean) converts the essential bound into a uniform ball growth estimate for every power below three. The [iteration](../FengWangKac/BoltzmannEndpointStripHolder.lean) reserves the same waiting time for each velocity radius. This strengthens the [earlier local result](../FengWangKac/BoltzmannHSEcjClassical.lean), which allowed the exceptional times to depend on the velocity ball. The proof gives no pointwise equation at a singular time.
+
+### Endpoint peak estimates and singular intervals
+
+For $\sigma>0$ write $k=(1-\sigma)^{-1}$, $p=\sigma k$, $q=\nu k$ and $M(t)=\|f_t\|_\infty$. The [peak estimate](../FengWangKac/BoltzmannSharpPeakSmall.lean) on each regularized path $f^n$, at any maximum $v$ of height $M_n$, is
+
+$$
+ \partial_t f^n_t(v)\le C(1+D_n(t))M_n^{1+p}-M_n^{1+q}.
+$$
+
+Here $D_n$ is one fixed polynomially weighted dissipation with uniformly bounded integrals over all intervals of length one. There is no loss in either exponent. Split the loss integral at $M_n^{-k}$ and use $1-k(3+\gamma)=q$. In the angular damping term take the [smaller band scale](../FengWangKac/BoltzmannSharpPeakBand.lean) $r=M_n^{-k}/(U\langle v\rangle^j)$ with $j\nu\ge3$ and $U$ large. The angular mass compensates for $\langle v\rangle^{-3}$ in the damping. If the return mass in the band is too large for the damping estimate, the endpoint potential with weight $\langle w\rangle^{3j}$ gives [direct control](../FengWangKac/BoltzmannSharpPeakReturn.lean) of $M_n^{q-p}$ by $C(1+D_n)$. A uniform lower bound at velocity zero takes care of maxima below one.
+
+The [two-time comparison](../FengWangKac/BoltzmannSharpPeakIntervals.lean) gives
+
+$$
+ M_n(s)^{-p}+\frac p2\int_s^t M_n(r)^{q-p}\,dr
+ \le M_n(t)^{-p}+C'\int_s^t (1+D_n(r))\,dr .
+$$
+
+At every positive time $M_n^{-p}$ [converges along the selected sequence](../FengWangKac/BoltzmannSharpPeakSingular.lean) to $Y=M^{-p}$, with value zero on $E$. Take a [common pointwise limit of the primitives](../FengWangKac/BoltzmannSharpPeakPrimitive.lean) on the right along a finer filter. The resulting increasing function $J$ has uniformly bounded unit increments and $Y(s)\le Y(t)+J(t)-J(s)$. Hence $Y$ has [uniformly bounded variation](../FengWangKac/BoltzmannSharpPeakVariation.lean) on unit intervals for all $\sigma>0$.
+
+Suppose $0<\sigma<\nu$. The [endpoint integral](../FengWangKac/BoltzmannSharpPeakEndpoint.lean) of $M^{q-p}$ is bounded uniformly on unit intervals. Put $\theta=p/q=\sigma/\nu$ and $d=(1-\theta)/\theta$. The [packing bound](../FengWangKac/BoltzmannSharpGapPacking.lean) gives, for every $\varepsilon>0$, some $\delta>0$ such that
+
+$$
+ \sum_i (t_i-s_i)^\theta \le \varepsilon
+$$
+
+for every finite disjoint family $(s_i,t_i]\subset(0,\infty)$ with $t_i\in E$ and $t_i-s_i\le\delta$. Indeed, for $t\in E$, $a>0$ and $h=t-s$, either $h^\theta\le a(J(t)-J(s))$ or $M^{q-p}=Y^{-d}\ge a^d h^{\theta-1}$ almost everywhere on $(s,t)$. Choose $a$ small on a fixed compact time range containing $E$. Then choose a high level $N$ so that the integral of $(M^{q-p}-N)_+$ is small compared with $a^d\varepsilon$. For sufficiently small $h$ this excess controls $a^dh^\theta/2$ in the second case. [Adding the two bounds](../FengWangKac/BoltzmannSharpGapCombine.lean) proves the claim.
+
+In particular the [critical Hausdorff measure](../FengWangKac/BoltzmannSharpGapHausdorff.lean) $\mathcal H^{\sigma/\nu}(E)$ vanishes. The [covering number](../FengWangKac/BoltzmannSharpGapCovers.lean) by intervals of radius $r$ is $o(r^{-\sigma/\nu})$. Neither bound implies that $E$ is empty.
 
 ### Detecting every singular time from one slice
 
