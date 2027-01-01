@@ -780,10 +780,13 @@ import FengWangKac.BoltzmannDelayedLogarithmic
 import FengWangKac.BoltzmannDelayedLoss
 import FengWangKac.BoltzmannDelayedMoving
 import FengWangKac.BoltzmannDelayedObstruction
+import FengWangKac.BoltzmannDelayedPrice
 import FengWangKac.BoltzmannDelayedRemainder
 import FengWangKac.BoltzmannDelayedScaling
 import FengWangKac.BoltzmannDelayedSchedule
 import FengWangKac.BoltzmannDelayedSlope
+import FengWangKac.BoltzmannDelayedSmall
+import FengWangKac.BoltzmannDelayedSquare
 import FengWangKac.BoltzmannDelayedVariable
 import FengWangKac.BoltzmannDelayedWitness
 import FengWangKac.BoltzmannDelete
