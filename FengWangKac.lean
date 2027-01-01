@@ -3067,6 +3067,8 @@ import FengWangKac.BoltzmannPeakAbsoluteResidual
 import FengWangKac.BoltzmannPeakAbsoluteSpend
 import FengWangKac.BoltzmannPeakAbsoluteSum
 import FengWangKac.BoltzmannPeakAbsoluteUpper
+import FengWangKac.BoltzmannPeakCostLower
+import FengWangKac.BoltzmannPeakCostThreshold
 import FengWangKac.BoltzmannPeakMoment
 import FengWangKac.BoltzmannPeakSeriesAnnuli
 import FengWangKac.BoltzmannPeakSeriesAsymptotic
