@@ -746,8 +746,11 @@ import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityError
+import FengWangKac.BoltzmannDensityGainAverage
 import FengWangKac.BoltzmannDensityGainEnergy
+import FengWangKac.BoltzmannDensityGainScale
 import FengWangKac.BoltzmannDensityGainStep
+import FengWangKac.BoltzmannDensityGainTranslation
 import FengWangKac.BoltzmannDensityKL
 import FengWangKac.BoltzmannDensityProjection
 import FengWangKac.BoltzmannDiagonalInput
