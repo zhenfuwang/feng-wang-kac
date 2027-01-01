@@ -1100,8 +1100,12 @@ import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannGoodCut
 import FengWangKac.BoltzmannGradientChaosArc
 import FengWangKac.BoltzmannGradientChaosAverage
+import FengWangKac.BoltzmannGradientChaosCharge
 import FengWangKac.BoltzmannGradientChaosDerivative
 import FengWangKac.BoltzmannGradientChaosMollify
+import FengWangKac.BoltzmannGradientChaosObstruction
+import FengWangKac.BoltzmannGradientChaosPrice
+import FengWangKac.BoltzmannGradientChaosTest
 import FengWangKac.BoltzmannGradientChaosTransfer
 import FengWangKac.BoltzmannGrazingBudget
 import FengWangKac.BoltzmannGrazingMass
