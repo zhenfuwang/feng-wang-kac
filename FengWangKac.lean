@@ -756,6 +756,8 @@ import FengWangKac.BoltzmannCriticalMissFirst
 import FengWangKac.BoltzmannCriticalMissGain
 import FengWangKac.BoltzmannCriticalMissGlobal
 import FengWangKac.BoltzmannCriticalMissIntervals
+import FengWangKac.BoltzmannCriticalMissOccupation
+import FengWangKac.BoltzmannCriticalMissPulse
 import FengWangKac.BoltzmannCriticalPeaks
 import FengWangKac.BoltzmannCriticalRadius
 import FengWangKac.BoltzmannCriticalRelative
