@@ -3361,6 +3361,11 @@ import FengWangKac.BoltzmannSpatialOrders
 import FengWangKac.BoltzmannSpatialOscillation
 import FengWangKac.BoltzmannSpatialPairing
 import FengWangKac.BoltzmannSpatialParameters
+import FengWangKac.BoltzmannSpatialPointBudget
+import FengWangKac.BoltzmannSpatialPointExchange
+import FengWangKac.BoltzmannSpatialPointFrame
+import FengWangKac.BoltzmannSpatialPointHolder
+import FengWangKac.BoltzmannSpatialPointPrice
 import FengWangKac.BoltzmannSpatialRegular
 import FengWangKac.BoltzmannSpatialRepresentatives
 import FengWangKac.BoltzmannSpatialReturn
