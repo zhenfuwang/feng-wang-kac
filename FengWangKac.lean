@@ -3779,6 +3779,7 @@ import FengWangKac.BoltzmannRevealRow
 import FengWangKac.BoltzmannReversal
 import FengWangKac.BoltzmannRibbonPatchArea
 import FengWangKac.BoltzmannRibbonPatchAverage
+import FengWangKac.BoltzmannRibbonPatchBound
 import FengWangKac.BoltzmannRibbonPatchCriterion
 import FengWangKac.BoltzmannRibbonPatchEvolution
 import FengWangKac.BoltzmannRibbonPatchFar
@@ -3786,14 +3787,18 @@ import FengWangKac.BoltzmannRibbonPatchGlobal
 import FengWangKac.BoltzmannRibbonPatchHit
 import FengWangKac.BoltzmannRibbonPatchLanding
 import FengWangKac.BoltzmannRibbonPatchLatitude
+import FengWangKac.BoltzmannRibbonPatchLayer
 import FengWangKac.BoltzmannRibbonPatchLoss
 import FengWangKac.BoltzmannRibbonPatchMass
+import FengWangKac.BoltzmannRibbonPatchMorrey
 import FengWangKac.BoltzmannRibbonPatchMotion
 import FengWangKac.BoltzmannRibbonPatchPacket
 import FengWangKac.BoltzmannRibbonPatchPressure
 import FengWangKac.BoltzmannRibbonPatchRegional
 import FengWangKac.BoltzmannRibbonPatchRegular
 import FengWangKac.BoltzmannRibbonPatchReturn
+import FengWangKac.BoltzmannRibbonPatchWeak
+import FengWangKac.BoltzmannRibbonPatchWeakCriterion
 import FengWangKac.BoltzmannRightCostBill
 import FengWangKac.BoltzmannRightCostBound
 import FengWangKac.BoltzmannRightCostBounded
