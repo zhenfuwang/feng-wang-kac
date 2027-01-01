@@ -742,6 +742,8 @@ import FengWangKac.BoltzmannDynamicRetained
 import FengWangKac.BoltzmannDynamicScale
 import FengWangKac.BoltzmannDynamicTransfer
 import FengWangKac.BoltzmannEmpirical
+import FengWangKac.BoltzmannEndpointStripBase
+import FengWangKac.BoltzmannEndpointStripHolder
 import FengWangKac.BoltzmannEnergyCut
 import FengWangKac.BoltzmannEnergyGibbs
 import FengWangKac.BoltzmannEnergyIteration
