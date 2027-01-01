@@ -1152,8 +1152,11 @@ import FengWangKac.BoltzmannGradientChaosPrice
 import FengWangKac.BoltzmannGradientChaosStability
 import FengWangKac.BoltzmannGradientChaosTest
 import FengWangKac.BoltzmannGradientChaosTransfer
+import FengWangKac.BoltzmannGradientSumIntegrated
+import FengWangKac.BoltzmannGradientSumKernel
 import FengWangKac.BoltzmannGradientSumLimit
 import FengWangKac.BoltzmannGradientSumPotential
+import FengWangKac.BoltzmannGradientSumSum
 import FengWangKac.BoltzmannGrazingBudget
 import FengWangKac.BoltzmannGrazingMass
 import FengWangKac.BoltzmannGrazingTail
