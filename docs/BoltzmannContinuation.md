@@ -1443,6 +1443,37 @@ $$
 $$
 This holds even across singular times. First [sum the truncated potentials](../FengWangKac/BoltzmannGradientSumPotential.lean) of the density at order $-\gamma$, with independently selected centers and the weights $r_j^\sigma$, and [pass to the limit](../FengWangKac/BoltzmannGradientSumLimit.lean). For the [gradient estimate](../FengWangKac/BoltzmannGradientSumKernel.lean) put $z=|\nabla\log f|$ on the positive set and $R=\max(r_j,|v-w|)$. Use $R^{\gamma+1}z\le R^\gamma$ for $zR\le1$. Otherwise bound $R^{\gamma+1}$ by the minimum of $r_j^{\gamma+1}$ and $(z/a)^{-1-\gamma}$ with $a=(3+\gamma)/6$. Summing the resulting two geometric ranges costs at most $Cz^{2+\nu}$ after multiplication by $z$. The weak gradient identity also covers the zero set. [Taking the suprema and integrating in time](../FengWangKac/BoltzmannGradientSumIntegrated.lean) uses the previously proved logarithmic gradient moment. This summability alone still permits faster than logarithmic growth of the individual unweighted integrals.
 
+#### A cutoff that varies with elapsed time
+
+Keep $y_i=H2^{-i}$ and take $\rho_i=c\,y_{i+1}^{1/A}$. All statements of convergence in this paragraph are for fixed $c,H>0$ and fixed $s\ge0$, including a possible singular $s$. In this notation [the integral $B_i$ tends to zero](../FengWangKac/BoltzmannDelayedVanishing.lean). Indeed, the small ball mass and the exterior potential bound on each fixed forward cone imply
+$$
+ \sup_{\substack{s\le t\le s+Lr^A\\w\in\mathbb R^3}}
+ \int \max(r,|v-w|)^{2\gamma+2} f_t(v)\,dv=o(r^{-2A})
+ \qquad (r\downarrow0)
+$$
+for every $L>0$. Combine [the square potential](../FengWangKac/BoltzmannDelayedSquare.lean) with Fisher information to obtain [$P_r(t)=o(r^{-A})$ uniformly on the cone](../FengWangKac/BoltzmannDelayedPrice.lean). The interval for $B_i$ lies in this cone for $r=\rho_i$ and $L=2/c^A$.
+
+Put $V_n=G_n y_n^p$. Then $V_{n+1}/V_n=2^{-p}e^{B_n}\to2^{-p}<1$. Hence [the series converges](../FengWangKac/BoltzmannDelayedSeries.lean), and the [exact remainder identity](../FengWangKac/BoltzmannDelayedExact.lean) is
+$$
+ R_n=c^q\sum_{j=1}^n V_j,\qquad R_\infty(c)=c^q\sum_{j\ge1}V_j.
+$$
+When $D(s)=0$, [Delayed.gap_series](../FengWangKac/BoltzmannDelayedGap.lean) gives $D(T)\le C R_\infty(c)$ **simultaneously for all** $s\le T\le s+H$. The initial term vanishes by the contact estimate and $V_n\to0$. By [Delayed.total_chaos](../FengWangKac/BoltzmannDelayedTotal.lean), it suffices at each singular $s$ with $[0,s]\subset\mathcal C$ to have some $H>0$ with $\inf_{c>0}R_\infty(c)=0$. This infimum is still uncontrolled for general data. Convergence for each individual $c$ gives no uniform bound as $c$ decreases.
+
+For a more explicit test let $0<\alpha<p$. The [maximum](../FengWangKac/BoltzmannDelayedMaximum.lean)
+$$
+ M_\alpha(c)=\max_{n\ge0}\left(\sum_{i<n} B_i-\alpha n\log 2\right)
+$$
+is attained at a finite index since the increments eventually become negative. The [geometric estimate](../FengWangKac/BoltzmannDelayedScaling.lean) gives the factor $(2^{p-\alpha}-1)^{-1}$ when the growth is bounded by $e^M2^{\alpha n}$. At a possible first loss, [Delayed.log_loss](../FengWangKac/BoltzmannDelayedLogLoss.lean) gives for every $H>0$ some $\eta>0$ independent of $\alpha,c$ such that
+$$
+ M_\alpha(c)>q\log(1/c)+\log\big(\eta(2^{p-\alpha}-1)\big)
+ \qquad (0<\alpha<p,\ c>0).
+$$
+The [corresponding sufficient test](../FengWangKac/BoltzmannDelayedVariable.lean) allows the intercept to grow and the slope to vary with $c$. One can also use only the [finitely many intervals](../FengWangKac/BoltzmannDelayedExcess.lean) with $B_i>\alpha\log 2$. By [Delayed.threshold_chaos](../FengWangKac/BoltzmannDelayedThreshold.lean) it suffices at each such $s$ to find $H>0$ and $0<\alpha<p$ for which
+$$
+ q\log(1/c)-\sum_{i\ge0} (B_i-\alpha\log 2)_+
+$$
+is unbounded above as $c$ ranges over positive numbers. The number of contributing intervals can depend on $c$.
+
 ### A scalar test for the remaining convergence
 
 [PairLimit.Action.iff_aggregate](../FengWangKac/BoltzmannHSLuAggregate.lean) gives another equivalent condition. Enumerate the [fixed compactly supported $C^2$ tests](../FengWangKac/BoltzmannHSLuDense.lean) paired with all nonnegative integer horizons as $(\psi_j,T_j)_{j\ge0}$. With $\mu_N$ the empirical velocity measure, set
