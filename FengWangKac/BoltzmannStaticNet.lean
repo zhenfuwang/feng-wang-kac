@@ -34,16 +34,19 @@ structure Menu (T : Finset (Velocity → ℝ)) : Prop where
   zero : (0 : Velocity → ℝ) ∈ T
   unit : ∀ ξ ∈ T, Comparison.UnitTest ξ
 
-theorem tests (hg : Density g) (hε : 0 < ε) :
-    ∃ T, Menu T ∧ ∀ f I, Site f I 0 → ∃ ξ ∈ T,
+theorem bounded_tests (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ g, Density g → ∃ T : Finset (Velocity → ℝ),
+      T.card ≤ N ∧ Menu T ∧ ∀ f I, Site f I 0 → ∃ ξ ∈ T,
       velocityL1 f g ≤ 2*ε*siteCost f I 0 + 2*(read f ξ - read g ξ) := by
   classical
   obtain ⟨s,hsub,hfin,hcov⟩ :=
     Metric.finite_approx_of_totallyBounded (sites_bounded (1/ε)) ε hε
   choose! G J ha hb he using fun z hz => hsub (show z ∈ s from hz)
+  refine ⟨hfin.toFinset.card+1,fun g hg => ?_⟩
   let ψ := fun z => select (G z) g
   let T := insert (0 : Velocity → ℝ) (hfin.toFinset.image ψ)
-  refine ⟨T,⟨Finset.mem_insert_self _ _,?_⟩,?_⟩
+  refine ⟨T,?_,⟨Finset.mem_insert_self _ _,?_⟩,?_⟩
+  · exact (Finset.card_insert_le _ _).trans (Nat.add_le_add_right Finset.card_image_le _)
   · intro ξ hξ
     rcases Finset.mem_insert.mp hξ with rfl|hs
     · exact ⟨measurable_zero,fun v => ⟨le_rfl,zero_le_one⟩⟩
@@ -65,6 +68,13 @@ theorem tests (hg : Density g) (hε : 0 < ε) :
   have hl := select_price hf.density hd hg
   unfold ψ
   linarith only [hl,hz',le_mul_of_one_le_right hε.le hf.one_le]
+
+theorem tests (hg : Density g) (hε : 0 < ε) :
+    ∃ T, Menu T ∧ ∀ f I, Site f I 0 → ∃ ξ ∈ T,
+      velocityL1 f g ≤ 2*ε*siteCost f I 0 + 2*(read f ξ - read g ξ) := by
+  obtain ⟨_,h⟩ := bounded_tests hε
+  obtain ⟨T,_,ht⟩ := h g hg
+  exact ⟨T,ht⟩
 
 end Static
 end Late

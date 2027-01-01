@@ -74,16 +74,20 @@ theorem Menu.mixture (hT : Menu T₁) (hg : Density g) (Λ₁ : DeFinetti Y₁ I
   rw [integral_add (total_int Λ₁ hg) (integrable_const _)]
   simp [Comparison.total]
 
-theorem small_noise (T : Finset (Velocity → ℝ)) (hδ : 0 < δ) :
-    ∃ ε : ℝ, 0 < ε ∧ ∃ n : ℕ, 0 < n ∧ noise T ε n ≤ δ := by
-  obtain ⟨ε,hε,he⟩ := small_factor (half_pos hδ) T.card
-  have ht : Tendsto (fun n : ℕ => noise T ε n) atTop (𝓝 (T.card*ε)) := by
+theorem sample_size (r : ℕ) (hδ : 0 < δ) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ n : ℕ, 0 < n ∧ r * (ε + (1/ε)/n) ≤ δ := by
+  obtain ⟨ε,hε,he⟩ := small_factor (half_pos hδ) r
+  have ht : Tendsto (fun n : ℕ => r * (ε + (1/ε)/n)) atTop (𝓝 (r*ε)) := by
     simpa only [noise,add_zero] using
       (tendsto_const_nhds (x := ε) |>.add
         (tendsto_const_nhds (x := 1/ε) |>.div_atTop tendsto_natCast_atTop_atTop)).const_mul
-          (T.card:ℝ)
-  have h₁ : (T.card:ℝ)*ε < δ := by linarith
+          (r:ℝ)
+  have h₁ : (r:ℝ)*ε < δ := by linarith
   exact ⟨ε,hε,((eventually_gt_atTop 0).and (ht.eventually (ge_mem_nhds h₁))).exists⟩
+
+theorem small_noise (T : Finset (Velocity → ℝ)) (hδ : 0 < δ) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ n : ℕ, 0 < n ∧ noise T ε n ≤ δ :=
+  sample_size T.card hδ
 
 end Static
 end Late
