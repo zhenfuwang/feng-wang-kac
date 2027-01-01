@@ -1366,6 +1366,126 @@ $$
 
 The [global and particle consequences](../FengWangKac/BoltzmannAdaptiveMeanGlobal.lean) require the finite mean at every positive time for the classical solution with the quantitative conclusions. For uniform entropic chaos the condition need only be checked at times preceded by pointwise entropic chaos on $[0,T]$. A proof of finiteness for every admissible datum remains open.
 
+### Local Fisher information at the critical scale
+
+Let $u$ be any viscosity limit in the strictly supercritical range.
+Set $\kappa=-\gamma-\nu$, $\sigma=\kappa-2>0$, and $A=-\gamma-2=\sigma+\nu<1$.
+The [canonical vector field](../FengWangKac/BoltzmannHSLqCanonical.lean)
+$G_t=2\nabla\sqrt{u_t}$ is defined in the weak sense at **every** nonnegative
+time. Write
+$$
+ F_t(x,R)=\int_{B_R(x)}|G_t(v)|^2\,dv,\qquad
+ D_t(x,R,z)=\int_{B_R(x)}|\sqrt{u_t(v-z)}-\sqrt{u_t(v)}|^2\,dv.
+$$
+For $T>0$ each of the following tests is equivalent to regularity at $T$.
+All balls are closed. In the time distribution formulas one may use outer
+Lebesgue measure, as in the Lean statements.
+
+1. [Uniform local Fisher bound](../FengWangKac/BoltzmannLocalFisherPhysicalUniform.lean).
+   There are $0\le s<T$ and a finite $X$ such that for almost every
+   $t\in(s,T]$, simultaneously for every $x$ and $R>0$,
+   $F_t(x,R)\le X R^\sigma$. The size of $X$ is unrestricted.
+2. [Mixed weak time test](../FengWangKac/BoltzmannLocalFisherMixedCriterion.lean).
+   Fix any $1\le q<\infty$ and put $a=\sigma+\nu/q$. For each
+   $\varepsilon>0$ one can choose $0\le s<T$ such that
+   $$
+   \sup_{r,\lambda>0}\lambda^q
+     \left|\{t\in(s,T):\ \exists x,\ F_t(x,4r)>\lambda r^a\}\right|
+      \le\varepsilon .
+   $$
+   The radius is fixed before measuring the set of times. The center may
+   vary with time. The same left interval works for every radius and height.
+3. [Angular windows](../FengWangKac/BoltzmannLocalFisherPhysical.lean).
+   Fix any $H>0$ and put $W_r=(T-Hr^\nu,T)$. Then
+   $$
+   \lim_{r\downarrow0} r^{-A}\sup_{\lambda>0}\lambda
+     \left|\{t\in W_r:\ \exists x,\ F_t(x,4r)>\lambda\}\right|=0 .
+   $$
+   One may instead test [the squared translation difference](../FengWangKac/BoltzmannLocalFisherWeakCriterion.lean)
+   on $W_r$, replacing $F_t(x,4r)$ by $\sup_{|z|\le r}D_t(x,r,z)$ and $A$ by $A+2=-\gamma$.
+4. [Fractional translations](../FengWangKac/BoltzmannLocalFisherCriterion.lean).
+   For any fixed $\sigma<\alpha\le2$, there exist $0\le s<T$ and a finite
+   $X$ such that for almost every $t\in(s,T]$, all $R>0$, all $x$ and
+   $|z|\le R$, one has $D_t(x,R,z)\le X R^{\kappa-\alpha}|z|^\alpha$.
+
+The [mixed criterion](../FengWangKac/BoltzmannLocalFisherMixed.lean) implies
+the angular window test with $H=1$. Split the threshold at $\delta r^\sigma$.
+Below that level use the duration $r^\nu$. Above it, take
+$\varepsilon=\delta^q$ and use
+$(\delta r^\sigma)^{q-1}\le\lambda^{q-1}$.
+The powers cancel by $(a-\sigma)q=\nu$.
+
+**Passage between weak and smooth gradients.** At any time, including a
+possible singular time, the [local translation inequality](../FengWangKac/BoltzmannLocalFisherPhysicalShift.lean) gives
+$$
+ D_t(x,r,z)\le |z|^2F_t(x,4r),\qquad |z|\le r.
+$$
+Mollify the square root, differentiate using its distributional identity,
+and [bound the squared derivative](../FengWangKac/BoltzmannLocalFisherJensen.lean)
+by the convolution of $|G_t|^2$. For a kernel supported in $B_r(0)$,
+[integration on the doubled ball](../FengWangKac/BoltzmannLocalFisherSmoothEnergy.lean)
+costs at most $F_t(x,4r)$. Integrate along the line segment and use Fatou's
+lemma at almost every pair of translated points. Conversely, at regular
+times the approximations have [a uniform Hessian bound](../FengWangKac/BoltzmannLocalFisherRegular.lean)
+on a closed left neighborhood. Positivity and
+[Taylor's inequality](../FengWangKac/BoltzmannLocalFisherHessian.lean)
+control the square-root gradient without a common lower bound at infinity.
+[Local lower semicontinuity](../FengWangKac/BoltzmannLocalFisherPhysicalLimit.lean)
+uses weak convergence after multiplication by the ball indicator.
+
+**The spatial iteration.** Under test 4, average over shifts and use the
+[local excess bound](../FengWangKac/BoltzmannLocalFisherAverage.lean).
+If all balls of radius $h$ have mean density at most $M/2$, the mass
+of $(u_t-M)_+$ on $B_R(x)$ is at most $2X R^{\kappa-\alpha}h^\alpha$
+for $h\le R$. Starting from unit total mass, a
+[descent in radius](../FengWangKac/BoltzmannLocalFisherMass.lean)
+first gives $\int_{B_r(x)}u_t\le K r^\kappa$. Fix $\delta>0$ and
+choose $h=Lr$ with $L$ large enough for $M=\delta r^{\kappa-3}$.
+Now set $R=2Jr$. The excess divided by $J^2r^\kappa$ is
+$O(J^{\sigma-\alpha})$ for fixed $L$. This tends to zero and gives
+[the bounded slab test](../FengWangKac/BoltzmannLocalFisherThin.lean).
+
+**The time iteration.** Write $m_t(x,r)=\int_{B_r(x)}u_t$. For $J\ge2$,
+$m_t(x,r)>\lambda$ implies
+$$
+ \sup_{|z|\le Jr}D_t(x,Jr,z)>\lambda/4
+ \quad\text{or}\quad \sup_y m_t(y,Jr)>J^3\lambda/4 .
+$$
+The [alternative](../FengWangKac/BoltzmannLocalFisherAlternative.lean)
+comes from cutting the density at $\lambda/(2|B_r|)$.
+Let $M(r)$ denote the weak time $L^1$ size on $W_r$ of the largest
+radius-$r$ mass, and $D(r)$ that of the largest translation difference
+at radius $r$. Since $W_r\subset W_{Jr}$, the
+[distribution inequality](../FengWangKac/BoltzmannLocalFisherWindows.lean)
+reads
+$$
+ M(r)\le 4D(Jr)+4J^{-3}M(Jr).
+$$
+Take $p=-\gamma<j<3$, then $J$ so large that $4J^{p-3}\le1/2$
+and $4J^{j-3}\le1$. If $D(r)=o(r^p)$, the
+[iteration](../FengWangKac/BoltzmannLocalFisherDescent.lean) gives
+$M(r)\le\delta r^p+B_\delta r^j$ for every $\delta>0$ at sufficiently
+small radii. This proves the [unweighted ball criterion](../FengWangKac/BoltzmannFreeConeCriterion.lean).
+
+**Approximation and particle statements.** An equivalent
+[approximation test](../FengWangKac/BoltzmannLocalFisherApproximation.lean)
+allows the uniform local bound on $\int_{B_R(x)}|\nabla\sqrt{f^{(i)}_t}|^2$
+along arbitrarily large indices in the defining sequence. The indices may
+depend on $t,x,R$. In the [weak time version](../FengWangKac/BoltzmannLocalFisherSpikes.lean)
+count the times when one ball of radius $2r$ exceeds the threshold for
+every sufficiently large index.
+
+Under the data and angular assumptions, imposing the
+[physical window criterion](../FengWangKac/BoltzmannLocalFisherPhysicalGlobal.lean)
+or any [mixed test](../FengWangKac/BoltzmannLocalFisherMixedGlobal.lean) at
+every $T>0$ is equivalent to a global classical representative with the
+quantitative conclusions. For uniform entropic chaos one need only test
+endpoints $T$ of intervals $[0,T]$ on which pointwise entropic chaos holds.
+Failure would give such a $T$ where for every $H>0$ the limsup in test 3
+is strictly positive. The available total Fisher bound gives only $O(r^\nu)$
+for the unnormalized weak time size. Test 3 requires $o(r^{\nu+\sigma})$.
+Deriving this additional decay for unrestricted data remains open.
+
 ### A spatial criterion on bounded slabs
 
 Let $\kappa=-\gamma-\nu>2$ and $P=3/(3-\kappa)$. Given a unit vector
