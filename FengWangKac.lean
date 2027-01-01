@@ -50,6 +50,7 @@ import FengWangKac.BoltzmannAdaptiveCoarse
 import FengWangKac.BoltzmannAdaptiveComparison
 import FengWangKac.BoltzmannAdaptiveCone
 import FengWangKac.BoltzmannAdaptiveConfig
+import FengWangKac.BoltzmannAdaptiveControl
 import FengWangKac.BoltzmannAdaptiveDamping
 import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveExclude
@@ -65,7 +66,9 @@ import FengWangKac.BoltzmannAdaptivePower
 import FengWangKac.BoltzmannAdaptivePrice
 import FengWangKac.BoltzmannAdaptiveRates
 import FengWangKac.BoltzmannAdaptiveRatio
+import FengWangKac.BoltzmannAdaptiveRescale
 import FengWangKac.BoltzmannAdaptiveSeed
+import FengWangKac.BoltzmannAdaptiveSmall
 import FengWangKac.BoltzmannAdaptiveSpatial
 import FengWangKac.BoltzmannAdaptiveTransport
 import FengWangKac.BoltzmannAdaptiveVariation
