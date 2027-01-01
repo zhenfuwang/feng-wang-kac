@@ -379,6 +379,39 @@ $$
 $$
 The uniform cubic moment allows the first restriction on $M$. For $0\le U<T$, take $C=K=1$ and let $B_H$ be the set of times $s\in(U,T)$ with such an $M$. Then [the product $H|B_H|$ diverges](../FengWangKac/BoltzmannBalanceTailTime.lean). Boundedness along an unbounded subsequence for some $U$ at every positive $T$ is [equivalent to the global classical conclusion](../FengWangKac/BoltzmannBalanceTailGlobal.lean). For uniform entropic chaos one can again restrict to $T$ through which pointwise entropic chaos holds. Obtaining these duration estimates from arbitrary initial data remains open.
 
+### A critical distribution threshold
+
+Let $\gamma+\nu<-2$ and put $P=3/(3+\gamma+\nu)>3$ and $e=P\nu/3$. Here $P$ is the exact critical exponent. The velocity variable is three-dimensional, with $\langle v\rangle=(1+|v|^2)^{1/2}$. Write
+
+$$
+ E_M(t,U)=\int_{\langle v\rangle\ge U}(u_t(v)-M)_+\,dv,\qquad
+ V_M(t,U)=|\{v:\langle v\rangle\ge U,\ u_t(v)>M\}|.
+$$
+
+For each $0<a<e$ there exists $\delta>0$, independent of $T>0$, such that **regularity at $T$ is equivalent to**
+
+$$
+ E_M(t,U)\le \tfrac12\delta\,U^{-3P}M^{1-P}
+ \quad\text{for all sufficiently large }M,\quad T-M^{-a}<t<T,\quad U\ge1 .
+$$
+
+This is [CriticalTail.criterion](../FengWangKac/BoltzmannCriticalTailCriterion.lean). Only the lower threshold for $M$ may depend on $T$. No regularity before $T$ or bound on the full loss rate is assumed. If $0<a<2e/(P-1)$, [CriticalTail.detection](../FengWangKac/BoltzmannCriticalTailGlobal.lean) gives the equivalent volume test with a possibly different $\delta>0$. For some $\varepsilon>0$ require
+
+$$
+ V_M(t,U)\le\delta\,U^{-3P}M^{-P}
+ \quad\text{for all sufficiently large }M,\quad T-M^{-a}<t<T,\quad 1\le U<M^\varepsilon .
+$$
+
+In particular one can use any fixed positive $\varepsilon$. If this test holds at every $T>0$, the trajectory has a global classical representative with all the stated conclusions. For uniform entropic chaos it suffices to check the test at each $T$ with pointwise entropic chaos throughout $[0,T]$. Conversely, failure of uniform chaos would give one such $T$ with violations at arbitrarily large $M$ for **every** $\varepsilon>0$. The available estimates do not establish the required critical smallness for general data.
+
+#### Proof of the threshold
+
+Choose $Q>P$ with $b_Q=1-Q\theta>a$, $\theta=1+\gamma/3$. The iteration propagates bounds on the total excess $E_M(t,1)$ by $XM^{1-Q}$ and on the capped potential by $KX^\theta M^{b_Q}$, in left windows of length $H M^{-b_Q}$. One starts far enough up the density scale that the longer windows at level $M/2$ fit into $(T-M^{-a},T)$, and takes $X$ large enough to start the induction from the trivial mass bound. The constants $K,H$ are fixed before choosing $X$.
+
+At a possible [failure of descent](../FengWangKac/BoltzmannCriticalTailStep.lean) the excess is at least $XM^{1-Q}$. Put $z=XM^{P-Q}$. The test at $U=1$ gives $z\le\delta$. At $U=(\delta/z)^{1/(3P)}$, the exterior excess is at most half the target. Use the [angular escape estimate](../FengWangKac/BoltzmannCriticalTailEscape.lean) with length scale $r=L z^{1/3}M^{-P/3}$. The lower bound for the escape rate is proportional to $U^{-3}r^{-\nu}$. The upper bound to overcome is proportional to $X^\theta M^{b_Q}=z^\theta M^e$. Since $1/P=\theta+\nu/3$, their ratio is bounded below by a constant times $\delta^{-1/P}$. Choosing $\delta$ small rules out the failure uniformly. The [iteration](../FengWangKac/BoltzmannCriticalTailEndpoint.lean) and $L^1$ continuity give the strictly better exponent $Q$ at $T$. The converse follows from a local height bound.
+
+For the [volume version](../FengWangKac/BoltzmannCriticalTailLight.lean), take $(P-1)/2<d<e/a$. At a time $T-M^{-ad}<t<T$, all the volume bounds for levels between $M$ and $M^d$ apply. Sum the dyadic inequalities $E_L\le L V_L+E_{2L}$ up to $M^d$. Uniform weighted cubic estimates bound the remainder by $C U^{-3P}M^{-2d}$. They also control $V_M$ by $C_n U^{-n}M^{-3}$ for any integer $n$, which [removes the region](../FengWangKac/BoltzmannCriticalTailExterior.lean) $U\ge M^\varepsilon$.
+
 ### An integral constraint on Type II concentration
 
 Let $0<\nu<A=-2-\gamma<1$, $\kappa=2+A-\nu$, $\sigma=\kappa-2$, and $\rho=1-A$. Put $H(t)=\max(1,\|u_t\|_\infty)$ and [define its reciprocal](../FengWangKac/BoltzmannPeakSeriesReciprocal.lean) to be zero at unbounded slices. The [Dini estimate](../FengWangKac/BoltzmannPeakSeriesDini.lean) gives $d>0$ and $K<\infty$, independent of the singular time $T$, such that
