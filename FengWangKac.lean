@@ -613,6 +613,10 @@ import FengWangKac.BoltzmannCriticalRelative
 import FengWangKac.BoltzmannCriticalScaling
 import FengWangKac.BoltzmannCriticalStrict
 import FengWangKac.BoltzmannCriticalTail
+import FengWangKac.BoltzmannCriticalTailBand
+import FengWangKac.BoltzmannCriticalTailEscape
+import FengWangKac.BoltzmannCriticalTailScale
+import FengWangKac.BoltzmannCriticalTailThreshold
 import FengWangKac.BoltzmannCriticalTheorem
 import FengWangKac.BoltzmannCriticalThreshold
 import FengWangKac.BoltzmannCriticalTraceEquivalence
