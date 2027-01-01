@@ -770,10 +770,14 @@ import FengWangKac.BoltzmannDecayingGronwall
 import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDeflectionMoment
+import FengWangKac.BoltzmannDelayedCriterion
 import FengWangKac.BoltzmannDelayedGradient
 import FengWangKac.BoltzmannDelayedGrowth
+import FengWangKac.BoltzmannDelayedIteration
 import FengWangKac.BoltzmannDelayedLoss
 import FengWangKac.BoltzmannDelayedObstruction
+import FengWangKac.BoltzmannDelayedSchedule
+import FengWangKac.BoltzmannDelayedWitness
 import FengWangKac.BoltzmannDelete
 import FengWangKac.BoltzmannDensityError
 import FengWangKac.BoltzmannDensityGainAverage

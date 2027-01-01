@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannDelayedLoss
+import FengWangKac.BoltzmannDelayedWitness
 
 /-! # At a first failure every later interval carries the gradient obstruction -/
 noncomputable section
@@ -56,23 +56,8 @@ theorem of_pair (hl : S.Limit φ u) (hf : Appendix.Datum f C a L)
     (hs : 0 ≤ s) (hp : CompactChaos.Point (particles hf.slice hb.folded hγ) u s)
     (hT : s < T) (ht : T ≤ t) (hn : ¬ Factors (particles hf.slice hb.folded hγ) u T) :
     Barrier b γ (-γ-2) u s t := by
-  unfold Factors at hn
-  push_neg at hn
-  obtain ⟨ψ,U,hu,hu'⟩ := hn
-  have hz := chain hf.slice hb hν hγ hg hd
-  obtain ⟨B⟩ := build_mixture (hu.hierarchy hz) (first_of_power hb hν)
-    S.soft S.base (fun _ hc => hc.deFinetti)
-  have he : mixtureGap B u s = 0 := by
-    apply (B.equivalence hl hs).mpr
-    intro k
-    exact (hu.tensor_of_point hz hs (version_density hl hs)
-      ((CompactChaos.point_ae hl hs).mp hp)
-      (fun _ hn => CompactChaos.finite hl hf hb.folded hγ hn hs) k).trans
-        (tensor_ae (version_eq hl hs) _)
-  have h₀ := hs.trans hT.le
-  refine barrier hl hs hT ht (by linarith only [S.below]) (by ring) B he
-    (lt_of_le_of_ne (B.gap_range hl h₀).1 ?_)
-  exact fun h => hu' (B.factor hl h₀ h.symm 2)
+  obtain ⟨_,_,B,hz,hx⟩ := witness hl hf hb hν hγ hg hd hs hp hT hn
+  exact barrier hl hs hT ht (by linarith only [S.below]) (by ring) B hz hx
 
 theorem failure (hl : S.Limit φ u) (hf : Appendix.Datum f C a L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hν : ν₀ < 1) (hγ : VerySoft γ)
@@ -81,18 +66,10 @@ theorem failure (hl : S.Limit φ u) (hf : Appendix.Datum f C a L)
     ∃ s ∈ singular u,
       (∀ r ∈ Icc 0 s, CompactChaos.Point (particles hf.slice hb.folded hγ) u r) ∧
       ∀ t > s, Barrier b γ (-γ-2) u s t := by
-  obtain ⟨s,hs,hp,hh⟩ := first_loss hl hf hb hν hγ hg hd hn
-  have h₀ := hp s (right_mem_Icc.mpr hs.le)
-  refine ⟨s,⟨hs,?_⟩,hp,fun t ht => ?_⟩
-  · intro h
-    obtain ⟨t,ht,hc⟩ := Spatial.local_control hl hb hν hs h
-    obtain ⟨T,hT,he⟩ := hh (t-s) (sub_pos.mpr ht)
-    exact he (factors_after hl hf hb hν hγ hg hd hs.le h₀
-      (le_add_of_nonneg_right hT.1.le)
-      (hc.restrict (Ioc_subset_Ioc_right (show s+T ≤ t by linarith only [hT.2]))))
-  obtain ⟨T,hT,he⟩ := hh (t-s) (sub_pos.mpr ht)
-  exact of_pair hl hf hb hν hγ hg hd hs.le h₀ (lt_add_of_pos_right s hT.1)
-    (by linarith only [hT.2]) he
+  obtain ⟨s,hs,hp,hh⟩ := branch hl hf hb hν hγ hg hd hn
+  refine ⟨s,hs,hp,fun t ht => ?_⟩
+  obtain ⟨T,hT,_,_,B,hz,hx⟩ := hh t ht
+  exact barrier hl hs.1.le hT.1 hT.2.le (by linarith only [S.below]) (by ring) B hz hx
 
 end Delayed
 end FengWangKac.Boltzmann.Continuation.Viscosity.Comparison
