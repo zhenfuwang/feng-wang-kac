@@ -1340,6 +1340,35 @@ Here $r_i=2^{-i}$. The low-value part is controlled by the velocity moments. The
 
 Write $Y_i=r_i^{-\kappa}\int_{\{F>L_i\}}F$. [Splitting at level $L_{i+1}$](../FengWangKac/BoltzmannLorentzTraceLayer.lean) gives $Y_i\le 2^{3-\kappa}z_{i+1}+2^{-\kappa}Y_{i+1}$. Absolute continuity gives $r_i^\kappa Y_i\to0$. Since $z$ is bounded, [backward iteration](../FengWangKac/BoltzmannLorentzTraceRemainder.lean) first bounds $Y$ uniformly. Raising the inequality to power $q$ gives a coefficient at most $1/2$ on $Y_{i+1}^q$ because $\kappa\ge2$. Thus [the normalized tails are summable to power $q$](../FengWangKac/BoltzmannLorentzTraceTail.lean). The [localized cap estimate](../FengWangKac/BoltzmannLorentzTraceBall.lean) allows $W_i=3^n((4\pi/3)z_i+Y_i)$. Conversely a bounded slice satisfies the [quantile test by Chebyshev's inequality and high moments](../FengWangKac/BoltzmannLorentzTraceBounded.lean). A proof of the quantile test from general initial data remains open.
 
+### Unweighted criteria on a single time slice
+
+Throughout $2\le\kappa=-(\gamma+\nu)<3$, fix $T>0$ and write $g=u_T$. All five tests below concern $g$ alone. The [choice of exponents](../FengWangKac/BoltzmannTraceLocalPlan.lean) depends only on $\kappa,\nu$. Write $m>0$ for the new trade exponent, $q=1+1/m$, $p_c=3/(3-\kappa)$ and
+
+$$
+ B(r)=\max\left\{1,\sup_x\int\frac{g(v)}{\max(r,|v-x|)^\kappa}\,dv\right\},\qquad
+ W(r)=r^{-\kappa}\sup_x\int (1-|v-x|^2/r^2)_+ g(v)\,dv .
+$$
+
+[Single.trade_at, thin_at, summed_at and lorentz_at](../FengWangKac/BoltzmannTraceLocalEquivalence.lean) show that each of the following is equivalent to regularity at $T$.
+
+1. $\inf_{0<r\le1}W(r)B(r)^m=0$.
+2. $\liminf_{N\to\infty}(\log N)^{-1}\sum_{i<N}W(2^{-i})^q=0$.
+3. $\sum_{i\ge0}W(2^{-i})^q<\infty$.
+4. The high-value part of $g$ belongs to $L^{p_c,q}$. The [dyadic quantile formulation](../FengWangKac/BoltzmannLorentzTraceQuantiles.lean) uses the weight exponent zero.
+
+The [fifth test](../FengWangKac/BoltzmannTraceLocalLogCriterion.lean) uses the pressure alone. For a fixed $\alpha>0$ from the proof, it suffices that
+
+$$
+ B(r)\le (\log(1/r))^\alpha
+ \quad\text{along some sequence }r\downarrow0 .
+$$
+
+In particular, boundedness of the unweighted inverse moment uniformly in the center suffices. The [obstruction theorem](../FengWangKac/BoltzmannTraceLocalLogGlobal.lean) gives the strict reverse inequality at every sufficiently small radius at a singular time. The centers witnessing failure may vary with the radius.
+
+**Proof of the removal of the weight.** Suppose $B(r)\le\rho^{-\mu}$ with $\rho$ small. A [single-time radius step](../FengWangKac/BoltzmannTraceLocalRegion.lean) applies in the expanding region $\langle y\rangle\le\rho^{-\mu}$. On its boundary, a high moment starts the downward iteration at a radius polynomial in $\rho$. For any more distant center, replace $\rho$ by the smaller parameter determined by $\langle y\rangle=\rho^{-\mu}$, which only relaxes the pressure budget. This gives the [weighted estimate outside the region](../FengWangKac/BoltzmannTraceLocalLift.lean). Inside, a power of the budget controls the missing weight. The resulting [upgrade](../FengWangKac/BoltzmannTraceLocalTrade.lean) yields the weighted trace test. For the fifth test, inside the same region the number of steps paid for by the pressure is bounded by a power of $1/\rho$. The [logarithmic radius estimate](../FengWangKac/BoltzmannTraceLocalLogLevel.lean) ensures room for more steps by choosing $\rho$ to be a sufficiently small negative power of $\log(1/r)$. This forces the small cap estimate.
+
+The [global Lorentz theorem](../FengWangKac/BoltzmannTraceLocalGlobal.lean) and [global logarithmic theorem](../FengWangKac/BoltzmannTraceLocalLogGlobal.lean) allow arbitrary time dependence of the slice bounds. Their uniform-chaos implications require the corresponding condition only at the terminal times of intervals of pointwise chaos. Verifying any of these conditions for every admissible datum is still required for the general strictly supercritical assertion.
+
 ## Entropic chaos at the endpoint
 
 Write $H_N(F\mid g)=N^{-1}H(F\mid g^{\otimes N})$. The proof of [through_first_loss](../FengWangKac/BoltzmannTerminalEndpoint.lean) works even when $\sigma\ge\nu$. No regularity of the one-particle solution at the terminal time is assumed.
