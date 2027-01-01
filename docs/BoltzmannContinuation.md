@@ -88,6 +88,45 @@ At a maximum $F=f(v)$ take $\rho=F^{-1/(3-\kappa)}$, so $F\rho^3=\rho^\kappa$. T
 
 Choose a single sufficiently late comparison time $s\ge1$ using relaxation of $g$. Finite-time stability gives proximity up to $s$ on each classical interval reaching it. The uniform maximum and fourth moment bounds at $s$ turn small $L^1$ distance to the equilibrium of $g$ into small relative entropy. Entropy dissipation and Pinsker's inequality [preserve proximity thereafter](../FengWangKac/BoltzmannCriticalStabilityHorizon.lean). This fixes the [initial tolerance independently of the classical lifespan](../FengWangKac/BoltzmannCriticalStabilityStability.lean). If that lifespan were finite, the uniform positive-time bound would imply cubic growth on its final half. Continuity of each cap carries this estimate to the endpoint and [excludes concentration](../FengWangKac/BoltzmannCriticalStabilityContinue.lean).
 
+### Stability without an inverse moment bound
+
+[ISV.critical_mass_stability](../FengWangKac/BoltzmannFarDecayChaos.lean) removes the inverse moment hypothesis from the preceding stability statement. Fix the collision law, the spherical criterion and a global classical solution $g$ as above. One can choose integers $n,m$ with $m$ even, $B\ge1$ and $\varepsilon_0>0$ from these objects alone. For any $N$ choose $M$, then for any $R>0$ choose $V\ge1$. Given $\varepsilon>0$, there is $\delta>0$ such that the individual datum assumptions and
+$$
+ \sup_{x,\,0<r\le R}(1+|x|)^n r^{-\kappa}m_0(x,r)\le\varepsilon_0,\qquad
+ \int\langle v\rangle^m f_0(v)\,dv\le N,\qquad \|f_0-g_0\|_1\le\delta
+$$
+give global classical existence and all the particle and relaxation conclusions. The family satisfies
+$$
+ \sup_{t\ge0}\|f_t-g_t\|_1\le\varepsilon,\qquad
+ \sup_{t\ge0}\int\langle v\rangle^m f_t(v)\,dv\le M,\qquad
+ \sup_{t\ge0,\,x,\,r>0}r^{-\kappa}m_t(x,r)\le B,
+$$
+$$
+ \|f_t\|_\infty\le\max\{V,(\alpha t/2)^{-1/\alpha}\},
+ \qquad \alpha=\nu/(3-\kappa),\quad t>0.
+$$
+The mass bound includes time zero. A common inverse moment at time zero does not follow by summing this bound over dyadic scales.
+
+**The far integral.** At cap radius $r$ and center $x$, let $d=|x-w|$ be the distance to a far collision partner. Fix a splitting radius $Lr$, with $L=J^6$, and set $Z=r^{-1/6}$. In the [angular estimate for each partner](../FengWangKac/BoltzmannFarDecayPartner.lean) take
+$$
+ A^6r=\min\{d,1\},\qquad Q=Z^3,\qquad J\le A\le Z.
+$$
+The term $A^5/A^6$ costs at most $A^{-\nu}$ since $\nu<1$. The terms with $A/Q$ and $Q^{-\nu}$ obey the [same estimate](../FengWangKac/BoltzmannFarDecayFee.lean) when the global cap bound costs at most $Z^\nu$ times the local one. The occupied-set dissipation is unchanged. Put $\lambda=\nu/6$. Then
+$$
+ A^{-\nu}d^{-\kappa}\le r^\lambda(d^{-\kappa-\lambda}+1),\qquad
+ r^\lambda\int_{d>Lr}(d^{-\kappa-\lambda}+1)f(w)\,dw\le C L^{-\lambda}.
+$$
+The [shell sum](../FengWangKac/BoltzmannFarDecaySummable.lean) only uses critical mass control at radii at least $Lr$ and unit mass. This removes the logarithmic loss from the truncated inverse potential.
+
+**Closing the induction.** Write $Y=U+|y|$ for the velocity weight at the localization center. Choose $K=Y^k$ for the deflection angle $Kr$, a larger observation radius $Y^b r$ with $b=k+2$, $J=Y^j$, and the target $Y^{-s}r^\kappa$. After canceling $r^\kappa$, the negative term has size $Y^{-3-k\nu-s}$. The [three error terms](../FengWangKac/BoltzmannFarDecayErrors.lean) are of strictly lower order for
+$$
+ b\kappa+3<3k,\qquad b\kappa+3+k\nu<j\nu,\qquad
+ 36j+2b\kappa+3+k\nu<s.
+$$
+The first choice is possible since $\kappa<3$. Choose $p>6j$ with $p\nu>s$. When $Y^{6p}r$ is at most the starting radius, all angular and spatial restrictions hold for a large fixed offset $U$. For larger $r$ use the estimate at the starting radius with a higher velocity weight. The [induction](../FengWangKac/BoltzmannFarDecayDescent.lean) at $r$ uses only radii at least $2r$ in its induction hypothesis.
+
+A [first contact argument for the moment](../FengWangKac/BoltzmannFarDecayMoment.lean) closes the starting estimate. The [peak argument](../FengWangKac/BoltzmannFarDecayPeak.lean) also uses just ball masses, since the exterior loss is summable with exponent $\nu$. This yields [positive-time smoothing](../FengWangKac/BoltzmannFarDecayInterval.lean) and lets the finite comparison time, entropy argument and exclusion of finite lifespan apply as above. General strictly supercritical data need not come with a reference satisfying this quantitative proximity assumption.
+
 ### Small entropy without a common peak or Fisher bound
 
 Fix the collision parameters in the strictly supercritical range and choose
