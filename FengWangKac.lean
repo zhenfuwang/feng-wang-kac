@@ -3058,8 +3058,13 @@ import FengWangKac.BoltzmannParticleLaw
 import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
+import FengWangKac.BoltzmannPeakAbsoluteCriterion
 import FengWangKac.BoltzmannPeakAbsoluteDisjoint
+import FengWangKac.BoltzmannPeakAbsoluteLow
 import FengWangKac.BoltzmannPeakAbsolutePairs
+import FengWangKac.BoltzmannPeakAbsolutePower
+import FengWangKac.BoltzmannPeakAbsoluteResidual
+import FengWangKac.BoltzmannPeakAbsoluteSpend
 import FengWangKac.BoltzmannPeakAbsoluteSum
 import FengWangKac.BoltzmannPeakAbsoluteUpper
 import FengWangKac.BoltzmannPeakMoment
