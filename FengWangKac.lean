@@ -2976,7 +2976,9 @@ import FengWangKac.BoltzmannMaskSum
 import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
+import FengWangKac.BoltzmannMassLeftClosed
 import FengWangKac.BoltzmannMassLeftCriterion
+import FengWangKac.BoltzmannMassLeftFew
 import FengWangKac.BoltzmannMassLeftGain
 import FengWangKac.BoltzmannMassLeftGrowth
 import FengWangKac.BoltzmannMassLeftHold
@@ -2984,6 +2986,7 @@ import FengWangKac.BoltzmannMassLeftIterate
 import FengWangKac.BoltzmannMassLeftLarge
 import FengWangKac.BoltzmannMassLeftMotion
 import FengWangKac.BoltzmannMassLeftPrefix
+import FengWangKac.BoltzmannMassLeftSides
 import FengWangKac.BoltzmannMassLeftStart
 import FengWangKac.BoltzmannMassLeftStep
 import FengWangKac.BoltzmannMassLeftTrade
