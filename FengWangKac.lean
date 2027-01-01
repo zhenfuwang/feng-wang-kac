@@ -4040,6 +4040,9 @@ import FengWangKac.BoltzmannSpatialDamping
 import FengWangKac.BoltzmannSpatialDiscount
 import FengWangKac.BoltzmannSpatialError
 import FengWangKac.BoltzmannSpatialEvent
+import FengWangKac.BoltzmannSpatialFloorDrift
+import FengWangKac.BoltzmannSpatialFloorGaussian
+import FengWangKac.BoltzmannSpatialFloorRadial
 import FengWangKac.BoltzmannSpatialFraction
 import FengWangKac.BoltzmannSpatialFrozen
 import FengWangKac.BoltzmannSpatialIteration
