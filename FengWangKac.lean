@@ -283,9 +283,13 @@ import FengWangKac.BoltzmannAppendixWindowLimit
 import FengWangKac.BoltzmannAppendixWindows
 import FengWangKac.BoltzmannApproxCapsCosts
 import FengWangKac.BoltzmannApproxCapsDecay
+import FengWangKac.BoltzmannApproxCapsDerivative
 import FengWangKac.BoltzmannApproxCapsDrift
+import FengWangKac.BoltzmannApproxCapsIteration
 import FengWangKac.BoltzmannApproxCapsMixture
 import FengWangKac.BoltzmannApproxCapsParameters
+import FengWangKac.BoltzmannApproxCapsPeak
+import FengWangKac.BoltzmannApproxCapsStep
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
