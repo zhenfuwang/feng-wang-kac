@@ -301,6 +301,9 @@ import FengWangKac.BoltzmannApproxHeightWindow
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
+import FengWangKac.BoltzmannArrivalCone
+import FengWangKac.BoltzmannArrivalMass
+import FengWangKac.BoltzmannArrivalTail
 import FengWangKac.BoltzmannAverage
 import FengWangKac.BoltzmannAverageIntegral
 import FengWangKac.BoltzmannAxisGap
