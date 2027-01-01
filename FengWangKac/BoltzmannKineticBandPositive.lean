@@ -1,0 +1,63 @@
+import FengWangKac.BoltzmannKineticBandCooling
+
+/-! # A uniform density estimate at time one across the kinetic band -/
+noncomputable section
+open MeasureTheory Real Set Filter Metric
+open scoped ENNReal InnerProductSpace Topology ContDiff
+
+namespace FengWangKac.Boltzmann.Continuation.Viscosity
+open JointEntropyPair Sharp Sums InformationTheory LongTime Appendix
+open LocalMass
+namespace LocalMass.Kato.InteriorTrace
+open Frozen Fisher.LocalCap
+
+variable {c C a A L B K M R T r s d δ ε τ γ l D ν₀ Λ α η ρ γ₀ γ₁ U P I m t : ℝ}
+variable {f g : Velocity → ℝ} {v w x : Velocity} {b : Angular} {β : ℝ → ℝ}
+variable {u : ℝ → Velocity → ℝ} {n i : ℕ}
+variable {φ : ℕ → ℕ} {S : Scheme b γ f}
+
+variable {A₀ a₀ X Y Z J N F H G ρ₀ θ z₀ d₀ ξ π₀ k μ γ' W : ℝ}
+variable {z y h h₀ y' v' w' x' : Velocity} {ψ χ ψ' : Velocity → ℝ}
+variable {σ e σ₀ e₀ : Direction}
+variable {p : Pair} {ε₀ ι ϵ κ ν : ℝ}
+variable {Q N₀ R₀' H₀ θ₀' ξ₀ V E E₀ F₁ G₀ U₀ : ℝ}
+variable {j q θ₀ h₁ P₀ c₀ C₀ ρ₁ ρ₂ η₀ μ₀ r₀ m₀ d₁ δ₀ σ₁ σ₂ : ℝ}
+variable {B₀ D₀ X₀ K₀ s₀ t₀ T₀ τ₀ b₀ ℓ α₀ : ℝ}
+variable {n₀ n₁ : ℕ}
+variable {L₀ A₁ J₀ P₁ Y₀ b₁ u₀ H₁ H₂ H₃ δ₁ : ℝ}
+variable {d₂ d₃ j₁ k₁ μ₁ μ₂ e₁ e₂ e₃ p₁ p₂ p₃ z₁ z₂ r₁ : ℝ}
+namespace KineticBand
+open FarDecay
+open LogMorrey
+open Frozen.Portion
+open LocalMass.Interior
+variable {B₁ M₁ M₀ a₁ c₁ C₁ Z₁ W₀ W₁ b₂ k₂ N₁ K₁ H₅ τ₁ D₂ : ℝ} {q₀ : ℝ → Velocity → ℝ} {n₂ n₃ k' : ℕ}
+open Relaxation
+variable {N₂ N₃ U₂ δ₂ ε₂ ε₃ a₂ ι₀ ℓ₂ : ℝ} {n₄ n₅ : ℕ}
+open CapMass
+variable {q₁ : ℝ → Velocity → ℝ} {U₁ ε₁ c₂ C₂ a₃ L₂ V₁ δ₃ : ℝ}
+variable {d₄ d₅ h₄ h₅ χ₀ p₄ K₂ L₁ L₂' G₂ G₁ Q₁ Q₂ A₂ E₂ Z₂ s₁ υ : ℝ}
+variable {w₀ : Tuning κ ν₀}
+open SharpCooling Partial CriticalStability
+variable {j₀ : ℕ} {k₀ : ℝ}
+variable {κ₀ κ₁ κ₂ κ₃ γ₂ γ₃ U₃ N₄ d₆ M₂ J₂ η₁ : ℝ} {w₁ : Tuning κ₀ ν₀}
+
+theorem at_one (hν : 0 < ν₀) (hk : κ ∈ Ico (2:ℝ) 3) (hV : 1 ≤ V) :
+    SharpCooling.upper ν₀ κ V 1 ≤ SharpCooling.upper ν₀ 2 V 1 := by
+  have h₁ : ν₀ ≤ SharpCooling.power ν₀ κ :=
+    le_mul_of_one_le_right hν.le ((one_le_inv₀ (sub_pos.mpr hk.2)).mpr (by linarith [hk.1]))
+  have h₂ : SharpCooling.power ν₀ 2 = ν₀ := by unfold SharpCooling.power; norm_num
+  have h₃ := power_pos hν hk.2
+  unfold SharpCooling.upper
+  rw [h₂,mul_one,mul_one]
+  refine max_le (le_max_left _ _) ?_
+  rcases le_total 1 (SharpCooling.power ν₀ κ/2) with h|h
+  · exact (Real.rpow_le_one_of_one_le_of_nonpos h
+      (neg_nonpos.mpr (inv_pos.mpr h₃).le)).trans (hV.trans (le_max_left _ _))
+  exact le_trans (Real.rpow_le_rpow_of_exponent_ge (by positivity) h
+    (neg_le_neg (inv_anti₀ hν h₁))) ((Real.rpow_le_rpow_of_nonpos (half_pos hν)
+      (div_le_div_of_nonneg_right h₁ (by norm_num)) (neg_nonpos.mpr (inv_pos.mpr hν).le)).trans (le_max_right _ _))
+
+end KineticBand
+end LocalMass.Kato.InteriorTrace
+end FengWangKac.Boltzmann.Continuation.Viscosity

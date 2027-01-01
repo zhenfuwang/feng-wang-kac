@@ -2847,10 +2847,13 @@ import FengWangKac.BoltzmannJumpWeightedGain
 import FengWangKac.BoltzmannKick
 import FengWangKac.BoltzmannKinetic
 import FengWangKac.BoltzmannKineticBandCascade
+import FengWangKac.BoltzmannKineticBandChaos
 import FengWangKac.BoltzmannKineticBandComparison
 import FengWangKac.BoltzmannKineticBandCooling
 import FengWangKac.BoltzmannKineticBandCost
+import FengWangKac.BoltzmannKineticBandPositive
 import FengWangKac.BoltzmannKineticBandRegimes
+import FengWangKac.BoltzmannKineticBandStability
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
 import FengWangKac.BoltzmannLaplaceEvolution
