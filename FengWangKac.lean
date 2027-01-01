@@ -778,8 +778,10 @@ import FengWangKac.BoltzmannDelayedGrowth
 import FengWangKac.BoltzmannDelayedIteration
 import FengWangKac.BoltzmannDelayedLogarithmic
 import FengWangKac.BoltzmannDelayedLoss
+import FengWangKac.BoltzmannDelayedMoving
 import FengWangKac.BoltzmannDelayedObstruction
 import FengWangKac.BoltzmannDelayedRemainder
+import FengWangKac.BoltzmannDelayedScaling
 import FengWangKac.BoltzmannDelayedSchedule
 import FengWangKac.BoltzmannDelayedWitness
 import FengWangKac.BoltzmannDelete
