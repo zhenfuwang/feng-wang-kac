@@ -3082,8 +3082,12 @@ import FengWangKac.BoltzmannPenaltyIncrement
 import FengWangKac.BoltzmannPhaseScaling
 import FengWangKac.BoltzmannPhaseTaylor
 import FengWangKac.BoltzmannPhysicalPeakBound
+import FengWangKac.BoltzmannPhysicalPeakBudget
 import FengWangKac.BoltzmannPhysicalPeakContinuity
 import FengWangKac.BoltzmannPhysicalPeakDifference
+import FengWangKac.BoltzmannPhysicalPeakInterval
+import FengWangKac.BoltzmannPhysicalPeakScheme
+import FengWangKac.BoltzmannPhysicalPeakTransfer
 import FengWangKac.BoltzmannPolar
 import FengWangKac.BoltzmannPool
 import FengWangKac.BoltzmannPortionEntropy
