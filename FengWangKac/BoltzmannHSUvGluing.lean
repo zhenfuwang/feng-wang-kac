@@ -76,8 +76,8 @@ theorem restricted (h : S.Limit φ u) (he : Lower b γ u e) (hs : 0 ≤ s)
       boltzmannEntropy (u s) - boltzmannEntropy (u t) - δ * (t-s) - ε ≤ e n s - e n t :=
   restricted_on h (he s t hs ht) hs ht ha hh hε
 
-theorem gluing_on {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
-    (he : ∀ x y : ℝ, 0 ≤ x → x ≤ y → y ≤ t → LowerOn b γ u e x y)
+theorem gluing_from {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
+    (he : ∀ x y : ℝ, s ≤ x → x ≤ y → y ≤ t → LowerOn b γ u e x y)
     (hs : 0 ≤ s) (ht : s ≤ t) (hε : 0 < ε) :
     ∀ᶠ n in atTop, boltzmannEntropy (u s) - boltzmannEntropy (u t) - ε ≤ e n s - e n t := by
   let δ := ε/(2*(1+(t-s)))
@@ -116,7 +116,7 @@ theorem gluing_on {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
         have hr' : r ∈ Icc s t :=
           ⟨(p k).property.1.trans hr.1,hr.2.trans (p (k+1)).property.2⟩
         exact (hi (a := ⟨r,hr'⟩) ⟨hr.1,hr.2⟩).le
-      have hj := restricted_on h (he _ _ (sub (p k).property) hv (p (k+1)).property.2)
+      have hj := restricted_on h (he _ _ (p k).property.1 hv (p (k+1)).property.2)
         (sub (p k).property) hv (sub i.1.property) hx (half_pos hy)
       filter_upwards [ih (y/2) (half_pos hy),hj] with n hl hr
       linarith only [hl,hr]
@@ -126,6 +126,12 @@ theorem gluing_on {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
   filter_upwards [reach m (ε/2) (half_pos hε)] with n hn
   rw [hm m le_rfl] at hn
   linarith only [hn,hct]
+
+theorem gluing_on {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
+    (he : ∀ x y : ℝ, 0 ≤ x → x ≤ y → y ≤ t → LowerOn b γ u e x y)
+    (hs : 0 ≤ s) (ht : s ≤ t) (hε : 0 < ε) :
+    ∀ᶠ n in atTop, boltzmannEntropy (u s) - boltzmannEntropy (u t) - ε ≤ e n s - e n t :=
+  gluing_from h (fun x y hx => he x y (hs.trans hx)) hs ht hε
 
 theorem gluing {e : ℕ → ℝ → ℝ} (h : S.Limit φ u)
     (he : ∀ s t : ℝ, 0 ≤ s → s ≤ t → ∀ (H : Event → ℝ) (M : ℝ), Test H M →
