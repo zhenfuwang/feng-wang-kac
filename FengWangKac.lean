@@ -48,8 +48,10 @@ import FengWangKac.BoltzmannAdaptiveAdvance
 import FengWangKac.BoltzmannAdaptiveCoarse
 import FengWangKac.BoltzmannAdaptiveComparison
 import FengWangKac.BoltzmannAdaptiveCone
+import FengWangKac.BoltzmannAdaptiveDamping
 import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveFrozen
+import FengWangKac.BoltzmannAdaptiveGood
 import FengWangKac.BoltzmannAdaptiveGrowth
 import FengWangKac.BoltzmannAdaptiveIncrement
 import FengWangKac.BoltzmannAdaptiveOuter
