@@ -72,6 +72,7 @@ import FengWangKac.BoltzmannAdaptivePrice
 import FengWangKac.BoltzmannAdaptiveRates
 import FengWangKac.BoltzmannAdaptiveRatio
 import FengWangKac.BoltzmannAdaptiveRecover
+import FengWangKac.BoltzmannAdaptiveRemote
 import FengWangKac.BoltzmannAdaptiveRescale
 import FengWangKac.BoltzmannAdaptiveSeed
 import FengWangKac.BoltzmannAdaptiveSmall
@@ -79,8 +80,10 @@ import FengWangKac.BoltzmannAdaptiveSpatial
 import FengWangKac.BoltzmannAdaptiveStart
 import FengWangKac.BoltzmannAdaptiveStrip
 import FengWangKac.BoltzmannAdaptiveTransport
+import FengWangKac.BoltzmannAdaptiveVanish
 import FengWangKac.BoltzmannAdaptiveVariation
 import FengWangKac.BoltzmannAdaptiveWatch
+import FengWangKac.BoltzmannAdaptiveWeighted
 import FengWangKac.BoltzmannAdaptiveWiden
 import FengWangKac.BoltzmannAdaptiveWidth
 import FengWangKac.BoltzmannAdaptiveWindow
