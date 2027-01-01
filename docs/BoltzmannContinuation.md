@@ -570,6 +570,47 @@ Finally, [joint convergence](../FengWangKac/BoltzmannCompactChaosZero.lean) alon
 
 For general data beyond the known global classical range, the first assertion remains to be proved. The equivalence supplies a separate route to qualitative chaos that requires no rate of two-particle convergence.
 
+### A single time and entropy after that time
+
+Suppose $\nu<1$ and retain the initial data and spherical gap assumptions. Write $H_N(t)=N^{-1}D(F_N(t)\mid f_t^{\otimes N})$, and let $\mathcal C$ be the set of all $s\ge0$ at which the two-particle marginal converges narrowly to $f_s^{\otimes 2}$. For every individual $s\ge0$,
+$$
+ s\in\mathcal C \quad\Longleftrightarrow\quad H_N(s)\longrightarrow 0 .
+$$
+[The single-time theorem](../FengWangKac/BoltzmannStaticPoint.lean) imposes no hypothesis on convergence at other times. On $\mathcal C\cap[0,T]$ the entropy convergence is uniform for every $T<\infty$. When $\gamma+\nu\le-2$, the [joint large-time limit](../FengWangKac/BoltzmannLargeTimeResult.lean) makes it uniform on all of $\mathcal C$.
+
+Here is the static argument for the forward implication. For an exchangeable density $F_N$ and a positive reference $g$, assume a uniform per-label Fisher bound, the same kinetic energy per label as $g$, a bound $-\log g(v)\le C\langle v\rangle^2$ and a bound on the moment of order $2(m+1)$ of $g$. Let $Y_k=\int q^{\otimes k}\,d\lambda(q)$ be a consistent mixture, and put
+$$
+ D_\lambda(g)=\frac12\int\|q-g\|_1\,d\lambda(q).
+$$
+For fixed $m\ge1$, $R\ge1$ and $\varepsilon>0$, [one finite marginal order](../FengWangKac/BoltzmannStaticEstimate.lean) $k$, a tolerance $\delta>0$ and a threshold $N_0$ suffice. Whenever $N\ge\max(N_0,k)$ and $\|F_N^{(k)}-Y_k\|_1\le\delta$,
+$$
+ N^{-1}D(F_N\mid g^{\otimes N})
+ \le K_m\big(R^{-m}+R D_\lambda(g)\big)+\varepsilon .
+$$
+The constants in the [kinetic application](../FengWangKac/BoltzmannStaticEvolution.lean) are uniform in time. The underlying one-site estimate for a conditional density $p$ retains the signed term
+$$
+ C\int \langle v\rangle^2(p-g)(v)\,dv
+$$
+and bounds the remaining terms by $(2+C)R\|p-g\|_1$ and $O(R^{-m})$ times one plus the Fisher information and the energy of $p$. Indeed, [the scalar comparison](../FengWangKac/BoltzmannStaticScalar.lean) charges the large-velocity tail to $g$ and the high-density tail to $p^{3/2}$. The energy term [cancels after conditioning](../FengWangKac/BoltzmannStaticEnergy.lean).
+
+By [compactness in $L^1$](../FengWangKac/BoltzmannStaticCompact.lean), a [finite family of tests](../FengWangKac/BoltzmannStaticNet.lean) with values in $[0,1]$ detects the variation up to an arbitrarily small multiple of the one-site cost. The size of the family is bounded independently of $g$. For each test its conditional mean is the [expected empirical mean](../FengWangKac/BoltzmannStaticProjected.lean) over any $k$ unrevealed labels. Taking the largest discrepancy inside this expectation and then [averaging over the revealed labels](../FengWangKac/BoltzmannStaticPayment.lean) reduces the estimate to the $k$-particle law. Under a product law the empirical error is uniformly small for large $k$ by [the variance bound](../FengWangKac/BoltzmannStaticVariance.lean), including for densities with vacuum. [Integrating over the mixture](../FengWangKac/BoltzmannStaticMixture.lean) therefore costs at most $D_\lambda(g)$ plus an arbitrarily small error. In the [sum of the entropy increments](../FengWangKac/BoltzmannStaticChain.lean), the last $k+2$ terms contribute $O((k+2)/N)$ to the normalized entropy with the other parameters fixed.
+
+For the evolving laws, [compactness of all marginal paths](../FengWangKac/BoltzmannStaticEnvelope.lean) allows one hierarchy to be used throughout each compact time interval for each sufficiently large $N$. At a time in $\mathcal C$ the one- and two-particle laws of any such hierarchy [force its mixing law to be a point mass](../FengWangKac/BoltzmannHSUbcRigid.lean). Taking $R$ large and then $N$ large proves the assertion.
+
+#### Quantitative departure from a factorized time
+
+Let $\gamma+\nu\le-2$ and $A=-2-\gamma\in(0,1)$. For every fixed $k\ge1$, $0<p<2/A$ and $\varepsilon>0$, all sufficiently large $N$ satisfy
+$$
+ \begin{aligned}
+ \|F_N^{(k)}(t)-f_t^{\otimes k}\|_1 &\le C k(t-s)^{2/A}+\varepsilon,\\
+ H_N(t)&\le C_p(t-s)^p+\varepsilon
+ \end{aligned}
+ \qquad(s\in\mathcal C,\ t\ge s).
+$$
+The thresholds in the [marginal](../FengWangKac/BoltzmannSharpTransferGlobal.lean) and [entropy](../FengWangKac/BoltzmannStaticDeparture.lean) estimates are independent of both times. These are bounds on departure in elapsed time. They give no quantitative rate in $N$ for the tolerance.
+
+For the proof, keep the low-speed cutoff $\rho$ in the integral of $|z|^{-2}$. The Fisher and cubic bounds control the average of a translated absolute gradient against a second density. [Integrating in $z$](../FengWangKac/BoltzmannSharpTransferAverage.lean) gains a factor of $\rho$. In the [hierarchy comparison](../FengWangKac/BoltzmannSharpTransferUniform.lean) the coefficient of the variation gap is $O(\rho^{-A})$ and the additive error is $O(\rho^{2-A})$. With $\rho=(t-s)^{1/A}$ the [integrated inequality](../FengWangKac/BoltzmannSharpTransferTime.lean) gives $D_{\lambda_t}(f_t)\le C(t-s)^{2/A}$ if the gap was zero at $s$. The [overlap of product densities](../FengWangKac/BoltzmannSharpTransferMarginal.lean) gives the factor $2k$ multiplying this gap. For the entropy, optimize $R^{-m}+R\min(1,(t-s)^{2/A})$ by a [finite choice of scales at each tolerance](../FengWangKac/BoltzmannStaticYoung.lean). This gives the exponent $(2/A)m/(m+1)$ for every $m\ge1$. The estimates allow nonzero departure immediately after a singular time. Whether $\mathcal C=[0,\infty)$ remains open for general strictly supercritical data.
+
 ### A scalar test for the remaining convergence
 
 [PairLimit.Action.iff_aggregate](../FengWangKac/BoltzmannHSLuAggregate.lean) gives another equivalent condition. Enumerate the [fixed compactly supported $C^2$ tests](../FengWangKac/BoltzmannHSLuDense.lean) paired with all nonnegative integer horizons as $(\psi_j,T_j)_{j\ge0}$. With $\mu_N$ the empirical velocity measure, set
