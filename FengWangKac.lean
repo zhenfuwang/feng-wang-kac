@@ -2819,6 +2819,8 @@ import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedTrilinear
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixedVariation
+import FengWangKac.BoltzmannMixedWindowExclusion
+import FengWangKac.BoltzmannMixedWindowMean
 import FengWangKac.BoltzmannMixture
 import FengWangKac.BoltzmannMixtureTest
 import FengWangKac.BoltzmannModeratelySoft
