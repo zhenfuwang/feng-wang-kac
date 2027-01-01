@@ -623,6 +623,7 @@ import FengWangKac.BoltzmannCriticalBandAbsolute
 import FengWangKac.BoltzmannCriticalBandAbsorb
 import FengWangKac.BoltzmannCriticalBandArc
 import FengWangKac.BoltzmannCriticalBandAttenuation
+import FengWangKac.BoltzmannCriticalBandBackward
 import FengWangKac.BoltzmannCriticalBandChoice
 import FengWangKac.BoltzmannCriticalBandChord
 import FengWangKac.BoltzmannCriticalBandComparison
@@ -635,6 +636,7 @@ import FengWangKac.BoltzmannCriticalBandHigh
 import FengWangKac.BoltzmannCriticalBandHit
 import FengWangKac.BoltzmannCriticalBandIncrement
 import FengWangKac.BoltzmannCriticalBandInterval
+import FengWangKac.BoltzmannCriticalBandLocalMotion
 import FengWangKac.BoltzmannCriticalBandLoss
 import FengWangKac.BoltzmannCriticalBandLower
 import FengWangKac.BoltzmannCriticalBandMass
@@ -644,12 +646,14 @@ import FengWangKac.BoltzmannCriticalBandParameters
 import FengWangKac.BoltzmannCriticalBandPartner
 import FengWangKac.BoltzmannCriticalBandPressure
 import FengWangKac.BoltzmannCriticalBandRate
+import FengWangKac.BoltzmannCriticalBandRecover
 import FengWangKac.BoltzmannCriticalBandReturn
 import FengWangKac.BoltzmannCriticalBandScales
 import FengWangKac.BoltzmannCriticalBandShade
 import FengWangKac.BoltzmannCriticalBandShell
 import FengWangKac.BoltzmannCriticalBandShift
 import FengWangKac.BoltzmannCriticalBandSpatial
+import FengWangKac.BoltzmannCriticalBandStrip
 import FengWangKac.BoltzmannCriticalBandSum
 import FengWangKac.BoltzmannCriticalBandTail
 import FengWangKac.BoltzmannCriticalBandTuning
