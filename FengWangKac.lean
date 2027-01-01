@@ -4312,11 +4312,15 @@ import FengWangKac.BoltzmannWildTime
 import FengWangKac.BoltzmannWindowEstimate
 import FengWangKac.BoltzmannWindowJoint
 import FengWangKac.BoltzmannWindowMassClipped
+import FengWangKac.BoltzmannWindowMassClock
+import FengWangKac.BoltzmannWindowMassDelay
 import FengWangKac.BoltzmannWindowMassExit
 import FengWangKac.BoltzmannWindowMassFiber
 import FengWangKac.BoltzmannWindowMassLeak
+import FengWangKac.BoltzmannWindowMassParameters
 import FengWangKac.BoltzmannWindowMassPressure
 import FengWangKac.BoltzmannWindowMassScale
+import FengWangKac.BoltzmannWindowMassSteep
 import FengWangKac.BoltzmannWindowMassTarget
 import FengWangKac.BoltzmannWindowUniform
 import FengWangKac.BoltzmannWindowWeak
