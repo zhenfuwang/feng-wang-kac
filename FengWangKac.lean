@@ -622,6 +622,9 @@ import FengWangKac.BoltzmannCovarianceGap
 import FengWangKac.BoltzmannCriticalBandArc
 import FengWangKac.BoltzmannCriticalBandChord
 import FengWangKac.BoltzmannCriticalBandHit
+import FengWangKac.BoltzmannCriticalBandMass
+import FengWangKac.BoltzmannCriticalBandReturn
+import FengWangKac.BoltzmannCriticalBandTail
 import FengWangKac.BoltzmannCriticalBarrier
 import FengWangKac.BoltzmannCriticalBudget
 import FengWangKac.BoltzmannCriticalClassical
