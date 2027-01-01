@@ -3793,6 +3793,7 @@ import FengWangKac.BoltzmannRibbonPatchMass
 import FengWangKac.BoltzmannRibbonPatchMorrey
 import FengWangKac.BoltzmannRibbonPatchMotion
 import FengWangKac.BoltzmannRibbonPatchPacket
+import FengWangKac.BoltzmannRibbonPatchPlane
 import FengWangKac.BoltzmannRibbonPatchPressure
 import FengWangKac.BoltzmannRibbonPatchRegional
 import FengWangKac.BoltzmannRibbonPatchRegular
