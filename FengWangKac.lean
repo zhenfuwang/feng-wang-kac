@@ -3865,6 +3865,9 @@ import FengWangKac.BoltzmannThermalLaplace
 import FengWangKac.BoltzmannThermalLimit
 import FengWangKac.BoltzmannThermalMoments
 import FengWangKac.BoltzmannThermalSemigroup
+import FengWangKac.BoltzmannThermalTailCubic
+import FengWangKac.BoltzmannThermalTailLayer
+import FengWangKac.BoltzmannThermalTailLoss
 import FengWangKac.BoltzmannThermalTest
 import FengWangKac.BoltzmannTilt
 import FengWangKac.BoltzmannTiltAction
