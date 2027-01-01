@@ -37,11 +37,11 @@ variable {n₂ n₃ n₄ : ℕ} {β₀ γ₂ j₀ l₀ X₁ M₀ M₁ Y₁ Y₂ 
 def Cone (u : ℝ → Velocity → ℝ) (κ ν₀ T K : ℝ) : Prop :=
   ∀ r > (0:ℝ), ∀ t ∈ Icc (0:ℝ) T, T-t ≤ r^ν₀/4 → Growth (u t) κ K r
 
-theorem Seed.caps (h : Seed u κ ν₀ T (cost γ ν₀ κ G H C) a₀ K ρ)
+theorem Seed.caps (h : Seed u κ ν₀ T (cost γ ν₀ κ G H C) a₀ K ρ m)
     (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hg : Charges b ν₀ G) (hν : ν₀ < 1) (hu : κ ≤ 3) (he : κ = -(γ+ν₀))
     (hC : Slope n C) (hH : Tilt n H) (hn : 1 ≤ n) (i : ℕ) :
-    Caps u κ ν₀ T a₀ K i := by
+    Caps u κ ν₀ T a₀ K m i := by
   have hk : 0 < κ := by linarith [S.soft.2]
   induction i with
   | zero =>
@@ -54,14 +54,17 @@ theorem Seed.caps (h : Seed u κ ν₀ T (cost γ ν₀ κ G H C) a₀ K ρ)
     · exact h.large hk (hl.density _ ht.1) h₀ y
     refine h.advance hl hb hg hν hu he hC hH hn ⟨hr,h₀⟩ ht.2 ht' ?_ y
     intro z hz
-    have hw : T-z ≤ r^ν₀/2 := by
+    have hm := h.scale.1
+    rw [Real.mul_rpow hm.le hr.le] at ht'
+    have hw : T-z ≤ m^ν₀*r^ν₀/2 := by
       linarith only [ht',hz.1,mul_le_mul_of_nonneg_right h.small (Real.rpow_nonneg hr.le ν₀)]
     have hz' : 0 ≤ z := by
       linarith only [hw,(Real.rpow_le_rpow hr.le h₀ hb.exponent.1.le).trans h.time,
-        Real.rpow_nonneg hr.le ν₀]
-    refine ih.above (hl.density _ hz') hu hb.exponent.1 h.height hr ha
+        Real.rpow_nonneg hr.le ν₀,mul_le_of_le_one_left (Real.rpow_nonneg hr.le ν₀)
+          (Real.rpow_le_one hm.le h.scale.2 hb.exponent.1.le)]
+    refine ih.above (hl.density _ hz') hu hb.exponent.1 h.height hm hr ha
       ⟨hz',hz.2.trans ht.2⟩ ?_
-    rw [Real.mul_rpow (by norm_num : (0:ℝ) ≤ 2) hr.le]
+    rw [Real.mul_rpow hm.le (by positivity),Real.mul_rpow (by norm_num : (0:ℝ) ≤ 2) hr.le]
     linarith only [ht',hz.1,mul_le_mul_of_nonneg_right h.width
       (Real.rpow_nonneg hr.le ν₀)]
 
@@ -72,16 +75,22 @@ theorem Averages.cone (h : Averages u κ ν₀ T X r₀) (hl : S.Limit φ u)
   obtain ⟨G,hg⟩ := LocalMass.charges hb hν
   obtain ⟨H,hH⟩ := tilt 3
   obtain ⟨C,hC⟩ := slope_exists 3
-  obtain ⟨a,K,ρ,hs⟩ := h.seed hb.exponent.1 hT
+  have hk : 0 < κ := by linarith [S.soft.2]
+  obtain ⟨a,K,ρ,m,hs⟩ := h.seed hb.exponent.1 hT hk
     (cost_pos S.soft hb.exponent.1 hg.size hC.size H κ)
-  refine ⟨16*K,by linarith [hs.height],?_⟩
+  have hm := hs.scale.1
+  have hm' := (one_le_inv₀ hm).mpr hs.scale.2
+  refine ⟨16*K*(m⁻¹)^κ,one_le_mul_of_one_le_of_one_le
+    (by linarith [hs.height]) (Real.one_le_rpow hm' hk.le),?_⟩
   intro r hr t ht ht'
-  obtain ⟨i,hi⟩ := pow_unbounded_of_one_lt (a/r) (by norm_num : (1:ℝ) < 2)
-  refine (hs.caps hl hb hg hν hu he hC hH (by decide) i).above
-    (hl.density _ ht.1) hu hb.exponent.1 hs.height hr ?_ ht ?_
-  · exact ((div_lt_iff₀ hr).mp hi).le.trans
-      (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (by omega)) hr.le)
-  · exact ht'.trans (div_le_div_of_nonneg_right
+  have hr' := div_pos hr hm
+  obtain ⟨i,hi⟩ := pow_unbounded_of_one_lt (a/(r/m)) (by norm_num : (1:ℝ) < 2)
+  refine Growth.shrink ((hs.caps hl hb hg hν hu he hC hH (by decide) i).above
+    (hl.density _ ht.1) hu hb.exponent.1 hs.height hm hr' ?_ ht ?_) hs.scale hr hk
+  · exact ((div_lt_iff₀ hr').mp hi).le.trans
+      (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (by omega)) hr'.le)
+  · rw [mul_left_comm,mul_div_cancel₀ _ hm.ne']
+    exact ht'.trans (div_le_div_of_nonneg_right
       (Real.rpow_le_rpow hr.le (by linarith) hb.exponent.1.le) (by norm_num))
 
 end Adaptive

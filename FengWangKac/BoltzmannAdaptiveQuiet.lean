@@ -67,15 +67,9 @@ theorem of_regular (hl : S.Limit φ u) (hT : 0 < T) (hν : 0 < ν₀) (hu : κ <
     apply setIntegral_eq_zero_of_forall_eq_zero
     intro z hz
     exact hh hr z ⟨hs.trans hz.1.le,hz.2.trans ht⟩
-  refine ⟨1,a,ha,one_pos,?_,?_⟩
-  · intro r hr s t hs _ ht
-    rw [h₀ r hr s t hs ht]
-    have := hr.1
-    positivity
-  intro δ hδ
-  refine ⟨δ,⟨hδ,le_rfl⟩,?_⟩
-  intro r hr t hs ht
-  rw [h₀ r hr _ t hs ht]
+  refine ⟨1,a,ha,one_pos,?_⟩
+  intro r hr s t hs _ ht
+  rw [h₀ r hr s t hs ht]
   have := hr.1
   positivity
 

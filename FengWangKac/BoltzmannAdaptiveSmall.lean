@@ -56,7 +56,7 @@ theorem small (h : Averages u κ ν₀ T X r₀) (hl : S.Limit φ u)
   obtain ⟨H,hH⟩ := tilt 3
   obtain ⟨δ,B,hδ,hB,hw⟩ := window hl hb hg hν hk hu.le he hK hm
   have h₀ := cost_pos S.soft hv hg.size hC.size H κ
-  obtain ⟨a,_,_,hs⟩ := h.seed hv hT h₀
+  obtain ⟨a,_,_,_,hs⟩ := h.seed hv hT hk' h₀
   have hK' := zero_lt_one.trans_le hK
   let τ := min (min δ (1/8)) ((cost γ ν₀ κ G H C*K^2)⁻¹)
   have hτ : 0 < τ := by unfold τ; positivity

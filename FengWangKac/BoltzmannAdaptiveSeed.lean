@@ -1,6 +1,6 @@
-import FengWangKac.BoltzmannAdaptiveExcess
+import FengWangKac.BoltzmannAdaptiveNarrow
 
-/-! # Choosing the duration and height of a critical excess test -/
+/-! # Choosing the spatial scale, duration and height of a critical excess test -/
 noncomputable section
 open MeasureTheory Real Set Filter Metric
 open scoped ENNReal InnerProductSpace Topology ContDiff
@@ -33,23 +33,24 @@ namespace Adaptive
 open Partial
 variable {n₂ n₃ n₄ : ℕ} {β₀ γ₂ j₀ l₀ X₁ M₀ M₁ Y₁ Y₂ D₃ θ₁ θ₂ V₀ V₁ P₃ N₃ ε₁ ε₂ : ℝ}
 
-structure Seed (u : ℝ → Velocity → ℝ) (κ ν₀ T U a₀ K ρ : ℝ) : Prop where
+structure Seed (u : ℝ → Velocity → ℝ) (κ ν₀ T U a₀ K ρ m : ℝ) : Prop where
   radius : 0 < a₀
   unit : a₀ ≤ 1
   time : a₀^ν₀ ≤ T
   height : 1 ≤ K
-  volume : π*4/3 ≤ K/4
+  scale : m ∈ Ioc (0:ℝ) 1
+  volume : π*4/3*m^(κ-3) ≤ K/4
   coarse : 1 ≤ K*a₀^κ
   pos : 0 < ρ
-  small : ρ ≤ 1/4
-  width : ρ ≤ ((2:ℝ)^ν₀-1)/4
+  small : ρ ≤ m^ν₀/4
+  width : ρ ≤ ((2:ℝ)^ν₀-1)/4*m^ν₀
   delay : U*(16*K)^2*ρ ≤ K/2
-  excess : ∀ r ∈ Ioc 0 a₀, ∀ t : ℝ, T-r^ν₀ ≤ t-ρ*r^ν₀ → t ≤ T →
-    (∫ z in Ioc (t-ρ*r^ν₀) t, Superlevel.tail (r^(κ-3)) (u z)) ≤
+  excess : ∀ r ∈ Ioc 0 a₀, ∀ t : ℝ, T-(m*r)^ν₀ ≤ t-ρ*r^ν₀ → t ≤ T →
+    (∫ z in Ioc (t-ρ*r^ν₀) t, Superlevel.tail ((m*r)^(κ-3)) (u z)) ≤
       K/8*r^κ*(ρ*r^ν₀)
 
 theorem Averages.seed (h : Averages u κ ν₀ T X r₀) (hν : 0 < ν₀) (hT : 0 < T)
-    (hU : 0 < U) : ∃ a₀ K ρ, Seed u κ ν₀ T U a₀ K ρ := by
+    (hk : 0 < κ) (hU : 0 < U) : ∃ a₀ K ρ m, Seed u κ ν₀ T U a₀ K ρ m := by
   let a := min (min 1 r₀) (T^(ν₀⁻¹))
   have hr := h.radius
   have ha : 0 < a := by unfold a; positivity
@@ -57,36 +58,44 @@ theorem Averages.seed (h : Averages u κ ν₀ T X r₀) (hν : 0 < ν₀) (hT :
   have h₁ : a ≤ r₀ := (min_le_left _ _).trans (min_le_right _ _)
   have h₂ : a^ν₀ ≤ T := (Real.rpow_le_rpow ha.le (min_le_right _ _) hν.le).trans_eq
     (Real.rpow_inv_rpow hT.le hν.ne')
-  let B := max (max 1 (π*4/3*4)) ((a^κ)⁻¹)
-  have hB : 1 ≤ B := (le_max_left _ _).trans (le_max_left _ _)
-  have hB' := zero_lt_one.trans_le hB
   let δ := min (min (1/4) (((2:ℝ)^ν₀-1)/4)) (1/(512*U))
   have hv := Real.one_lt_rpow (by norm_num : (1:ℝ) < 2) hν
   have hδ : 0 < δ := by unfold δ; have := sub_pos.mpr hv; positivity
   have hd : δ ≤ 1/(512*U) := min_le_right _ _
-  obtain ⟨ρ,⟨hp,hp'⟩,hx⟩ := h.short (δ/(8*B)) (by positivity)
-  let K := δ/ρ
-  have he : K*ρ = δ := div_mul_cancel₀ δ hp.ne'
-  have hK : B ≤ K := by
-    rw [show K = δ/ρ by rfl,le_div_iff₀ hp]
-    nlinarith only [(le_div_iff₀ (by positivity)).mp hp',hδ]
+  obtain ⟨m,⟨hm,hm'⟩,hx⟩ := ((eventually_mem_set.mpr (Ioc_mem_nhdsGT zero_lt_one)).and
+    (small_cost (add_pos hν hk) (show 0 < δ/8 by positivity) X)).exists
+  let B := max (max 1 (π*4/3*m^(κ-3)*4)) ((a^κ)⁻¹)
+  let K := max B ((m^ν₀)⁻¹)
+  have hB : 1 ≤ B := (le_max_left _ _).trans (le_max_left _ _)
+  have hK : B ≤ K := le_max_left _ _
   have hK' := hB.trans hK
   have hK₀ := zero_lt_one.trans_le hK'
-  have hw : ρ ≤ δ := he ▸ le_mul_of_one_le_left hp.le hK'
-  refine ⟨a,K,ρ,ha,h₀,h₂,hK',?_,?_,hp,hw.trans ((min_le_left _ _).trans (min_le_left _ _)),
-    hw.trans ((min_le_left _ _).trans (min_le_right _ _)),?_,?_⟩
-  · linarith only [show π*4/3*4 ≤ K from (le_max_right _ _).trans
+  let ρ := δ/K
+  have hp : 0 < ρ := by unfold ρ; positivity
+  have he : K*ρ = δ := mul_div_cancel₀ δ hK₀.ne'
+  have hw : ρ ≤ δ*m^ν₀ := by
+    rw [show ρ = δ/K by rfl,div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_left
+      ((inv_le_comm₀ hK₀ (by positivity)).mpr (le_max_right _ _)) hδ.le
+  have hs : ρ ≤ m^ν₀/4 := by
+    linarith only [hw,mul_le_mul_of_nonneg_right (show δ ≤ 1/4 from
+      (min_le_left _ _).trans (min_le_left _ _)) (Real.rpow_nonneg hm.le ν₀)]
+  refine ⟨a,K,ρ,m,ha,h₀,h₂,hK',⟨hm,hm'⟩,?_,?_,hp,hs,hw.trans
+    (mul_le_mul_of_nonneg_right ((min_le_left _ _).trans (min_le_right _ _)) (by positivity)),
+    ?_,?_⟩
+  · linarith only [show π*4/3*m^(κ-3)*4 ≤ K from (le_max_right _ _).trans
       ((le_max_left _ _).trans hK)]
   · exact (inv_le_iff_one_le_mul₀ (by positivity : 0 < a^κ)).mp ((le_max_right _ _).trans hK)
   · rw [← he] at hd
     linarith only [mul_le_mul_of_nonneg_left ((le_div_iff₀ (by positivity)).mp hd) hK₀.le]
   · intro r hr' t ht ht'
-    have h₃ : δ/(8*B) ≤ K*ρ/8 := by
-      rw [he]
-      exact div_le_div_of_nonneg_left hδ.le (by norm_num) (by linarith)
-    refine (hx r ⟨hr'.1,hr'.2.trans h₁⟩ t ht ht').trans ?_
-    linarith only [mul_le_mul_of_nonneg_right h₃
-      (mul_nonneg (Real.rpow_nonneg hr'.1.le κ) (Real.rpow_nonneg hr'.1.le ν₀))]
+    have hr₁ := hr'.1
+    have hr₂ := (mul_le_of_le_one_left hr₁.le hm').trans (hr'.2.trans h₁)
+    refine (h.total _ ⟨by positivity,hr₂⟩ _ _ ht (sub_le_self _ (by positivity)) ht').trans ?_
+    rw [Real.mul_rpow hm.le hr₁.le,Real.mul_rpow hm.le hr₁.le]
+    rw [Real.rpow_add hm,← he] at hx
+    linarith only [mul_le_mul_of_nonneg_right hx
+      (mul_nonneg (Real.rpow_nonneg hr₁.le κ) (Real.rpow_nonneg hr₁.le ν₀))]
 
 end Adaptive
 end CriticalBand

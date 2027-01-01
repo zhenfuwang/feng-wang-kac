@@ -33,14 +33,14 @@ namespace Adaptive
 open Partial
 variable {n₂ n₃ n₄ : ℕ} {β₀ γ₂ j₀ l₀ X₁ M₀ M₁ Y₁ Y₂ D₃ θ₁ θ₂ V₀ V₁ P₃ N₃ ε₁ ε₂ : ℝ}
 
-def Caps (u : ℝ → Velocity → ℝ) (κ ν₀ T a₀ K : ℝ) (i : ℕ) : Prop :=
-  ∀ r > (0:ℝ), a₀ ≤ 2^i*r → ∀ t ∈ Icc (0:ℝ) T, T-t ≤ r^ν₀/4 →
+def Caps (u : ℝ → Velocity → ℝ) (κ ν₀ T a₀ K m : ℝ) (i : ℕ) : Prop :=
+  ∀ r > (0:ℝ), a₀ ≤ 2^i*r → ∀ t ∈ Icc (0:ℝ) T, T-t ≤ (m*r)^ν₀/4 →
     ∀ y, sample (CapMass.cap r) (u t) y ≤ K*r^κ
 
-theorem Caps.above (h : Caps u κ ν₀ T a₀ K i) (hf : Density (u t))
+theorem Caps.above (h : Caps u κ ν₀ T a₀ K m i) (hf : Density (u t))
     (hu : κ ≤ 3) (hν : 0 < ν₀) (hK : 1 ≤ K)
-    (hr : 0 < r) (ha : a₀ ≤ 2^(i+1)*r) (ht : t ∈ Icc (0:ℝ) T)
-    (ht' : T-t ≤ (2*r)^ν₀/4) : Growth (u t) κ (16*K) r := by
+    (hm : 0 < m) (hr : 0 < r) (ha : a₀ ≤ 2^(i+1)*r) (ht : t ∈ Icc (0:ℝ) T)
+    (ht' : T-t ≤ (m*(2*r))^ν₀/4) : Growth (u t) κ (16*K) r := by
   refine ⟨hf,by linarith,?_⟩
   intro a ha' y
   have hp := hr.trans_le ha'
@@ -49,7 +49,7 @@ theorem Caps.above (h : Caps u κ ν₀ T a₀ K i) (hf : Density (u t))
     rw [pow_succ,mul_assoc] at ha
     exact ha.trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
   have h₁ := h (2*a) h₂ h₀ t ht (ht'.trans (div_le_div_of_nonneg_right
-    (Real.rpow_le_rpow (by positivity) (by linarith) hν.le) (by norm_num))) y
+    (Real.rpow_le_rpow (by positivity) (mul_le_mul_of_nonneg_left (by linarith) hm.le) hν.le) (by norm_num))) y
   refine (returned hf h₂ le_rfl y).trans
     ((mul_le_mul_of_nonneg_left h₁ (by norm_num)).trans ?_)
   rw [Real.mul_rpow (by norm_num : (0:ℝ) ≤ 2) hp.le]
@@ -58,7 +58,7 @@ theorem Caps.above (h : Caps u κ ν₀ T a₀ K i) (hf : Density (u t))
   have := zero_lt_one.trans_le hK
   linarith only [mul_le_mul_of_nonneg_right h₃ (show 0 ≤ K*a^κ by positivity)]
 
-theorem Seed.large (h : Seed u κ ν₀ T U a₀ K ρ) (hk : 0 < κ) (hf : Density (u t))
+theorem Seed.large (h : Seed u κ ν₀ T U a₀ K ρ m) (hk : 0 < κ) (hf : Density (u t))
     (hr : a₀ ≤ r) (y : Velocity) : sample (CapMass.cap r) (u t) y ≤ K*r^κ :=
   (le_abs_self _).trans ((sample_unit hf (CapMass.probe_cap (h.radius.trans_le hr)) y).trans
     (h.coarse.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow h.radius.le hr hk.le)
