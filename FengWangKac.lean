@@ -2396,6 +2396,10 @@ import FengWangKac.BoltzmannHighPairs
 import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannHighQuota
 import FengWangKac.BoltzmannHighRare
+import FengWangKac.BoltzmannHighTailDouble
+import FengWangKac.BoltzmannHighTailIncrement
+import FengWangKac.BoltzmannHighTailPrice
+import FengWangKac.BoltzmannHighTailPropagation
 import FengWangKac.BoltzmannISVCorollary
 import FengWangKac.BoltzmannISVExistence
 import FengWangKac.BoltzmannISVFolding
