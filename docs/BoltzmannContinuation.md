@@ -328,6 +328,42 @@ in the uniform global strip. To obtain the unweighted version, choose
 $2<-\gamma_0-\nu<j$ and use the extra power of $r$ and the first
 moment bound to control all weighted small balls simultaneously.
 
+### A common lower bound on one ball
+
+[ISV.core_morrey_crossing](../FengWangKac/BoltzmannCoreCrossingMorrey.lean)
+and [ISV.core_critical_crossing](../FengWangKac/BoltzmannCoreCrossingCritical.lean)
+retain the two strip conclusions above if the shared Gaussian lower
+bound is replaced by
+
+$$
+ f(v)\ge c_0>0\qquad (|v|\le16).
+$$
+
+The individual datum hypotheses remain in force. In particular the
+Gaussian parameters in each datum can vary. Neither the width of the
+strip nor the upper estimates require a common initial lower tail.
+
+* Under a provisional quadratic ball bound the loss at a cap contact is
+  bounded by a constant times the cap height. Subtracting a spatially
+  constant linear function of time from the initial cap gives a
+  [lower bound](../FengWangKac/BoltzmannSpatialFloorCore.lean) of
+  $c_0/4$ on the ball of radius ten on a common interval. Both partner
+  balls lie inside it. This supplies the collision estimate up to the
+  [common existence time](../FengWangKac/BoltzmannCoreCrossingLifespan.lean).
+* [SpatialFloor.create](../FengWangKac/BoltzmannSpatialFloorCreation.lean)
+  turns a persistent positive unit ball and a quadratic mass bound into
+  a Gaussian lower bound after any positive delay. For $0<\delta\le1$
+  the expansion steps take times $\delta 2^{-j}/32$. They increase
+  the radius by a factor approaching $\sqrt 2$. A retained angular
+  interval pays for the growth of the lower comparison function.
+  The heights remain at least $\exp(-C2^j)$, yielding a Gaussian on
+  the whole space after time $\delta/16$.
+* At the common time $T\le1$, use $\delta=T$ and
+  [create weighted Fisher information](../FengWangKac/BoltzmannCoreCrossingFisher.lean)
+  on the translated interval $[T/16,T]$. The moment orders are chosen
+  before the newly obtained Gaussian constants. The restart uses the
+  same conserved quantities and the same terminal estimates as above.
+
 ### A common strip without initial peak or Fisher bounds
 
 Fix the angular law, $0<\nu<1$, a Maxwellian with temperature $\tau>0$
