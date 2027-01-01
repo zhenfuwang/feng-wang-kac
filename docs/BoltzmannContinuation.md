@@ -410,6 +410,32 @@ $$
 
 Indeed [translation of the square root](../FengWangKac/BoltzmannLossWindowRoot.lean) by $\xi$ costs at most $|\xi|^2 I(f_0)/4$ in squared $L^2$ distance, including at potentially singular times. If every ball average at radius $r$ is at most $M/2$, the inequality $a^2\le 2(a-b)^2+2b^2$ with $a=\sqrt{u_t(v)}$, $b=\sqrt{u_t(v-\xi)}$, averaged over $|\xi|\le r$, gives $E_t(M)\le r^2 I(f_0)/2$. For each fixed $\rho>0$ the [backward ball bound](../FengWangKac/BoltzmannLeftPeakCubic.lean) gives the required averages for $r=\rho/M$ once $M$ is large. Send $\rho$ to zero. Finally $R=(M^2Y)^\theta M^A$, so $M\le 2C R^{1/A}$ at a failure would give both $M^2Y\ge(2C)^{-A/\theta}$ and $M^2E_t(M)\to0$, a contradiction.
 
+### The intermediate mixed endpoint
+
+Set $\theta=(3+\gamma)/3$, $P=3/(3+\gamma+\nu)$, $A=-2-\gamma$. In the strictly supercritical case take
+
+$$
+ P\le p\le 1/\theta,\qquad q=\frac{p(3+\gamma+\nu)-3}{\nu},\qquad
+ w=3P(1-q\theta).
+$$
+
+This treats equality in the time exponent with a velocity weight and a smallness condition. [MixedWindow.weak_criterion](../FengWangKac/BoltzmannMixedWindowWeak.lean) supplies $K,c>0$ independent of $T>0$. Put $g_t(v)=\langle v\rangle^{w/p}u_t(v)$. Regularity at $T$ is equivalent to the existence of $0\le U<T$ and $C>0$ such that for all sufficiently large $B$,
+
+$$
+ B\,\big|\{t\in(U,T]:\ \exists M>C B^{1/A},\
+       M^p|\{g_t>M\}|>K B^q\}\big|\le c .
+$$
+
+For $p>P$ this is a weak time test of exponent $p/q$ on the high-density part of the weighted weak $L^p$ norm. At $p=1/\theta$ one has $w=0$ and $p/q=1$. At $p=P$ the threshold in the distribution test is constant, while the lower density cutoff still grows with $B$. There is also a [joint test](../FengWangKac/BoltzmannMixedWindowCriterion.lean) replacing the expression $M^p|\{g_t>M\}|$ by $M^p V^w V_M(t,V)$ and allowing any $V\ge1$ in the event. Each such joint event implies a weighted event at level $V^{w/p}M$. On regular intervals high moments and the height bound give uniform decay of the weighted distribution tail. The [global theorem](../FengWangKac/BoltzmannMixedWindowGlobal.lean) applies to all these powers, with the usual restriction to times preceded by pointwise entropy convergence sufficient for uniform chaos.
+
+**Proof of the lower bound at a singular time.** Use the first failing level as in the unweighted endpoint proof, this time with a sufficiently long fixed multiple of the inverse frequency. Write $Y=XM^{1-Q}$, $z=XM^{P-Q}$, $B=X^\theta M^{1-Q\theta}$ and $V=\max(1,(\delta/z)^{1/(3P)})$. The [contact argument](../FengWangKac/BoltzmannMixedWindowMean.lean) forces an integral of $E_M(t,V)$ at least a constant times $Y/B$ on $[T-H/B,T]$. The preceding level bounds the integrand by $2^{Q-1}Y$. Thus it exceeds $\eta Y$ on a [set of measure greater than $c/B$](../FengWangKac/BoltzmannMixedWindowFraction.lean), with $\eta,c>0$ independent of the level. The [power identity](../FengWangKac/BoltzmannMixedWindowScaling.lean) is
+
+$$
+ M^{p-1}Y=B^q z^{1-q\theta},\qquad z^{1-q\theta} V^w\ge\delta^{1-q\theta}.
+$$
+
+Integrating the distribution bound for levels above $M$ would give $E_M(t,V)\le 2KB^q V^{-w}M^{1-p}$, impossible for $K=\eta\delta^{1-q\theta}/2$. This proves the lower bound on a sequence $B\to\infty$ at each singular time. An a priori estimate below the threshold for arbitrary data is still needed.
+
 ### A critical distribution threshold
 
 Let $\gamma+\nu<-2$ and put $P=3/(3+\gamma+\nu)>3$ and $e=P\nu/3$. Here $P$ is the exact critical exponent. The velocity variable is three-dimensional, with $\langle v\rangle=(1+|v|^2)^{1/2}$. Write
