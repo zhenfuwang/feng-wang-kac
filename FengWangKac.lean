@@ -662,6 +662,7 @@ import FengWangKac.BoltzmannCriticalBandSum
 import FengWangKac.BoltzmannCriticalBandTail
 import FengWangKac.BoltzmannCriticalBandTuning
 import FengWangKac.BoltzmannCriticalBandUpper
+import FengWangKac.BoltzmannCriticalBandVanish
 import FengWangKac.BoltzmannCriticalBandWait
 import FengWangKac.BoltzmannCriticalBandWatch
 import FengWangKac.BoltzmannCriticalBandWindow
