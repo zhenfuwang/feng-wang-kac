@@ -125,6 +125,84 @@ inequality then [extend the comparison](../FengWangKac/BoltzmannWeakNeighborhood
 to all subsequent times. The [continuation argument](../FengWangKac/BoltzmannWeakNeighborhoodStability.lean)
 closes the bounds on stopped solutions before passing to a global trajectory.
 
+### A common strip without initial peak or Fisher bounds
+
+Fix the angular law, $0<\nu<1$, a Maxwellian with temperature $\tau>0$
+and mean $w$, a lower bound $c\exp(-A|v|^2)$ with $c,A>0$, and
+
+$$
+3<p<\frac{3}{1-\nu},\qquad
+1-\frac{p(1-\nu)}3<\alpha<\frac{p\nu}3.
+$$
+
+[ISV.distribution_crossing](../FengWangKac/BoltzmannUniformDataChaos.lean)
+gives the following order of choices. First choose a moment order $2(n+6)$.
+For any weak distribution bound $W$ and moment bound $N_0$, choose a
+second order $2(m+6)$. Given its bound $N_1$, there are $d,X,M>0$.
+These constants work simultaneously for all admissible data and kinetic
+powers with $0<\sigma=-2-\gamma-\nu\le d$, subject to the sphere
+inequality, the prescribed Gaussian lower bound, the same mass, momentum
+and energy as the fixed Maxwellian, and
+
+$$
+\sup_{V\ge1} V^p|\{f>V\}|\le W,\qquad
+\int \langle v\rangle^{2(n+6)} f\,dv\le N_0,\qquad
+\int \langle v\rangle^{2(m+6)} f\,dv\le N_1.
+$$
+
+The classical solution exists globally, relaxes to equilibrium and has
+the particle estimates and time-uniform entropic chaos. It satisfies
+
+$$
+\sup_{t\ge0,V>0} V^p|\{f_t>V\}|\le X,\qquad
+\|f_t\|_\infty\le\max\{M,(\alpha t/2)^{-1/\alpha}\}\quad(t>0).
+$$
+
+There is no smallness condition on initial entropy or distance to a
+reference solution. No common upper Gaussian, peak, Fisher information
+or derivative bound is assumed. The particle error constants may depend
+on the individual datum. The width $d$ is existential and can depend on
+all the fixed bounds. This does not give the full range $\sigma>0$.
+
+#### Why the time interval can be infinite
+
+1. [Reduction to a finite time](../FengWangKac/BoltzmannUniformCrossingReduction.lean).
+   On a fixed kinetic interval with $0<\sigma\le\sigma_0<\nu$, the initial
+   Fisher information, energy, one high moment and fixed invariants give
+   a common time after which all sufficiently long stopped solutions have
+   uniformly bounded height. The proof uses a uniform entropy production
+   gap, a bounded slice in the following unit interval, and the thermal
+   continuation estimate. Global existence is still needed up to that time.
+2. [An inverse height estimate](../FengWangKac/BoltzmannUniformCrossingInverse.lean).
+   Let $H$ be the peak and $a=\sigma/(1-\nu)$. Splitting the collision
+   frequency at radius $H^{-1/(1-\nu)}$ controls it by $H^a$ times a
+   constant plus $H^a$ times the Riesz potential of order $2+\nu$ at
+   the maximizing velocity. The weighted Fisher estimate controls the potential’s
+   time integral on the chosen finite horizon. Thus
+   $H(0)^{-a}\le H(t)^{-a}+aG$ with $G$ bounded independently of the
+   distance to criticality. If $H(0)\le U$, the
+   [scalar comparison](../FengWangKac/BoltzmannUniformCrossingScalar.lean)
+   gives $H(t)\le U\exp(2G)$ for all sufficiently small $a>0$.
+   This proves [ISV.weighted_crossing](../FengWangKac/BoltzmannUniformCrossingChaos.lean)
+   under common bounds on the initial peak and a polynomial Fisher weight,
+   energy and one high moment, with fixed invariants.
+3. [Fisher creation](../FengWangKac/BoltzmannFisherCreationEstimate.lean).
+   Given a Gaussian floor and one moment on a stopped interval of length
+   at most one, $t^{8/\nu} I(f_t)$ is uniformly bounded. At a positive
+   maximum of this product, $tD(t)\le(16/\nu)I(f_t)$ for the center
+   dissipation $D$. In the angular interpolation estimate use a radius
+   $r t^{1/\nu}$ with $r$ small. The dissipation term is then absorbed
+   and the remainder has the required time power. Averaging $D$ over
+   the second half of the interval and propagating the resulting bound
+   [creates any prescribed polynomial Fisher weight](../FengWangKac/BoltzmannFisherCreationWeighted.lean)
+   away from time zero, given a sufficiently high ordinary moment.
+4. [Common initial interval](../FengWangKac/BoltzmannUniformDataLifespan.lean).
+   Uniform high-level damping across a kinetic interval gives the initial
+   smoothing estimate. The resulting cubic bound propagates the floor
+   and moments needed in step 3. Apply steps 1 and 2 starting at the
+   common positive time. [Continuation of the original solution](../FengWangKac/BoltzmannUniformDataRestart.lean)
+   preserves the particle problem with its original initial law.
+
 ## Global weak evolution
 
 The [approximation scheme](../FengWangKac/BoltzmannHSLmScheme.lean) adds a vanishing angular component of higher order. Moving $\gamma$ slightly toward zero keeps the spherical inequality available even at equality. Compactness gives a subsequence converging in $L^1$ at each time. The construction makes no uniqueness assertion for arbitrary weak solutions.
