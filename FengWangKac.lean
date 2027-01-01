@@ -3350,9 +3350,13 @@ import FengWangKac.BoltzmannSpatialFrozen
 import FengWangKac.BoltzmannSpatialLocation
 import FengWangKac.BoltzmannSpatialNear
 import FengWangKac.BoltzmannSpatialOrbit
+import FengWangKac.BoltzmannSpatialOrders
+import FengWangKac.BoltzmannSpatialOscillation
 import FengWangKac.BoltzmannSpatialParameters
 import FengWangKac.BoltzmannSpatialReturn
 import FengWangKac.BoltzmannSpatialRim
+import FengWangKac.BoltzmannSpatialScales
+import FengWangKac.BoltzmannSpatialSchedule
 import FengWangKac.BoltzmannSpatialShadow
 import FengWangKac.BoltzmannSpatialShort
 import FengWangKac.BoltzmannSpatialSides
