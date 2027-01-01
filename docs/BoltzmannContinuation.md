@@ -274,6 +274,60 @@ inequality then [extend the comparison](../FengWangKac/BoltzmannWeakNeighborhood
 to all subsequent times. The [continuation argument](../FengWangKac/BoltzmannWeakNeighborhoodStability.lean)
 closes the bounds on stopped solutions before passing to a global trajectory.
 
+### Uniform regularity from ball mass above dimension two
+
+Fix the angular law with $0<\nu<1$, a Maxwellian with temperature
+$\tau>0$ and mean $w$, a lower bound $c_0 e^{-A_0 |v|^2}$ with
+$c_0,A_0>0$, and $W\ge 1$. Write $\kappa=-\gamma-\nu$ and
+$m_s(f)=\int\langle v\rangle^s f(v)\,dv$.
+Assume the individual datum and spherical hypotheses and the same
+conserved quantities as the Maxwellian.
+
+* For each $j>2$, [ISV.morrey_crossing](../FengWangKac/BoltzmannMassCrossingMorrey.lean)
+  applies if the initial density satisfies the stated lower bound and
+  $\int_{B_r(x)} f\le W r^j$ for every $x$ and $0<r\le1$.
+  Choose an even order $s_0$. Given a bound $N_0$ on $m_{s_0}(f)$,
+  choose a second even order $s_1$. For every bound $N_1$ on
+  $m_{s_1}(f)$ there are $d>0$ and $B,V\ge1$ common to this class.
+* [ISV.critical_mass_crossing](../FengWangKac/BoltzmannMassCrossingCritical.lean)
+  allows the initial bound $W r^\kappa$ at the moving critical
+  exponent. Choose $n,s_0$ and $\varepsilon_0>0$ (with $n$ a natural number
+  and $s_0$ even). Given $N_0$ and a common $R>0$, choose $s_1$,
+  then for each $N_1$ choose $d,B,V$ as above. In this case also assume
+  $(1+|x|)^n\int_{B_r(x)}f\le\varepsilon_0 r^\kappa$ for every
+  center and $0<r\le R$.
+
+Throughout $2<\kappa\le2+d$ both theorems give global classical
+solutions, the particle estimates, time-uniform entropic chaos,
+relaxation and a uniform-in-time Gaussian lower bound. They give
+
+$$
+\int_{B_r(x)} f_t \le B r^\kappa\quad(t\ge0,\ r>0),\qquad
+\|f_t\|_\infty\le \max\{V,(\alpha t/2)^{-1/\alpha}\}
+\quad(t>0),\qquad \alpha=\frac{\nu}{3-\kappa}.
+$$
+
+The width and these upper estimates are uniform over the indicated
+class. The particle error constants may depend on the individual data.
+There is no common initial peak, weak velocity norm, Fisher information,
+small entropy or proximity assumption.
+
+The [local existence argument](../FengWangKac/BoltzmannMassCrossingLifespan.lean)
+works on every fixed band $2\le\kappa\le-\gamma_0-\nu$ with
+$\gamma_0>-3$. It does not require fixing momentum and energy.
+Under a provisional quadratic ball bound, the
+[Gaussian comparison](../FengWangKac/BoltzmannSpatialFloorGaussian.lean) and
+[cap variation estimate](../FengWangKac/BoltzmannSpatialStartVariation.lean)
+give a common lower bound and control the large radii on a common
+interval. A moment estimate and the angular dissipation inequality
+control the small radii. The resulting strict improvement closes the
+continuation argument. Smoothing then gives a common peak at a fixed
+positive time. [Fisher creation](../FengWangKac/BoltzmannMassCrossingFisher.lean)
+at this time permits a [restart](../FengWangKac/BoltzmannMassCrossingRestart.lean)
+in the uniform global strip. To obtain the unweighted version, choose
+$2<-\gamma_0-\nu<j$ and use the extra power of $r$ and the first
+moment bound to control all weighted small balls simultaneously.
+
 ### A common strip without initial peak or Fisher bounds
 
 Fix the angular law, $0<\nu<1$, a Maxwellian with temperature $\tau>0$
