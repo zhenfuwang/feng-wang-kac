@@ -621,6 +621,8 @@ import FengWangKac.BoltzmannCriticalTailCubic
 import FengWangKac.BoltzmannCriticalTailDrop
 import FengWangKac.BoltzmannCriticalTailEndpoint
 import FengWangKac.BoltzmannCriticalTailEscape
+import FengWangKac.BoltzmannCriticalTailExterior
+import FengWangKac.BoltzmannCriticalTailGlobal
 import FengWangKac.BoltzmannCriticalTailLayers
 import FengWangKac.BoltzmannCriticalTailLight
 import FengWangKac.BoltzmannCriticalTailPayment
