@@ -1967,6 +1967,51 @@ For $X\le1$ the [peak drift estimate](../FengWangKac/BoltzmannMassTimeDrift.lean
 
 Each excluded scale with $P_n>M$ costs at most a factor eight. If the means are bounded by $B$, at most $BN/M$ of the first $N$ scales are excluded. Choosing $3B/M<p-\sigma$ leaves a [power strictly above $2+\sigma$ at the initial slice](../FengWangKac/BoltzmannMassTimeGrowth.lean). The [iteration](../FengWangKac/BoltzmannMassTimeIterate.lean) also permits exceptions of sufficiently small positive upper density with no bound on their costs. The open step for unrestricted initial data is to prove suitable concentration estimates from the equation.
 
+#### Concentration on a closed interval
+
+Take $0<s<T$ and use the interval test above on $[s,T]$, with any fixed $A\le b_*<1$. The following are [equivalent](../FengWangKac/BoltzmannMassLeftClosed.lean).
+
+1. Every time in $[s,T]$ is regular, including both endpoints.
+2. There exist nonnegative costs $P_i$ for the interval test with
+   $$
+   \liminf_{n\to\infty}\frac1n\sum_{i<n}P_i<\infty .
+   $$
+
+If even one time in $[s,T]$ is singular, the means [tend to infinity](../FengWangKac/BoltzmannMassLeftDiverge.lean) for every admissible sequence. The estimate on an arbitrary subsequence of prefix lengths works in [both time directions](../FengWangKac/BoltzmannMassLeftSides.lean). For a regular interval, compactness supplies a uniform height bound. The exponential average then forces $X\le CR$, sufficient since $b_*\ge A$. One can also [test on the left alone](../FengWangKac/BoltzmannMassLeftCriterion.lean) to deduce global regularity or uniform entropic chaos.
+
+**Backward persistence.** Choose $(1+b_*)/2<q<1$ and $\sigma<p<1$ with $pq<\sigma$. Use the same dyadic induction as for the right interval, with windows ending at $T$ and lengths $D r^{A-pq}$. At radius $R\in[r,2r]$ write $X=KR^p$. The coarser estimates and Hardy's inequality yield [critical growth at every radius at least $R$](../FengWangKac/BoltzmannMassLeftGrowth.lean) with constant $C X^q R^{-\sigma}$. Substitution into the upper increment estimate from the terminal mean proof gives the [upper increment](../FengWangKac/BoltzmannMassLeftMotion.lean)
+
+$$
+ Y_t(R)-Y_\tau(R)\le C X^{2q} R^{2-A}(t-\tau).
+$$
+
+The cancellation at a maximum is essential here. A crossing of $XR^2$ therefore [persists backwards](../FengWangKac/BoltzmannMassLeftHold.lean) at half height for $dR^A/X^{2q-1}$. When $X\le1$ this fits the coarser window. On a scale with $P_i\le M$ the test would give $d 2^{-b_*}\le M X^{2q-1-b_*}$, excluding small $X$. At $X$ bounded below, use forward persistence from the radial estimate whenever the required interval fits before $T$. Otherwise [the terminal quadratic mass bound](../FengWangKac/BoltzmannMassLeftLarge.lean) applies directly.
+
+**Finite ranges of scales.** On each exceptional scale the elementary bound costs a factor eight. For any prescribed $E>0$, choose $M$ sufficiently large given an upper bound on the subsequential means. The [iteration](../FengWangKac/BoltzmannMassLeftIterate.lean) gives $Y_T(R)\le K r^{-E}R^j$ for $r\le R\le1$ at arbitrarily small dyadic $r$, with $j=2+p>\kappa$. The same estimate holds at $s$ by the forward argument. At each such radius the [truncated pressure](../FengWangKac/BoltzmannMassLeftTrade.lean) is at most $C r^{-E}$, whereas the critical mass ratio is at most $K r^{j-\kappa-E}$. Choose $E(1+m)<j-\kappa$ in the [single-slice criterion](#unweighted-criteria-on-a-single-time-slice). This proves regularity of both endpoints. Restriction of the same interval test gives every intermediate time.
+
+#### High density above the loss exponent
+
+Suppose $\gamma+\nu<-2$, $A=-2-\gamma$ and $p>3/(3+\gamma)$. Fix $0<s<T$. Regularity throughout $[s,T]$ is [equivalent](../FengWangKac/BoltzmannMassScaleCriterion.lean) to the existence of a positive measurable $Z$ satisfying
+
+$$
+ L^p|\{v:u_t(v)>L\}|\le Z(t)^{p-3}
+ \quad\text{for a.e. }t\in(s,T],\quad L\ge Z(t),
+ \qquad
+ \liminf_{n\to\infty}\frac1n\int_s^T\min(Z(t)^A,2^{nA})\,dt<\infty.
+$$
+
+A [finite weak time norm](../FengWangKac/BoltzmannMassScaleTruncation.lean) of exponent one for $Z^A$ suffices. In particular it suffices for the weak $L^p$ velocity norm to have a finite weak time bound of exponent $Ap/(p-3)$, which is less than one. This uses $Z(t)=\max(1,\|u_t\|_{p,\infty}^{p/(p-3)})$. The bound can be arbitrarily large. The equality $p=3/(3+\gamma)$ remains outside this argument.
+
+For the proof, put $a=1-3/p>A$. On a slice where $RZ\le1$ split the exponential average at $L=(ZR)^a/R\ge Z$. The [excess bound](../FengWangKac/BoltzmannMassScaleSplit.lean) costs $2Z^{p-3}L^{1-p}=2(ZR)^a R^2$. The lower part costs a constant times $LR^3$. Hardy's inequality covers $RZ\ge1$. Thus the [normalized mass](../FengWangKac/BoltzmannMassScaleHigh.lean) satisfies $X\le C\min(1,(RZ)^a)$. The proof works directly with this bound on the exponential probes for any $a>A$. Choose $A/a<b_*<1$ with $b_*\ge A$. The [dyadic estimate](../FengWangKac/BoltzmannMassScaleBudget.lean) bounds the interval cost for $2^{-i-1}\le R\le2^{-i}$ by a constant times
+
+$$
+ \int_s^T\min(2^{iA},2^{i(A-ab_*)}Z(t)^{ab_*})\,dt .
+$$
+
+[Summation](../FengWangKac/BoltzmannMassScaleLog.lean) through $i=n-1$ gives the displayed truncation up to a constant. The preceding closed interval result now applies. A regular interval admits constant $Z$.
+
+The [global statement](../FengWangKac/BoltzmannMassScaleGlobal.lean) allows an interval on either side of each positive time. If uniform entropic chaos fails, a single $t>0$ with pointwise entropic chaos on $[0,t]$ forces the normalized integrals to tend to infinity for **every** $p>3/(3+\gamma)$, every positive compact interval of nonzero length containing $t$ and every admissible $Z$. The estimates from the initial conditions have not yet ruled this out.
+
 #### Logarithmic growth of truncated height integrals
 
 [LogPeak.log_iff](../FengWangKac/BoltzmannLogPeakGlobal.lean) proves a further equivalent condition for all $\sigma>0$. For every $s>0$ there must be $T>s$, $K<\infty$ and a positive measurable $Z$ majorizing $\|u_t\|_\infty$ almost everywhere on $(s,T]$, such that
