@@ -342,6 +342,43 @@ $$
 $$
 At any singular $T$, for every $H>0$ all sufficiently small $\delta>0$ satisfy $(T-H\delta,T)\subset B_\delta$. Thus [the ratio $|B_\delta|/\delta$ tends to infinity](../FengWangKac/BoltzmannHighTailDuration.lean). At a regular $T$ these sets are empty for $U$ sufficiently close to $T$ and $\delta$ sufficiently small. Consequently [a bounded ratio along just one subsequence](../FengWangKac/BoltzmannHighTailCriterion.lean) for some $0\le U<T$ and some $p>p_0$ characterizes regularity at $T$. The [global theorem](../FengWangKac/BoltzmannHighTailGlobal.lean) allows all these choices to depend on $T$. For uniform entropic chaos it suffices to check the condition at times through which pointwise entropic chaos holds. Deriving it for arbitrary data remains open.
 
+### Between the critical trace and loss exponents
+
+Write $h=3+\gamma+\nu$, $p_c=3/h$, $\theta=(3+\gamma)/3$ and $p_0=1/\theta$. Suppose $\sigma>0$ and
+$$
+ p_c<p\le p_0,\qquad 0<q<\frac{ph-3}{\nu}.
+$$
+For every fixed $K>0$, [the following implication](../FengWangKac/BoltzmannBalanceTailPower.lean) holds for every sufficiently large $H$, uniformly in the starting time $s>0$.
+$$
+ \sup_{M\ge1}M^p V_s(M)\le K H^q
+ \quad\Longrightarrow\quad [s,s+1/H]\text{ consists of regular times.}
+$$
+No estimates on the intervening slices are required. The threshold on $H$ is existential. The code does not include equality at the upper bound for $q$. The static [single-slice equivalence](../FengWangKac/BoltzmannBalanceTailSlice.lean) works for all $p>p_c$.
+
+**Proof of the interval estimate.** First take $p<p_0$. Fix $0<g<p-p_c$, a large transition height $V$, $X=V^g$, $a=1-p\theta$ and $e=a+g\theta$. The [excess estimate](../FengWangKac/BoltzmannBalanceTailUniform.lean) propagates
+$$
+ E_s(M)\le 2^{-p}X M^{1-p}\quad(M>0)
+ \quad\Longrightarrow\quad
+ E_t(M)\le X M^{1-p}\quad(M>0,\ s\le t\le s+c V^{-e}).
+$$
+The [initial bound](../FengWangKac/BoltzmannBalanceTailDistribution.lean) follows by summing the distribution estimate if its constant is at most $2^{-p-1}X$ and $V$ is sufficiently large.
+
+1. At all levels up to $M$, bound the loss clipped at the same level by $C X^\theta M^a$. For $M\le1$ use the inverse-square moment and $a\le A$. In the [inductive step](../FengWangKac/BoltzmannBalanceTailClipped.lean) the excess bound at $M/2$ controls the increment from $M/2$ to $M$ by a multiple of $X^\theta(M/2)^a$. The factor $2^a>1$ absorbs this increment. For $M\le V$ the time integral is small, so [doubling the level](../FengWangKac/BoltzmannBalanceTailLow.lean) gives the desired excess bound.
+2. For $M\ge V$, suppose a first contact occurs with $E_t(M)=X M^{1-p}$. Then $M V_t(M)\le 2^p X M^{1-p}$ by the preceding level. The derivative of the excess tested from the left is nonnegative. By [the collision identity](../FengWangKac/BoltzmannBalanceTailPayment.lean) the mass escaping the high region, divided by $E_t(M)$, is at most $C X^\theta M^a\le C M^e$.
+3. Choose [angular and velocity exponents](../FengWangKac/BoltzmannBalanceTailOrders.lean) $k,\varepsilon>0$ and a moment order $n$ so that
+   $$
+    3k<p-g,\qquad e+3\varepsilon<k\nu,\qquad n\varepsilon>p-1 .
+   $$
+   This is possible since $(p-g)h>3$. Use angular width $M^{-k}$ and velocity cutoff $M^\varepsilon$. The superlevel volume is $O(M^{g-p})$ and the discarded mass is $O(M^{-n\varepsilon})$. Thus the [angular lower bound](../FengWangKac/BoltzmannBalanceTailDamping.lean) gives at least $c M^{k\nu-3\varepsilon}$ after division by the excess. This contradicts the upper bound for all sufficiently large $V$, [uniformly in $M\ge V$](../FengWangKac/BoltzmannBalanceTailHigh.lean).
+4. [Iterate](../FengWangKac/BoltzmannBalanceTailIteration.lean) on the ranges $0<M\le 2^i$. Work up to a first possible singular time. Full loss bounds on the regular slices justify the angular integrals, but their sizes do not enter the estimates. Pass to the endpoint by continuity in $L^1$. [Splitting at level $r^{-3/p}$](../FengWangKac/BoltzmannBalanceTailGrowth.lean) gives ball growth $O(r^{3-3/p})$, with $3-3/p>-\gamma-\nu$. This [excludes the first singularity](../FengWangKac/BoltzmannBalanceTailLifespan.lean) on the stated interval.
+5. As $g\uparrow p-p_c$, $g/e$ tends to $(ph-3)/\nu$. For the chosen $q$, [take $g$ with $q<g/e$](../FengWangKac/BoltzmannBalanceTailExponent.lean) and set $V=H^b$ with $q/g<b<1/e$. At $p=p_0$ first decrease $p$ slightly while retaining the strict inequality for $q$. Only levels $M\ge1$ occur in the distribution hypothesis.
+
+**Consequences.** If $T$ is singular, for every $L,C,K>0$ and all sufficiently large $H$, each $s\in(T-L/H,T)$ has [some $M\ge1$](../FengWangKac/BoltzmannBalanceTailWitness.lean) with
+$$
+ M>C H^{q/(p-3)},\qquad M^p V_s(M)>K H^q .
+$$
+The uniform cubic moment allows the first restriction on $M$. For $0\le U<T$, take $C=K=1$ and let $B_H$ be the set of times $s\in(U,T)$ with such an $M$. Then [the product $H|B_H|$ diverges](../FengWangKac/BoltzmannBalanceTailTime.lean). Boundedness along an unbounded subsequence for some $U$ at every positive $T$ is [equivalent to the global classical conclusion](../FengWangKac/BoltzmannBalanceTailGlobal.lean). For uniform entropic chaos one can again restrict to $T$ through which pointwise entropic chaos holds. Obtaining these duration estimates from arbitrary initial data remains open.
+
 ### An integral constraint on Type II concentration
 
 Let $0<\nu<A=-2-\gamma<1$, $\kappa=2+A-\nu$, $\sigma=\kappa-2$, and $\rho=1-A$. Put $H(t)=\max(1,\|u_t\|_\infty)$ and [define its reciprocal](../FengWangKac/BoltzmannPeakSeriesReciprocal.lean) to be zero at unbounded slices. The [Dini estimate](../FengWangKac/BoltzmannPeakSeriesDini.lean) gives $d>0$ and $K<\infty$, independent of the singular time $T$, such that
