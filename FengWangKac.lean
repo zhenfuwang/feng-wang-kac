@@ -628,6 +628,8 @@ import FengWangKac.BoltzmannCriticalBandChoice
 import FengWangKac.BoltzmannCriticalBandChord
 import FengWangKac.BoltzmannCriticalBandComparison
 import FengWangKac.BoltzmannCriticalBandDamping
+import FengWangKac.BoltzmannCriticalBandDerivative
+import FengWangKac.BoltzmannCriticalBandDilation
 import FengWangKac.BoltzmannCriticalBandEvolution
 import FengWangKac.BoltzmannCriticalBandExclude
 import FengWangKac.BoltzmannCriticalBandExpense
@@ -659,6 +661,7 @@ import FengWangKac.BoltzmannCriticalBandTail
 import FengWangKac.BoltzmannCriticalBandTuning
 import FengWangKac.BoltzmannCriticalBandUpper
 import FengWangKac.BoltzmannCriticalBandWait
+import FengWangKac.BoltzmannCriticalBandWatch
 import FengWangKac.BoltzmannCriticalBandWindow
 import FengWangKac.BoltzmannCriticalBarrier
 import FengWangKac.BoltzmannCriticalBudget
