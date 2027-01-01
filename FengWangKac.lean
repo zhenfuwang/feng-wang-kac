@@ -2977,8 +2977,10 @@ import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMassLeftGrowth
+import FengWangKac.BoltzmannMassLeftHold
 import FengWangKac.BoltzmannMassLeftLarge
 import FengWangKac.BoltzmannMassLeftMotion
+import FengWangKac.BoltzmannMassLeftStep
 import FengWangKac.BoltzmannMassTimeBall
 import FengWangKac.BoltzmannMassTimeCoarse
 import FengWangKac.BoltzmannMassTimeDrift
