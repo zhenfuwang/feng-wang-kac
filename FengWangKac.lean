@@ -1037,6 +1037,10 @@ import FengWangKac.BoltzmannDynamicRepresentative
 import FengWangKac.BoltzmannDynamicRetained
 import FengWangKac.BoltzmannDynamicScale
 import FengWangKac.BoltzmannDynamicTransfer
+import FengWangKac.BoltzmannElasticFloorContact
+import FengWangKac.BoltzmannElasticFloorDrift
+import FengWangKac.BoltzmannElasticFloorEstimate
+import FengWangKac.BoltzmannElasticFloorPortion
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEndpointStripBase
 import FengWangKac.BoltzmannEndpointStripEquation
