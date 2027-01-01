@@ -343,6 +343,7 @@ import FengWangKac.BoltzmannBalanceTailBand
 import FengWangKac.BoltzmannBalanceTailClipped
 import FengWangKac.BoltzmannBalanceTailDamping
 import FengWangKac.BoltzmannBalanceTailDistribution
+import FengWangKac.BoltzmannBalanceTailExponent
 import FengWangKac.BoltzmannBalanceTailGrowth
 import FengWangKac.BoltzmannBalanceTailHigh
 import FengWangKac.BoltzmannBalanceTailIteration
@@ -350,11 +351,13 @@ import FengWangKac.BoltzmannBalanceTailLifespan
 import FengWangKac.BoltzmannBalanceTailLow
 import FengWangKac.BoltzmannBalanceTailOrders
 import FengWangKac.BoltzmannBalanceTailPayment
+import FengWangKac.BoltzmannBalanceTailPower
 import FengWangKac.BoltzmannBalanceTailRates
 import FengWangKac.BoltzmannBalanceTailSlice
 import FengWangKac.BoltzmannBalanceTailStep
 import FengWangKac.BoltzmannBalanceTailUniform
 import FengWangKac.BoltzmannBalanceTailWindow
+import FengWangKac.BoltzmannBalanceTailWitness
 import FengWangKac.BoltzmannBallCount
 import FengWangKac.BoltzmannBallVolume
 import FengWangKac.BoltzmannBand
