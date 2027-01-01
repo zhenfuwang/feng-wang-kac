@@ -24,10 +24,13 @@ import FengWangKac.BernsteinTime
 import FengWangKac.BoltzmannAccumulatedAbsorb
 import FengWangKac.BoltzmannAccumulatedBarrier
 import FengWangKac.BoltzmannAccumulatedBudget
+import FengWangKac.BoltzmannAccumulatedCharge
 import FengWangKac.BoltzmannAccumulatedContact
+import FengWangKac.BoltzmannAccumulatedContinuous
 import FengWangKac.BoltzmannAccumulatedFlux
 import FengWangKac.BoltzmannAccumulatedFrame
 import FengWangKac.BoltzmannAccumulatedIteration
+import FengWangKac.BoltzmannAccumulatedMass
 import FengWangKac.BoltzmannAccumulatedPrice
 import FengWangKac.BoltzmannAccumulatedRoute
 import FengWangKac.BoltzmannAccumulatedStep
