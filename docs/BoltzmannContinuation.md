@@ -186,6 +186,40 @@ $$
 
 with a fixed geometric factor in the ball radius. In fact the ball radius used in the proof is at most $F^{-k}$. For $3-1/k<m<3-3/p$, [interpolation with the velocity moment](../FengWangKac/BoltzmannThermalCoolingMass.lean) gives $\langle v\rangle^{3j}\int_{B(v,s)} f_t\le C s^m$ for $0<s\le1$. Since $-km<1-3k$, this suffices uniformly in $v$. The resulting [peak drift](../FengWangKac/BoltzmannThermalCoolingDrift.lean) is at most $-F^{1+\alpha}$ for large $F$. A [linear barrier for $f^{-\alpha}$](../FengWangKac/BoltzmannThermalCoolingInverse.lean) yields the estimate.
 
+### Simultaneous perturbations at the moving critical exponent
+
+[ISV.critical_mass_neighborhood](../FengWangKac/BoltzmannKineticBandChaos.lean)
+allows both the initial law and the kinetic exponent to change in the
+[critical mass stability theorem](#stability-without-an-inverse-moment-bound).
+Fix a global classical reference $q^0$ at $\gamma_1+\nu\le-2$ under the
+datum and sphere assumptions. The choices are
+$$
+ \exists n,k\in\mathbb N\ \exists B\ge1\ \exists\epsilon_0>0,\quad \forall N\ \exists M,\quad
+ \forall R>0\ \exists V,\quad \forall\epsilon>0\ \exists\delta,d>0 .
+$$
+Here $n,k$ are natural numbers and $B,V\ge1$. For every admissible
+$\gamma$ with $|\gamma-\gamma_1|<d$ and $\kappa=-(\gamma+\nu)\ge2$,
+assume the datum and sphere hypotheses at $\gamma$, the initial moment
+of order $2(k+6)$ at most $N$, $\|f-q^0_0\|_1\le\delta$ and
+$$
+ (1+|x|)^n\int_{\overline B(x,r)} f(v)\,dv\le\epsilon_0 r^\kappa
+ \qquad (x\in\mathbb R^3,\ 0<r\le R).
+$$
+Then the solution exists globally with the particle conclusions, uniform
+entropy chaos, relaxation and a uniform Gaussian lower bound. Its distance
+to $q^0_t$ stays at most $\epsilon$ in $L^1$ at every time. The same
+moment stays at most $M$, the ball masses are bounded by $B r^\kappa$,
+and the positive-time density bound is $\max(V,(\alpha t/2)^{-1/\alpha})$
+with $\alpha=\nu/(3-\kappa)$.
+
+The [collision estimates](../FengWangKac/BoltzmannKineticBandComparison.lean)
+use the worst exponent on a fixed kinetic interval, so one choice of
+[thresholds and moment orders](../FengWangKac/BoltzmannKineticBandRegimes.lean)
+works throughout the interval. The exponent in the data and the smoothing
+law still varies with $\gamma$. The [joint stability argument](../FengWangKac/BoltzmannKineticBandStability.lean)
+uses finite-time comparison and relaxation at large times. The restriction
+to a neighborhood enters through this comparison.
+
 ### Perturbing the initial law and kinetic exponent together
 
 Fix the angular law and an exponent $\gamma_1$ with $\gamma_1+\nu\le-2$.
