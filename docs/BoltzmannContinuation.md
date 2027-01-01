@@ -261,6 +261,54 @@ $$
 $$
 At a singular $T$, both $J_{n+1}-J_n$ and $J_n/n$ [tend to infinity](../FengWangKac/BoltzmannLeftPeakStep.lean). Indeed, for any $K>0$ and all sufficiently large $n$, both truncations are saturated almost everywhere on $(T-K2^{-An},T)$. This gives a lower bound $K(2^A-1)$ on the increment. An upper bound on $J_n/n$ along any unbounded subsequence for one such $Z$ is thus equivalent to regularity at $T$. Excluding Type II growth for general initial data remains open.
 
+### An integral constraint on Type II concentration
+
+Let $0<\nu<A=-2-\gamma<1$, $\kappa=2+A-\nu$, $\sigma=\kappa-2$, and $\rho=1-A$. Put $H(t)=\max(1,\|u_t\|_\infty)$ and [define its reciprocal](../FengWangKac/BoltzmannPeakSeriesReciprocal.lean) to be zero at unbounded slices. The [Dini estimate](../FengWangKac/BoltzmannPeakSeriesDini.lean) gives $d>0$ and $K<\infty$, independent of the singular time $T$, such that
+$$
+ \int_{\max(0,T-d)}^T
+ \left(\frac{1}{(T-t)H(t)^A}\right)^{1/\rho}
+ \frac{dt}{T-t}\le K .
+$$
+At every regular $T>0$ this integral [diverges on every left neighborhood](../FengWangKac/BoltzmannPeakSeriesDetection.lean). No assumption on the measure of the singular set is needed.
+
+**Summing over centers and scales.** For $r_i=2^{-i}$ define
+$$
+ B_i(T)=1+\sup_x\int\frac{u_T(v)}{\max(r_i,|v-x|)^\kappa}\,dv,
+ \qquad X_i(T)=r_i^{\kappa-2}B_i(T).
+$$
+Then [the sum of the $X_i(T)$](../FengWangKac/BoltzmannPeakSeriesUniform.lean) is at most $C_\kappa(1+I(f_0))$ for every $T\ge0$. The centers may be chosen independently for every index. On each regular approximation $g$, integrate by parts using the vector fields
+$$
+ V_i(v)=r_i^{\kappa-2}\frac{v-x_i}{(r_i^2+|v-x_i|^2)^{\kappa/2}} .
+$$
+The divergence dominates $3-\kappa$ times the scalar kernel. Set $z=|\nabla\log g(v)|$. After absorbing half of this bound, the [remaining error](../FengWangKac/BoltzmannPeakSeriesPointwise.lean) is at most
+$$
+ C_\kappa g(v) z\min\{r_i^{-1}, z^{\kappa-1}r_i^{\kappa-2}\}.
+$$
+Summing the two geometric ranges on either side of $r_i z=1$ [bounds the total error](../FengWangKac/BoltzmannPeakSeriesDivergence.lean) by $C_\kappa g(v)z^2$. Pass to the limit in finite sums by Fatou's lemma and [select the centers](../FengWangKac/BoltzmannPeakSeriesLimit.lean) before increasing the number of scales.
+
+**Time windows.** Suppress $T$ in $B_i,X_i$. For a fixed small $c>0$ set
+$$
+ D_i=c r_i^\nu/B_i,\qquad M_i=B_i r_i^{\kappa-3}.
+$$
+The [backward estimate](../FengWangKac/BoltzmannPeakSeriesPropagation.lean) keeps the truncated potential below $C B_i$ when $0\le T-t\le D_i$. Splitting the loss clipped at $2M_i$ at radius $r_i$ bounds it by $C B_i r_i^{-\nu}$. Hence a height at most $M_i$ in this window [forces a terminal height at most $2M_i$](../FengWangKac/BoltzmannPeakSeriesClock.lean). If $T$ is singular, every preceding height in the window exceeds $M_i$. Since $D_{i+1}\ge D_i/8$ and $D_i\to0$, the intervals $D_i/8\le T-t\le D_i$ [cover a common left neighborhood](../FengWangKac/BoltzmannPeakSeriesAnnuli.lean) restricted to positive times. There
+$$
+ ((T-t)H(t)^A)^{-1/\rho}\le (8/c)^{1/\rho}X_i .
+$$
+The sum bound proves the Dini estimate.
+
+**A higher logarithmic power.** At every singular $T$, [for every $0\le s<T$](../FengWangKac/BoltzmannPeakSeriesAsymptotic.lean),
+$$
+ \lim_{n\to\infty}\frac{1}{n^{2-A}}
+ \int_s^T\min\{H(t)^A,2^{nA}\}\,dt=+\infty .
+$$
+Indeed, let $\tau=T-t$, $q=A\log(2)/2$, and $Y_n=\min\{H^A,2^{nA}\}$. For any $\lambda>0$ take $L=\lambda n$. When $\tau\ge e^{-qn}$ and $n$ is sufficiently large, $\tau 2^{nA}\ge L^\rho$. According as $\tau Y_n$ is above or below $L^\rho$, [one of the two terms on the right suffices](../FengWangKac/BoltzmannPeakSeriesClipping.lean) in
+$$
+ \tau^{-1}\le L^{-\rho}Y_n+L(\tau H^A)^{-1/\rho}\tau^{-1}.
+$$
+Choose a short left interval on which the Dini integral is below $q/(4\lambda)$. [Integration](../FengWangKac/BoltzmannPeakSeriesLogIntegral.lean) from $\tau=e^{-qn}$ to the length of that interval gives a lower bound $(q/4)\lambda^\rho n^{1+\rho}$ for the integral of $Y_n$ for all large $n$. Now let $\lambda$ increase.
+
+The [global criterion](../FengWangKac/BoltzmannPeakSeriesCriteria.lean) is an $O(n^{2-A})$ bound on any unbounded subsequence for one left interval at each positive $T$. For uniform entropic chaos it suffices to test times up to which pointwise entropic chaos holds. Proving this bound under the original hypotheses alone is open.
+
 ### Left integral of the collision potential
 
 For $s<T$ suppose $Z\ge0$ belongs to $L^1((s,T])$ and
