@@ -3584,6 +3584,7 @@ import FengWangKac.BoltzmannStaticCost
 import FengWangKac.BoltzmannStaticDensity
 import FengWangKac.BoltzmannStaticEnergy
 import FengWangKac.BoltzmannStaticEntropy
+import FengWangKac.BoltzmannStaticEnvelope
 import FengWangKac.BoltzmannStaticEstimate
 import FengWangKac.BoltzmannStaticEvolution
 import FengWangKac.BoltzmannStaticFlux
@@ -3597,6 +3598,7 @@ import FengWangKac.BoltzmannStaticNear
 import FengWangKac.BoltzmannStaticNet
 import FengWangKac.BoltzmannStaticOtherHit
 import FengWangKac.BoltzmannStaticPayment
+import FengWangKac.BoltzmannStaticPoint
 import FengWangKac.BoltzmannStaticProduct
 import FengWangKac.BoltzmannStaticProductLaw
 import FengWangKac.BoltzmannStaticProduction
