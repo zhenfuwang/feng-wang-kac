@@ -308,6 +308,39 @@ Each of the two integrals is at most $H_k(t)$. This result uses $0<\nu<1$ and pe
    The [localized Hardy inequality](../FengWangKac/BoltzmannWeightedCapHardy.lean) transfers this bound to the density. The derivative of the cutoff contributes only on $1\le |v-x|\le2$. Polynomial moments control this term and the initial radius. This proves the [uniform estimate on regular slices](../FengWangKac/BoltzmannWeightedCapEndpoint.lean).
 4. The [measurable lower limit](../FengWangKac/BoltzmannWeightedDissBudget.lean) of the weighted costs is finite almost everywhere. [Lower semicontinuity](../FengWangKac/BoltzmannWeightedEndpointLower.lean) along a subsequence of bounded cost gives both estimates at each such time.
 
+### A weighted moment of the logarithmic gradient
+
+Write $G=2\nabla\sqrt{u}$ for the canonical weak gradient and $S=G/\sqrt{u}$ on the set where $u>0$. This set has full velocity measure at each nonnegative time. For $0<\nu\le1$ and every integer $k\ge0$, [ScorePower.time](../FengWangKac/BoltzmannScorePowerTime.lean) proves
+
+$$
+ \int_s^t\!\int_{\mathbb R^3}\langle v\rangle^k u_\tau(v)|S_\tau(v)|^{2+\nu}\,dv\,d\tau
+ \le C_k(1+t-s),\qquad 0\le s\le t.
+$$
+
+The estimate holds for every viscosity limit under the power-angle assumptions, including the strictly supercritical range. The constant is independent of the starting time. The proof uses the existing Gaussian lower bound, the uniform polynomial moments and weighted Fisher information, and the interval estimates for weighted Fisher dissipation. No regularity of the time interval is assumed.
+
+**The short arc.** On a smooth approximating slice $f$, write $S=\nabla\log f$, $Z=|S(x)|$, $X=\langle x\rangle$ and $F(x)=X^k f(x) Z^{2+\nu}$. Fix a large number $T$ depending only on $k$. For $Z\le32TX$ the weighted Fisher estimates suffice. Otherwise put $r=T/Z$. The [orientation estimate](../FengWangKac/BoltzmannScorePowerOrientation.lean) selects a set of collision parameters of measure at least $\pi/3$ on which the partner $w$ satisfies $|w|\le4$ and the initial tangent of the relative velocity has scalar product at least $Z$ with $S(x)$. This follows by taking a unit ball of partners and averaging over four tangent directions.
+
+Write $x_\theta=x+\delta_\theta$, $w_\theta=w-\delta_\theta$ along such an arc. Since $rX\le1/32$, $|\delta_\theta|\le1$ for $0\le\theta\le r$. Integrating the derivative of $\log f(x_\theta)$ gives the [alternative](../FengWangKac/BoltzmannScorePowerGrowth.lean)
+
+$$
+ rZ^2\le1024X^2\int_0^r |S(x)-S(x_\theta)|^2\,d\theta
+ \quad\text{or}\quad
+ f(x)\le e^{-T/32} f(x_\theta)\quad(r/2<\theta\le r).
+$$
+
+In the latter case, if $|S(x_\theta)|$ lies outside $[Z/2,2Z]$, then $Z^2\le4|S(x)-S(x_\theta)|^2$. In the remaining case the [comparison at the two ends](../FengWangKac/BoltzmannScorePowerCompare.lean) transfers the integrand to $x_\theta$. For a velocity $y$ distribute $F(y)$ uniformly over $0<\theta\le2T/|S(y)|$, assigning zero when $S(y)=0$. The displacement is independent of $x$ at fixed angle and relative velocity. Thus translation and Fubini [bound the transferred integral](../FengWangKac/BoltzmannScorePowerAggregate.lean) by $|B_5|\int F$, before multiplication by the exponentially small coefficient. This argument accounts for the variation of the integration interval with the score.
+
+**The difference term.** The [two retained squares](../FengWangKac/BoltzmannScorePowerSplit.lean) control the first particle's score difference up to the scores of $w$ and $w_\theta$. The [partner terms](../FengWangKac/BoltzmannScorePowerPartners.lean) cost at most $9rI(f)$ after weighting by their densities and integrating the angle and relative velocity. Here $\cos(\theta/2)^{-3}\le8$ controls the second change of variables. The Gaussian floor applies on the entire partner ball. The weight of index $k+5$ also pays for the kinetic factor because $-3<\gamma\le-2$. The angular density is at least $l r^{-1-\nu}$ on $(0,r]$. The [scale cancellation](../FengWangKac/BoltzmannScorePowerScale.lean) is exact since $Z^\nu r^\nu=T^\nu$. Choosing $T$ large enough absorbs the transferred term and gives the [static inequality](../FengWangKac/BoltzmannScorePowerStatic.lean).
+
+**Passage to the limit.** At a fixed time let $f_i\to u$ almost everywhere and $G_i=2\nabla\sqrt{f_i}\rightharpoonup G$ in $L^2$. Put $a=|S|$, $b_i=|\nabla\log f_i|$ and truncate $W=\langle v\rangle^k a^\nu$ by $W_N=W\mathbf1_{\{W\le N\}}$. The multipliers $\sqrt{W_N\min(u,f_i)/f_i}$ are bounded and converge almost everywhere to $\sqrt{W_N}$. Use the [supporting inequality](../FengWangKac/BoltzmannScorePowerYoung.lean)
+
+$$
+ (2+\nu)a^\nu b_i^2\le 2b_i^{2+\nu}+\nu a^{2+\nu}.
+$$
+
+Weak lower semicontinuity for the multiplied gradients bounds $(2+\nu)\int W_N |G|^2$ by twice the lower limit of the score moments plus $\nu\int W_N |G|^2$. [Cancellation and removal of the truncation](../FengWangKac/BoltzmannScorePowerLower.lean) preserve the constant. Apply this on the slices with finite lower dissipation cost, then integrate in time.
+
 ### Strong mixed density estimates beyond the cubic
 
 Let $0<\nu<1$ and $p=1+2/(1-\nu)$. For every nonnegative integer $j$, [DensityGain.intervals](../FengWangKac/BoltzmannDensityGainExponent.lean) proves that $\langle v\rangle^j u_t$ belongs to $L^p_v$ for almost every $t>0$, and for all $0\le s\le t$,
