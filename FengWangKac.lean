@@ -619,6 +619,9 @@ import FengWangKac.BoltzmannCorrection
 import FengWangKac.BoltzmannCorrectionTail
 import FengWangKac.BoltzmannCostLimit
 import FengWangKac.BoltzmannCovarianceGap
+import FengWangKac.BoltzmannCriticalBandArc
+import FengWangKac.BoltzmannCriticalBandChord
+import FengWangKac.BoltzmannCriticalBandHit
 import FengWangKac.BoltzmannCriticalBarrier
 import FengWangKac.BoltzmannCriticalBudget
 import FengWangKac.BoltzmannCriticalClassical
