@@ -948,6 +948,34 @@ with waiting times proportional to $r^\nu$ yields $E_M(T,1)\le XM^{1-Q}$
 and hence regularity. [Enlarging the tested radius](../FengWangKac/BoltzmannWindowMassExpand.lean)
 by a fixed factor allows arbitrarily short windows.
 
+### A finite unweighted weak bound at the critical exponent
+
+Assume $\gamma+\nu<-2$ and put $P=3/(3+\gamma+\nu)>3$. For every viscosity limit in the project and every $T>0$, [CriticalBand.criterion](../FengWangKac/BoltzmannCriticalBandEndpoint.lean) proves
+
+$$
+ \begin{aligned}
+  &u\text{ is locally bounded at }T\\
+  &\qquad\Longleftrightarrow\quad
+  \exists\,s\in[0,T):\quad
+  \sup_{s<t<T}\ \sup_{M\ge1} M^P\,|\{v:u_t(v)>M\}|<\infty .
+ \end{aligned}
+$$
+
+There is no prescribed smallness, no velocity weight and no condition on the slice at $T$. The time supremum is essential to the statement. For the sufficient direction, [integrate the distribution function](../FengWangKac/BoltzmannCriticalBandDistribution.lean) and use continuity of the integral of $(u_t-M)_+$ to extend the resulting estimate to the closed interval. The necessity follows from the local upper bound and unit mass.
+
+The main step is [CriticalBand.all_balls](../FengWangKac/BoltzmannCriticalBandAllBalls.lean). With $\kappa=-(\gamma+\nu)$, for every $s<\tau\le T$ and $j>0$ the bound above gives
+
+$$
+ \lim_{r\downarrow0}\ \sup_{\tau\le t\le T}\ \sup_y
+ \langle y\rangle^{3j} r^{-\kappa}
+ \int_{\overline B(y,r)}u_t(v)\,dv=0 .
+$$
+
+* **Bounded velocities.** At a cap above a fixed critical mass, the [pressure estimate](#pressure-at-a-cap-of-critical-mass) gives a uniform bound at the tested point. The [localized iteration](../FengWangKac/BoltzmannCriticalBandInterior.lean) needs only that value of the pressure. It compares two radii at one terminal time, using a short interval of backward control for the larger radius. Each successive high maximum consumes a fixed amount of a telescoping sum bounded by the terminal pressure. This yields [uniform decay on bounded sets](../FengWangKac/BoltzmannCriticalBandVanish.lean).
+* **Large velocities.** The [pressure cost](../FengWangKac/BoltzmannCriticalBandPolynomial.lean) at a cap of relative mass $\lambda$ is at most $\lambda^{-\eta}$ for some finite $\eta$ and all sufficiently small $\lambda$. The delay and upper radius are independent of $\lambda$. Choose a small parameter $\rho$ with $\langle y\rangle=\rho^{-\theta}$ and take $\lambda=\rho^{\mu/\eta}$. The [choice of scales](../FengWangKac/BoltzmannCriticalBandFamily.lean) allows pressure of order $\rho^{-\mu}$ while preserving contraction. A [polynomial moment](../FengWangKac/BoltzmannCriticalBandBase.lean) controls the first radius, which is a fixed power of $\rho$, and every larger radius up to one. [Descending to smaller radii](../FengWangKac/BoltzmannCriticalBandDescend.lean) then gives the required decay. The velocity exponent $\theta$ is chosen small enough to absorb the factor $\rho^{-3j\theta}$.
+
+Under the datum and angular gap hypotheses, [CriticalBand.global_iff and CriticalBand.uniform_chaos](../FengWangKac/BoltzmannCriticalBandGlobal.lean) connect this test to a global classical representative, the quantitative conclusions and uniform entropic chaos. For uniform chaos it suffices to verify the endpoint condition at times $T$ for which pointwise entropic chaos holds throughout $[0,T]$. The existence of a finite critical bound for general strictly supercritical data remains open.
+
 ### Pressure at a cap of critical mass
 
 Let $\kappa=-(\gamma+\nu)\in[2,3)$ and $P=3/(3-\kappa)$. For a viscosity limit and $0\le s<\tau\le T$, assume
