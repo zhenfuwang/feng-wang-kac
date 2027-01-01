@@ -3525,9 +3525,12 @@ import FengWangKac.BoltzmannSamplingPropagate
 import FengWangKac.BoltzmannSamplingTrace
 import FengWangKac.BoltzmannScaleSumBand
 import FengWangKac.BoltzmannScaleSumError
+import FengWangKac.BoltzmannScaleSumLimit
 import FengWangKac.BoltzmannScaleSumLocal
+import FengWangKac.BoltzmannScaleSumPeak
 import FengWangKac.BoltzmannScaleSumStatic
 import FengWangKac.BoltzmannScaleSumSum
+import FengWangKac.BoltzmannScaleSumTime
 import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
