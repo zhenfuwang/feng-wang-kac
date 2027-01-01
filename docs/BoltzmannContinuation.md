@@ -36,6 +36,32 @@ At radii $r\ge a$ up to one, a total variation error at most $a^3$ gives a cubic
 
 This independence closes the argument. For $-3<\alpha<\gamma$, the singular partner weight has inverse power $-2(\alpha+2)<2$. Quadratic cap growth bounds its integral and yields a [uniform increment estimate for high moments](../FengWangKac/BoltzmannSpatialMomentUniform.lean). First choose the moment ceiling strictly above this bound. Then [choose the starting radius](../FengWangKac/BoltzmannMorreyDataRadius.lean) using that ceiling for the velocity tails. Finally choose the entropy tolerance by Pinsker's inequality and entropy dissipation. A [first contact with the moment ceiling](../FengWangKac/BoltzmannMorreyDataBootstrap.lean) is impossible. Continuity of each cap up to a putative first singular time [contradicts terminal concentration](../FengWangKac/BoltzmannMorreyDataContinue.lean). The step $Wa^{j-\kappa}\le1$ and the iteration both use the strict gap in the exponent.
 
+### Initial data at the critical mass exponent
+
+The power $j>\kappa$ can be replaced by the critical exponent itself under two additional controls. Fix a reference Maxwellian $M_{\tau,w}$ and any finite $I\ge1$. In the range $2\le\kappa=-\gamma-\nu<3$, [ISV.near_critical_morrey](../FengWangKac/BoltzmannLogMorreyChaos.lean) gives integers $n,m$ with $m$ even, a bound $B$ and a number $\varepsilon>0$. For every initial moment bound $N$ and every $R>0$ there is an entropy tolerance $\eta>0$ such that the following initial estimates suffice.
+
+$$
+ \sup_x\int |v-x|^{-\kappa}f_0(v)\,dv\le I,\qquad
+ \sup_{x,\,0<r\le R}(1+|x|)^n r^{-\kappa} m_0(x,r)\le\varepsilon,
+$$
+$$
+ \int\langle v\rangle^m f_0(v)\,dv\le N,\qquad
+ H(f_0\mid M_{\tau,w})\le\eta .
+$$
+
+The conclusions include the global classical solution, the particle estimates, time-uniform entropic chaos, relaxation and a uniform Gaussian lower bound for each datum. The entire family satisfies
+$$
+ \sup_{t\ge0,\,x}\int |v-x|^{-\kappa} f_t(v)\,dv\le B,\qquad
+ \sup_{t\ge0}\int\langle v\rangle^m f_t(v)\,dv\le M
+$$
+with $M$ chosen before $R$. In particular $\varepsilon$ is fixed before $R$ and $N$. The entropy tolerance can decrease with $R$. A common bound for a family requires a common positive radius. The inverse moment and the small weighted ball bound are separate hypotheses.
+
+**Proof.** Temporarily bound every truncated potential $\mathcal P_r(t,x)=\int\max(r,|v-x|)^{-\kappa} f_t(v)\,dv$ by $B$. This gives quadratic mass growth. The [moment estimate and entropy inequality](../FengWangKac/BoltzmannLogMorreySupply.lean) give one starting radius $a\le R$ with a small, sufficiently weighted cap bound, and the occupied-volume estimate used above.
+
+At center $y$ the target for the cap at radius $r\le a$ is $(U+|y|)^{-s}r^\kappa$. The [angular parameters](../FengWangKac/BoltzmannLogMorreyPlan.lean) depend on $y$ through $\rho=(U+|y|)^{-1/\theta}$. Write $J=\rho^{-1}\ge2$ for the enlargement and $Q$ for the localization parameter. If $QJr\ge a$, the estimate at $a$ gives the target by spending a fixed number of velocity powers. Otherwise the [localized comparison](../FengWangKac/BoltzmannLogMorreyLocalized.lean) needs only the initial cap and the estimate at $Jr$ for centers within $5QJr$ of $y$. The weights there differ by a factor at most two. This [induction](../FengWangKac/BoltzmannLogMorreyCascade.lean) keeps the exact power $\kappa$.
+
+The [short-time comparison](../FengWangKac/BoltzmannLogMorreyWindow.lean) has an amplification factor independent of $B$. Its duration $\delta$ can depend on $B$. For any $t>0$ use the radius $b=\min\{a,(t/\delta)^{1/\nu}\}$. Throughout $[t-\delta b^\nu,t]$ the potential at $b$ is bounded in terms of the initial inverse moment or the thermal comparison at $a$. The weighted cap bound on this interval gives a [power improvement below that radius](../FengWangKac/BoltzmannMorreyDataWaiting.lean). Summing the small scales [improves the pressure ceiling to $B-1$](../FengWangKac/BoltzmannLogMorreyRefinement.lean). On a compact classical interval, a [uniform truncation](../FengWangKac/BoltzmannLogMorreyTruncate.lean) and continuity at the truncation radius close the bootstrap. The [closed estimates](../FengWangKac/BoltzmannLogMorreyClosed.lean) persist up to a putative finite terminal time. The power improvement there contradicts [terminal concentration](../FengWangKac/BoltzmannLogMorreyContinue.lean).
+
 ### Small entropy without a common peak or Fisher bound
 
 Fix the collision parameters in the strictly supercritical range and choose
