@@ -2863,6 +2863,9 @@ import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogGronwall
 import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
+import FengWangKac.BoltzmannLogMorreyBand
+import FengWangKac.BoltzmannLogMorreyIntegrated
+import FengWangKac.BoltzmannLogMorreyMotion
 import FengWangKac.BoltzmannLogPeakBudget
 import FengWangKac.BoltzmannLogPeakCondition
 import FengWangKac.BoltzmannLogPeakGeometry
