@@ -2864,7 +2864,9 @@ import FengWangKac.BoltzmannLogGronwall
 import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
 import FengWangKac.BoltzmannLogMorreyBand
+import FengWangKac.BoltzmannLogMorreyContraction
 import FengWangKac.BoltzmannLogMorreyIntegrated
+import FengWangKac.BoltzmannLogMorreyLocalized
 import FengWangKac.BoltzmannLogMorreyMotion
 import FengWangKac.BoltzmannLogPeakBudget
 import FengWangKac.BoltzmannLogPeakCondition
