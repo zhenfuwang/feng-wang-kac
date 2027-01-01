@@ -46,6 +46,7 @@ import FengWangKac.BoltzmannAccumulatedTest
 import FengWangKac.BoltzmannActiveLog
 import FengWangKac.BoltzmannAdaptiveAdvance
 import FengWangKac.BoltzmannAdaptiveCoarse
+import FengWangKac.BoltzmannAdaptiveComparison
 import FengWangKac.BoltzmannAdaptiveCone
 import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveFrozen
@@ -58,6 +59,9 @@ import FengWangKac.BoltzmannAdaptivePower
 import FengWangKac.BoltzmannAdaptivePrice
 import FengWangKac.BoltzmannAdaptiveRatio
 import FengWangKac.BoltzmannAdaptiveSeed
+import FengWangKac.BoltzmannAdaptiveSpatial
+import FengWangKac.BoltzmannAdaptiveVariation
+import FengWangKac.BoltzmannAdaptiveWindow
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
 import FengWangKac.BoltzmannAdditiveEnergy
