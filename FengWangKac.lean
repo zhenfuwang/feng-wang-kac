@@ -2991,6 +2991,9 @@ import FengWangKac.BoltzmannMassLeftSides
 import FengWangKac.BoltzmannMassLeftStart
 import FengWangKac.BoltzmannMassLeftStep
 import FengWangKac.BoltzmannMassLeftTrade
+import FengWangKac.BoltzmannMassScaleBudget
+import FengWangKac.BoltzmannMassScaleLog
+import FengWangKac.BoltzmannMassScaleProfile
 import FengWangKac.BoltzmannMassTimeBall
 import FengWangKac.BoltzmannMassTimeCoarse
 import FengWangKac.BoltzmannMassTimeDrift
