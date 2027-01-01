@@ -771,11 +771,15 @@ import FengWangKac.BoltzmannDeflection
 import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelayedCriterion
+import FengWangKac.BoltzmannDelayedEnvelope
 import FengWangKac.BoltzmannDelayedGradient
+import FengWangKac.BoltzmannDelayedGrid
 import FengWangKac.BoltzmannDelayedGrowth
 import FengWangKac.BoltzmannDelayedIteration
+import FengWangKac.BoltzmannDelayedLogarithmic
 import FengWangKac.BoltzmannDelayedLoss
 import FengWangKac.BoltzmannDelayedObstruction
+import FengWangKac.BoltzmannDelayedRemainder
 import FengWangKac.BoltzmannDelayedSchedule
 import FengWangKac.BoltzmannDelayedWitness
 import FengWangKac.BoltzmannDelete
