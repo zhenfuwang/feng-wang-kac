@@ -2993,6 +2993,7 @@ import FengWangKac.BoltzmannMassLeftStep
 import FengWangKac.BoltzmannMassLeftTrade
 import FengWangKac.BoltzmannMassScaleBudget
 import FengWangKac.BoltzmannMassScaleCriterion
+import FengWangKac.BoltzmannMassScaleGlobal
 import FengWangKac.BoltzmannMassScaleHigh
 import FengWangKac.BoltzmannMassScaleLog
 import FengWangKac.BoltzmannMassScaleProfile
