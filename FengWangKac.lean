@@ -2467,6 +2467,9 @@ import FengWangKac.BoltzmannLargeTimeCriterion
 import FengWangKac.BoltzmannLargeTimeLimits
 import FengWangKac.BoltzmannLargeTimeResult
 import FengWangKac.BoltzmannLateTime
+import FengWangKac.BoltzmannLeftPeakCubic
+import FengWangKac.BoltzmannLeftPeakPotential
+import FengWangKac.BoltzmannLeftPeakSplit
 import FengWangKac.BoltzmannLinearGibbs
 import FengWangKac.BoltzmannLinearLaw
 import FengWangKac.BoltzmannLinearSwap
