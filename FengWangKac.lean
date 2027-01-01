@@ -2820,6 +2820,8 @@ import FengWangKac.BoltzmannMixedTrilinear
 import FengWangKac.BoltzmannMixedVariance
 import FengWangKac.BoltzmannMixedVariation
 import FengWangKac.BoltzmannMixedWindowActive
+import FengWangKac.BoltzmannMixedWindowCharge
+import FengWangKac.BoltzmannMixedWindowCriterion
 import FengWangKac.BoltzmannMixedWindowDistribution
 import FengWangKac.BoltzmannMixedWindowDuration
 import FengWangKac.BoltzmannMixedWindowExclusion
