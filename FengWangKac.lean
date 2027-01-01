@@ -3761,6 +3761,7 @@ import FengWangKac.BoltzmannWeightedDissTangent
 import FengWangKac.BoltzmannWeightedDissTime
 import FengWangKac.BoltzmannWeightedEndpointLimit
 import FengWangKac.BoltzmannWeightedEndpointLower
+import FengWangKac.BoltzmannWeightedEndpointRegular
 import FengWangKac.BoltzmannWeightedEndpointScheme
 import FengWangKac.BoltzmannWeightedIncrement
 import FengWangKac.BoltzmannWeightedRadial
