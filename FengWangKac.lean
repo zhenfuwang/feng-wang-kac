@@ -672,6 +672,10 @@ import FengWangKac.BoltzmannContinuationVolume
 import FengWangKac.BoltzmannContinuationWeak
 import FengWangKac.BoltzmannContinuationWeights
 import FengWangKac.BoltzmannContraction
+import FengWangKac.BoltzmannCoreCrossingControl
+import FengWangKac.BoltzmannCoreCrossingCore
+import FengWangKac.BoltzmannCoreCrossingFisher
+import FengWangKac.BoltzmannCoreCrossingLifespan
 import FengWangKac.BoltzmannCorrectedBalance
 import FengWangKac.BoltzmannCorrectedInitial
 import FengWangKac.BoltzmannCorrectedRate
