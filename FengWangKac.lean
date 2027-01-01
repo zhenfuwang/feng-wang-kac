@@ -758,6 +758,7 @@ import FengWangKac.BoltzmannCriticalMissGain
 import FengWangKac.BoltzmannCriticalMissGlobal
 import FengWangKac.BoltzmannCriticalMissGrid
 import FengWangKac.BoltzmannCriticalMissGridCriterion
+import FengWangKac.BoltzmannCriticalMissGridGlobal
 import FengWangKac.BoltzmannCriticalMissIntervals
 import FengWangKac.BoltzmannCriticalMissMoment
 import FengWangKac.BoltzmannCriticalMissMomentGlobal
