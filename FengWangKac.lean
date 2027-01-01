@@ -3731,6 +3731,9 @@ import FengWangKac.BoltzmannWeightedAngular
 import FengWangKac.BoltzmannWeightedCapAngular
 import FengWangKac.BoltzmannWeightedCapBall
 import FengWangKac.BoltzmannWeightedCapChoice
+import FengWangKac.BoltzmannWeightedCapCutoff
+import FengWangKac.BoltzmannWeightedCapFlux
+import FengWangKac.BoltzmannWeightedCapHardy
 import FengWangKac.BoltzmannWeightedCapLocal
 import FengWangKac.BoltzmannWeightedCapMass
 import FengWangKac.BoltzmannWeightedCapPowers
