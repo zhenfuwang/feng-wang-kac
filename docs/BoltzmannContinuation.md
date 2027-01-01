@@ -272,6 +272,36 @@ for every finite disjoint family $(s_i,t_i]\subset(0,\infty)$ with $t_i\in E$ an
 
 In particular the [critical Hausdorff measure](../FengWangKac/BoltzmannSharpGapHausdorff.lean) $\mathcal H^{\sigma/\nu}(E)$ vanishes. The [covering number](../FengWangKac/BoltzmannSharpGapCovers.lean) by intervals of radius $r$ is $o(r^{-\sigma/\nu})$. Neither bound implies that $E$ is empty.
 
+### A comparison in terms of the limit density
+
+Keep $p=\sigma/(1-\sigma)$ and $q=\nu/(1-\sigma)$ with $\sigma>0$. Set $Y=M^{-p}$ on the regular set $\mathcal R=(0,\infty)\setminus E$ and $Y=0$ on the singular set $E$. On $\mathcal R$ use the [coefficient](../FengWangKac/BoltzmannPhysicalPeakBudget.lean)
+
+$$
+ B_i(t)=1+\sup_{x\in\mathbb R^3}\int_{\mathbb R^3}
+ \frac{\langle v\rangle^i f_t(v)}{|v-x|^{2+\nu}}\,dv .
+$$
+
+Extend it by zero elsewhere. For each integer $i\ge0$, $\int_s^t B_i(r)\,dr\le K_i(1+t-s)$ for $0\le s\le t$. For one such $i$ and a fixed $G>0$, [Physical.comparison](../FengWangKac/BoltzmannPhysicalPeakComparison.lean) proves that for all $0<s\le t$,
+
+$$
+ Y(s)+\frac p2\int_{(s,t)\cap\mathcal R}M(r)^{q-p}\,dr
+ \le Y(t)+G\int_s^t B_i(r)\,dr .
+$$
+
+This works even without knowing that $E$ has measure zero. Both integrals charge only regular times. The right side involves the limit density itself and carries no defect measure.
+
+On compact regular intervals, the [weighted supremum estimate](../FengWangKac/BoltzmannPhysicalPeakDifference.lean) uses the local integrability of $|v|^{-2-\nu}$ and the integrability of $\langle v\rangle^{-4}$ at infinity. Together with strong convergence on these intervals it gives [uniform control of the approximating potentials](../FengWangKac/BoltzmannPhysicalPeakTransfer.lean) by $B_i$. This gives the [regular interval comparison](../FengWangKac/BoltzmannPhysicalPeakRegular.lean). At each singular time, the excess mass above every finite level is positive. Continuity in $L^1$ gives [continuity of the reciprocal](../FengWangKac/BoltzmannPhysicalPeakZero.lean) from both sides. Stopping at the first zero gives the comparison without the damping integral. Restore the integral first on closed subsets of the regular set, then [exhaust the regular set](../FengWangKac/BoltzmannPhysicalPeakExhaustion.lean).
+
+In fact $Y$ is [absolutely continuous on every compact interval of positive times](../FengWangKac/BoltzmannPeakAbsolutePower.lean). For each $\delta>0$, $\max(Y,\delta)$ is Lipschitz there. For $w=\min(Y,\delta)$, [adding a primitive](../FengWangKac/BoltzmannPeakAbsoluteLow.lean) of $L_\delta=GB_i\mathbf1_{\{Y<2\delta\}}$ makes $w$ nondecreasing. The [sum of absolute increments](../FengWangKac/BoltzmannPeakAbsoluteSpend.lean) of $w$ on disjoint subintervals is at most $\delta+2\int L_\delta$. This tends to zero by dominated convergence because $B_i$ vanishes wherever $Y=0$.
+
+When $0<\sigma<\nu$, put $\theta=\sigma/\nu$. For **all** $T\in E$ and $0<h<T$, the [necessary lower bound](../FengWangKac/BoltzmannPeakCostLower.lean) is
+
+$$
+ \int_{T-h}^T B_i(r)\,dr\ \ge\ G^{-1}\min(1,p/2)\,h^\theta .
+$$
+
+If $Y$ reaches $h^\theta$ on this interval, apply the comparison from that time to $T$. Otherwise $M^{q-p}\ge h^{\theta-1}$ almost everywhere there by almost everywhere regularity. Apply the comparison to the whole interval. The unit interval bound by itself does not exclude this concentration.
+
 ### Detecting every singular time from one slice
 
 Let $u$ be any limit in the approximation scheme, $\sigma\ge0$, $\kappa=2+\sigma$ and $T>0$. Call $T$ regular here when $u$ is essentially bounded in velocity with a common bound on a two-sided time neighborhood of $T$. [Superlevel.regular_height_iff and regular_power_iff](../FengWangKac/BoltzmannSuperlevelTrace.lean) identify this property with either of the following conditions on **the single slice** $u_T$.
