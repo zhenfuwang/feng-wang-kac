@@ -4238,8 +4238,14 @@ import FengWangKac.BoltzmannTimeGain
 import FengWangKac.BoltzmannTimeGrid
 import FengWangKac.BoltzmannTinyProduction
 import FengWangKac.BoltzmannTraceLocalDescent
+import FengWangKac.BoltzmannTraceLocalEquivalence
+import FengWangKac.BoltzmannTraceLocalLift
+import FengWangKac.BoltzmannTraceLocalPlan
 import FengWangKac.BoltzmannTraceLocalRegion
+import FengWangKac.BoltzmannTraceLocalRegular
 import FengWangKac.BoltzmannTraceLocalSteps
+import FengWangKac.BoltzmannTraceLocalTrade
+import FengWangKac.BoltzmannTraceLocalWeight
 import FengWangKac.BoltzmannTransfer
 import FengWangKac.BoltzmannTransformLimit
 import FengWangKac.BoltzmannTranslateIntegral
