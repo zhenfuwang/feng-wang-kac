@@ -21,6 +21,10 @@ import FengWangKac.BernsteinPropagation
 import FengWangKac.BernsteinQuotient
 import FengWangKac.BernsteinSpace
 import FengWangKac.BernsteinTime
+import FengWangKac.BoltzmannAccumulatedAbsorb
+import FengWangKac.BoltzmannAccumulatedBarrier
+import FengWangKac.BoltzmannAccumulatedContact
+import FengWangKac.BoltzmannAccumulatedFlux
 import FengWangKac.BoltzmannActiveLog
 import FengWangKac.BoltzmannAdditive
 import FengWangKac.BoltzmannAdditiveDouble
