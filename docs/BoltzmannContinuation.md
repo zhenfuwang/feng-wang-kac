@@ -412,6 +412,48 @@ At a possible [failure of descent](../FengWangKac/BoltzmannCriticalTailStep.lean
 
 For the [volume version](../FengWangKac/BoltzmannCriticalTailLight.lean), take $(P-1)/2<d<e/a$. At a time $T-M^{-ad}<t<T$, all the volume bounds for levels between $M$ and $M^d$ apply. Sum the dyadic inequalities $E_L\le L V_L+E_{2L}$ up to $M^d$. Uniform weighted cubic estimates bound the remainder by $C U^{-3P}M^{-2d}$. They also control $V_M$ by $C_n U^{-n}M^{-3}$ for any integer $n$, which [removes the region](../FengWangKac/BoltzmannCriticalTailExterior.lean) $U\ge M^\varepsilon$.
 
+### Time averages at the critical scale
+
+Keep $P=3/(3+\gamma+\nu)$ and $e=P\nu/3$, and fix any $c>0$. [CriticalWindow.criterion](../FengWangKac/BoltzmannCriticalWindowMean.lean) gives $\eta>0$ independent of $T>0$ for which regularity at $T$ is equivalent to
+
+$$
+ \int_{T-cM^{-e}}^T E_M(t,V)\,dt
+ \le \eta V^{-9/\nu} M^{1-P-e}
+ \quad\text{for every sufficiently large } M \text{ and every } V\ge1.
+$$
+
+This uses the exact time exponent $e$. It allows exceptional times, at the cost of a stronger velocity weight. The constant $\eta$ can depend on $c$. In Lean the negative-time extension of the integrand is constant at the initial value. All relevant windows lie in positive time once $M$ is large.
+
+The [sparse version](../FengWangKac/BoltzmannCriticalWindowSparse.lean) fixes any $d$ such that $de>-2-\gamma$. For a suitable $\eta>0$, regularity at $T$ is equivalent to the same estimate for
+
+$$
+ R\le M<R^d,\qquad 1\le V<M^\varepsilon
+$$
+
+for some $\varepsilon>0$ and **arbitrarily large** $R$. The sequence of starting scales may depend on $T$ and may have arbitrarily large gaps. At a singular time, for each $\varepsilon>0$ every sufficiently large $R$ must give a violation somewhere in that range. The [global theorem and particle implication](../FengWangKac/BoltzmannCriticalWindowGlobal.lean) use the same quantifiers as for the volume criterion. In particular, if uniform entropic chaos fails then there is a single $T>0$ with pointwise entropic chaos on $[0,T]$ at which this concentration is necessary for every admissible $c,d$. The estimates proved so far leave this possibility open.
+
+#### Why one velocity threshold per density level suffices
+
+Take $\theta=1+\gamma/3$. Choose $P<Q<1/\theta$ with $Q-3<d(Q-P)$, possible precisely under the stated condition on $d$. A bound on $\int u_t^3$ initializes the iteration for levels up to $R$ with $X=B R^{Q-3}$, $B$ fixed. At level $M$, put
+
+$$
+ Y=XM^{1-Q},\qquad z=XM^{P-Q},\qquad
+ V=\max(1,(\delta/z)^{\nu/9}),\qquad
+ J=K\max(1,z^\theta)M^e .
+$$
+
+The cap estimate from the preceding level is bounded by $J$. Increase $K$ so that the time between $s=T-cM^{-e}$ and $T-c(2M)^{-e}$ suffices for the [descent step](../FengWangKac/BoltzmannCriticalWindowClock.lean). The [normalization](../FengWangKac/BoltzmannCriticalWindowNormalization.lean) gives $\max(1,z^\theta)\delta V^{-9/\nu}\le z$ for $0<\delta\le1$. Hence the time test at just this $V$ bounds $C_Q J\int_s^T E_M(t,V)\,dt$ by $Y/2$ for $\eta$ small enough, where $C_Q=32\beta_2(2^Q+1)$ and $\beta_2$ is the angular second moment.
+
+If the bound $E_M(\tau,1)\le Y$ fails at some $\tau\in[T-c(2M)^{-e},T)$, compare the total excess on $[s,\tau]$ to
+
+$$
+ Z(t)=Y/2+\beta_2 JY(\tau-t)+ C_Q J\int_s^t E_M(y,V)\,dy .
+$$
+
+At [first contact](../FengWangKac/BoltzmannCriticalWindowDescent.lean) the total excess is at least $Y/2$. The collision inequality and nonnegativity of the escaping flux force the [exterior excess below $Y/4$](../FengWangKac/BoltzmannCriticalWindowContact.lean). This excludes $V=1$. Thus $z<\delta$, and at $r=L z^{1/3}M^{-P/3}$ the factor $V^{-3}r^{-\nu}$ equals $L^{-\nu}\delta^{-\nu/3}M^e$. This [excludes contact](../FengWangKac/BoltzmannCriticalWindowExclusion.lean) for sufficiently small $\delta$. Iteration and continuity at $T$ again give exponent $Q$.
+
+For $M\ge R^d$, the choice of $Q$ gives $z\le B M^{(Q-3)/d+P-Q}$ with strictly negative exponent. The [selected cutoff](../FengWangKac/BoltzmannCriticalWindowRange.lean) is then at least a fixed positive power of $M$, so the [weighted cubic bounds](../FengWangKac/BoltzmannCriticalWindowRemote.lean) give the required time integral automatically.
+
 ### An integral constraint on Type II concentration
 
 Let $0<\nu<A=-2-\gamma<1$, $\kappa=2+A-\nu$, $\sigma=\kappa-2$, and $\rho=1-A$. Put $H(t)=\max(1,\|u_t\|_\infty)$ and [define its reciprocal](../FengWangKac/BoltzmannPeakSeriesReciprocal.lean) to be zero at unbounded slices. The [Dini estimate](../FengWangKac/BoltzmannPeakSeriesDini.lean) gives $d>0$ and $K<\infty$, independent of the singular time $T$, such that
