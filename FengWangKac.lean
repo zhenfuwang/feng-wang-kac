@@ -2898,10 +2898,13 @@ import FengWangKac.BoltzmannLocalDrift
 import FengWangKac.BoltzmannLocalEvolution
 import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalExpansion
+import FengWangKac.BoltzmannLocalFisherAlternative
 import FengWangKac.BoltzmannLocalFisherApproximation
 import FengWangKac.BoltzmannLocalFisherAverage
 import FengWangKac.BoltzmannLocalFisherConcentration
+import FengWangKac.BoltzmannLocalFisherContraction
 import FengWangKac.BoltzmannLocalFisherCriterion
+import FengWangKac.BoltzmannLocalFisherDescent
 import FengWangKac.BoltzmannLocalFisherGlobal
 import FengWangKac.BoltzmannLocalFisherGradient
 import FengWangKac.BoltzmannLocalFisherHessian
@@ -2909,6 +2912,7 @@ import FengWangKac.BoltzmannLocalFisherMass
 import FengWangKac.BoltzmannLocalFisherRegular
 import FengWangKac.BoltzmannLocalFisherScale
 import FengWangKac.BoltzmannLocalFisherThin
+import FengWangKac.BoltzmannLocalFisherWindows
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalIntegral
 import FengWangKac.BoltzmannLocalMaster
