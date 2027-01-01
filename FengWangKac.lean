@@ -64,6 +64,9 @@ import FengWangKac.BoltzmannAdaptiveGood
 import FengWangKac.BoltzmannAdaptiveGrowth
 import FengWangKac.BoltzmannAdaptiveIncrement
 import FengWangKac.BoltzmannAdaptiveInterior
+import FengWangKac.BoltzmannAdaptiveMean
+import FengWangKac.BoltzmannAdaptiveMeanCriterion
+import FengWangKac.BoltzmannAdaptiveMeanGlobal
 import FengWangKac.BoltzmannAdaptiveNarrow
 import FengWangKac.BoltzmannAdaptiveOuter
 import FengWangKac.BoltzmannAdaptivePartner
