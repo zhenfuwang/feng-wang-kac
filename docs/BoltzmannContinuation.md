@@ -496,14 +496,14 @@ For every $\sigma=-2-\gamma-\nu>0$, [the first possible loss](../FengWangKac/Bol
 
 ### Velocity regularity on bounded strips
 
-Suppose a viscosity limit has a common essential upper bound on $[s_0,T]$, with $s_0\ge 0$. For $s_0<s\le T$ and $0<\alpha<\nu<1$, [Spatial.interior](../FengWangKac/BoltzmannSpatialIteration.lean) gives a constant $M$ such that the representative obtained from cone averages satisfies
+Suppose a viscosity limit has a common essential upper bound on $[s_0,T]$, with $s_0\ge 0$. For $0<\nu<1$, [Spatial.beyond](../FengWangKac/BoltzmannSpatialAbove.lean) gives an exponent $\nu<\alpha<1$ depending only on $\gamma,\nu$. For each $s_0<s\le T$ there is a constant $M$ such that the representative obtained from cone averages satisfies
 $$
  0\le u_t(x)\le M,\qquad |u_t(x)-u_t(y)|\le M|x-y|^\alpha
  \quad (s\le t\le T,\ x,y\in\mathbb R^3).
 $$
 The estimate is uniform over the entire velocity space. The argument needs the upper bound on the initial strip. Whether such strips cover all positive times for general strictly supercritical data remains open.
 
-At a fixed time, write $f$ for the density and assume a Hölder estimate of order $0\le\delta\le\alpha$. [The initial step](../FengWangKac/BoltzmannSpatialRepresentatives.lean) uses the bounded representative with $\delta=0$. Write $D(x)=\int\psi(v-x)f(v)\,dv$, where $\psi$ is the difference of two unit-height cones of radius $r$ with centers at distance at most $r$. In moving frames let $z$ denote the relative velocity, $J$ the radius and frame, $\theta$ the scattering angle, and $k$ the velocity increment. Replacing $f(v-z)$ by $f(x-z)$ in the tested equation yields the [frozen translation term](../FengWangKac/BoltzmannSpatialWeak.lean)
+At a fixed time, write $f$ for the density and assume a Hölder estimate of order $0\le\delta\le\nu$. [The initial step](../FengWangKac/BoltzmannSpatialRepresentatives.lean) uses the bounded representative with $\delta=0$. Write $D(x)=\int\psi(v-x)f(v)\,dv$, where $\psi$ is the difference of two unit-height cones of radius $r$ with centers at distance at most $r$. In moving frames let $z$ denote the relative velocity, $J$ the radius and frame, $\theta$ the scattering angle, and $k$ the velocity increment. Replacing $f(v-z)$ by $f(x-z)$ in the tested equation yields the [frozen translation term](../FengWangKac/BoltzmannSpatialWeak.lean)
 $$
  \int |z|^\gamma f(x-z) [D(x-k)-D(x)]\,d\mu_0(J)\,d\beta(\theta).
 $$
@@ -513,13 +513,25 @@ $$
 $$
 The first term follows from the Hölder modulus for $|z|<R$. The second uses the Fisher translation and rotation bounds on [both the incoming and outgoing supports](../FengWangKac/BoltzmannSpatialTranslation.lean).
 
+For a difference of cones one can [transfer the translation](../FengWangKac/BoltzmannSpatialSigned.lean) to the product $f(v)(f(v-z)-f(x-z))$ before taking absolute values. The [fixed-angle bound](../FengWangKac/BoltzmannSpatialPairing.lean) becomes $C r^{3+\delta}$, uniformly in $\theta$. In the previous estimate the outer part costs $C r^3 R^\gamma\theta$ at fixed angle. Since $R^\gamma\ge 1$, taking the better of the two bounds and using $\min(\theta,r^\delta)\le \theta^q r^{\delta(1-q)}$ gives the [integrated error](../FengWangKac/BoltzmannSpatialFraction.lean)
+$$
+ C r^3\left(r^{\delta-q}R^{3+\gamma+q}+R^\gamma r^{\delta(1-q)}\right).
+$$
+
 At a maximum of $D$, the frozen integrand is nonpositive. For $1+|x|\le X$ the Gaussian lower bound supplies a positive part of the partner density, supported in a ball of radius $1/2$ at distance at least one from $x$. On $Kr<\theta\le 2Kr$, the distribution of $k/\sin(\theta/2)$ under this part has a [uniformly Lipschitz density](../FengWangKac/BoltzmannSpatialShadow.lean) after factoring out a constant times $X^{-3}$. Averaging over the subgroup fixing the kick direction and [coupling neighboring directions](../FengWangKac/BoltzmannSpatialOrbit.lean) gives the Lipschitz estimate. The two cones differ by a translation of size at most $4/K$ in the rescaled variable. After subtracting the constant density $f(x)$, the [return integral](../FengWangKac/BoltzmannSpatialReturn.lean) is bounded by a constant times
 $$
  X^3 K^{-1}r^3(XKr)^\delta.
 $$
 When this is sufficiently small compared with $D(x)$, the [negative contribution](../FengWangKac/BoltzmannSpatialDamping.lean) has magnitude at least a constant times $X^{-3}(Kr)^{-\nu}D(x)$.
 
-[Polynomial moments](../FengWangKac/BoltzmannSpatialLocation.lean) localize every maximum above $r^{3+\delta+\eta}$ to $1+|x|\le r^{-\eta}$. Take $X=r^{-\eta}$, $K=r^{-k}$ and $R=r^a$. The [choice of powers](../FengWangKac/BoltzmannSpatialScales.lean) gives the same $\eta>0$ for all $\delta\le\alpha$. After any [positive waiting time](../FengWangKac/BoltzmannSpatialWaiting.lean) the cone differences are bounded by $r^{3+\delta+\eta}$ at every sufficiently small scale. Passing from cone averages to their limits and iterating gives the asserted estimate.
+[Polynomial moments](../FengWangKac/BoltzmannSpatialLocation.lean) localize every maximum above $r^{3+\delta+\eta}$ to $1+|x|\le r^{-\eta}$. Take $X=r^{-\eta}$, $K=r^{-k}$ and $R=r^a$. The [choice of powers](../FengWangKac/BoltzmannSpatialScales.lean) gives the same $\eta>0$ for all $0\le\delta\le\nu$, including $\delta=\nu$. After any [positive waiting time](../FengWangKac/BoltzmannSpatialWaiting.lean) the cone differences are bounded by $r^{3+\delta+\eta}$ at every sufficiently small scale. Passing from cone averages to their limits and [iterating](../FengWangKac/BoltzmannSpatialIteration.lean) reaches $\nu$. One further step gives $\alpha=\nu+\eta$.
+
+**The equation on regular intervals.** Let $g_t$ denote the representative obtained from cone averages. [Spatial.closed_intervals](../FengWangKac/BoltzmannSpatialPointInterval.lean) applies to every compact interval of positive regular times, including both endpoints. The absolute collision integral $Q_t=Q(g_t,g_t)$ exists at every velocity and $\partial_t g_t=Q_t$ pointwise. With $\rho=\alpha-\nu$, the [estimates](../FengWangKac/BoltzmannSpatialPointBounds.lean) hold uniformly over all velocities and times in the interval,
+$$
+ |g_t(x)-g_s(y)|\le C (|x-y|^\alpha+|t-s|),\qquad
+ |Q_t(x)-Q_s(y)|\le C\max\{|x-y|^\rho, |t-s|^{(1-\nu)\rho/(3+\rho)}\}.
+$$
+There is a single Gaussian lower bound on all positive regular times. At fixed scattering angle the [absolute integral](../FengWangKac/BoltzmannSpatialPointExchange.lean) over spins is bounded by $C\theta^\alpha$ and translating by $h$ costs at most $C|h|^\alpha$ for $|h|\le1$. Integration of the minimum gives the [exponent $\alpha-\nu$](../FengWangKac/BoltzmannSpatialPointSharp.lean) without a further loss. The resulting estimate gives uniform convergence of the derivatives of the cone averages, which [identifies the time derivative](../FengWangKac/BoltzmannSpatialPointTrace.lean).
 
 To apply this regularity to [local comparison](../FengWangKac/BoltzmannSpatialControl.lean), split the velocity increment at relative speed $\rho=\theta^a$. The [integrated row bound](../FengWangKac/BoltzmannSpatialSplit.lean) at a fixed angle is controlled by
 $$
