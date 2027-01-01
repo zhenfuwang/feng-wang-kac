@@ -2397,10 +2397,14 @@ import FengWangKac.BoltzmannHighParticle
 import FengWangKac.BoltzmannHighQuota
 import FengWangKac.BoltzmannHighRare
 import FengWangKac.BoltzmannHighTailCone
+import FengWangKac.BoltzmannHighTailDiscount
 import FengWangKac.BoltzmannHighTailDouble
+import FengWangKac.BoltzmannHighTailEndpoint
 import FengWangKac.BoltzmannHighTailIncrement
 import FengWangKac.BoltzmannHighTailPrice
 import FengWangKac.BoltzmannHighTailPropagation
+import FengWangKac.BoltzmannHighTailSum
+import FengWangKac.BoltzmannHighTailVolume
 import FengWangKac.BoltzmannISVCorollary
 import FengWangKac.BoltzmannISVExistence
 import FengWangKac.BoltzmannISVFolding
