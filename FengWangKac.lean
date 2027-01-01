@@ -3576,12 +3576,15 @@ import FengWangKac.BoltzmannStabilityLoss
 import FengWangKac.BoltzmannStabilityNeighborhood
 import FengWangKac.BoltzmannStabilityTransform
 import FengWangKac.BoltzmannStaticAbsorb
+import FengWangKac.BoltzmannStaticAge
 import FengWangKac.BoltzmannStaticChain
 import FengWangKac.BoltzmannStaticCharge
 import FengWangKac.BoltzmannStaticChargeRow
 import FengWangKac.BoltzmannStaticCompact
 import FengWangKac.BoltzmannStaticCost
 import FengWangKac.BoltzmannStaticDensity
+import FengWangKac.BoltzmannStaticDeparture
+import FengWangKac.BoltzmannStaticElapsed
 import FengWangKac.BoltzmannStaticEnergy
 import FengWangKac.BoltzmannStaticEntropy
 import FengWangKac.BoltzmannStaticEnvelope
@@ -3615,6 +3618,7 @@ import FengWangKac.BoltzmannStaticTilt
 import FengWangKac.BoltzmannStaticUniform
 import FengWangKac.BoltzmannStaticVariance
 import FengWangKac.BoltzmannStaticWitness
+import FengWangKac.BoltzmannStaticYoung
 import FengWangKac.BoltzmannStepLimit
 import FengWangKac.BoltzmannStrongEntropy
 import FengWangKac.BoltzmannSubgaussian
