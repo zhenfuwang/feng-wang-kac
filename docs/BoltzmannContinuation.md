@@ -379,6 +379,37 @@ $$
 $$
 The uniform cubic moment allows the first restriction on $M$. For $0\le U<T$, take $C=K=1$ and let $B_H$ be the set of times $s\in(U,T)$ with such an $M$. Then [the product $H|B_H|$ diverges](../FengWangKac/BoltzmannBalanceTailTime.lean). Boundedness along an unbounded subsequence for some $U$ at every positive $T$ is [equivalent to the global classical conclusion](../FengWangKac/BoltzmannBalanceTailGlobal.lean). For uniform entropic chaos one can again restrict to $T$ through which pointwise entropic chaos holds. Obtaining these duration estimates from arbitrary initial data remains open.
 
+### The unweighted endpoint in time and density
+
+Let $A=-2-\gamma$, $p_0=3/(3+\gamma)$ and $\lambda=(2^{p_0+1})^{-1}$. Suppose $\sigma>0$. For $U<T$, $C>0$ and $R>0$ set
+
+$$
+ F_R=\{s\in(U,T):\ \exists M>C R^{1/A},\
+ M^{p_0}|\{u_s>M\}|>\lambda R^{p_0}\}.
+$$
+
+There is a constant $c>0$, independent of $T,U,C$, such that at every singular $T>0$, for **each** $U<T$ and $C>0$ and arbitrarily large $R$, the set $F_R$ [contains an interval](../FengWangKac/BoltzmannLossWindowWitness.lean) $[t-c/R,t]$ with $T-1/R\le t<T$. Thus the upper limit of $R|F_R|$ is at least $c$. The [equivalent test for regularity](../FengWangKac/BoltzmannLossWindowCriterion.lean) at $T$ is that for some $0\le U<T$ and some $C>0$, one has $R|F_R|<c$ for every sufficiently large $R$. A regular time has $F_R=\varnothing$ eventually for a suitable choice of $U$. Testing at all positive times gives the [global equivalence](../FengWangKac/BoltzmannLossWindowGlobal.lean). Failure of uniform entropic chaos forces these intervals at a singular time up to which pointwise entropic chaos holds.
+
+This result uses no velocity weight. It treats $p=q=p_0$ in the notation of the preceding strict power estimate, with an endpoint smallness condition. It gives intervals on a sequence of scales. The strict power argument gives longer intervals on every sufficiently large scale.
+
+#### Proof by the first failing level
+
+Write $\theta=1/p_0$ and choose $p_c<Q<p_0$. At every sufficiently large starting level $N$, the cubic bound supplies $X=B N^{Q-3}$ so that $E_s(M)\le X M^{1-Q}$ holds for all $M\le N$ and $s\ge0$. At each higher level define $Y=XM^{1-Q}$ and $R=X^\theta M^{1-Q\theta}$. Test the excess and the capped collision potential on $[T-1/R,T)$. If no level fails, $L^1$ continuity gives exponent $Q$ at $T$. Thus a singular $T$ forces a [first failure](../FengWangKac/BoltzmannLossWindowSelection.lean) with $E_t(M)>Y$ at some $t\ge T-1/R$. The estimate at $M/2$ still bounds the potential clipped at $M$ by $K R$ on $[T-2^{1-Q\theta}/R,T)$. The moving threshold comparison therefore gives $E_s(M/2)>Y/2$ throughout $[t-c/R,t]$, where one may take
+
+$$
+ c=\min(2^{1-Q\theta}-1,\log(2)/(4\beta_2 K)).
+$$
+
+Integration of the weak distribution bound starting at $M/2$ contradicts this lower bound, since $R^{p_0}M^{1-p_0}=Y$. It remains to verify $M/2>C R^{1/A}$.
+
+For every $T\ge0$ and fixed $H>0$ one has the [unconditional backward estimate](../FengWangKac/BoltzmannLossWindowBackward.lean)
+
+$$
+ \sup_{0\le t\le T,\ T-t\le H M^{-A}} M^2 E_t(M)\longrightarrow 0.
+$$
+
+Indeed [translation of the square root](../FengWangKac/BoltzmannLossWindowRoot.lean) by $\xi$ costs at most $|\xi|^2 I(f_0)/4$ in squared $L^2$ distance, including at potentially singular times. If every ball average at radius $r$ is at most $M/2$, the inequality $a^2\le 2(a-b)^2+2b^2$ with $a=\sqrt{u_t(v)}$, $b=\sqrt{u_t(v-\xi)}$, averaged over $|\xi|\le r$, gives $E_t(M)\le r^2 I(f_0)/2$. For each fixed $\rho>0$ the [backward ball bound](../FengWangKac/BoltzmannLeftPeakCubic.lean) gives the required averages for $r=\rho/M$ once $M$ is large. Send $\rho$ to zero. Finally $R=(M^2Y)^\theta M^A$, so $M\le 2C R^{1/A}$ at a failure would give both $M^2Y\ge(2C)^{-A/\theta}$ and $M^2E_t(M)\to0$, a contradiction.
+
 ### A critical distribution threshold
 
 Let $\gamma+\nu<-2$ and put $P=3/(3+\gamma+\nu)>3$ and $e=P\nu/3$. Here $P$ is the exact critical exponent. The velocity variable is three-dimensional, with $\langle v\rangle=(1+|v|^2)^{1/2}$. Write
