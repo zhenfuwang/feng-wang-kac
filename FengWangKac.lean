@@ -3735,7 +3735,10 @@ import FengWangKac.BoltzmannWeightedDissIntegral
 import FengWangKac.BoltzmannWeightedDissLeg
 import FengWangKac.BoltzmannWeightedDissProduction
 import FengWangKac.BoltzmannWeightedDissQuartet
+import FengWangKac.BoltzmannWeightedDissScheme
 import FengWangKac.BoltzmannWeightedDissSide
+import FengWangKac.BoltzmannWeightedDissTangent
+import FengWangKac.BoltzmannWeightedDissTime
 import FengWangKac.BoltzmannWeightedIncrement
 import FengWangKac.BoltzmannWeightedRadial
 import FengWangKac.BoltzmannWeightedRelaxation
