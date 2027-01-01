@@ -4244,6 +4244,7 @@ import FengWangKac.BoltzmannTraceLocalLift
 import FengWangKac.BoltzmannTraceLocalLog
 import FengWangKac.BoltzmannTraceLocalLogCost
 import FengWangKac.BoltzmannTraceLocalLogCriterion
+import FengWangKac.BoltzmannTraceLocalLogGlobal
 import FengWangKac.BoltzmannTraceLocalLogLevel
 import FengWangKac.BoltzmannTraceLocalLogRadius
 import FengWangKac.BoltzmannTraceLocalLogStep
