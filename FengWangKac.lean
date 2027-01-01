@@ -637,6 +637,7 @@ import FengWangKac.BoltzmannCriticalBandFar
 import FengWangKac.BoltzmannCriticalBandHigh
 import FengWangKac.BoltzmannCriticalBandHit
 import FengWangKac.BoltzmannCriticalBandIncrement
+import FengWangKac.BoltzmannCriticalBandInterior
 import FengWangKac.BoltzmannCriticalBandInterval
 import FengWangKac.BoltzmannCriticalBandLocalMotion
 import FengWangKac.BoltzmannCriticalBandLoss
@@ -646,6 +647,7 @@ import FengWangKac.BoltzmannCriticalBandMotion
 import FengWangKac.BoltzmannCriticalBandNet
 import FengWangKac.BoltzmannCriticalBandParameters
 import FengWangKac.BoltzmannCriticalBandPartner
+import FengWangKac.BoltzmannCriticalBandPoint
 import FengWangKac.BoltzmannCriticalBandPressure
 import FengWangKac.BoltzmannCriticalBandRate
 import FengWangKac.BoltzmannCriticalBandRecover
