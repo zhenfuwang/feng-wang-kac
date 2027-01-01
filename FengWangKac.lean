@@ -3776,7 +3776,10 @@ import FengWangKac.BoltzmannWeightedRieszInverse
 import FengWangKac.BoltzmannWeightedRieszSlice
 import FengWangKac.BoltzmannWeightedRieszSplit
 import FengWangKac.BoltzmannWeightedRieszTime
+import FengWangKac.BoltzmannWeightedRowBounded
+import FengWangKac.BoltzmannWeightedRowControl
 import FengWangKac.BoltzmannWeightedRowLimit
+import FengWangKac.BoltzmannWeightedRowPrice
 import FengWangKac.BoltzmannWeightedRowSlope
 import FengWangKac.BoltzmannWeightedRowTurns
 import FengWangKac.BoltzmannWeightedTest
