@@ -2898,6 +2898,10 @@ import FengWangKac.BoltzmannLocalDrift
 import FengWangKac.BoltzmannLocalEvolution
 import FengWangKac.BoltzmannLocalExistence
 import FengWangKac.BoltzmannLocalExpansion
+import FengWangKac.BoltzmannLocalFisherAverage
+import FengWangKac.BoltzmannLocalFisherMass
+import FengWangKac.BoltzmannLocalFisherScale
+import FengWangKac.BoltzmannLocalFisherThin
 import FengWangKac.BoltzmannLocalFrequency
 import FengWangKac.BoltzmannLocalIntegral
 import FengWangKac.BoltzmannLocalMaster
