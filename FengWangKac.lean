@@ -2702,9 +2702,12 @@ import FengWangKac.BoltzmannLorentzTraceSequence
 import FengWangKac.BoltzmannLorentzTraceTail
 import FengWangKac.BoltzmannLossEnvelope
 import FengWangKac.BoltzmannLossLimit
+import FengWangKac.BoltzmannLossWindowEndpoint
 import FengWangKac.BoltzmannLossWindowInterval
 import FengWangKac.BoltzmannLossWindowPersistence
+import FengWangKac.BoltzmannLossWindowRoot
 import FengWangKac.BoltzmannLossWindowSelection
+import FengWangKac.BoltzmannLossWindowShift
 import FengWangKac.BoltzmannLowLaw
 import FengWangKac.BoltzmannLowRegion
 import FengWangKac.BoltzmannMarginalRatio
