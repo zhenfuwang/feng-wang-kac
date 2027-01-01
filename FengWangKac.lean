@@ -3485,6 +3485,9 @@ import FengWangKac.BoltzmannScaledVariance
 import FengWangKac.BoltzmannScatteringLaw
 import FengWangKac.BoltzmannScatteringMeasure
 import FengWangKac.BoltzmannSchwartzWindow
+import FengWangKac.BoltzmannScorePowerFrame
+import FengWangKac.BoltzmannScorePowerGeometry
+import FengWangKac.BoltzmannScorePowerOrientation
 import FengWangKac.BoltzmannScreenChaos
 import FengWangKac.BoltzmannScreenProjection
 import FengWangKac.BoltzmannScreenStatistic
