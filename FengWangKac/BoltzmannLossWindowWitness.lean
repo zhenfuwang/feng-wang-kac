@@ -43,14 +43,14 @@ def events (u : ℝ → Velocity → ℝ) (U T p₀ A C R : ℝ) :=
 theorem intervals (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hc : γ+ν₀ < -2)
     (ht : 0 < T) (hs : ¬ LocallyBounded u T)
+    (hq : 3 ≤ Q) (hQ : 3 < Q*(3+γ+ν₀)) (ha : 0 < BalanceTail.exponent γ Q)
+    (hk : Prices γ Q (Fisher.information f) K)
     (hp : 2 ≤ p₀) (he : p₀*(3+γ) = 3) :
-    ∃ c > (0:ℝ), ∀ U < T, ∀ C > (0:ℝ), ∃ᶠ R : ℝ in atTop,
-      ∃ t ∈ Ico (T-1/R) T, Icc (t-c/R) t ⊆ events u U T p₀ (-γ-2) C R := by
-  obtain ⟨Q,hq,hQ,ha⟩ := order S.soft hb.exponent.1 hc
-  obtain ⟨K,hk⟩ := prices γ Q (Fisher.information f) ha
+    ∀ U < T, ∀ C > (0:ℝ), ∃ᶠ R : ℝ in atTop,
+      ∃ t ∈ Ico (T-1/R) T,
+        Icc (t-length b γ Q K 1/R) t ⊆ events u U T p₀ (-γ-2) C R := by
   let c := length b γ Q K 1
-  have hc' : 0 < c := length_pos b ha hk.positive one_pos
-  refine ⟨c,hc',fun U hu C hC => ?_⟩
+  intro U hu C hC
   have hd := detect hl hb hc ht hs hq hQ ha hk one_pos hC
   have ht' : Tendsto (fun R : ℝ => (1+c)/R) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop tendsto_id
@@ -72,11 +72,14 @@ theorem intervals (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
 theorem lower (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hc : γ+ν₀ < -2)
     (ht : 0 < T) (hs : ¬ LocallyBounded u T)
+    (hq : 3 ≤ Q) (hQ : 3 < Q*(3+γ+ν₀)) (ha : 0 < BalanceTail.exponent γ Q)
+    (hk : Prices γ Q (Fisher.information f) K)
     (hp : 2 ≤ p₀) (he : p₀*(3+γ) = 3) :
-    ∃ c > (0:ℝ), ∀ U < T, ∀ C > (0:ℝ), ∃ᶠ R : ℝ in atTop,
-      c ≤ R*volume.real (events u U T p₀ (-γ-2) C R) := by
-  obtain ⟨c,hc',hh⟩ := intervals hl hb hc ht hs hp he
-  refine ⟨c,hc',fun U hu C hC => ?_⟩
+    ∀ U < T, ∀ C > (0:ℝ), ∃ᶠ R : ℝ in atTop,
+      length b γ Q K 1 ≤ R*volume.real (events u U T p₀ (-γ-2) C R) := by
+  intro U hu C hC
+  have hc' := length_pos b ha hk.positive one_pos
+  have hh := intervals hl hb hc ht hs hq hQ ha hk hp he
   apply ((hh U hu C hC).and_eventually (eventually_gt_atTop 0)).mono
   rintro R ⟨⟨t,_,h⟩,hr⟩
   have hz := measureReal_mono (μ := volume) h

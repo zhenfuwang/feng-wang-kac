@@ -2705,8 +2705,10 @@ import FengWangKac.BoltzmannLossLimit
 import FengWangKac.BoltzmannLossWindowAverage
 import FengWangKac.BoltzmannLossWindowBackward
 import FengWangKac.BoltzmannLossWindowBall
+import FengWangKac.BoltzmannLossWindowCriterion
 import FengWangKac.BoltzmannLossWindowEndpoint
 import FengWangKac.BoltzmannLossWindowEscape
+import FengWangKac.BoltzmannLossWindowGlobal
 import FengWangKac.BoltzmannLossWindowInterval
 import FengWangKac.BoltzmannLossWindowLarge
 import FengWangKac.BoltzmannLossWindowPersistence
