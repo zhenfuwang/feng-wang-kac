@@ -3075,6 +3075,12 @@ import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMassCrossingAnchor
+import FengWangKac.BoltzmannMassCrossingBackground
+import FengWangKac.BoltzmannMassCrossingChoice
+import FengWangKac.BoltzmannMassCrossingContinuation
+import FengWangKac.BoltzmannMassCrossingControl
+import FengWangKac.BoltzmannMassCrossingLifespan
+import FengWangKac.BoltzmannMassCrossingLocal
 import FengWangKac.BoltzmannMassCrossingStep
 import FengWangKac.BoltzmannMassLeftClosed
 import FengWangKac.BoltzmannMassLeftCriterion
