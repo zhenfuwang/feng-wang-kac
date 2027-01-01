@@ -3530,6 +3530,7 @@ import FengWangKac.BoltzmannScaleSumLimit
 import FengWangKac.BoltzmannScaleSumLocal
 import FengWangKac.BoltzmannScaleSumObserved
 import FengWangKac.BoltzmannScaleSumPeak
+import FengWangKac.BoltzmannScaleSumSingular
 import FengWangKac.BoltzmannScaleSumStatic
 import FengWangKac.BoltzmannScaleSumSum
 import FengWangKac.BoltzmannScaleSumTime
