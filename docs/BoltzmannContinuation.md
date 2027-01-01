@@ -62,6 +62,32 @@ At center $y$ the target for the cap at radius $r\le a$ is $(U+|y|)^{-s}r^\kappa
 
 The [short-time comparison](../FengWangKac/BoltzmannLogMorreyWindow.lean) has an amplification factor independent of $B$. Its duration $\delta$ can depend on $B$. For any $t>0$ use the radius $b=\min\{a,(t/\delta)^{1/\nu}\}$. Throughout $[t-\delta b^\nu,t]$ the potential at $b$ is bounded in terms of the initial inverse moment or the thermal comparison at $a$. The weighted cap bound on this interval gives a [power improvement below that radius](../FengWangKac/BoltzmannMorreyDataWaiting.lean). Summing the small scales [improves the pressure ceiling to $B-1$](../FengWangKac/BoltzmannLogMorreyRefinement.lean). On a compact classical interval, a [uniform truncation](../FengWangKac/BoltzmannLogMorreyTruncate.lean) and continuity at the truncation radius close the bootstrap. The [closed estimates](../FengWangKac/BoltzmannLogMorreyClosed.lean) persist up to a putative finite terminal time. The power improvement there contradicts [terminal concentration](../FengWangKac/BoltzmannLogMorreyContinue.lean).
 
+### Critical stability around any global classical solution
+
+Let $g$ be a global classical solution for the same collision law, with $g_0$ satisfying the datum assumptions. The theorem [ISV.critical_stability](../FengWangKac/BoltzmannCriticalStabilityChaos.lean) applies for $2\le\kappa=-\gamma-\nu<3$. Fix an arbitrary inverse moment budget $I\ge1$. There are integers $n,m$ with $m$ even, a bound $B$ and a threshold $\varepsilon_0>0$. For each moment bound $N$ there is a bound $M$. For every radius $R>0$ there is $V\ge1$ such that for every $\varepsilon>0$ there is $\delta>0$ with the following property.
+
+Assume the same individual datum hypotheses and
+$$
+ \sup_x\int |v-x|^{-\kappa}f_0(v)\,dv\le I,\qquad
+ \sup_{x,\,0<r\le R}(1+|x|)^n r^{-\kappa} m_0(x,r)\le\varepsilon_0,
+$$
+$$
+ \int\langle v\rangle^m f_0(v)\,dv\le N,\qquad \|f_0-g_0\|_1\le\delta.
+$$
+Then the global classical solution, uniqueness, quantitative particle estimates, uniform entropic chaos, Gaussian floor and relaxation all hold. In addition to the inverse and velocity moment bounds $B,M$ above, one has
+$$
+ \sup_{t\ge0}\|f_t-g_t\|_1\le\varepsilon,\qquad
+ \|f_t\|_\infty\le\max\{V,(\alpha t/2)^{-1/\alpha}\}\quad(t>0),
+ \qquad \alpha=\frac{\nu}{3-\kappa}.
+$$
+The smoothing bound is uniform over the family, even when the initial maxima are unbounded. No relative entropy smallness or matching of the collision invariants is assumed. Uniformity of chaos for each law concerns time. The theorem does not bound the particle rate constants uniformly over this family.
+
+**Proof.** The reference has a finite global maximum bound and a uniform Gaussian lower bound. [Small $L^1$ error](../FengWangKac/BoltzmannCriticalStabilityBackground.lean) gives both the occupied sets and a cubic growth estimate at large radii. On any interval of proximity the [critical pressure argument](../FengWangKac/BoltzmannCriticalStabilityBootstrap.lean) now propagates the inverse potential and moment bounds.
+
+At a maximum $F=f(v)$ take $\rho=F^{-1/(3-\kappa)}$, so $F\rho^3=\rho^\kappa$. The [loss bound](../FengWangKac/BoltzmannSharpCoolingLoss.lean) is $C(B)F^\alpha$. Choose a collision angle of order $\rho/(U\langle v\rangle^j)$ with $j\nu\ge3$. A bounded subdensity with fixed mass on a bounded set yields a [negative contribution](../FengWangKac/BoltzmannSharpCoolingCollision.lean) of order $U^\nu F^{1+\alpha}$. First take $U$ large enough to absorb the loss. Then the [weighted cap bound](../FengWangKac/BoltzmannSharpCoolingReturn.lean) makes the return term small, using only the radius $2\rho$ and a weight of degree at least $3j$. The resulting [drift inequality](../FengWangKac/BoltzmannSharpCoolingDrift.lean) is $Q(f,f)(v)\le-F^{1+\alpha}$ above a fixed threshold. Comparison of $F^{-\alpha}$ with a linear function of time gives the [stated bound](../FengWangKac/BoltzmannSharpCoolingRate.lean).
+
+Choose a single sufficiently late comparison time $s\ge1$ using relaxation of $g$. Finite-time stability gives proximity up to $s$ on each classical interval reaching it. The uniform maximum and fourth moment bounds at $s$ turn small $L^1$ distance to the equilibrium of $g$ into small relative entropy. Entropy dissipation and Pinsker's inequality [preserve proximity thereafter](../FengWangKac/BoltzmannCriticalStabilityHorizon.lean). This fixes the [initial tolerance independently of the classical lifespan](../FengWangKac/BoltzmannCriticalStabilityStability.lean). If that lifespan were finite, the uniform positive-time bound would imply cubic growth on its final half. Continuity of each cap carries this estimate to the endpoint and [excludes concentration](../FengWangKac/BoltzmannCriticalStabilityContinue.lean).
+
 ### Small entropy without a common peak or Fisher bound
 
 Fix the collision parameters in the strictly supercritical range and choose
