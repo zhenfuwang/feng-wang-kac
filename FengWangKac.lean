@@ -281,6 +281,11 @@ import FengWangKac.BoltzmannAppendixWeightReversal
 import FengWangKac.BoltzmannAppendixWindow
 import FengWangKac.BoltzmannAppendixWindowLimit
 import FengWangKac.BoltzmannAppendixWindows
+import FengWangKac.BoltzmannApproxCapsCosts
+import FengWangKac.BoltzmannApproxCapsDecay
+import FengWangKac.BoltzmannApproxCapsDrift
+import FengWangKac.BoltzmannApproxCapsMixture
+import FengWangKac.BoltzmannApproxCapsParameters
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
