@@ -3337,8 +3337,13 @@ import FengWangKac.BoltzmannSoftTheorem
 import FengWangKac.BoltzmannSoftUniqueness
 import FengWangKac.BoltzmannSparseStatistic
 import FengWangKac.BoltzmannSpatialCoefficients
+import FengWangKac.BoltzmannSpatialError
 import FengWangKac.BoltzmannSpatialNear
 import FengWangKac.BoltzmannSpatialRim
+import FengWangKac.BoltzmannSpatialShort
+import FengWangKac.BoltzmannSpatialSides
+import FengWangKac.BoltzmannSpatialTax
+import FengWangKac.BoltzmannSpatialTranslation
 import FengWangKac.BoltzmannSpeedProduction
 import FengWangKac.BoltzmannSpeedRate
 import FengWangKac.BoltzmannSphere
