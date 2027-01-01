@@ -2863,9 +2863,11 @@ import FengWangKac.BoltzmannLogDistance
 import FengWangKac.BoltzmannLogGronwall
 import FengWangKac.BoltzmannLogIncrement
 import FengWangKac.BoltzmannLogLoss
+import FengWangKac.BoltzmannLogMorreyAdvance
 import FengWangKac.BoltzmannLogMorreyBand
 import FengWangKac.BoltzmannLogMorreyBridge
 import FengWangKac.BoltzmannLogMorreyCascade
+import FengWangKac.BoltzmannLogMorreyChoose
 import FengWangKac.BoltzmannLogMorreyContraction
 import FengWangKac.BoltzmannLogMorreyIntegrated
 import FengWangKac.BoltzmannLogMorreyLocalized
@@ -2874,6 +2876,7 @@ import FengWangKac.BoltzmannLogMorreyPlan
 import FengWangKac.BoltzmannLogMorreyPressure
 import FengWangKac.BoltzmannLogMorreyRadius
 import FengWangKac.BoltzmannLogMorreyRefinement
+import FengWangKac.BoltzmannLogMorreyTruncate
 import FengWangKac.BoltzmannLogMorreyWeight
 import FengWangKac.BoltzmannLogMorreyWeights
 import FengWangKac.BoltzmannLogMorreyWindow
