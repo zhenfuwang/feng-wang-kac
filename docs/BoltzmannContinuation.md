@@ -884,6 +884,71 @@ with waiting times proportional to $r^\nu$ yields $E_M(T,1)\le XM^{1-Q}$
 and hence regularity. [Enlarging the tested radius](../FengWangKac/BoltzmannWindowMassExpand.lean)
 by a fixed factor allows arbitrarily short windows.
 
+### Summability on nested time intervals
+
+Let $r_i=2^{-i}$ and fix $H>0$. For a viscosity limit in the strictly
+supercritical range define
+$$
+ b_i(T,H)=\int_{\max(0,T-Hr_i^\nu)}^T r_i^\gamma
+  \sup_x\left(\langle x\rangle^{9/\nu}
+       \int_{\overline B(x,r_i)} u_t(v)\,dv\right)\,dt .
+$$
+The supremum permits a different center at every time and scale.
+[Accumulated.criterion and summable_iff](../FengWangKac/BoltzmannAccumulatedGlobal.lean)
+give a constant $\delta>0$ independent of $T>0$ and a dichotomy.
+
+* At a regular time the series $\sum_i b_i(T,H)$ converges.
+* At every singular time $\sum_{i<n} b_i(T,H)>\delta n$ for all
+  sufficiently large $n$.
+
+Thus a bound by $\delta n$ along any unbounded subsequence suffices.
+This allows exceptional scales as well as short bursts within individual
+windows. Testing all positive times is equivalent to classical continuation
+with the particle conclusions. If uniform entropic chaos fails, one time
+$T>0$ with entropy chaos throughout $[0,T]$ must obey the second alternative
+for every $H>0$, with the threshold allowed to depend on $H$.
+The upper bound for general data remains open.
+
+**Proof.** At a regular time use the small ball estimate with any
+$\kappa'\in(-\gamma,3)$ in place of $\kappa$. Taking the midpoint gives a
+[summable geometric bound](../FengWangKac/BoltzmannAccumulatedRegular.lean)
+$T r_i^{(3+\gamma)/2}$ on the tail of the series. In the converse direction
+one must control high density levels together. For a lower radius cutoff
+$r_n$, construct a continuous $F\ge0$ which dominates both
+$$
+ \sup_x\int \max(r,|v-x|)^\gamma u_t(v)\,dv,\qquad
+ r^\gamma\sup_x\langle x\rangle^{9/\nu}
+      \int_{\overline B(x,r)}u_t(v)\,dv
+$$
+when $r_n\le r\le1$ and $T-Lr^\nu<t<T$, $t\ge0$. Here $L>0$ is fixed by
+the level comparison. Each weighted supremum is continuous by
+[interpolating the mass difference with a higher moment](../FengWangKac/BoltzmannAccumulatedContinuous.lean).
+Multiplying the integrands of $b_i$ by continuous cutoffs and summing
+[over successive shells](../FengWangKac/BoltzmannAccumulatedSum.lean)
+gives the [integral bound](../FengWangKac/BoltzmannAccumulatedIntegral.lean)
+$$
+ \int_0^T F(t)\,dt\le T+2^{-\gamma}\sum_{i<n}b_i(T,2L).
+$$
+
+Set $h=3+\gamma+\nu$, $P=3/h$, and $Q=P+3$. In the high level argument
+use the [same factor](../FengWangKac/BoltzmannAccumulatedBudget.lean)
+$Z(t)=X\exp(K\int_0^t F)$ at every level $M$ with corresponding radius
+$r=(\eta/M)^{1/h}\ge r_n$. The derivative of $Z$ pays for the excess
+growth when $F$ is large. At a possible first contact the
+[flux estimate](../FengWangKac/BoltzmannAccumulatedAbsorb.lean) forces
+$F$ small enough for the angular escape argument. This yields the
+[iterated tail bound](../FengWangKac/BoltzmannAccumulatedIteration.lean)
+$Z(t)M^{1-Q}$ on the required late interval.
+For $d( P\nu/3)>-2-\gamma$ as chosen in
+[the comparison](../FengWangKac/BoltzmannAccumulatedRoute.lean),
+put $\log U=nh\log(2)/(2d)$. For large $n$, $r_n$ reaches all the way
+to $M=U^d$. A sufficiently small scale average gives $K\int_0^T F\le\log U$.
+For $U\le M<U^d$ the resulting loss $XU$ is absorbed by the spare powers
+of $M$ in the critical time average test.
+Finally [shifting the indices](../FengWangKac/BoltzmannAccumulatedShift.lean)
+by $p$ with $2Lr_p^\nu\le H$ costs only a fixed prefix and a factor
+$r_p^\gamma$. This allows any prescribed $H>0$.
+
 ### Time averages at the critical scale
 
 Keep $P=3/(3+\gamma+\nu)$ and $e=P\nu/3$, and fix any $c>0$. [CriticalWindow.criterion](../FengWangKac/BoltzmannCriticalWindowMean.lean) gives $\eta>0$ independent of $T>0$ for which regularity at $T$ is equivalent to
