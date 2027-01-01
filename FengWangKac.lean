@@ -51,6 +51,7 @@ import FengWangKac.BoltzmannAdaptiveComparison
 import FengWangKac.BoltzmannAdaptiveCone
 import FengWangKac.BoltzmannAdaptiveConfig
 import FengWangKac.BoltzmannAdaptiveControl
+import FengWangKac.BoltzmannAdaptiveCriterion
 import FengWangKac.BoltzmannAdaptiveDamping
 import FengWangKac.BoltzmannAdaptiveDerivative
 import FengWangKac.BoltzmannAdaptiveDescend
@@ -58,6 +59,7 @@ import FengWangKac.BoltzmannAdaptiveDilation
 import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveExclude
 import FengWangKac.BoltzmannAdaptiveFrozen
+import FengWangKac.BoltzmannAdaptiveGlobal
 import FengWangKac.BoltzmannAdaptiveGood
 import FengWangKac.BoltzmannAdaptiveGrowth
 import FengWangKac.BoltzmannAdaptiveIncrement
@@ -69,6 +71,7 @@ import FengWangKac.BoltzmannAdaptivePolynomial
 import FengWangKac.BoltzmannAdaptivePotential
 import FengWangKac.BoltzmannAdaptivePower
 import FengWangKac.BoltzmannAdaptivePrice
+import FengWangKac.BoltzmannAdaptiveQuiet
 import FengWangKac.BoltzmannAdaptiveRates
 import FengWangKac.BoltzmannAdaptiveRatio
 import FengWangKac.BoltzmannAdaptiveRecover
