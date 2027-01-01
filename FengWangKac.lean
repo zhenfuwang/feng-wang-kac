@@ -2869,6 +2869,8 @@ import FengWangKac.BoltzmannLogMorreyIntegrated
 import FengWangKac.BoltzmannLogMorreyLocalized
 import FengWangKac.BoltzmannLogMorreyMotion
 import FengWangKac.BoltzmannLogMorreyPressure
+import FengWangKac.BoltzmannLogMorreyRadius
+import FengWangKac.BoltzmannLogMorreyRefinement
 import FengWangKac.BoltzmannLogMorreyWindow
 import FengWangKac.BoltzmannLogPeakBudget
 import FengWangKac.BoltzmannLogPeakCondition
