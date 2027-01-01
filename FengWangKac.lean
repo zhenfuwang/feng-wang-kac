@@ -772,6 +772,8 @@ import FengWangKac.BoltzmannDeflectionCut
 import FengWangKac.BoltzmannDeflectionMoment
 import FengWangKac.BoltzmannDelayedCriterion
 import FengWangKac.BoltzmannDelayedEnvelope
+import FengWangKac.BoltzmannDelayedExact
+import FengWangKac.BoltzmannDelayedGap
 import FengWangKac.BoltzmannDelayedGradient
 import FengWangKac.BoltzmannDelayedGrid
 import FengWangKac.BoltzmannDelayedGrowth
