@@ -2927,6 +2927,11 @@ import FengWangKac.BoltzmannParticleLimit
 import FengWangKac.BoltzmannParticleLog
 import FengWangKac.BoltzmannParticleReversal
 import FengWangKac.BoltzmannPeakMoment
+import FengWangKac.BoltzmannPeakSeriesDivergence
+import FengWangKac.BoltzmannPeakSeriesLimit
+import FengWangKac.BoltzmannPeakSeriesPointwise
+import FengWangKac.BoltzmannPeakSeriesUniform
+import FengWangKac.BoltzmannPeakSeriesWeights
 import FengWangKac.BoltzmannPenalty
 import FengWangKac.BoltzmannPenaltyIncrement
 import FengWangKac.BoltzmannPhaseScaling
