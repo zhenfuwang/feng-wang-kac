@@ -1098,6 +1098,11 @@ import FengWangKac.BoltzmannGeneratorMaximum
 import FengWangKac.BoltzmannGeneratorMeas
 import FengWangKac.BoltzmannGibbs
 import FengWangKac.BoltzmannGoodCut
+import FengWangKac.BoltzmannGradientChaosArc
+import FengWangKac.BoltzmannGradientChaosAverage
+import FengWangKac.BoltzmannGradientChaosDerivative
+import FengWangKac.BoltzmannGradientChaosMollify
+import FengWangKac.BoltzmannGradientChaosTransfer
 import FengWangKac.BoltzmannGrazingBudget
 import FengWangKac.BoltzmannGrazingMass
 import FengWangKac.BoltzmannGrazingTail
