@@ -27,23 +27,23 @@ open Fisher.LocalCap.Nested.Endpoint.Polynomial
 
 /-- The coefficient of the error is linear in the excess exponent.
 The polynomial order can be chosen before the terminal time and the high moment. -/
-theorem inverse (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
+theorem inverse_separate (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
     (hν : ν₀ < 1) (hI : 0 < I) :
-    ∃ j : ℕ, ∀ N t₀ : ℝ, 0 < t₀ → ∃ G > (0:ℝ),
+    ∃ j : ℕ, ∀ J > (0:ℝ), ∀ N t₀ : ℝ, 0 < t₀ → ∃ G > (0:ℝ),
     ∀ ⦃γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
       γ ∈ Icc γ₀ (-2) → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
       LogSolution b γ u T c C a A L → T ≤ t₀ → γ+ν₀ < -2 →
-      info j (u 0) ≤ I → moment 2 (u 0) ≤ I → moment (2*(2*(j+1)+6)) (u 0) ≤ N →
+      Fisher.information (u 0) ≤ I → info j (u 0) ≤ J → moment 2 (u 0) ≤ I → moment (2*(2*(j+1)+6)) (u 0) ≤ N →
       height (u 0)^(-order γ ν₀) ≤ height (u T)^(-order γ ν₀) + order γ ν₀ * G := by
   obtain ⟨n,hn⟩ := endpoint 0 hb hν I (cube I)
   let j := n+21
-  refine ⟨j,fun N t₀ ht₀ => ?_⟩
-  obtain ⟨P,hP,_,_,h₁⟩ := weighted_budget hb h₀ hν hI ht₀ n N
-  obtain ⟨_,_,B,hB,h₂⟩ := weighted_budget hb h₀ hν hI ht₀ 21 N
+  refine ⟨j,fun J hJ N t₀ ht₀ => ?_⟩
+  obtain ⟨P,hP,_,_,h₁⟩ := weighted_budget hb h₀ hν hJ ht₀ n N
+  obtain ⟨_,_,B,hB,h₂⟩ := weighted_budget hb h₀ hν hJ ht₀ 21 N
   obtain ⟨R,hR,hr⟩ := hn P hP I hI
   have hG := coefficient_pos b γ₀ hR
   refine ⟨coefficient b γ₀ R * B,by positivity,?_⟩
-  intro γ Λ T c C a A L u hγ hg hd hu ht hc hi he hm
+  intro γ Λ T c C a A L u hγ hg hd hu ht hc hw hi he hm
   have hsoft : VerySoft γ := ⟨h₀.1.trans_le hγ.1,hγ.2⟩
   have hi' {i} (hx : i ≤ j) := (info_order hu.initial hx).trans hi
   have hm' {i} (hx : i ≤ j) : moment (2*(2*(i+1)+6)) (u 0) ≤ N :=
@@ -52,7 +52,6 @@ theorem inverse (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
   have h₄ := (h₂ hγ hg hd hu ht (hi' (by unfold j; omega)) (hm' (by unfold j; omega))).2
   have hp := order_pos hc hν
   have hj := Retained.diss_continuous 21 hu hb.folded hsoft
-  have hw := (information_le hu.initial j).trans hi
   have hd' (t) (ht' : t ∈ Icc 0 T) (v) (hv : ∀ w, u t w ≤ u t v) :
       softQ b γ (u t) v ≤ coefficient b γ₀ R * (1 + Retained.diss 21 b γ (u t)) *
         (u t v)^(1+order γ ν₀) - (u t v)^(1+order γ ν₀) := by
@@ -71,6 +70,21 @@ theorem inverse (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
     mul_one] at hq
   linarith only [hq,mul_le_mul_of_nonneg_left h₄ (mul_pos hp hG).le,
     mul_nonneg (half_pos hp).le hu.time]
+
+theorem inverse (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
+    (hν : ν₀ < 1) (hI : 0 < I) :
+    ∃ j : ℕ, ∀ N t₀ : ℝ, 0 < t₀ → ∃ G > (0:ℝ),
+    ∀ ⦃γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
+      γ ∈ Icc γ₀ (-2) → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
+      LogSolution b γ u T c C a A L → T ≤ t₀ → γ+ν₀ < -2 →
+      info j (u 0) ≤ I → moment 2 (u 0) ≤ I → moment (2*(2*(j+1)+6)) (u 0) ≤ N →
+      height (u 0)^(-order γ ν₀) ≤ height (u T)^(-order γ ν₀) + order γ ν₀ * G := by
+  obtain ⟨j,hj⟩ := inverse_separate hb h₀ hν hI
+  refine ⟨j,fun N t₀ ht₀ => ?_⟩
+  obtain ⟨G,hG,h⟩ := hj I hI N t₀ ht₀
+  refine ⟨G,hG,?_⟩
+  intro γ Λ T c C a A L u hγ hg hd hu ht hc hi
+  exact h hγ hg hd hu ht hc ((information_le hu.initial j).trans hi) hi
 
 end UniformCrossing
 end FengWangKac.Boltzmann.Continuation.Partial

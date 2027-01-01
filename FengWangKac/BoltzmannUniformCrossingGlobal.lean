@@ -33,6 +33,39 @@ theorem anchor (hν : ν₀ < 1) (hn : 0 < ν₀) :
 
 /-- One common polynomial Fisher bound, energy, a velocity moment, and a peak
 bound with fixed collision invariants suffice throughout a strict strip. -/
+theorem global_separate (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hν : ν₀ < 1) (hτ : 0 < τ) (w : Velocity) (hI : 0 < I) :
+    ∃ j : ℕ, ∀ J > (0:ℝ), ∀ N U : ℝ, 0 < U → ∃ d > (0:ℝ), ∃ M > (0:ℝ),
+    ∀ ⦃γ Λ C a L : ℝ⦄ ⦃f : Velocity → ℝ⦄ (hf : Datum f C a L) (hγ : VerySoft γ),
+      γ+ν₀ < -2 → -2-d ≤ γ+ν₀ → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
+      Fisher.information f ≤ I → info j f ≤ J → moment 2 f ≤ I → moment (2*(j+6)) f ≤ N →
+      SameMoments f (thermal τ w) → (∀ v, f v ≤ U) →
+      ∃ q, GlobalClassical b γ q ∧ Conclusions b γ f C a L q (particles hf.slice hb.folded hγ) ∧
+        ∀ t ≥ 0, ∀ v, q t v ≤ M := by
+  obtain ⟨γ₀,σ,k,H⟩ := anchor hν hb.exponent.1
+  obtain ⟨i,hi⟩ := late H hb hτ w I
+  obtain ⟨n,hn⟩ := early_separate hb H.soft hν hI
+  let j := i+2*(n+1)
+  refine ⟨j,fun J hJ' N U hU => ?_⟩
+  obtain ⟨s,hs,M,hM,hl⟩ := hi N
+  obtain ⟨d,hd,Z,hZ,he⟩ := hn J hJ' N s U hs hU
+  refine ⟨min d σ,lt_min hd H.positive,max M Z,hM.trans_le (le_max_left _ _),?_⟩
+  intro γ Λ C a L f hf hγ hc hδ hg hs' hx hJ h₂ hm hw h₀
+  have h₁ : γ₀ ≤ γ := by linarith only [H.sum,hδ,min_le_right d σ]
+  have ha := (info_order hf.slice (by unfold j; omega : n ≤ j)).trans hJ
+  have hz : Damping.TerminalBound b γ f (max M Z) := by
+    intro T c' C' a' A' L' u hu hu₀ v
+    have hm' {r : ℕ} (hr : r ≤ j) : moment (2*(r+6)) (u 0) ≤ N := by
+      rw [hu₀]
+      exact reduce hf.slice hr hm
+    rcases le_total T s with ht|ht
+    · exact (he ⟨h₁,hγ.2⟩ hg hs' hu ht hc (by rwa [hu₀]) (by rwa [hu₀]) (by rwa [hu₀])
+        (hm' (by unfold j; omega)) (by linarith only [hδ,min_le_left d σ])
+        (by rwa [hu₀]) v).trans (le_max_right _ _)
+    exact (hl ⟨h₁,hγ.2⟩ hg hs' hu (by rwa [hu₀]) (by rwa [hu₀])
+      (hm' (by unfold j; omega)) (by rwa [hu₀]) ht v).le.trans (le_max_left _ _)
+  exact hz.global hf hb hγ hg hs'
+
 theorem global (hb : PowerAngles b β ν₀ (π/2) l D)
     (hν : ν₀ < 1) (hτ : 0 < τ) (w : Velocity) (hI : 0 < I) :
     ∃ j : ℕ, ∀ N U : ℝ, 0 < U → ∃ d > (0:ℝ), ∃ M > (0:ℝ),
@@ -42,30 +75,12 @@ theorem global (hb : PowerAngles b β ν₀ (π/2) l D)
       SameMoments f (thermal τ w) → (∀ v, f v ≤ U) →
       ∃ q, GlobalClassical b γ q ∧ Conclusions b γ f C a L q (particles hf.slice hb.folded hγ) ∧
         ∀ t ≥ 0, ∀ v, q t v ≤ M := by
-  obtain ⟨γ₀,σ,k,H⟩ := anchor hν hb.exponent.1
-  obtain ⟨i,hi⟩ := late H hb hτ w I
-  obtain ⟨n,hn⟩ := early hb H.soft hν hI
-  let j := i+2*(n+1)
+  obtain ⟨j,hj⟩ := global_separate hb hν hτ w hI
   refine ⟨j,fun N U hU => ?_⟩
-  obtain ⟨s,hs,M,hM,hl⟩ := hi N
-  obtain ⟨d,hd,Z,hZ,he⟩ := hn N s U hs hU
-  refine ⟨min d σ,lt_min hd H.positive,max M Z,hM.trans_le (le_max_left _ _),?_⟩
-  intro γ Λ C a L f hf hγ hc hδ hg hs' hJ h₂ hm hw h₀
-  have h₁ : γ₀ ≤ γ := by linarith only [H.sum,hδ,min_le_right d σ]
-  have ha := (info_order hf.slice (by unfold j; omega : n ≤ j)).trans hJ
-  have hz : Damping.TerminalBound b γ f (max M Z) := by
-    intro T c' C' a' A' L' u hu hu₀ v
-    have hm' {r : ℕ} (hr : r ≤ j) : moment (2*(r+6)) (u 0) ≤ N := by
-      rw [hu₀]
-      exact reduce hf.slice hr hm
-    rcases le_total T s with ht|ht
-    · exact (he ⟨h₁,hγ.2⟩ hg hs' hu ht hc (by rwa [hu₀]) (by rwa [hu₀])
-        (hm' (by unfold j; omega)) (by linarith only [hδ,min_le_left d σ])
-        (by rwa [hu₀]) v).trans (le_max_right _ _)
-    have hx := (information_le hf.slice j).trans hJ
-    exact (hl ⟨h₁,hγ.2⟩ hg hs' hu (by rwa [hu₀]) (by rwa [hu₀])
-      (hm' (by unfold j; omega)) (by rwa [hu₀]) ht v).le.trans (le_max_left _ _)
-  exact hz.global hf hb hγ hg hs'
+  obtain ⟨d,hd,M,hM,h⟩ := hj I hI N U hU
+  refine ⟨d,hd,M,hM,?_⟩
+  intro γ Λ C a L f hf hγ hc hδ hg hs hi
+  exact h hf hγ hc hδ hg hs ((information_le hf.slice j).trans hi) hi
 
 end UniformCrossing
 end FengWangKac.Boltzmann.Continuation.Partial

@@ -949,6 +949,7 @@ import FengWangKac.BoltzmannFisherConsistency
 import FengWangKac.BoltzmannFisherContinuity
 import FengWangKac.BoltzmannFisherCoordinates
 import FengWangKac.BoltzmannFisherCreationEstimate
+import FengWangKac.BoltzmannFisherCreationInitial
 import FengWangKac.BoltzmannFisherCreationMaximum
 import FengWangKac.BoltzmannFisherCreationScale
 import FengWangKac.BoltzmannFisherCreationSelection

@@ -24,21 +24,21 @@ variable {m₁ m₂ m₃ j₀ j₁ : ℕ}
 
 open Fisher.PowerWeight Peaks
 
-theorem early (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
+theorem early_separate (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
     (hν : ν₀ < 1) (hI : 0 < I) :
-    ∃ j : ℕ, ∀ N t₀ U : ℝ, 0 < t₀ → 0 < U → ∃ d > (0:ℝ), ∃ M > (0:ℝ),
+    ∃ j : ℕ, ∀ J > (0:ℝ), ∀ N t₀ U : ℝ, 0 < t₀ → 0 < U → ∃ d > (0:ℝ), ∃ M > (0:ℝ),
     ∀ ⦃γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
       γ ∈ Icc γ₀ (-2) → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
       LogSolution b γ u T c C a A L → T ≤ t₀ → γ+ν₀ < -2 →
-      info j (u 0) ≤ I → moment 2 (u 0) ≤ I → moment (2*(2*(j+1)+6)) (u 0) ≤ N →
+      Fisher.information (u 0) ≤ I → info j (u 0) ≤ J → moment 2 (u 0) ≤ I → moment (2*(2*(j+1)+6)) (u 0) ≤ N →
       -2-d ≤ γ+ν₀ → (∀ v, u 0 v ≤ U) → ∀ v, u T v ≤ M := by
-  obtain ⟨j,hj⟩ := inverse hb h₀ hν hI
-  refine ⟨j,fun N t₀ U ht₀ hU => ?_⟩
-  obtain ⟨G,hG,hg⟩ := hj N t₀ ht₀
+  obtain ⟨j,hj⟩ := inverse_separate hb h₀ hν hI
+  refine ⟨j,fun J hJ N t₀ U ht₀ hU => ?_⟩
+  obtain ⟨G,hG,hg⟩ := hj J hJ N t₀ ht₀
   obtain ⟨d,hd,M,hM,hm⟩ := scalar hU hG
   have hv := sub_pos.mpr hν
   refine ⟨d*(1-ν₀),by positivity,M,hM,?_⟩
-  intro γ Λ T c C a A L u hγ hgap hsq hu ht hc hi he hn hδ hinit v
+  intro γ Λ T c C a A L u hγ hgap hsq hu ht hc hw hi he hn hδ hinit v
   have hp := order_pos hc hν
   have hp' : order γ ν₀ ≤ d := by
     rw [order,← div_eq_mul_inv,div_le_iff₀ hv]
@@ -47,7 +47,22 @@ theorem early (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
   have hf := hu.slice T (right_mem_Icc.mpr hu.time)
   exact (dominates hf v).trans (hm _ ⟨hp,hp'⟩ _ (height_pos hf)
     ((Real.rpow_le_rpow_of_nonpos (height_pos hu.initial) h₁ (neg_nonpos.mpr hp.le)).trans
-      (hg hγ hgap hsq hu ht hc hi he hn)))
+      (hg hγ hgap hsq hu ht hc hw hi he hn)))
+
+theorem early (hb : PowerAngles b β ν₀ (π/2) l D) (h₀ : VerySoft γ₀)
+    (hν : ν₀ < 1) (hI : 0 < I) :
+    ∃ j : ℕ, ∀ N t₀ U : ℝ, 0 < t₀ → 0 < U → ∃ d > (0:ℝ), ∃ M > (0:ℝ),
+    ∀ ⦃γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
+      γ ∈ Icc γ₀ (-2) → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
+      LogSolution b γ u T c C a A L → T ≤ t₀ → γ+ν₀ < -2 →
+      info j (u 0) ≤ I → moment 2 (u 0) ≤ I → moment (2*(2*(j+1)+6)) (u 0) ≤ N →
+      -2-d ≤ γ+ν₀ → (∀ v, u 0 v ≤ U) → ∀ v, u T v ≤ M := by
+  obtain ⟨j,hj⟩ := early_separate hb h₀ hν hI
+  refine ⟨j,fun N t₀ U ht₀ hU => ?_⟩
+  obtain ⟨d,hd,M,hM,h⟩ := hj I hI N t₀ U ht₀ hU
+  refine ⟨d,hd,M,hM,?_⟩
+  intro γ Λ T c C a A L u hγ hg hd hu ht hc hi
+  exact h hγ hg hd hu ht hc ((information_le hu.initial j).trans hi) hi
 
 end UniformCrossing
 end FengWangKac.Boltzmann.Continuation.Partial
