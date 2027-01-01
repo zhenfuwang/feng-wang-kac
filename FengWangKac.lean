@@ -3085,6 +3085,7 @@ import FengWangKac.BoltzmannMassCrossingEnvelope
 import FengWangKac.BoltzmannMassCrossingFisher
 import FengWangKac.BoltzmannMassCrossingLifespan
 import FengWangKac.BoltzmannMassCrossingLocal
+import FengWangKac.BoltzmannMassCrossingMorrey
 import FengWangKac.BoltzmannMassCrossingRestart
 import FengWangKac.BoltzmannMassCrossingStep
 import FengWangKac.BoltzmannMassCrossingStrip
