@@ -3339,10 +3339,12 @@ import FengWangKac.BoltzmannSparseStatistic
 import FengWangKac.BoltzmannSpatialAngular
 import FengWangKac.BoltzmannSpatialAxis
 import FengWangKac.BoltzmannSpatialBand
+import FengWangKac.BoltzmannSpatialBend
 import FengWangKac.BoltzmannSpatialCenter
 import FengWangKac.BoltzmannSpatialCircular
 import FengWangKac.BoltzmannSpatialCoefficients
 import FengWangKac.BoltzmannSpatialCommutator
+import FengWangKac.BoltzmannSpatialControl
 import FengWangKac.BoltzmannSpatialDamping
 import FengWangKac.BoltzmannSpatialError
 import FengWangKac.BoltzmannSpatialEvent
@@ -3358,11 +3360,13 @@ import FengWangKac.BoltzmannSpatialRegular
 import FengWangKac.BoltzmannSpatialRepresentatives
 import FengWangKac.BoltzmannSpatialReturn
 import FengWangKac.BoltzmannSpatialRim
+import FengWangKac.BoltzmannSpatialRows
 import FengWangKac.BoltzmannSpatialScales
 import FengWangKac.BoltzmannSpatialSchedule
 import FengWangKac.BoltzmannSpatialShadow
 import FengWangKac.BoltzmannSpatialShort
 import FengWangKac.BoltzmannSpatialSides
+import FengWangKac.BoltzmannSpatialSplit
 import FengWangKac.BoltzmannSpatialSpot
 import FengWangKac.BoltzmannSpatialTax
 import FengWangKac.BoltzmannSpatialTranslation
