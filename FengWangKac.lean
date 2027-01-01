@@ -3512,6 +3512,10 @@ import FengWangKac.BoltzmannScorePowerTime
 import FengWangKac.BoltzmannScorePowerTranslate
 import FengWangKac.BoltzmannScorePowerWindow
 import FengWangKac.BoltzmannScorePowerYoung
+import FengWangKac.BoltzmannScoreSobolevBound
+import FengWangKac.BoltzmannScoreSobolevCompact
+import FengWangKac.BoltzmannScoreSobolevEnergy
+import FengWangKac.BoltzmannScoreSobolevRoot
 import FengWangKac.BoltzmannScreenChaos
 import FengWangKac.BoltzmannScreenProjection
 import FengWangKac.BoltzmannScreenStatistic
