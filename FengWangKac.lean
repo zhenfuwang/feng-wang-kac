@@ -3320,11 +3320,16 @@ import FengWangKac.BoltzmannSeparationChaos
 import FengWangKac.BoltzmannSeparationSplit
 import FengWangKac.BoltzmannSeparationWindow
 import FengWangKac.BoltzmannSharpPeakBand
+import FengWangKac.BoltzmannSharpPeakBudget
 import FengWangKac.BoltzmannSharpPeakDrift
+import FengWangKac.BoltzmannSharpPeakEndpoint
+import FengWangKac.BoltzmannSharpPeakIntervals
+import FengWangKac.BoltzmannSharpPeakInverse
 import FengWangKac.BoltzmannSharpPeakMass
 import FengWangKac.BoltzmannSharpPeakReturn
 import FengWangKac.BoltzmannSharpPeakScale
 import FengWangKac.BoltzmannSharpPeakScheme
+import FengWangKac.BoltzmannSharpPeakSmall
 import FengWangKac.BoltzmannSharpPeakTrade
 import FengWangKac.BoltzmannShellDensity
 import FengWangKac.BoltzmannShellInput
