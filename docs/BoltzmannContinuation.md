@@ -458,6 +458,37 @@ $$
 
 Integrating the distribution bound for levels above $M$ would give $E_M(t,V)\le 2KB^q V^{-w}M^{1-p}$, impossible for $K=\eta\delta^{1-q\theta}/2$. This proves the lower bound on a sequence $B\to\infty$ at each singular time. An a priori estimate below the threshold for arbitrary data is still needed.
 
+### Frequency of high-density windows
+
+Retain $P,\theta,A,p,q,w,g$ from the [mixed endpoint](#the-intermediate-mixed-endpoint). For $D,c,K,C>0$ mark the index $j\ge0$ if, with $B=2^j$,
+
+$$
+ B\,\big|\{t\in(T-D/B,T]:\ \exists M>C B^{1/A},\
+       M^p|\{g_t>M\}|>K B^q\}\big|>c.
+$$
+
+[FrequentWindow.common](../FengWangKac/BoltzmannFrequentWindowCommon.lean) gives $D,c>0$, an integer $m>0$ and thresholds $K=K(q)>0$. At every singular time $T$ there is a strictly increasing sequence $j_i$ common to **all** the exponents, including $q=0$, and to every $C>0$. For each choice, all sufficiently large $i$ have $j_i\le mi$ and $j_i$ marked. Thus for all sufficiently large $n$ there are [more than $n/(2m)$ marked indices](../FengWangKac/BoltzmannFrequentWindowCount.lean) in $0,\ldots,n$. Having at most that many along an unbounded subsequence for some $C>0$ [characterizes regularity at $T$](../FengWangKac/BoltzmannFrequentWindowCriterion.lean). These constants are independent of $T$. [Failure of uniform chaos](../FengWangKac/BoltzmannFrequentWindowGlobal.lean) would force a common sequence at a time through which pointwise entropic chaos holds.
+
+**Proof.** Fix $P<Q<1/\theta$. For each $i$ start the excess comparison at $N_i=W^i$ with $X_i=G N_i^{Q-3}$, where $G$ controls the cubic moment. Select a [first failing level](../FengWangKac/BoltzmannFrequentWindowFirst.lean) $M_i\ge N_i$ with control at every level up to $M_i/2$. At a fixed level a larger $X$ raises the threshold and shortens the time window. Hence $M_{i+1}>M_i/2$. The [frequencies](../FengWangKac/BoltzmannFrequentWindowOrder.lean) $B_i=X_i^\theta M_i^{1-Q\theta}$ satisfy $B_{i+1}\ge 2 B_i$ for $W$ large enough.
+
+Choose $d>(Q-3)/(Q-P)$. If $M_i\ge N_i^d$, then the velocity cutoff $V_i=\max(1,(\delta/(X_i M_i^{P-Q}))^{1/(3P)})$ exceeds $M_i^\varepsilon$ for some $\varepsilon>0$ at large $i$. The [weighted cubic bound](../FengWangKac/BoltzmannFrequentWindowRemote.lean) contradicts the required exterior excess on the active set. Consequently $M_i<N_i^d$ eventually. Setting $j_i=\lfloor\log_2 B_i\rfloor$ gives the linear bound. [Rounding down](../FengWangKac/BoltzmannFrequentWindowDyadic.lean) enlarges the time window, lowers the thresholds and costs at most a factor two in $c$.
+
+### Logarithmic lower bound for the mixed weak norm
+
+For $q>0$ let $Z$ be any nonnegative measurable function satisfying, almost everywhere on $(U,T]$ with $0\le U<T$,
+
+$$
+ M^p|\{g_t>M\}|\le Z(t)^q\qquad(M\ge1).
+$$
+
+[TruncatedWindow.lower](../FengWangKac/BoltzmannTruncatedWindowLower.lean) supplies $\varepsilon>0$ such that at every singular $T$ and for every $U$, all sufficiently large $n$ satisfy
+$$
+ \int_U^T\min(Z(t),2^n)\,dt>\varepsilon n.
+$$
+The threshold in $n$ is uniform in $Z$. Indeed let $\eta=\min(1,K^{1/q})$. A marked window with $C=1$ inside $(U,T]$ contributes at least $\eta c$ to the integral of $\eta 2^j\mathbf1_{\{Z\ge\eta 2^j\}}$. The [pointwise sum](../FengWangKac/BoltzmannTruncatedWindowLayers.lean) through $n$ is at most $2\min(Z,2^n)$. Use the preceding count after discarding finitely many initial indices. At a regular time the uniform height and polynomial moments give [a constant envelope](../FengWangKac/BoltzmannTruncatedWindowRegular.lean) on a short left interval.
+
+Thus an upper bound $\varepsilon n$ along a subsequence suffices for regularity. At $p=q=1/\theta$ this is a test on the unweighted weak $L^{1/\theta}$ norm. The [global conclusions](../FengWangKac/BoltzmannTruncatedWindowGlobal.lean) include the same reduction for uniform chaos. An unconditional estimate below the required logarithmic coefficient for arbitrary data remains open.
+
 ### A critical distribution threshold
 
 Let $\gamma+\nu<-2$ and put $P=3/(3+\gamma+\nu)>3$ and $e=P\nu/3$. Here $P$ is the exact critical exponent. The velocity variable is three-dimensional, with $\langle v\rangle=(1+|v|^2)^{1/2}$. Write
