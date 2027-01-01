@@ -3074,6 +3074,8 @@ import FengWangKac.BoltzmannMaskSum
 import FengWangKac.BoltzmannMaskedFlux
 import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
+import FengWangKac.BoltzmannMassCrossingAnchor
+import FengWangKac.BoltzmannMassCrossingStep
 import FengWangKac.BoltzmannMassLeftClosed
 import FengWangKac.BoltzmannMassLeftCriterion
 import FengWangKac.BoltzmannMassLeftDiverge
@@ -4082,6 +4084,9 @@ import FengWangKac.BoltzmannSpatialSides
 import FengWangKac.BoltzmannSpatialSigned
 import FengWangKac.BoltzmannSpatialSplit
 import FengWangKac.BoltzmannSpatialSpot
+import FengWangKac.BoltzmannSpatialStartCost
+import FengWangKac.BoltzmannSpatialStartFlux
+import FengWangKac.BoltzmannSpatialStartVariation
 import FengWangKac.BoltzmannSpatialTax
 import FengWangKac.BoltzmannSpatialTranslation
 import FengWangKac.BoltzmannSpatialWaiting
