@@ -1047,6 +1047,9 @@ import FengWangKac.BoltzmannFramePair
 import FengWangKac.BoltzmannFrameSurface
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
+import FengWangKac.BoltzmannFrequentWindowFirst
+import FengWangKac.BoltzmannFrequentWindowOrder
+import FengWangKac.BoltzmannFrequentWindowRemote
 import FengWangKac.BoltzmannFullRangeClassical
 import FengWangKac.BoltzmannFullRangeClosed
 import FengWangKac.BoltzmannFullRangeConvergence
