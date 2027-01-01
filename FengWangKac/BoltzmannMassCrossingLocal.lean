@@ -55,15 +55,19 @@ theorem moments (hb : b.Folded) (h₀ : VerySoft γ₀) (hU : 1 ≤ U) (n : ℕ)
   have h₁ := h hb ⟨hg,hγ.2⟩ hq h₂ t ht hcuts
   linarith only [h₁,hi,le_abs_self N]
 
-theorem Setup.local_bounds (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
+theorem Setup.local_from (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
     (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
     (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
-    (hi : Input f U c₀ A₀ a ε₀ κ n₁) (ht : T ≤ 1) (ht' : T ≤ T₀)
+    (hlarge : CapMass.Growth f 0 (U-1) κ)
+    (hsmall₀ : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ ε₀ n₁)
+    (hsource : ∀ t ∈ Icc (0:ℝ) T,
+      (∀ s ∈ Icc (0:ℝ) t, CapMass.Growth (u s) 0 (2*U) 2) →
+      ∀ s ∈ Icc (0:ℝ) t, Reservoir (u s) (stock b U c₀ A₀))
+    (ht' : T ≤ T₀)
     (hm : MomentControl b γ (2*U) N M n₁)
     (hN : Relaxation.moment (2*(n₁+6)) f ≤ N) :
     (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (q₁ s) 0 U κ ∧
-      Relaxation.moment (2*(n₁+6)) (q₁ s) ≤ M ∧
-      ∀ v, bell (baseline b U c₀ A₀) A₀ v ≤ q₁ s v) ∧
+      Relaxation.moment (2*(n₁+6)) (q₁ s) ≤ M) ∧
     ∀ s ∈ Ioc (0:ℝ) T, ∀ v, q₁ s v ≤ SharpCooling.upper ν₀ κ V s := by
   have hU : 1 ≤ U := by linarith only [h.coefficient]
   have hN₀ : Relaxation.moment (2*(n₁+6)) (q₁ 0) ≤ N := by rwa [he]
@@ -77,7 +81,8 @@ theorem Setup.local_bounds (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ 
     exact CapMass.MorreyData.growth_congr (hg _ hz') (hl.agreement hu he (hsub hz'))
   have h₂ (t) (ht₁ : t ∈ Icc (0:ℝ) T)
       (hg : ∀ s ∈ Icc (0:ℝ) t, CapMass.Growth (u s) 0 (2*U) 2) :=
-    h.control hl (restrict_solution hu ht₁) he hb hi (ht₁.2.trans ht) (ht₁.2.trans ht') hg
+    h.control_from hl (restrict_solution hu ht₁) he hb hlarge hsmall₀ (hsource _ ht₁ hg)
+      (ht₁.2.trans ht') hg
       (fun s hs => by
         have hs' : s ∈ Icc (0:ℝ) T := ⟨hs.1,hs.2.trans ht₁.2⟩
         have hv := hu.slice s hs'
@@ -86,7 +91,7 @@ theorem Setup.local_bounds (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ 
             (h₁ _ ht₁ hg _ hs)) (by omega))
   have hstart : CapMass.Growth f 0 U 2 := by
     intro r hr ha hu'
-    exact (weaken hi.large (by linarith only [h.coefficient]) h.critical.1 _ hr ha hu').trans
+    exact (weaken hlarge (by linarith only [h.coefficient]) h.critical.1 _ hr ha hu').trans
       (mul_le_mul_of_nonneg_right (sub_le_self _ zero_le_one) (by positivity))
   have h₃ := bootstrap hl hu he hU hstart (fun t ht₁ hg =>
     weaken ((h₂ t ht₁ hg).1 t (right_mem_Icc.mpr ht₁.1)) hU h.critical.1)
@@ -96,7 +101,34 @@ theorem Setup.local_bounds (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ 
   have hlast := right_mem_Icc.mpr hu.time
   obtain ⟨hh,hcool⟩ := h₂ T hlast h₄
   exact ⟨fun s hs => ⟨CapMass.MorreyData.growth_congr (hh _ hs) (hl.agreement hu he hs),
-    h₁ T hlast h₄ _ hs,lower hl hu he hU hb h.amplitude h.exponent hi.floor ht h₄ _ hs⟩,hcool⟩
+    h₁ T hlast h₄ _ hs⟩,hcool⟩
+
+theorem Setup.local_bounds (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
+    (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
+    (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hi : Input f U c₀ A₀ a ε₀ κ n₁) (ht : T ≤ 1) (ht' : T ≤ T₀)
+    (hm : MomentControl b γ (2*U) N M n₁)
+    (hN : Relaxation.moment (2*(n₁+6)) f ≤ N) :
+    (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (q₁ s) 0 U κ ∧
+      Relaxation.moment (2*(n₁+6)) (q₁ s) ≤ M ∧
+      ∀ v, bell (baseline b U c₀ A₀) A₀ v ≤ q₁ s v) ∧
+    ∀ s ∈ Ioc (0:ℝ) T, ∀ v, q₁ s v ≤ SharpCooling.upper ν₀ κ V s := by
+  have hU : 1 ≤ U := by linarith only [h.coefficient]
+  have hres (t) (ht₁ : t ∈ Icc (0:ℝ) T)
+      (hg : ∀ s ∈ Icc (0:ℝ) t, CapMass.Growth (u s) 0 (2*U) 2)
+      (s) (hs : s ∈ Icc (0:ℝ) t) : Reservoir (u s) (stock b U c₀ A₀) := by
+    have hf := lower hl (restrict_solution hu ht₁) he hU hb h.amplitude h.exponent
+      hi.floor (ht₁.2.trans ht) hg
+    refine portion ?_ h.amplitude h.exponent
+    filter_upwards [hl.agreement hu he (Icc_subset_Icc_right ht₁.2 hs)] with v hv
+    exact (hf s hs v).trans_eq hv.symm
+  obtain ⟨hh,hcool⟩ := h.local_from hl hu he hb hi.large hi.small hres ht' hm hN
+  have h₂ (s) (hs : s ∈ Icc (0:ℝ) T) : CapMass.Growth (u s) 0 (2*U) 2 := by
+    have h₁ := CapMass.MorreyData.growth_congr (hh s hs).1 (hl.agreement hu he hs).symm
+    exact fun r hr ha hu' => (weaken h₁ hU h.critical.1 r hr ha hu').trans
+      (mul_le_mul_of_nonneg_right (by linarith : U ≤ 2*U) (by positivity))
+  exact ⟨fun s hs => ⟨(hh s hs).1,(hh s hs).2,
+    lower hl hu he hU hb h.amplitude h.exponent hi.floor ht h₂ _ hs⟩,hcool⟩
 
 end MassCrossing
 end LocalMass.Kato.InteriorTrace

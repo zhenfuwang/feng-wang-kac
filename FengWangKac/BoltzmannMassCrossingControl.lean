@@ -65,10 +65,12 @@ structure Input (f : Velocity → ℝ) (U c₀ A₀ a ε₀ κ : ℝ) (n₁ : �
   large : CapMass.Growth f 0 (U-1) κ
   small : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ ε₀ n₁
 
-theorem Setup.control (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
+theorem Setup.control_from (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
     (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
     (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
-    (hi : Input f U c₀ A₀ a ε₀ κ n₁) (ht : T ≤ 1) (ht' : T ≤ T₀)
+    (hlarge : CapMass.Growth f 0 (U-1) κ)
+    (hsmall₀ : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ ε₀ n₁)
+    (hres : ∀ s ∈ Icc (0:ℝ) T, Reservoir (u s) (stock b U c₀ A₀)) (ht' : T ≤ T₀)
     (hg : ∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 (2*U) 2)
     (hm : ∀ s ∈ Icc (0:ℝ) T, Expected volume (Relaxation.weight (n₁+1) (u s)) M) :
     (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 U κ) ∧
@@ -78,12 +80,6 @@ theorem Setup.control (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T�
   have hK : 1 ≤ 2*U := by linarith
   have hκ := h.critical
   have ha := h.radius.1
-  have hf := lower hl hu he hU hb h.amplitude h.exponent hi.floor ht hg
-  have hres : ∀ s ∈ Icc (0:ℝ) T, Reservoir (u s) (stock b U c₀ A₀) := by
-    intro s hs
-    refine portion ?_ h.amplitude h.exponent
-    filter_upwards [hl.agreement hu he hs] with v hv
-    exact (hf s hs v).trans_eq hv.symm
   have hd : Density f := by rw [← hl.initial]; exact hl.density _ le_rfl
   have hmove (s) (hs : s ∈ Icc (0:ℝ) T) (r) (hr : a ≤ r) (x) :=
     (SpatialStart.variation hl hb h.angular hs.1 h.soft h.above hK
@@ -92,13 +88,13 @@ theorem Setup.control (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T�
         (SpatialStart.cost_pos h.soft (Appendix.ClassicalUpgrade.firstMoment hb h.angular)
           hK ha).le).trans hcost))
   have hcoarse (s) (hs : s ∈ Icc (0:ℝ) T) : CapMass.Growth (u s) a U κ :=
-    coarse_after hd ha hκ.2.le hi.large (fun r hr x =>
+    coarse_after hd ha hκ.2.le hlarge (fun r hr x =>
       (hmove s hs r hr x).trans (add_le_add le_rfl (min_le_left _ _)))
   have hent (s) (hs : s ∈ Icc (0:ℝ) T) : Light (u s) a κ ε₁ n₁ :=
     light_after (hl.density _ hs.1) ⟨ha,h.radius.2.trans (by norm_num)⟩ hκ.2.le hε₁ (hm s hs)
-      hY hy (lighter ha hd le_rfl he₁ (hi.small a (right_mem_Ioc.mpr ha)))
+      hY hy (lighter ha hd le_rfl he₁ (hsmall₀ a (right_mem_Ioc.mpr ha)))
       (fun x => (hmove s hs a le_rfl x).trans (add_le_add le_rfl (min_le_right _ _)))
-  have hsmall := hstep hl h.radius hcoarse hres hi.small hent
+  have hsmall := hstep hl h.radius hcoarse hres hsmall₀ hent
   have hG := fun s hs => FarDecay.critical (hcoarse s hs) hU hε (hsmall s hs)
   refine ⟨hG,hcool hu ?_⟩
   intro s hs
@@ -108,6 +104,22 @@ theorem Setup.control (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T�
   exact ⟨SharpCooling.reserve hq (stock_pos h.amplitude _ _ _) (transfer_reserve heq (hres s hs)),
     ⟨hq,by linarith,fun r hr x => hball.ball hq hU (by linarith only [hκ.1]) x r hr hr.le⟩,
     fun r hr => transfer_light heq (hsmall s hs r hr)⟩
+
+theorem Setup.control (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
+    (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
+    (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hi : Input f U c₀ A₀ a ε₀ κ n₁) (ht : T ≤ 1) (ht' : T ≤ T₀)
+    (hg : ∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 (2*U) 2)
+    (hm : ∀ s ∈ Icc (0:ℝ) T, Expected volume (Relaxation.weight (n₁+1) (u s)) M) :
+    (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 U κ) ∧
+    ∀ s ∈ Ioc (0:ℝ) T, ∀ v, q₁ s v ≤ SharpCooling.upper ν₀ κ V s := by
+  have hU : 1 ≤ U := by linarith only [h.coefficient]
+  have hf := lower hl hu he hU hb h.amplitude h.exponent hi.floor ht hg
+  refine h.control_from hl hu he hb hi.large hi.small ?_ ht' hg hm
+  intro s hs
+  refine portion ?_ h.amplitude h.exponent
+  filter_upwards [hl.agreement hu he hs] with v hv
+  exact (hf s hs v).trans_eq hv.symm
 
 end MassCrossing
 end LocalMass.Kato.InteriorTrace
