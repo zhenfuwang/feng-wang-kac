@@ -2978,6 +2978,7 @@ import FengWangKac.BoltzmannMaskedSquare
 import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMassLeftClosed
 import FengWangKac.BoltzmannMassLeftCriterion
+import FengWangKac.BoltzmannMassLeftDiverge
 import FengWangKac.BoltzmannMassLeftFew
 import FengWangKac.BoltzmannMassLeftGain
 import FengWangKac.BoltzmannMassLeftGrowth
