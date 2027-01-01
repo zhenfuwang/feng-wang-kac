@@ -2470,8 +2470,10 @@ import FengWangKac.BoltzmannLateTime
 import FengWangKac.BoltzmannLeftPeakAmplification
 import FengWangKac.BoltzmannLeftPeakCubic
 import FengWangKac.BoltzmannLeftPeakGlobal
+import FengWangKac.BoltzmannLeftPeakLog
 import FengWangKac.BoltzmannLeftPeakPotential
 import FengWangKac.BoltzmannLeftPeakSplit
+import FengWangKac.BoltzmannLeftPeakStep
 import FengWangKac.BoltzmannLeftPeakTypeII
 import FengWangKac.BoltzmannLinearGibbs
 import FengWangKac.BoltzmannLinearLaw
