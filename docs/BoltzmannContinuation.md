@@ -1408,6 +1408,41 @@ $$
 $$
 The [two-sided statement](../FengWangKac/BoltzmannArrivalMass.lean) uses the earlier backward estimate for $t<s$. On the forward interval, split the integral of $|v-x|^{-2-2A}f_t(v)$ over $|v-x|\ge r$ at $Lr$. For fixed $L>1$ the near part is $o(r^{-2A})$. The Hardy bound controls the outer part by $C(Lr)^{-2A}$. Thus the [growth coefficient](../FengWangKac/BoltzmannArrivalSmall.lean) at cutoff $2r$ is $o(r^{-A})$. The [amplification factor](../FengWangKac/BoltzmannArrivalBound.lean) can be taken equal to four for every fixed $H$ once $r$ is sufficiently small. Choosing $r=c(t-s)^{1/A}$ and then letting $c$ decrease proves [little-o contact of the mixture gap](../FengWangKac/BoltzmannArrivalContact.lean) whenever it vanishes at $s$.
 
+#### Comparison after a positive delay
+
+Write $p=2/A$, $q=\gamma+4=2-A$ and $\mathcal J_\rho(s,t)=c_b\int_s^t P_\rho(a)\,da$. For the total variation gap $D$ of a limiting mixture, [Delayed.stability](../FengWangKac/BoltzmannDelayedGradient.lean) gives
+$$
+ D(t)\le e^{\mathcal J_\rho(s,t)}(D(s)+C(t-s)\rho^q).
+$$
+Here $C$ is independent of $s,t,\rho$ for this mixture. The [exponential estimate](../FengWangKac/BoltzmannDelayedGrowth.lean) keeps the coefficient in the exponent. To see the significance of the delay, suppose that uniform entropic chaos fails. [There is a singular time](../FengWangKac/BoltzmannDelayedWitness.lean) $s$ with $[0,s]\subset\mathcal C$ such that for every $H>0$ there are $s<T<s+H$ and a mixture with $D(s)=0<D(T)$. Thus $D(s+\tau)=o(\tau^p)$. By [Delayed.failure](../FengWangKac/BoltzmannDelayedObstruction.lean) there is $\eta>0$ depending on $s,H$ such that for every $K>0$, for all sufficiently small $\tau>0$ and **all** $\rho>0$,
+$$
+ e^{\mathcal J_\rho(s+\tau,s+H)}\tau^p>K\quad\text{or}\quad
+ e^{\mathcal J_\rho(s+\tau,s+H)}\rho^q>\eta.
+$$
+The interval immediately to the right of $s$ is omitted.
+
+More generally take $H=y_0\ge y_1\ge\cdots>0$ and arbitrary $\rho_i>0$. Set
+$$
+ B_i=\mathcal J_{\rho_i}(s+y_{i+1},s+y_i),\qquad
+ G_n=\exp\left(\sum_{i<n}B_i\right),\qquad
+ R_n=\sum_{i<n}G_{i+1}(y_i-y_{i+1})\rho_i^q .
+$$
+[Iteration stopped at $T$](../FengWangKac/BoltzmannDelayedIteration.lean) gives $D(T)\le G_nD(\min(T,s+y_n))+C R_n$. Thus for some $\eta>0$ and each fixed $K>0$, all choices with sufficiently small $y_n$ satisfy $G_n y_n^p>K$ or $R_n>\eta$. Conversely [Delayed.chaos](../FengWangKac/BoltzmannDelayedCriterion.lean) proves uniform entropic chaos if at every such $s$ one can fix $H,K>0$ and make both $y_n$ and $R_n$ arbitrarily small with $G_n y_n^p\le K$.
+
+For $y_i=H2^{-i}$ and a single cutoff $\rho$, the bound $G_i y_i^p\le K$ for $i\le n$ gives [the estimate](../FengWangKac/BoltzmannDelayedRemainder.lean) $R_n\le 2K\rho^q y_n^{1-p}$. Since $q/A=p-1$, [failure forces the following logarithmic growth](../FengWangKac/BoltzmannDelayedLogarithmic.lean) at the same $s$. For every $H>0$ and $M\in\mathbb R$, some $c>0$ works for all sufficiently large $n$ and all $0<\rho\le c y_n^{1/A}$. At least one $i\le n$ then satisfies
+$$
+ \mathcal J_\rho(s+y_i,s+H)>M+p\,i\log 2.
+$$
+
+#### Summing the truncated gradient potentials
+
+For every viscosity limit in the strictly supercritical range, with $r_j=2^{-j}$, [GradientSum.bound and GradientSum.summable](../FengWangKac/BoltzmannGradientSumAction.lean) give
+$$
+ \sum_{j\ge0} r_j^\sigma \mathcal J_{r_j}(s,t)\le C(1+t-s)
+ \qquad(0\le s\le t).
+$$
+This holds even across singular times. First [sum the truncated potentials](../FengWangKac/BoltzmannGradientSumPotential.lean) of the density at order $-\gamma$, with independently selected centers and the weights $r_j^\sigma$, and [pass to the limit](../FengWangKac/BoltzmannGradientSumLimit.lean). For the [gradient estimate](../FengWangKac/BoltzmannGradientSumKernel.lean) put $z=|\nabla\log f|$ on the positive set and $R=\max(r_j,|v-w|)$. Use $R^{\gamma+1}z\le R^\gamma$ for $zR\le1$. Otherwise bound $R^{\gamma+1}$ by the minimum of $r_j^{\gamma+1}$ and $(z/a)^{-1-\gamma}$ with $a=(3+\gamma)/6$. Summing the resulting two geometric ranges costs at most $Cz^{2+\nu}$ after multiplication by $z$. The weak gradient identity also covers the zero set. [Taking the suprema and integrating in time](../FengWangKac/BoltzmannGradientSumIntegrated.lean) uses the previously proved logarithmic gradient moment. This summability alone still permits faster than logarithmic growth of the individual unweighted integrals.
+
 ### A scalar test for the remaining convergence
 
 [PairLimit.Action.iff_aggregate](../FengWangKac/BoltzmannHSLuAggregate.lean) gives another equivalent condition. Enumerate the [fixed compactly supported $C^2$ tests](../FengWangKac/BoltzmannHSLuDense.lean) paired with all nonnegative integer horizons as $(\psi_j,T_j)_{j\ge0}$. With $\mu_N$ the empirical velocity measure, set
