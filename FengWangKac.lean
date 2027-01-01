@@ -3127,7 +3127,10 @@ import FengWangKac.BoltzmannMorreyComparison
 import FengWangKac.BoltzmannMorreyControl
 import FengWangKac.BoltzmannMorreyCriterion
 import FengWangKac.BoltzmannMorreyDataBootstrap
+import FengWangKac.BoltzmannMorreyDataChaos
+import FengWangKac.BoltzmannMorreyDataContinue
 import FengWangKac.BoltzmannMorreyDataDissipation
+import FengWangKac.BoltzmannMorreyDataGlobal
 import FengWangKac.BoltzmannMorreyDataOrder
 import FengWangKac.BoltzmannMorreyDataOuter
 import FengWangKac.BoltzmannMorreyDataPreserve
