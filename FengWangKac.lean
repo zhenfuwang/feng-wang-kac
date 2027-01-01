@@ -1136,6 +1136,9 @@ import FengWangKac.BoltzmannExtendedProduction
 import FengWangKac.BoltzmannFactorBounds
 import FengWangKac.BoltzmannFactorTaylor
 import FengWangKac.BoltzmannFamilyMaximum
+import FengWangKac.BoltzmannFarDecayDiscount
+import FengWangKac.BoltzmannFarDecayShell
+import FengWangKac.BoltzmannFarDecaySummable
 import FengWangKac.BoltzmannFifthAction
 import FengWangKac.BoltzmannFifthAverage
 import FengWangKac.BoltzmannFifthCollect
