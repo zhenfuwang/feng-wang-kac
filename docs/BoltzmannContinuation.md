@@ -490,13 +490,47 @@ Let $0<s<t$ and assume $H_N(s)\to0$. The [interval theorem](../FengWangKac/Boltz
 
 It uses no assumptions on chaos before $s$. [Gluing entropy production on subintervals of $[s,t]$](../FengWangKac/BoltzmannHSUvGluing.lean) gives the entropy drop relative to a thermal reference. The initial entropy against this reference has the correct limit by the hypothesis at $s$. Thus [pair convergence](../FengWangKac/BoltzmannPairLimitUpper.lean) implies entropic chaos at almost every intermediate time. To include both endpoints, let particle number tend to infinity along a sequence of times converging to $r\in[s,t]$. For $r>s$ one can [approach from the left](../FengWangKac/BoltzmannWindowJoint.lean) through chaotic times. At $r=s$ one uses the hypothesis itself. The comparison against a fixed smooth approximation to $u_r$ then controls this joint limit. [Compactness and the symmetric Pinsker inequality](../FengWangKac/BoltzmannWindowUniform.lean) finish the proof.
 
-In the strict supercritical regime $\sigma=-2-\gamma-\nu>0$, suppose
-$$
- \nu(1-\nu)<2(\gamma+3).
-$$
-If $u$ is locally essentially bounded at every time of $[s,t)$, then [Renewal.regular_interval](../FengWangKac/BoltzmannRenewalWindow.lean) gives both uniform conclusions on **$[s,t]$**. In particular the right endpoint may be singular. Finite essential height on the single slice at $s$ already gives such an interval of positive duration by the slice regularity criterion.
+For all $0<\nu<1$, if $u$ is locally essentially bounded at every time of $[s,t)$, then [Renewal.regular_interval](../FengWangKac/BoltzmannRenewalWindow.lean) gives both uniform conclusions on **$[s,t]$**. The right endpoint may be singular. For $\gamma+\nu\le -2$, finite essential height on the single slice at $s$ already gives such an interval of positive duration by the slice regularity criterion.
 
-Here is the weighted estimate behind the new range. Take $\sigma\le p\le 2\sigma$, $p<1-\nu$, $\nu<2-2\sigma/p$. These inequalities are compatible by the [exponent selection](../FengWangKac/BoltzmannWeightedRowPrice.lean). Let $H(r)$ denote the integrable function `WeightedEndpoint.major 0` for the chosen approximating sequence. Up to a fixed constant it controls the translated Fisher integral with weight $|v-w|^{-\nu}$ along an unbounded set of approximation indices at almost every time. Let
+For every $\sigma=-2-\gamma-\nu>0$, [the first possible loss](../FengWangKac/BoltzmannRenewalLocation.lean) requires a singular slice with infinite weak $L^1$ norm of the height to the power $-\gamma-2$ on every right neighborhood. One-sided uniqueness at singular times suffices for uniform entropic chaos. At $\gamma+2\nu=-2$ this reduces the uniqueness question to a closed null set of starting times.
+
+### Velocity regularity on bounded strips
+
+Suppose a viscosity limit has a common essential upper bound on $[s_0,T]$, with $s_0\ge 0$. For $s_0<s\le T$ and $0<\alpha<\nu<1$, [Spatial.interior](../FengWangKac/BoltzmannSpatialIteration.lean) gives a constant $M$ such that the representative obtained from cone averages satisfies
+$$
+ 0\le u_t(x)\le M,\qquad |u_t(x)-u_t(y)|\le M|x-y|^\alpha
+ \quad (s\le t\le T,\ x,y\in\mathbb R^3).
+$$
+The estimate is uniform over the entire velocity space. The argument needs the upper bound on the initial strip. Whether such strips cover all positive times for general strictly supercritical data remains open.
+
+At a fixed time, write $f$ for the density and assume a Hölder estimate of order $0\le\delta\le\alpha$. [The initial step](../FengWangKac/BoltzmannSpatialRepresentatives.lean) uses the bounded representative with $\delta=0$. Write $D(x)=\int\psi(v-x)f(v)\,dv$, where $\psi$ is the difference of two unit-height cones of radius $r$ with centers at distance at most $r$. In moving frames let $z$ denote the relative velocity, $J$ the radius and frame, $\theta$ the scattering angle, and $k$ the velocity increment. Replacing $f(v-z)$ by $f(x-z)$ in the tested equation yields the [frozen translation term](../FengWangKac/BoltzmannSpatialWeak.lean)
+$$
+ \int |z|^\gamma f(x-z) [D(x-k)-D(x)]\,d\mu_0(J)\,d\beta(\theta).
+$$
+Here $\mu_0$ projects to Lebesgue measure under $J\mapsto z$. For $\nu<q\le 1$ and $0<R\le 1$ the [absolute error](../FengWangKac/BoltzmannSpatialCommutator.lean) is bounded by a constant times
+$$
+ r^3\left(r^{\delta-q}R^{3+\gamma+q}+R^\gamma\right).
+$$
+The first term follows from the Hölder modulus for $|z|<R$. The second uses the Fisher translation and rotation bounds on [both the incoming and outgoing supports](../FengWangKac/BoltzmannSpatialTranslation.lean).
+
+At a maximum of $D$, the frozen integrand is nonpositive. For $1+|x|\le X$ the Gaussian lower bound supplies a positive part of the partner density, supported in a ball of radius $1/2$ at distance at least one from $x$. On $Kr<\theta\le 2Kr$, the distribution of $k/\sin(\theta/2)$ under this part has a [uniformly Lipschitz density](../FengWangKac/BoltzmannSpatialShadow.lean) after factoring out a constant times $X^{-3}$. Averaging over the subgroup fixing the kick direction and [coupling neighboring directions](../FengWangKac/BoltzmannSpatialOrbit.lean) gives the Lipschitz estimate. The two cones differ by a translation of size at most $4/K$ in the rescaled variable. After subtracting the constant density $f(x)$, the [return integral](../FengWangKac/BoltzmannSpatialReturn.lean) is bounded by a constant times
+$$
+ X^3 K^{-1}r^3(XKr)^\delta.
+$$
+When this is sufficiently small compared with $D(x)$, the [negative contribution](../FengWangKac/BoltzmannSpatialDamping.lean) has magnitude at least a constant times $X^{-3}(Kr)^{-\nu}D(x)$.
+
+[Polynomial moments](../FengWangKac/BoltzmannSpatialLocation.lean) localize every maximum above $r^{3+\delta+\eta}$ to $1+|x|\le r^{-\eta}$. Take $X=r^{-\eta}$, $K=r^{-k}$ and $R=r^a$. The [choice of powers](../FengWangKac/BoltzmannSpatialScales.lean) gives the same $\eta>0$ for all $\delta\le\alpha$. After any [positive waiting time](../FengWangKac/BoltzmannSpatialWaiting.lean) the cone differences are bounded by $r^{3+\delta+\eta}$ at every sufficiently small scale. Passing from cone averages to their limits and iterating gives the asserted estimate.
+
+To apply this regularity to [local comparison](../FengWangKac/BoltzmannSpatialControl.lean), split the velocity increment at relative speed $\rho=\theta^a$. The [integrated row bound](../FengWangKac/BoltzmannSpatialSplit.lean) at a fixed angle is controlled by
+$$
+ \theta^{(1+a)\delta+a(3+\gamma)}
+ +\theta+\theta^{1+a(2\gamma+2)} .
+$$
+For $0<a<(1-\nu)/4$ and $\nu/(1+a)<\delta<\nu$ all three powers exceed $\nu$. This [controls the angular integral](../FengWangKac/BoltzmannSpatialRows.lean) on every compact positive regular interval. Applying the result on each $[s,r]$ with $r<t$ proves the interval assertion above.
+
+### Weighted comparison with an integrable potential
+
+A separate sufficient condition uses $\nu(1-\nu)<2(\gamma+3)$. Take $\sigma\le p\le 2\sigma$, $p<1-\nu$, $\nu<2-2\sigma/p$. These inequalities are compatible by the [exponent selection](../FengWangKac/BoltzmannWeightedRowPrice.lean). Let $H(r)$ denote the integrable function `WeightedEndpoint.major 0` for the chosen approximating sequence. Up to a fixed constant it controls the translated Fisher integral with weight $|v-w|^{-\nu}$ along an unbounded set of approximation indices at almost every time. Let
 $$
  \sup_w\int |z|^{-2-\nu-p}u_r(w-z)\,dz\le P(r),\qquad P(r)>0.
 $$
@@ -505,9 +539,7 @@ $$
  \rho^{p-\sigma} P(r)+\theta\left(\lambda H(r)+
         \lambda^{-1}\rho^{p-2\sigma}P(r)\right).
 $$
-Choose $L=(P/H)^{1/p}$, $\rho=L^{-1}\theta^{2/p}$ and $\lambda=L^\sigma\theta^{1-2\sigma/p}$. The angular power is now $2-2\sigma/p>\nu$. The [integrated comparison](../FengWangKac/BoltzmannWeightedRowControl.lean) applies whenever $H^{1-\sigma/p}P^{\sigma/p}$ is integrable on the interval. On a [bounded strip](../FengWangKac/BoltzmannWeightedRowBounded.lean), $P$ can be taken constant. One applies this strip estimate to each $[s,r]$ with $r<t$.
-
-Consequently [the first possible loss](../FengWangKac/BoltzmannRenewalLocation.lean) requires a singular slice with infinite weak $L^1$ norm of the height to the power $-\gamma-2$ on every right neighborhood. In the indicated range at $\gamma+2\nu=-2$, one-sided uniqueness only on the closed null set of singular times suffices for uniform entropic chaos. The argument does not supply that uniqueness.
+Choose $L=(P/H)^{1/p}$, $\rho=L^{-1}\theta^{2/p}$ and $\lambda=L^\sigma\theta^{1-2\sigma/p}$. The angular power is now $2-2\sigma/p>\nu$. The [integrated comparison](../FengWangKac/BoltzmannWeightedRowControl.lean) applies whenever $H^{1-\sigma/p}P^{\sigma/p}$ is integrable on the interval. On a [bounded strip](../FengWangKac/BoltzmannWeightedRowBounded.lean), $P$ can be taken constant.
 
 ### A one-sided criterion for singular times
 
