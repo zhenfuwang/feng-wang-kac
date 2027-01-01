@@ -2868,6 +2868,8 @@ import FengWangKac.BoltzmannLogMorreyContraction
 import FengWangKac.BoltzmannLogMorreyIntegrated
 import FengWangKac.BoltzmannLogMorreyLocalized
 import FengWangKac.BoltzmannLogMorreyMotion
+import FengWangKac.BoltzmannLogMorreyPressure
+import FengWangKac.BoltzmannLogMorreyWindow
 import FengWangKac.BoltzmannLogPeakBudget
 import FengWangKac.BoltzmannLogPeakCondition
 import FengWangKac.BoltzmannLogPeakGeometry
@@ -3142,6 +3144,7 @@ import FengWangKac.BoltzmannMorreyDataPreserve
 import FengWangKac.BoltzmannMorreyDataPropagate
 import FengWangKac.BoltzmannMorreyDataRadius
 import FengWangKac.BoltzmannMorreyDataTransfer
+import FengWangKac.BoltzmannMorreyDataWaiting
 import FengWangKac.BoltzmannMorreyDyadic
 import FengWangKac.BoltzmannMorreyLoss
 import FengWangKac.BoltzmannMorreyScale
