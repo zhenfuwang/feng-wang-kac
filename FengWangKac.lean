@@ -743,6 +743,8 @@ import FengWangKac.BoltzmannDynamicScale
 import FengWangKac.BoltzmannDynamicTransfer
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEndpointStripBase
+import FengWangKac.BoltzmannEndpointStripEquation
+import FengWangKac.BoltzmannEndpointStripGlobal
 import FengWangKac.BoltzmannEndpointStripHolder
 import FengWangKac.BoltzmannEnergyCut
 import FengWangKac.BoltzmannEnergyGibbs
