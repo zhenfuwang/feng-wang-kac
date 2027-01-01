@@ -3750,7 +3750,9 @@ import FengWangKac.BoltzmannUniformScoreDisintegrate
 import FengWangKac.BoltzmannUniformScoreFrame
 import FengWangKac.BoltzmannUniformScoreInterpolation
 import FengWangKac.BoltzmannUniformScoreLog
+import FengWangKac.BoltzmannUniformScoreMaximum
 import FengWangKac.BoltzmannUniformScoreScale
+import FengWangKac.BoltzmannUniformScoreScheme
 import FengWangKac.BoltzmannUniformScoreShift
 import FengWangKac.BoltzmannUniformScoreSquare
 import FengWangKac.BoltzmannUniformSeries
