@@ -126,7 +126,13 @@ $$
 
 Here $I(f_{T_*-})$ denotes the left limit of the information along the classical branch.
 
-At $\sigma=\nu$, [local regularity on bounded velocity sets](../FengWangKac/BoltzmannHSEcjClassical.lean) holds on an open set of positive times of full measure for each fixed velocity ball. A representative is locally $1/2$-Hölder in velocity and continuously differentiable in time there. The collision integral is absolutely convergent and gives the derivative. The open set can depend on the ball.
+At $\sigma=\nu$, [EndpointStrip.common_regular_set](../FengWangKac/BoltzmannEndpointStripGlobal.lean) gives **one open set of full measure for all velocities**. At every regular time $a$ the same representative $g$ satisfies
+$$
+ \partial_t g(a,v)=Q(g_a,g_a)(v)\qquad\text{for every }v\in\mathbb R^3
+$$
+with an absolutely convergent collision integral. On a [time interval about $a$](../FengWangKac/BoltzmannEndpointStripEquation.lean) independent of the velocity radius, $g$ is positive, locally $1/2$-Hölder in velocity and continuously differentiable in time. The spatial Hölder constants and the positive lower bounds can depend on the velocity ball. The global upper bound is uniform on compact regular time sets.
+
+The [first step](../FengWangKac/BoltzmannEndpointStripBase.lean) converts the essential bound into a uniform ball growth estimate for every power below three. The [iteration](../FengWangKac/BoltzmannEndpointStripHolder.lean) reserves the same waiting time for each velocity radius. This strengthens the [earlier local result](../FengWangKac/BoltzmannHSEcjClassical.lean), which allowed the exceptional times to depend on the velocity ball. The proof gives no pointwise equation at a singular time.
 
 ### Detecting every singular time from one slice
 
