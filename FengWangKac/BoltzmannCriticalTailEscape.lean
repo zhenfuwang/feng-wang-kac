@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannBalanceTailGlobal
+import FengWangKac.BoltzmannCriticalTailReserve
 
 /-! # Paying only for high density excess at large velocities -/
 
@@ -34,9 +34,10 @@ variable {z₃ E₀ W₁ N₀ G₁ P₃ P₄ : ℝ}
 def outer (M : ℝ) (f : Velocity → ℝ) (U : ℝ) :=
   {v | U ≤ bracket v}.indicator (Superlevel.excess M f)
 
-theorem escape (h : Control f γ R K) (hM : 0 < M) (hs : FoldAngle s)
+theorem Ready.escape (h : Ready f γ R) (hM : 0 < M) (hs : FoldAngle s)
     (hr : 0 < r) (hu : r ≤ s) (ht : 256*R*Superlevel.size M f ≤ r^3)
-    (hU : 1 ≤ U) (v : Velocity) :
+    (hU : 1 ≤ U) (v : Velocity)
+    (hi : Integrable (fun x => Superlevel.sample M f s (x,v)) (spinLaw γ)) :
     Superlevel.excess M f v ≤
       2 * retention R U * (∫ x, Superlevel.sample M f s (x,v) ∂spinLaw γ) +
         outer M f U v := by
@@ -44,12 +45,18 @@ theorem escape (h : Control f γ R K) (hM : 0 < M) (hs : FoldAngle s)
   rcases lt_or_ge (bracket v) U with hv|hv
   · refine le_add_of_le_of_nonneg ?_ (indicator_nonneg (fun w _ => excess_nn _ _ _) v)
     rw [integral_congr_ae (sample_eq γ M f v s),integral_const_mul]
-    linarith only [mul_le_mul_of_nonneg_left (h.exit hM hs hr hu ht hU hv.le) (excess_nn M f v)]
+    by_cases hz : Superlevel.excess M f v = 0
+    · simp [hz]
+    have hj : Integrable (knocked M f v s) (spinLaw γ) :=
+      (integrable_const_mul_iff (isUnit_iff_ne_zero.mpr hz) _).mp
+        (hi.congr (sample_eq γ M f v s))
+    linarith only [mul_le_mul_of_nonneg_left
+      (h.exit hM hs hr hu ht hU hv.le hj) (excess_nn M f v)]
   refine le_add_of_nonneg_of_le (mul_nonneg (by positivity)
     (integral_nonneg fun _ => leak_nn h.density M _)) ?_
   exact (indicator_of_mem (show v ∈ {v | U ≤ bracket v} from hv) _).symm.le
 
-theorem dispersion (h : Control f γ R K) (hM : 0 < M) (hs : FoldAngle s)
+theorem Ready.dispersion (h : Ready f γ R) (hM : 0 < M) (hs : FoldAngle s)
     (hr : 0 < r) (hu : r ≤ s) (ht : 256*R*Superlevel.size M f ≤ r^3)
     (hU : 1 ≤ U) (hw : Expected volume (outer M f U) B)
     (hi : Integrable (Superlevel.sample M f s) ((spinLaw γ).prod volume)) :
@@ -59,8 +66,27 @@ theorem dispersion (h : Control f γ R K) (hM : 0 < M) (hs : FoldAngle s)
     ⟨hi.integral_prod_right,(integral_prod_symm _ hi).symm.le⟩
   have hy := retention_pos h.radius hU
   have hh := (hx.scale (by positivity : 0 ≤ 2*retention R U)).add hw
-  exact (integral_mono (excess_int h.density hM.le) hh.integrable
-    (fun v => escape h hM hs hr hu ht hU v)).trans hh.le
+  exact (integral_mono_ae (excess_int h.density hM.le) hh.integrable
+    (hi.prod_left_ae.mono fun v hv => h.escape hM hs hr hu ht hU v hv)).trans hh.le
+
+theorem of_control (h : Control f γ R K) : Ready f γ R :=
+  ⟨h.density,h.soft,h.radius,h.moments⟩
+
+theorem escape (h : Control f γ R K) (hM : 0 < M) (hs : FoldAngle s)
+    (hr : 0 < r) (hu : r ≤ s) (ht : 256*R*Superlevel.size M f ≤ r^3)
+    (hU : 1 ≤ U) (v : Velocity) :
+    Superlevel.excess M f v ≤
+      2 * retention R U * (∫ x, Superlevel.sample M f s (x,v) ∂spinLaw γ) +
+        outer M f U v := by
+  exact (of_control h).escape hM hs hr hu ht hU v
+    (((h.integrable M v s).const_mul _).congr (sample_eq γ M f v s).symm)
+
+theorem dispersion (h : Control f γ R K) (hM : 0 < M) (hs : FoldAngle s)
+    (hr : 0 < r) (hu : r ≤ s) (ht : 256*R*Superlevel.size M f ≤ r^3)
+    (hU : 1 ≤ U) (hw : Expected volume (outer M f U) B)
+    (hi : Integrable (Superlevel.sample M f s) ((spinLaw γ).prod volume)) :
+    tail M f ≤ 2 * retention R U * dispersed γ M f s + B := by
+  exact (of_control h).dispersion hM hs hr hu ht hU hw hi
 
 end CriticalTail
 end FengWangKac.Boltzmann.Continuation.Viscosity

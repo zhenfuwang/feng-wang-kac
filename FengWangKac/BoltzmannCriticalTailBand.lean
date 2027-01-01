@@ -30,7 +30,7 @@ variable {P Q W₀ G₀ F₀ D₁ A₀ V₀ a₀' k₀ k₁ e₀ e₁ R₃ Q₀ 
 open BalanceTail
 variable {z₃ E₀ W₁ N₀ G₁ P₃ P₄ : ℝ}
 
-theorem band_lower (h : Control f γ R K) (hb : PowerAngles b β ν₀ (π/2) l D)
+theorem Ready.band_lower (h : Ready f γ R) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hM : 0 < M) (hr : 0 < r) (hr' : 2*r ≤ π/2) (ht : 256*R*Superlevel.size M f ≤ r^3)
     (hU : 1 ≤ U) (hw : Expected volume (outer M f U) B)
     (hF : Expected (full b γ).law (leak M f) H₀) (hY : 0 < Y)
@@ -51,7 +51,7 @@ theorem band_lower (h : Control f γ R K) (hb : PowerAngles b β ν₀ (π/2) l 
     filter_upwards [hs.integrable.prod_right_ae] with s hs'
     by_cases hx : s ∈ band r
     · rw [indicator_of_mem hx]
-      have hu := dispersion h hM (show FoldAngle s from ⟨hr.trans hx.1,hx.2.trans hr'⟩)
+      have hu := h.dispersion hM (show FoldAngle s from ⟨hr.trans hx.1,hx.2.trans hr'⟩)
         hr hx.1.le ht hU hw hs'
       exact le_of_add_le_add_right (hy.trans hu)
     rw [indicator_of_notMem hx]
@@ -61,6 +61,14 @@ theorem band_lower (h : Control f γ R K) (hb : PowerAngles b β ν₀ (π/2) l 
     smul_eq_mul,integral_const_mul] at h₃
   exact ((mul_le_mul_of_nonneg_right h₂ hY.le).trans h₃).trans
     (mul_le_mul_of_nonneg_left he (by positivity))
+
+theorem band_lower (h : Control f γ R K) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hM : 0 < M) (hr : 0 < r) (hr' : 2*r ≤ π/2) (ht : 256*R*Superlevel.size M f ≤ r^3)
+    (hU : 1 ≤ U) (hw : Expected volume (outer M f U) B)
+    (hF : Expected (full b γ).law (leak M f) H₀) (hY : 0 < Y)
+    (hy : Y + B ≤ tail M f) :
+    bandCost l 1 ν₀ * (r⁻¹)^ν₀ * Y ≤ 2 * retention R U * H₀ := by
+  exact (of_control h).band_lower hb hM hr hr' ht hU hw hF hY hy
 
 def Drop (f : Velocity → ℝ) (b : Angular) (ν₀ l R K P X M : ℝ) :=
   ∃ r > (0:ℝ), ∃ U ≥ (1:ℝ), 2*r ≤ π/2 ∧
