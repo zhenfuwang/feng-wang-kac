@@ -3576,10 +3576,12 @@ import FengWangKac.BoltzmannStabilityLoss
 import FengWangKac.BoltzmannStabilityNeighborhood
 import FengWangKac.BoltzmannStabilityTransform
 import FengWangKac.BoltzmannStaticAbsorb
+import FengWangKac.BoltzmannStaticChain
 import FengWangKac.BoltzmannStaticCharge
 import FengWangKac.BoltzmannStaticChargeRow
 import FengWangKac.BoltzmannStaticCompact
 import FengWangKac.BoltzmannStaticDensity
+import FengWangKac.BoltzmannStaticEnergy
 import FengWangKac.BoltzmannStaticEntropy
 import FengWangKac.BoltzmannStaticFlux
 import FengWangKac.BoltzmannStaticHits
@@ -3589,11 +3591,14 @@ import FengWangKac.BoltzmannStaticMarginal
 import FengWangKac.BoltzmannStaticMixture
 import FengWangKac.BoltzmannStaticNet
 import FengWangKac.BoltzmannStaticOtherHit
+import FengWangKac.BoltzmannStaticPayment
 import FengWangKac.BoltzmannStaticProduct
 import FengWangKac.BoltzmannStaticProductLaw
 import FengWangKac.BoltzmannStaticProduction
+import FengWangKac.BoltzmannStaticProjected
 import FengWangKac.BoltzmannStaticProjection
 import FengWangKac.BoltzmannStaticResponse
+import FengWangKac.BoltzmannStaticRow
 import FengWangKac.BoltzmannStaticScalar
 import FengWangKac.BoltzmannStaticScale
 import FengWangKac.BoltzmannStaticSite
