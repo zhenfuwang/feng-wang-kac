@@ -117,6 +117,28 @@ Each of the two integrals is at most $H_k(t)$. This result uses $0<\nu<1$ and pe
    The [localized Hardy inequality](../FengWangKac/BoltzmannWeightedCapHardy.lean) transfers this bound to the density. The derivative of the cutoff contributes only on $1\le |v-x|\le2$. Polynomial moments control this term and the initial radius. This proves the [uniform estimate on regular slices](../FengWangKac/BoltzmannWeightedCapEndpoint.lean).
 4. The [measurable lower limit](../FengWangKac/BoltzmannWeightedDissBudget.lean) of the weighted costs is finite almost everywhere. [Lower semicontinuity](../FengWangKac/BoltzmannWeightedEndpointLower.lean) along a subsequence of bounded cost gives both estimates at each such time.
 
+### Strong mixed density estimates beyond the cubic
+
+Let $0<\nu<1$ and $p=1+2/(1-\nu)$. For every nonnegative integer $j$, [DensityGain.intervals](../FengWangKac/BoltzmannDensityGainExponent.lean) proves that $\langle v\rangle^j u_t$ belongs to $L^p_v$ for almost every $t>0$, and for all $0\le s\le t$,
+
+$$
+  \int_s^t \|\langle v\rangle^j u_\tau\|_{L^p_v}^{p/(p-1)}\,d\tau
+  \le C_j(1+t-s).
+$$
+
+The exponent is strictly larger than three in velocity. Both norms are strong. The constant is uniform in the starting time and the estimate holds across possible singular times.
+
+**Proof.** For a nonnegative $C^1$ function $g$, suppose that $\int g^2\le B$, $\int|\nabla g|^2\le I$ and $\int_{B_r(x)}g^2\le H r^{2+\nu}$ for every center and radius. Write $\kappa=1/(1-\nu)$. Take $M_i=4^i$ for $i\ge0$ and $g_i=M_i\chi(g/M_i)$ where $\chi$ is a smooth transition from zero to one on $[1,2]$ with slope bounded by $K$. The [gradient supports](../FengWangKac/BoltzmannDensityGainEnergy.lean) give $\sum_i\int|\nabla g_i|^2\le K^2 I$. At $r_i=(4H/M_i^2)^\kappa$ the average of $g_i^2$ over every ball of radius $r_i$ is at most $M_i^2/4$. The [translation estimate](../FengWangKac/BoltzmannDensityGainScale.lean) then yields
+
+$$
+ (M_i^2)^{2\kappa}\int (g_i^2-M_i^2/2)_+
+ \le 2(4H)^{2\kappa}\int |\nabla g_i|^2.
+$$
+
+[Summing the levels](../FengWangKac/BoltzmannDensityGainPower.lean) gives $\int (g^2)^p\le64^p(B+4(4H)^{2\kappa}K^2 I)$. Apply this to $g=\langle v\rangle^{2(j+1)}\sqrt{f}$ on each [regularized slice](../FengWangKac/BoltzmannDensityGainScheme.lean). Weighted moments and Fisher information bound $B,I$ uniformly. The endpoint potential bounds $H$ by a constant times one plus the weighted dissipation. [Passing to the limit at finite cost](../FengWangKac/BoltzmannDensityGainLimit.lean) and [integrating the resulting power](../FengWangKac/BoltzmannDensityGainMixed.lean) give the claim.
+
+To compare with the [mixed regularity criterion](#the-intermediate-mixed-endpoint), write $\sigma=-2-\gamma-\nu>0$. When $p$ lies in the range of that criterion, it requires a weak time bound of exponent $p/q$ with $q=p-1-p\sigma/\nu$. For $q>0$ this exceeds $p/(p-1)$. At $q=0$ the criterion instead tests a fixed spatial distribution threshold. The strong norm proved here alone does not settle strict supercritical regularity.
+
 ### Time regularity of the weak solution
 
 Put $p_*=3/(-1-\gamma)$. When $\sigma\ge0$, the evolution is [continuously differentiable in $L^p$](../FengWangKac/BoltzmannHSUajRegularity.lean) for $1\le p<p_*$. The derivative is the physical collision operator. At $p_*$ the [global Lipschitz estimate](../FengWangKac/BoltzmannHSUakLipschitz.lean) holds for $\sigma>0$. The [temporal Fisher integral](../FengWangKac/BoltzmannHSUafTemporal.lean) controls the [Hellinger distance](../FengWangKac/BoltzmannHSUagHellinger.lean) between two time slices.
