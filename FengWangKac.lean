@@ -3857,6 +3857,9 @@ import FengWangKac.BoltzmannTerminalSwitch
 import FengWangKac.BoltzmannTerminalTrace
 import FengWangKac.BoltzmannTestLimit
 import FengWangKac.BoltzmannThermal
+import FengWangKac.BoltzmannThermalCoolingBand
+import FengWangKac.BoltzmannThermalCoolingDrift
+import FengWangKac.BoltzmannThermalCoolingInverse
 import FengWangKac.BoltzmannThermalCoolingLoss
 import FengWangKac.BoltzmannThermalCoolingMass
 import FengWangKac.BoltzmannThermalCoolingWeight
