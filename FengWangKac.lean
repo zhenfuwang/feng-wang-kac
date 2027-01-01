@@ -3839,7 +3839,10 @@ import FengWangKac.BoltzmannSeparationSplit
 import FengWangKac.BoltzmannSeparationWindow
 import FengWangKac.BoltzmannSharpCoolingClip
 import FengWangKac.BoltzmannSharpCoolingCollision
+import FengWangKac.BoltzmannSharpCoolingDrift
+import FengWangKac.BoltzmannSharpCoolingLoss
 import FengWangKac.BoltzmannSharpCoolingReserve
+import FengWangKac.BoltzmannSharpCoolingReturn
 import FengWangKac.BoltzmannSharpGapCombine
 import FengWangKac.BoltzmannSharpGapCovers
 import FengWangKac.BoltzmannSharpGapFine
