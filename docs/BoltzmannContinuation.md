@@ -304,6 +304,44 @@ $$
 $$
 At a singular $T$, both $J_{n+1}-J_n$ and $J_n/n$ [tend to infinity](../FengWangKac/BoltzmannLeftPeakStep.lean). Indeed, for any $K>0$ and all sufficiently large $n$, both truncations are saturated almost everywhere on $(T-K2^{-An},T)$. This gives a lower bound $K(2^A-1)$ on the increment. An upper bound on $J_n/n$ along any unbounded subsequence for one such $Z$ is thus equivalent to regularity at $T$. Excluding Type II growth for general initial data remains open.
 
+### High superlevel sets at a singular time
+
+Assume $\sigma>0$. Put $A=-2-\gamma$, $\theta=(3+\gamma)/3$ and $p_0=1/\theta$. Here $p_0$ refers to the loss kernel $|z|^\gamma$. The critical trace test below uses a different exponent involving $\gamma+\nu$. Write $V_s(M)=|\{v:u_s(v)>M\}|$ and $E_s(M)=\int(u_s-M)_+$.
+
+For every singular $T>0$, every $p>p_0$ and every fixed $C>0$, the [weak distribution estimate](../FengWangKac/BoltzmannHighTailTypeII.lean) is
+$$
+ \lim_{s\uparrow T}(T-s)^{(p-3)/A}
+ \sup_{M\ge C(T-s)^{-1/A}}M^p V_s(M)=+\infty .
+$$
+In particular $(T-s)\|u_s\|_{L^{p,\infty}}^{Ap/(p-3)}\to\infty$. There is also an [endpoint lower bound](../FengWangKac/BoltzmannHighTailEndpoint.lean). With $M_i=2^i C(T-s)^{-1/A}$,
+$$
+ (T-s)\sum_{i\ge0} M_i V_s(M_i)^\theta \ge c(b,\gamma)>0
+$$
+for all $s<T$ sufficiently close to $T$. The constant is independent of $C$. The starting time of this estimate can depend on $C$. The sum is the dyadic upper tail of the $L^{p_0,1}$ condition. Lean uses finite partial sums, allowing infinite norms.
+
+**Propagation from one slice.** For $M>0$, suppose the loss clipped at $2M$ is bounded by $Z(t)$ uniformly in the center, for almost every $t\in(s,T]$, with $Z$ nonnegative and integrable. Let $P_\gamma=\int_{|z|<1}|z|^\gamma\,dz$. Suppose also
+$$
+ \sum_{i\ge0}2(P_\gamma+1)(2^iM)^{1-\theta} E_s(2^iM)^\theta\le X,\qquad
+ 2\beta_2\left(\int_s^T Z(t)\,dt+(T-s)X\right)<\log 2 .
+$$
+Then the [full loss is bounded by $Z+X$](../FengWangKac/BoltzmannHighTailPropagation.lean) almost everywhere on this interval and the terminal time is regular. Indeed, for $L=2^iM$, a budget below $\log 2$ for the loss clipped at $2L$ gives $E_t(2L)\le 2 E_s(L)$ by [comparison with an increasing threshold](../FengWangKac/BoltzmannHighTailDouble.lean). The increment in passing from $2L$ to $4L$ is bounded by
+$$
+ 2L P_\gamma a^{3+\gamma}+2a^\gamma E_s(L).
+$$
+Use the height bound $2L$ on the increment at distances below $a$ and the transported excess elsewhere. [Taking $a^3=E_s(L)/L$](../FengWangKac/BoltzmannHighTailPrice.lean) gives the next summand. Zero excess gives zero increment. Induct on the cutoff and pass to the limit, then apply the integral loss smoothing theorem.
+
+At a [singular terminal time](../FengWangKac/BoltzmannHighTailCone.lean), take $M=C(T-s)^{-1/A}$. The integral of the clipped bound is $o(1)$ by the preceding estimate. Thus $(T-s)X$ cannot be small. To pass to volumes, set $U(L)=L^{1-\theta}E_s(L)^\theta$. From $E_s(L)\le L V_s(L)+E_s(2L)$,
+$$
+ U(L)\le L V_s(L)^\theta+2^{\theta-1}U(2L).
+$$
+The [discounted remainder](../FengWangKac/BoltzmannHighTailDiscount.lean) tends to zero since $E_s(2^nL)\to0$. This first bounds every $U(2^i M)$ by the Lorentz sum, then [bounds their sum](../FengWangKac/BoltzmannHighTailSum.lean) by a fixed multiple of it. Finally, if $L^p V_s(L)\le K(T-s)^{(3-p)/A}$ above the cutoff, the [geometric sum](../FengWangKac/BoltzmannHighTailWeak.lean) bounds the rescaled Lorentz tail by $K^\theta C^{1-p\theta}/(1-2^{1-p\theta})$. For fixed $K$ this is arbitrarily small upon increasing $C$.
+
+**Testing durations.** Fix $U<T$, $p>p_0$ and put
+$$
+ B_\delta=\{s\in(U,T):\exists M\ge\delta^{-1/A},\quad M^p V_s(M)>\delta^{(3-p)/A}\}.
+$$
+At any singular $T$, for every $H>0$ all sufficiently small $\delta>0$ satisfy $(T-H\delta,T)\subset B_\delta$. Thus [the ratio $|B_\delta|/\delta$ tends to infinity](../FengWangKac/BoltzmannHighTailDuration.lean). At a regular $T$ these sets are empty for $U$ sufficiently close to $T$ and $\delta$ sufficiently small. Consequently [a bounded ratio along just one subsequence](../FengWangKac/BoltzmannHighTailCriterion.lean) for some $0\le U<T$ and some $p>p_0$ characterizes regularity at $T$. The [global theorem](../FengWangKac/BoltzmannHighTailGlobal.lean) allows all these choices to depend on $T$. For uniform entropic chaos it suffices to check the condition at times through which pointwise entropic chaos holds. Deriving it for arbitrary data remains open.
+
 ### An integral constraint on Type II concentration
 
 Let $0<\nu<A=-2-\gamma<1$, $\kappa=2+A-\nu$, $\sigma=\kappa-2$, and $\rho=1-A$. Put $H(t)=\max(1,\|u_t\|_\infty)$ and [define its reciprocal](../FengWangKac/BoltzmannPeakSeriesReciprocal.lean) to be zero at unbounded slices. The [Dini estimate](../FengWangKac/BoltzmannPeakSeriesDini.lean) gives $d>0$ and $K<\infty$, independent of the singular time $T$, such that
@@ -503,7 +541,7 @@ $$
  \qquad W(r)=r^{-\kappa}\sup_x (1+|x|)^n
  \int(1-|v-x|^2/r^2)_+ g(v)\,dv .
 $$
-The [test](../FengWangKac/BoltzmannCriticalTraceTrade.lean) is $\inf_{0<r\le1} W(r) B(r)^m=0$ at each positive time. In Lean the two suprema are expressed by uniform upper bounds. At a first finite loss this product is bounded below by a strictly positive constant at **every radius**. At $0<\sigma<\nu$ the same conclusion holds for every singular time.
+The [test](../FengWangKac/BoltzmannCriticalTraceTrade.lean) is $\inf_{0<r\le1} W(r) B(r)^m=0$ at each positive time. In Lean the two suprema are expressed by uniform upper bounds. At [every singular time](../FengWangKac/BoltzmannSuperlevelSpatial.lean) this product is bounded below by a strictly positive constant at **every radius**. This holds throughout $\sigma\ge0$.
 
 To see the origin of the power, take the exponent $j>\kappa$ of the cap iteration. The [error and waiting time inequalities](../FengWangKac/BoltzmannCriticalTraceThreshold.lean) have a common positive slack $\alpha$. For all sufficiently small $d>0$, pressure up to $d^{-\alpha}$ can be transferred backwards on a [window of length proportional to $d^\alpha r^\nu$](../FengWangKac/BoltzmannCriticalTraceFamily.lean). The cap iteration then applies if $W(r)\le d^j/2^{n+1}$. Taking $d$ proportional to $B(r)^{-1/\alpha}$ gives [the power $m=j/\alpha$](../FengWangKac/BoltzmannCriticalTraceProduct.lean).
 
@@ -522,7 +560,7 @@ $$
  |\{F>L_i\}|\le r_i^3,\qquad
  z_i=L_i r_i^{3-\kappa},\qquad \sum_{i\ge0} z_i^q<\infty .
 $$
-Here $r_i=2^{-i}$. The low-value part is controlled by the velocity moments. The code uses these distribution inequalities directly. This condition is equivalent to the global conclusion when tested at every positive time, and to regularity of the tested time when $0<\sigma<\nu$.
+Here $r_i=2^{-i}$. The low-value part is controlled by the velocity moments. The code uses these distribution inequalities directly. This condition is equivalent to the global conclusion when tested at every positive time, and to [regularity at the tested time](../FengWangKac/BoltzmannSuperlevelSpatial.lean) for every $\sigma\ge0$.
 
 Write $Y_i=r_i^{-\kappa}\int_{\{F>L_i\}}F$. [Splitting at level $L_{i+1}$](../FengWangKac/BoltzmannLorentzTraceLayer.lean) gives $Y_i\le 2^{3-\kappa}z_{i+1}+2^{-\kappa}Y_{i+1}$. Absolute continuity gives $r_i^\kappa Y_i\to0$. Since $z$ is bounded, [backward iteration](../FengWangKac/BoltzmannLorentzTraceRemainder.lean) first bounds $Y$ uniformly. Raising the inequality to power $q$ gives a coefficient at most $1/2$ on $Y_{i+1}^q$ because $\kappa\ge2$. Thus [the normalized tails are summable to power $q$](../FengWangKac/BoltzmannLorentzTraceTail.lean). The [localized cap estimate](../FengWangKac/BoltzmannLorentzTraceBall.lean) allows $W_i=3^n((4\pi/3)z_i+Y_i)$. Conversely a bounded slice satisfies the [quantile test by Chebyshev's inequality and high moments](../FengWangKac/BoltzmannLorentzTraceBounded.lean). A proof of the quantile test from general initial data remains open.
 
@@ -848,7 +886,7 @@ Assume $\gamma^2<4\Lambda$ in the angular inequality. The same four conditions a
 
 5. For each $s>0$ the supremum in condition 2 is **finite** on some interval $(s,t]$.
 
-Both the bound and $t$ may depend on $s$. The [global equivalence and chaos theorem](../FengWangKac/BoltzmannRightPeakStrict.lean) hold for every $\sigma>0$. At a [first loss of classical regularity](../FengWangKac/BoltzmannRightPeakGain.lean) the supremum diverges on every right interval. For $0<\sigma<\nu$ this holds at every singular time. The next argument treats equality as well.
+Both the bound and $t$ may depend on $s$. The [global equivalence and chaos theorem](../FengWangKac/BoltzmannRightPeakStrict.lean) hold for every $\sigma>0$. At a [first loss of classical regularity](../FengWangKac/BoltzmannRightPeakGain.lean) the supremum diverges on every right interval. The [pointwise equivalence](../FengWangKac/BoltzmannSuperlevelTemporal.lean) gives this divergence at every singular time for $\sigma>0$. The next argument treats equality as well.
 
 To prove the strengthening, write $F=u(v)u(v_*)$, let $F'$ denote the postcollisional product and put
 $$
@@ -871,7 +909,7 @@ Fix an interval $(s,T]$ as in condition 5. Given $c>0$, choose $H$ so large that
 $$
  \sup_{\lambda>0}\lambda\,\big|\{t\in(s,T]:\|u_t\|_\infty^A>\lambda\}\big|=\infty
 $$
-in the sense that no positive measurable majorant has finite weak norm on that interval. For $0<\sigma<\nu$ the same obstruction holds at every singular time. These are necessary conditions on a hypothetical singularity. Excluding it directly from the initial bounds is still open.
+in the sense that no positive measurable majorant has finite weak norm on that interval. The [same obstruction](../FengWangKac/BoltzmannSuperlevelTemporal.lean) holds at every singular time for all $\sigma>0$. These are necessary conditions on a hypothetical singularity. Excluding it directly from the initial bounds is still open.
 
 **The radial estimate.** On a fixed shell of relative speed $z>0$ let $F$ and $G$ be the values of the two-particle product before and after scattering. Write $C$ and $C'$ for the components of the respective differences of the two logarithmic gradients along the corresponding relative directions. Put $d(a,b)=(a-b)/(a+b)$. The [radial square](../FengWangKac/BoltzmannRadialCost.lean) retained in the Fisher estimate is
 $$
@@ -908,7 +946,7 @@ The level $X>0$ is fixed on the interval. The center may vary freely with time. 
 $$
  \sup_{N\ge1}N^{-1}\sum_{n=0}^{N-1}P_n<\infty .
 $$
-At a first finite loss the test fails for every choice of $T$ and $b_*$. When $0<\sigma<\nu$ it detects every singular time. A [finite weak norm](../FengWangKac/BoltzmannMassTimeWeak.lean) gives constant costs at $b_*=A$. The implication from the averaged bound uses the following argument.
+At a first finite loss the test fails for every choice of $T$ and $b_*$. For every $\sigma>0$ it [detects every singular time](../FengWangKac/BoltzmannSuperlevelTemporal.lean). A [finite weak norm](../FengWangKac/BoltzmannMassTimeWeak.lean) gives constant costs at $b_*=A$. The implication from the averaged bound uses the following argument.
 
 Choose $\sigma<p<1$, $b_*<q<1$ with $pq<\sigma$ and put $a=A-pq$. Let $Y_t(R)$ be the maximum over translations of the mass tested by $(1-|v|^2/R^2)_+$. For $r=r_{n+1}$ suppose $Y_t(\rho)\le K\rho^{2+p}$ for $2r\le\rho\le1$, $K\ge1$, on $[s,s+D(2r)^a]$, where $D=2^a/(2^a-1)$. On $r\le R\le2r$ write $X=KR^p$. Monotonicity gives the same bound at a cost of a factor eight. [Interpolation with Hardy's inequality](../FengWangKac/BoltzmannMassTimeBall.lean) gives the ball bound $C X^q\rho^2(\rho/R)^{pq}$ for $\rho\ge R$. Thus the [exterior potential](../FengWangKac/BoltzmannMassTimeFrequency.lean) of order $2+\sigma$ outside $4R$ is at most $C X^q R^{-\sigma}$.
 
@@ -922,7 +960,7 @@ Each excluded scale with $P_n>M$ costs at most a factor eight. If the means are 
 $$
  \int_s^T \min\{Z(t)^A,2^{nA}\}\,dt\le Kn\qquad(n=1,2,\ldots).
 $$
-Thus at a first loss $s$ the ratio of this integral to $n$ must be unbounded on every right interval and for every such majorant. When $0<\sigma<\nu$ this holds at each singular time. The weak bound implies the logarithmic estimate by [integration of the distribution function](../FengWangKac/BoltzmannOsgoodTail.lean).
+Thus at a first loss $s$ the ratio of this integral to $n$ must be unbounded on every right interval and for every such majorant. For each $\sigma>0$ this [holds at every singular time](../FengWangKac/BoltzmannSuperlevelTemporal.lean). The weak bound implies the logarithmic estimate by [integration of the distribution function](../FengWangKac/BoltzmannOsgoodTail.lean).
 
 For sufficiency choose $A<b_*<1$. At a time counted by the preceding interval test, Hardy and the height bound give $X\le C\min(1,RZ(t))$. For $2^{-i-1}\le R\le2^{-i}$ this implies
 $$
