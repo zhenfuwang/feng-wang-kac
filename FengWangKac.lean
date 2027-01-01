@@ -293,6 +293,11 @@ import FengWangKac.BoltzmannApproxCapsParameters
 import FengWangKac.BoltzmannApproxCapsPeak
 import FengWangKac.BoltzmannApproxCapsStep
 import FengWangKac.BoltzmannApproxCapsWindow
+import FengWangKac.BoltzmannApproxHeightAlgebra
+import FengWangKac.BoltzmannApproxHeightCompact
+import FengWangKac.BoltzmannApproxHeightDamping
+import FengWangKac.BoltzmannApproxHeightDelay
+import FengWangKac.BoltzmannApproxHeightWindow
 import FengWangKac.BoltzmannArcAbsorption
 import FengWangKac.BoltzmannArcDerivative
 import FengWangKac.BoltzmannArcIntegration
