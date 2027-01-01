@@ -837,6 +837,49 @@ gives [an arbitrarily large gain](../FengWangKac/BoltzmannCriticalMissGain.lean)
 
 The [global theorem and uniform chaos implication](../FengWangKac/BoltzmannCriticalMissGlobal.lean) use the same choice of $p,q$ throughout. The constants in the test can depend on $T$. The hypotheses on the initial data alone have yet to yield these mixed bounds in the general strictly supercritical range.
 
+### Fractional time moments of the excess
+
+Assume $\gamma+\nu<-2$ and write $\theta=(3+\gamma)/3$, $P=3/(3+\gamma+\nu)$, $e=P\nu/3=1-P\theta$, $E_M(t)=\int(u_t-M)_+$. For fixed $H>0$ and $\alpha>0$ put
+
+$$
+ J_\alpha(M,H)=M^e\int_{T-H/M^e}^T
+                 \left(\frac{E_M(t)}{M^{1-P}}\right)^\alpha dt.
+$$
+
+For **every** $\alpha>\theta$, regularity at $T>0$ is [equivalent](../FengWangKac/BoltzmannCriticalMissPower.lean) to boundedness of $J_\alpha(M,H)$ for all large $M$ for some $H>0$. At $\alpha=\theta$ we require $J_\theta(M,H)<c$ eventually, where $c>0$ is independent of $T,H$. The [global and particle results](../FengWangKac/BoltzmannCriticalMissMomentGlobal.lean) include a common obstruction. If uniform entropic chaos fails, there is a single $T>0$ with pointwise chaos throughout $[0,T]$ at which all the moments with $\alpha>\theta$ have infinite upper limit, for every $H>0$.
+
+For the proof, at each singular time and for any lower cutoff $N$, [persistent excess](../FengWangKac/BoltzmannCriticalMissPulse.lean) gives, for **all sufficiently large** $X$, a level $M\ge N$ and an interval of length $c/(X^\theta M^e)$ on which $E_M>X M^{1-P}$. The interval lies within distance $(1/2+c)/(X^\theta M^e)$ of $T$. In particular if $D_{M,H}(X)$ denotes the time spent above that level on $(T-H/M^e,T]$, then
+
+$$
+ X^\theta M^e D_{M,H}(X)\ge c,\qquad
+ J_\alpha(M,H)\ge c X^{\alpha-\theta}.
+$$
+
+See the [occupation estimate](../FengWangKac/BoltzmannCriticalMissOccupation.lean) and [moment comparison](../FengWangKac/BoltzmannCriticalMissMoment.lean). Conversely at any regular time all the integrands vanish for large $M$. The [duration test](../FengWangKac/BoltzmannCriticalMissCut.lean) need only rule out the first inequality along an unbounded set of $X$, uniformly for $M$ above a fixed cutoff.
+
+### Sampling at geometric times
+
+Let $A=-2-\gamma$ and take $P\le p<1/\theta$, $q=(p(3+\gamma+\nu)-3)/\nu$. Fix $B\ge1$ and a set of lags $G$ meeting $[s,Bs]$ for all sufficiently small $s>0$. For example, [any geometric sequence](../FengWangKac/BoltzmannCriticalMissGrid.lean) $a\rho^n$ with $a>0$, $0<\rho<1$ works with $B=1/\rho$. Then $T$ is regular [if and only if](../FengWangKac/BoltzmannCriticalMissGridCriterion.lean) there are $C,K>0$ such that for every sufficiently small $r\in G$ with $r>0$,
+
+$$
+ \sup_{L>C r^{-1/A}} L^p|\{v:u_{T-r}(v)>L\}|\le K r^{-q}.
+$$
+
+In particular for $p=P$ one can use a uniform weak $L^P$ bound on the sampled slices alone. [Global continuation and uniform chaos](../FengWangKac/BoltzmannCriticalMissGridGlobal.lean) allow the grid to depend on $T$.
+
+**Proof.** Use [the first failing level](../FengWangKac/BoltzmannCriticalMissWide.lean) with $M/d$ in place of $M/2$ for the preceding estimate. Fix $d\ge2$ with $1+B\le d^e$. At frequency $R=X^\theta M^e$ take $H>0$ small enough that $BH\le\log(2)/(4\beta_2 dK_0)$, where $K_0$ is the constant in the induction bound for the clipped potential. The bound at $M/d$ covers the longer interval $[T-Hd^e/R,T)$ and gives a bound $dK_0 R$ at $M$. Thus the excess estimate [persists backwards](../FengWangKac/BoltzmannCriticalMissWideTime.lean) for time $BH/R$ from a failure at lag at most $H/R$. It holds for all lags $[H/R,BH/R]$. At a singular time one can still impose any fixed lower cutoff $M/2>C'R^{1/A}$ [along unbounded frequencies](../FengWangKac/BoltzmannCriticalMissWideDetect.lean). Using $1-q\theta>0$ as in the mixed norm proof gives [failure of the displayed distribution estimate](../FengWangKac/BoltzmannCriticalMissRatio.lean) for every lag in each such interval, however large $C,K$ are.
+
+#### One cutoff per sampled lag
+
+For a prescribed $B$ there are $H,c>0$, independent of $G,T$, with the following [equivalent test](../FengWangKac/BoltzmannCriticalMissOneTest.lean). There exist fixed $\delta,N>0$ such that for arbitrarily large $X$ one has, at **every** $r\in G\cap(0,\delta)$,
+
+$$
+ L=\frac12\left(\frac{H}{X^\theta r}\right)^{1/e}\ge N
+ \quad\Longrightarrow\quad E_L(T-r)\le cX L^{1-P}.
+$$
+
+For each choice of $X$ the formula determines just one cutoff per lag. To see this, drop the restriction $M/2>C'R^{1/A}$ in the preceding argument. One then gets persistence for [all sufficiently large amplitudes](../FengWangKac/BoltzmannCriticalMissAllHeights.lean) at some $M\ge2dN$. At a sampled lag in $[H/R,BH/R]$ one has [$M/(2d)\le L\le M/2$](../FengWangKac/BoltzmannCriticalMissLevel.lean). Monotonicity gives a [strict violation](../FengWangKac/BoltzmannCriticalMissGridLevel.lean) with $c=(2d)^{1-P}/2$. This also gives [global and particle versions](../FengWangKac/BoltzmannCriticalMissOneGlobal.lean). Proving a sampled bound from general strictly supercritical data remains open.
+
 ### The intermediate mixed endpoint
 
 Set $\theta=(3+\gamma)/3$, $P=3/(3+\gamma+\nu)$, $A=-2-\gamma$. In the strictly supercritical case take
