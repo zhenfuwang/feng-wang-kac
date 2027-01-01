@@ -38,12 +38,12 @@ $$
 
 ### Polynomial Fisher and cubic moments
 
-Let $f_t$ be any viscosity limit and $G_t=2\nabla\sqrt{f_t}$ its distributional gradient field in the normalization above. For every integer $k\ge 0$ and every finite $T$, [PolynomialLimit.uniform](../FengWangKac/BoltzmannPowerWeightUniform.lean) proves
+Let $f_t$ be any viscosity limit and $G_t=2\nabla\sqrt{f_t}$ its distributional gradient field in the normalization above. For every integer $k\ge 0$, the [global weighted estimate](../FengWangKac/BoltzmannUniformScoreLimit.lean) gives
 $$
- \sup_{0\le t\le T}\int_{\mathbb R^3}\langle v\rangle^k
+ \sup_{t\ge0}\int_{\mathbb R^3}\langle v\rangle^k
        \left(|G_t(v)|^2+f_t(v)^3\right)\,dv < \infty .
 $$
-The supremum includes each possible singular time. The proof allows equality in the spherical criterion. The bound can depend on $k$ and $T$. In particular, it gives arbitrarily high polynomial decay of both integrated tails on finite intervals. The spatial integrability exponent of $f_t$ here is still three.
+The supremum includes each possible singular time. The proof allows equality in the spherical criterion. The constant can depend on $k$. Both integrated tails decay faster than every power, uniformly in time. The spatial integrability exponent of $f_t$ here is still three.
 
 For $n\ge1$ set $w(v)=(1+|v|^2)^n$, $I_w(f)=4\int w|\nabla\sqrt f|^2$. On a shell of energy $E=|v|^2+|v_*|^2$ and speed $z=|v-v_*|$, put $L=n(1+E)^n$ and
 $$
@@ -56,6 +56,24 @@ $$
  1+I_w(f_t^{(j)})\le (1+I_w(f_0))e^{B_n t}
 $$
 with $B_n$ [independent of the approximation index](../FengWangKac/BoltzmannPowerWeightScheme.lean). Apply [Sobolev's inequality](../FengWangKac/BoltzmannPowerWeightCubic.lean) to $w\sqrt{f_t^{(j)}}$, then use Fatou's lemma and [weak lower semicontinuity](../FengWangKac/BoltzmannPowerWeightLower.lean). The latter step first truncates the multiplier, so it does not require strong convergence of the weighted gradients.
+
+### Absorbing the weighted information
+
+The exponential estimate alone depends on the time horizon. To obtain a constant independent of time, the [interpolation inequality](../FengWangKac/BoltzmannUniformScoreInterpolation.lean) uses only the original angular law, mass one and the [common Gaussian lower bound](../FengWangKac/BoltzmannCompactChaosFloor.lean) in the constants. For each $n\ge1$ there is a finite integer $m=m(n,\nu)$ such that for every $\epsilon>0$,
+$$
+ I_w(g)\le \epsilon D_c(g)+C_{\epsilon,n}\int\langle v\rangle^m g(v)\,dv .
+$$
+Here $g$ is a regular slice. Write $S=\nabla\log g$, $X=2\langle v\rangle$, and $d_c(v)$ for the [density of the center dissipation](../FengWangKac/BoltzmannUniformScoreFrame.lean) in the first velocity. The following [estimate at one angular scale](../FengWangKac/BoltzmannUniformScoreCoercive.lean) holds for almost every $v$ and all $0<r\le1/2$,
+$$
+ g(v)|S(v)|^2 \le C X^3 r^\nu d_c(v)+C X^{10}r^{-8}g(v).
+$$
+
+To see the origin of the two terms, localize the partner to a ball where the Gaussian lower bound is fixed and the kinetic factor is at least a constant times $X^{-3}$. On the angular band $(r,2r]$ test the jump $S(v)+S(v_*)-S(v')-S(v_*')$ against $S(v)$. The [three signed averages](../FengWangKac/BoltzmannUniformScoreSquare.lean) over the collision frame each have size at most $C|S(v)|X^5r^{-4}$. Indeed, [disintegration](../FengWangKac/BoltzmannUniformScoreDisintegrate.lean) puts each score at $v+\lambda y$ under a Lipschitz density supported on $|y|\le 8X$, with $r/4\le|\lambda|\le1$. [Moving the derivative](../FengWangKac/BoltzmannUniformScoreShift.lean) onto this density costs $|\lambda|^{-1}$. The negative part of the logarithm is bounded by a quadratic polynomial and the integral of its positive part costs at most $|\lambda|^{-3}$. Completing the square and using the angular mass lower bound gives the displayed estimate. Now [choose](../FengWangKac/BoltzmannUniformScoreScale.lean) $r=\rho\langle v\rangle^{-N}$ with $N\nu\ge 2n+3$ and $\rho$ small.
+
+For a regular approximation, $D_c\le16\mathcal D_{n-1}$ with the weighted cost defined below. At a positive time of maximum on $[0,T]$ the [left comparison](../FengWangKac/BoltzmannUniformScoreMaximum.lean) gives $\mathcal D_{n-1}/4\le P(1+I_w)$ with $P$ independent of $T$ and the approximation. Choosing $\epsilon$ sufficiently small and using the uniform moments bounds this maximum. If it occurs at zero, the initial information suffices. The same comparison on subintervals yields the [translated integral estimate](../FengWangKac/BoltzmannUniformScoreIntervals.lean)
+$$
+ \int_s^t\mathcal D_{n-1}(y)\,dy\le C_n(1+t-s),\qquad 0\le s\le t.
+$$
 
 ### Weighted inverse powers of distance
 
@@ -75,13 +93,13 @@ In particular, the same majorant works for all centers and belongs to [strong $L
 
 ### The weighted endpoint
 
-At $\delta=\nu$ the interpolation exponent above vanishes. A separate argument gives the [endpoint estimate](../FengWangKac/BoltzmannWeightedEndpointLimit.lean). For each integer $k\ge0$ and $0<T<\infty$ there is a positive measurable function $H_{k,T}\in L^1(0,T)$ such that for almost every $t\in(0,T]$ and every $x\in\mathbb R^3$,
+At $\delta=\nu$ the interpolation exponent above vanishes. A separate argument gives the [endpoint estimate](../FengWangKac/BoltzmannWeightedEndpointLimit.lean). For each integer $k\ge0$ there is a [single positive measurable function](../FengWangKac/BoltzmannUniformScoreJoint.lean) $H_k$ with $\int_s^t H_k(y)\,dy\le C_k(1+t-s)$ for $0\le s\le t$ such that for almost every $t>0$ and every $x\in\mathbb R^3$,
 $$
  \int \frac{\langle v\rangle^k}{|v-x|^\nu}
  \left(\frac{f_t(v)}{|v-x|^2}+|G_t(v)|^2\right)\,dv
- \le 2H_{k,T}(t).
+ \le 2H_k(t).
 $$
-Each of the two integrals is at most $H_{k,T}(t)$. This result uses $0<\nu<1$ and permits $\gamma^2=4\Lambda$.
+Each of the two integrals is at most $H_k(t)$. This result uses $0<\nu<1$ and permits $\gamma^2=4\Lambda$.
 
 1. Put $p=(v,w)$, $q=(v',w')$, $S_v=\nabla\log f(v)$ and $P(p)=S_v+S_w$. Write $\Delta$ for the incoming value minus the outgoing one. At order $j$ let $a(v)=\langle v\rangle^{2(j+1)}$ and let $h$ be the [common shell weight](../FengWangKac/BoltzmannPowerWeightMatrix.lean). The [four-event inequality](../FengWangKac/BoltzmannWeightedDissQuartet.lean) retains the nonnegative cost
    $$
