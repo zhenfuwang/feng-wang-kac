@@ -1295,6 +1295,10 @@ import FengWangKac.BoltzmannFrameGain
 import FengWangKac.BoltzmannFrameLaw
 import FengWangKac.BoltzmannFramePair
 import FengWangKac.BoltzmannFrameSurface
+import FengWangKac.BoltzmannFreeConeChange
+import FengWangKac.BoltzmannFreeConeMotion
+import FengWangKac.BoltzmannFreeConePartner
+import FengWangKac.BoltzmannFreeConeSum
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannFrequentWindowCommon
