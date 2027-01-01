@@ -4124,6 +4124,10 @@ import FengWangKac.BoltzmannTiltVariation
 import FengWangKac.BoltzmannTiltWindow
 import FengWangKac.BoltzmannTiltedKernel
 import FengWangKac.BoltzmannTimeAC
+import FengWangKac.BoltzmannTimeContentCompact
+import FengWangKac.BoltzmannTimeContentIncrement
+import FengWangKac.BoltzmannTimeContentPrefix
+import FengWangKac.BoltzmannTimeContentSupport
 import FengWangKac.BoltzmannTimeFubini
 import FengWangKac.BoltzmannTimeGain
 import FengWangKac.BoltzmannTimeGrid
