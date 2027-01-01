@@ -1041,6 +1041,7 @@ import FengWangKac.BoltzmannElasticFloorContact
 import FengWangKac.BoltzmannElasticFloorDrift
 import FengWangKac.BoltzmannElasticFloorEstimate
 import FengWangKac.BoltzmannElasticFloorPortion
+import FengWangKac.BoltzmannElasticFloorThermal
 import FengWangKac.BoltzmannEmpirical
 import FengWangKac.BoltzmannEndpointStripBase
 import FengWangKac.BoltzmannEndpointStripEquation
@@ -3125,6 +3126,7 @@ import FengWangKac.BoltzmannMorreyCollision
 import FengWangKac.BoltzmannMorreyComparison
 import FengWangKac.BoltzmannMorreyControl
 import FengWangKac.BoltzmannMorreyCriterion
+import FengWangKac.BoltzmannMorreyDataDissipation
 import FengWangKac.BoltzmannMorreyDyadic
 import FengWangKac.BoltzmannMorreyLoss
 import FengWangKac.BoltzmannMorreyScale
