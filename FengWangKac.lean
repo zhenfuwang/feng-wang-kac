@@ -3742,6 +3742,10 @@ import FengWangKac.BoltzmannUniformRelaxation
 import FengWangKac.BoltzmannUniformRemainder
 import FengWangKac.BoltzmannUniformResponse
 import FengWangKac.BoltzmannUniformRows
+import FengWangKac.BoltzmannUniformScoreDerivative
+import FengWangKac.BoltzmannUniformScoreDisintegrate
+import FengWangKac.BoltzmannUniformScoreLog
+import FengWangKac.BoltzmannUniformScoreShift
 import FengWangKac.BoltzmannUniformSeries
 import FengWangKac.BoltzmannUniformSolution
 import FengWangKac.BoltzmannUniformStability
