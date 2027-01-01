@@ -749,9 +749,11 @@ import FengWangKac.BoltzmannDensityError
 import FengWangKac.BoltzmannDensityGainAverage
 import FengWangKac.BoltzmannDensityGainEnergy
 import FengWangKac.BoltzmannDensityGainLayers
+import FengWangKac.BoltzmannDensityGainMorrey
 import FengWangKac.BoltzmannDensityGainPower
 import FengWangKac.BoltzmannDensityGainReconstruction
 import FengWangKac.BoltzmannDensityGainScale
+import FengWangKac.BoltzmannDensityGainScheme
 import FengWangKac.BoltzmannDensityGainStep
 import FengWangKac.BoltzmannDensityGainTranslation
 import FengWangKac.BoltzmannDensityKL
