@@ -1092,6 +1092,36 @@ The thresholds in the [marginal](../FengWangKac/BoltzmannSharpTransferGlobal.lea
 
 For the proof, keep the low-speed cutoff $\rho$ in the integral of $|z|^{-2}$. The Fisher and cubic bounds control the average of a translated absolute gradient against a second density. [Integrating in $z$](../FengWangKac/BoltzmannSharpTransferAverage.lean) gains a factor of $\rho$. In the [hierarchy comparison](../FengWangKac/BoltzmannSharpTransferUniform.lean) the coefficient of the variation gap is $O(\rho^{-A})$ and the additive error is $O(\rho^{2-A})$. With $\rho=(t-s)^{1/A}$ the [integrated inequality](../FengWangKac/BoltzmannSharpTransferTime.lean) gives $D_{\lambda_t}(f_t)\le C(t-s)^{2/A}$ if the gap was zero at $s$. The [overlap of product densities](../FengWangKac/BoltzmannSharpTransferMarginal.lean) gives the factor $2k$ multiplying this gap. For the entropy, optimize $R^{-m}+R\min(1,(t-s)^{2/A})$ by a [finite choice of scales at each tolerance](../FengWangKac/BoltzmannStaticYoung.lean). This gives the exponent $(2/A)m/(m+1)$ for every $m\ge1$. The estimates allow nonzero departure immediately after a singular time. Whether $\mathcal C=[0,\infty)$ remains open for general strictly supercritical data.
 
+#### A bound using the physical weak gradient
+
+Let $\sigma=-2-\gamma-\nu>0$, $A=-2-\gamma$, $c_b=8\int \theta\,d\beta(\theta)$, with the folded angular measure. Write $g_t=|\nabla f_t|=\sqrt{f_t}\,|2\nabla\sqrt{f_t}|$, with both derivatives in the distributional sense. Put
+$$
+ P_r(t)=\sup_w\int\max(r,|v-w|)^{\gamma+1}g_t(v)\,dv,\qquad
+ J(t)=\sup_{w\in D}\int |v-w|^{-1-\nu}g_t(v)\,dv ,
+$$
+where $D$ is a fixed countable dense set of centers. The second formula is used almost everywhere. For $r>0$ the first integral is [continuous in the center](../FengWangKac/BoltzmannGradientChaosCharge.lean), so the same countable set suffices and [the supremum is measurable](../FengWangKac/BoltzmannGradientChaosPrice.lean). For almost every $t$, $P_r(t)\le r^{-\sigma}J(t)$ for all $r>0$, and [the integral of $J$ on every unit interval is uniformly bounded](../FengWangKac/BoltzmannGradientChaosBudget.lean). Indeed, the [pointwise inequality](../FengWangKac/BoltzmannGradientChaosKernel.lean) for the second integrand uses the sum of the two endpoint potentials of orders $\nu$ and $2+\nu$. Neither definition uses the approximating sequence.
+
+For $s\in\mathcal C$ and $t\ge s$ set
+$$
+ d(s,t)=t-s+\int_s^t J(a)\,da,\qquad
+ X(s,t)=\min\{1,(t-s)^{2/A},(t-s)d(s,t)^{(\gamma+4)/\sigma}\}.
+$$
+For every $k,m\ge1$ and $\varepsilon>0$, all sufficiently large $N$ satisfy, simultaneously for all such $s,t$,
+$$
+ \|F_N^{(k)}(t)-f_t^{\otimes k}\|_1\le C k X(s,t)+\varepsilon,\qquad
+ H_N(t)\le C_m X(s,t)^{m/(m+1)}+\varepsilon.
+$$
+See [GradientChaos.marginals](../FengWangKac/BoltzmannGradientChaosMarginal.lean) and [GradientChaos.entropy](../FengWangKac/BoltzmannGradientChaosEntropy.lean). In particular, where $d(s,s+h)=O(h)$, the additional term has exponent $(2-\nu)/\sigma>2/A$. The unit interval estimate alone does not imply this linear bound at a possible first loss.
+
+To prove the estimates, [smooth in velocity](../FengWangKac/BoltzmannGradientChaosMollify.lean) and move the derivative onto the density by its [weak derivative identity](../FengWangKac/BoltzmannGradientChaosDerivative.lean). [Averaging over translated centers](../FengWangKac/BoltzmannGradientChaosAverage.lean) preserves the bound $P_r$. Integrating along the scattering arc for speeds at least $2r$ and passing to the limit in $L^1$ gives [the comparison coefficient $c_bP_r$](../FengWangKac/BoltzmannGradientChaosTransfer.lean). The error stays bounded by $C(2r)^{\gamma+4}$. Choose $r=d(s,t)^{1/\sigma}$ for $t>s$ so that [the integrated coefficient is at most $c_b$](../FengWangKac/BoltzmannGradientChaosStability.lean). Combine with the elapsed-time estimate before passing to the particles.
+
+The same comparison yields a [necessary condition for failure of uniform entropic chaos](../FengWangKac/BoltzmannGradientChaosObstruction.lean). There would be a singular $s>0$ with $[0,s]\subset\mathcal C$ such that for **every** $t>s$,
+$$
+ c_b\int_s^t P_{4^{-n}}(a)\,da> n/2
+ \qquad\text{for all sufficiently large }n.
+$$
+Otherwise [on an unbounded sequence of scales](../FengWangKac/BoltzmannGradientChaosTest.lean) amplification by $2^n$ would be overcome by the $O(4^{-n})$ integrated remainder. The endpoint bound allows $O(4^{n\sigma})$ growth on a fixed interval, leaving a gap for general data.
+
 #### Improvement at a fixed starting time
 
 For a fixed $s\in\mathcal C$ the [full sequence](../FengWangKac/BoltzmannArrivalMarginal.lean) satisfies a stronger bound. For each $k\ge1$ and $\eta>0$ there exists $\delta>0$ such that for every $\varepsilon>0$ and all sufficiently large $N$,
