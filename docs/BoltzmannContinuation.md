@@ -810,6 +810,33 @@ $$
 
 Indeed [translation of the square root](../FengWangKac/BoltzmannLossWindowRoot.lean) by $\xi$ costs at most $|\xi|^2 I(f_0)/4$ in squared $L^2$ distance, including at potentially singular times. If every ball average at radius $r$ is at most $M/2$, the inequality $a^2\le 2(a-b)^2+2b^2$ with $a=\sqrt{u_t(v)}$, $b=\sqrt{u_t(v-\xi)}$, averaged over $|\xi|\le r$, gives $E_t(M)\le r^2 I(f_0)/2$. For each fixed $\rho>0$ the [backward ball bound](../FengWangKac/BoltzmannLeftPeakCubic.lean) gives the required averages for $r=\rho/M$ once $M$ is large. Send $\rho$ to zero. Finally $R=(M^2Y)^\theta M^A$, so $M\le 2C R^{1/A}$ at a failure would give both $M^2Y\ge(2C)^{-A/\theta}$ and $M^2E_t(M)\to0$, a contradiction.
 
+### A finite unweighted bound on the critical mixed line
+
+Suppose $\gamma+\nu<-2$. Set $\theta=(3+\gamma)/3$, $P=3/(3+\gamma+\nu)$ and $A=-2-\gamma$. Take
+
+$$
+  P\le p<1/\theta,\qquad q=\frac{p(3+\gamma+\nu)-3}{\nu} .
+$$
+
+For $0\le U<T$ and $C,K>0$ let
+
+$$
+ F_B=\{t\in(U,T]:\ \exists L>C B^{1/A},\
+    L^p|\{v:u_t(v)>L\}|>K B^q\}.
+$$
+
+[LossWindow.Critical.criterion](../FengWangKac/BoltzmannCriticalMissCriterion.lean) proves that $T$ is regular if and only if there exist $U,C,K$ as above with $\limsup_{B\to\infty} B |F_B|<\infty$. In particular, for $P<p<1/\theta$ a finite weak $L^{p/q}$ time bound on the unweighted weak $L^p$ norm suffices. At $p=P$ the threshold $K$ is fixed and the density cutoff $C B^{1/A}$ increases. Both the size and the duration constants can be arbitrarily large. At $p=1/\theta$ the [earlier endpoint test](#the-unweighted-endpoint-in-time-and-density) still uses a smallness condition.
+
+**Proof.** Suppose $T$ is singular. For $X$ large, test $E_M(t)\le X M^{1-P}$ on $[T-1/R,T)$ at frequency $R=X^\theta M^{P\nu/3}$. If all levels passed, the [shortened windows](../FengWangKac/BoltzmannCriticalMissEdge.lean) would give a finite [terminal mean](#one-unweighted-time-average-per-radius) by a fixed rescaling of the radius. At a [first failing level](../FengWangKac/BoltzmannCriticalMissFirst.lean) the preceding level bounds the clipped collision potential. The [persistence estimate](../FengWangKac/BoltzmannCriticalMissDetect.lean) gives an entire interval of length $c/R$ on which $E_{M/2}>X M^{1-P}/2$. One may require $M/2>C R^{1/A}$ for any fixed $C>0$. The identity
+
+$$
+ M^{p-1} X M^{1-P}= R^q X^{1-q\theta}
+$$
+
+gives [an arbitrarily large gain](../FengWangKac/BoltzmannCriticalMissGain.lean) because $1-q\theta>0$. Integrating the distribution function shows that $F_R$ [contains the interval](../FengWangKac/BoltzmannCriticalMissIntervals.lean) for arbitrarily large $R$ and any fixed $C,K$. For any $d>0$, use the same argument with $Cd^{1/A},Kd^q$ and put $B=dR$. This gives $B|F_B|\ge dc$ along a sequence, proving [divergence](../FengWangKac/BoltzmannCriticalMissDuration.lean).
+
+The [global theorem and uniform chaos implication](../FengWangKac/BoltzmannCriticalMissGlobal.lean) use the same choice of $p,q$ throughout. The constants in the test can depend on $T$. The hypotheses on the initial data alone have yet to yield these mixed bounds in the general strictly supercritical range.
+
 ### The intermediate mixed endpoint
 
 Set $\theta=(3+\gamma)/3$, $P=3/(3+\gamma+\nu)$, $A=-2-\gamma$. In the strictly supercritical case take
@@ -947,6 +974,48 @@ An [iteration in height](../FengWangKac/BoltzmannWindowMassStep.lean)
 with waiting times proportional to $r^\nu$ yields $E_M(T,1)\le XM^{1-Q}$
 and hence regularity. [Enlarging the tested radius](../FengWangKac/BoltzmannWindowMassExpand.lean)
 by a fixed factor allows arbitrarily short windows.
+
+### One unweighted time average per radius
+
+Let $u$ be any viscosity limit, $\gamma+\nu<-2$, $\kappa=-(\gamma+\nu)$ and $T>0$. Define the excess $E_M(t)=\int_{\mathbb R^3}(u_t-M)_+\,dv$ and its [normalized terminal mean](../FengWangKac/BoltzmannAdaptiveMean.lean)
+
+$$
+ \mathcal A_T(r)=r^{-\kappa-\nu}
+ \int_{T-r^\nu}^{T} E_{r^{\kappa-3}}(s)\,ds .
+$$
+
+[Adaptive.mean_criterion](../FengWangKac/BoltzmannAdaptiveMeanCriterion.lean) gives the equivalence
+
+$$
+ T\text{ is regular}\quad\Longleftrightarrow\quad
+ \limsup_{r\downarrow0}\mathcal A_T(r)<\infty .
+$$
+
+The bound can be arbitrarily large. No velocity weight or separate estimate on shorter intervals enters the test. In density variables $M=r^{\kappa-3}$, $P=3/(3-\kappa)$ and $e=P\nu/3$, this asks for $\int_{T-M^{-e}}^T E_M(s)\,ds=O(M^{1-P-e})$. At a regular time the integrand vanishes throughout the window for all sufficiently large $M$. At a singular time the normalized mean exceeds every fixed constant along a sequence of radii.
+
+**From an average to a ball estimate.** Suppose $\mathcal A_T(r)\le X$ at all sufficiently small radii. The first objective is the [terminal cone estimate](../FengWangKac/BoltzmannAdaptiveCone.lean)
+
+$$
+ T-t\le r^\nu/4,\quad t\in[0,T]\quad\Longrightarrow\quad
+ \sup_y \int_{\overline B(y,r)}u_t(v)\,dv\le C r^\kappa .
+$$
+
+1. At a localized maximum of a quadratic cap of radius $r$, assume ball growth $K a^\kappa$ at all radii $a\ge r$. For a distant partner at distance $d$, use an [angular cutoff](../FengWangKac/BoltzmannAdaptiveRatio.lean) with parameter $\min((d/r)^{1/8},Q^{1/8})$, where $Q r$ is the localization width. Write $\zeta=\nu/8$. The [exterior estimate](../FengWangKac/BoltzmannAdaptiveOuter.lean) costs a constant times
+   $$
+    K r^\kappa \big(r^\zeta\mathcal P_{r,\kappa+\zeta}
+                       +Q^{-\zeta}\mathcal P_{r,\kappa}\big)
+   $$
+   in units of $r^\nu$ times the drift. Here $\mathcal P_{r,b}(x)=\int\max(r,|v-x|)^{-b}u_t(v)\,dv$. The first term in parentheses is summable over shells. Choosing $Q$ large by unit mass controls the second. The [upper increment](../FengWangKac/BoltzmannAdaptiveIncrement.lean) is at most $U K^2 r^{\kappa-\nu}$ times the elapsed time, with $U$ independent of $K$ and $r\le1$.
+2. For the [induction](../FengWangKac/BoltzmannAdaptiveSeed.lean), fix a small $\delta>0$ depending on $U,\nu$. Choose $m\in(0,1]$ with $X m^{\kappa+\nu}\le\delta/8$, then $K$ large enough that $K m^\nu\ge1$ and $(4\pi/3)m^{\kappa-3}\le K/4$. Work first on $T-t\le(mr)^\nu/4$. The estimate at twice the radius and above provides growth with constant $16K$ throughout the preceding interval of length $\delta r^\nu/K$. The mean at radius $mr$ supplies a time there with $E_{(mr)^{\kappa-3}}\le K r^\kappa/4$. Every cap then has mass at most $K r^\kappa/2$. The [one-sided increment](../FengWangKac/BoltzmannAdaptiveAdvance.lean) costs at most the other half. Unit mass starts the induction. [Enlarging the radius](../FengWangKac/BoltzmannAdaptiveNarrow.lean) by $1/m$ gives the displayed cone.
+
+**Pressure and decay.** At $T-t\le r^\nu/8$, a cap of mass above $\epsilon r^\kappa$ forces [polynomial control of the pressure](../FengWangKac/BoltzmannAdaptiveControl.lean) at its center. For large pressure, [choose the localization width](../FengWangKac/BoltzmannAdaptiveWidth.lean) as a power of one plus the pressure. The upper drift remains bounded, while a [single tail estimate](../FengWangKac/BoltzmannAdaptiveGood.lean) gives strong damping at good times. The tail level is a small multiple of $r^{\kappa-3}$, so its time integral is controlled by the mean at an [enlarged radius](../FengWangKac/BoltzmannAdaptiveRescale.lean). An [integrated comparison](../FengWangKac/BoltzmannAdaptiveBarrier.lean) bounds the total cost of the exceptional times. The [dilation step](../FengWangKac/BoltzmannAdaptiveDilation.lean) uses only coarser ball bounds during the longer backward interval. This yields [uniform weighted vanishing](../FengWangKac/BoltzmannAdaptiveWeighted.lean) for every $j>0$,
+
+$$
+ \lim_{r\downarrow0}\sup_{T-r^\nu/8\le t\le T}\sup_y
+ r^{-\kappa}\langle y\rangle^{3j}\int_{\overline B(y,r)}u_t(v)\,dv=0 .
+$$
+
+The [global and particle consequences](../FengWangKac/BoltzmannAdaptiveMeanGlobal.lean) require the finite mean at every positive time for the classical solution with the quantitative conclusions. For uniform entropic chaos the condition need only be checked at times preceded by pointwise entropic chaos on $[0,T]$. A proof of finiteness for every admissible datum remains open.
 
 ### A finite unweighted weak bound at the critical exponent
 

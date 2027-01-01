@@ -70,7 +70,11 @@ For $3/(3+\gamma+\nu)<p\le3/(3+\gamma)$, [angular escape](docs/BoltzmannContinua
 
 At $p_0=3/(3+\gamma)$, failure of regularity forces [an interval of endpoint concentration](docs/BoltzmannContinuation.md#the-unweighted-endpoint-in-time-and-density). For arbitrarily large $R$, the weak $L^{p_0}$ norm exceeds a fixed multiple of $R$ on an entire interval of length $c/R$ near the singular time. The [criterion for global regularity and chaos](FengWangKac/BoltzmannLossWindowGlobal.lean) only tests densities above $C R^{1/(-2-\gamma)}$, with arbitrary fixed $C>0$.
 
+On the [unweighted critical mixed line](docs/BoltzmannContinuation.md#a-finite-unweighted-bound-on-the-critical-mixed-line), set $P=3/(3+\gamma+\nu)$ and $q=(p(3+\gamma+\nu)-3)/\nu$. For $P<p<3/(3+\gamma)$, any finite weak $L^{p/q}$ bound in time on the weak $L^p$ velocity norm suffices for regularity. The [precise test](FengWangKac/BoltzmannCriticalMissCriterion.lean) includes $p=P$ and only examines large densities. The [particle conclusion](FengWangKac/BoltzmannCriticalMissGlobal.lean) is conditional on this test.
+
 At intermediate $p$ the [mixed endpoint test](docs/BoltzmannContinuation.md#the-intermediate-mixed-endpoint) attains $q=(p(3+\gamma+\nu)-3)/\nu$ with a polynomial velocity weight and a smallness condition. The weight decreases to zero at $p_0$. The [global implication](FengWangKac/BoltzmannMixedWindowGlobal.lean) remains conditional.
+
+For $\gamma+\nu<-2$ put $\kappa=-\gamma-\nu$. A [single unweighted time average](docs/BoltzmannContinuation.md#one-unweighted-time-average-per-radius) characterizes regularity at $T$. It suffices that $\int_{T-r^\nu}^T\int (u_t-r^{\kappa-3})_+\,dv\,dt=O(r^{\kappa+\nu})$ as $r\downarrow0$. The [global and uniform chaos implications](FengWangKac/BoltzmannAdaptiveMeanGlobal.lean) allow any finite constant, depending on $T$. Proving this bound for arbitrary initial data remains open.
 
 In the **strictly supercritical range**, [a finite unweighted weak bound at the critical exponent](docs/BoltzmannContinuation.md#a-finite-unweighted-weak-bound-at-the-critical-exponent) on some open left neighborhood of $T$ is equivalent to regularity at $T$. Its size can be arbitrarily large. The [global and uniform chaos theorems](FengWangKac/BoltzmannCriticalBandGlobal.lean) use this criterion. Proving the bound for general data remains open.
 
