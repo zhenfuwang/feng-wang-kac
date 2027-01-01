@@ -47,6 +47,30 @@ Indeed the increase from clipping at $2M$ to clipping at $4M$ is at most $64M^2 
 
 The intermediate levels are controlled on a short interval by the moving threshold estimate. For the global assertion, take $X\ge \|M_{\tau,w}\|_\infty^{p-1}$ as well. Below the thermal peak the mass suffices. Above it and up to $V$, [entropy monotonicity and Pinsker's inequality](../FengWangKac/BoltzmannThermalTailGlobal.lean) give $E_M(t)\le\sqrt{2\eta}\le V^{1-p}$. Thus the [first contact with the cubic ceiling](../FengWangKac/BoltzmannThermalTailBootstrap.lean) is impossible. If the lifespan were finite within the interval of control, continuity in $L^1$ would give the [same excess bound at the terminal slice](../FengWangKac/BoltzmannThermalTailContinue.lean). This contradicts the concentration necessary there, since $3-3/p>-\gamma-\nu$.
 
+### A common bound at positive times
+
+In the same range choose any
+
+$$
+ 1-p(1+\gamma/3)<\alpha<p\nu/3 .
+$$
+
+The interval is nonempty precisely because $p(3+\gamma+\nu)>3$. Increasing the moment order if needed, there is a constant $M$ such that
+
+$$
+ \|f_t\|_\infty\le \max\{M,(\alpha t/2)^{-1/\alpha}\}.
+$$
+
+[Cooling.initial](../FengWangKac/BoltzmannThermalCoolingInitial.lean) gives this estimate throughout the common interval for general data. [ISV.near_smoothing](../FengWangKac/BoltzmannThermalCoolingGlobal.lean) gives it for all $t>0$ under the small entropy hypothesis, together with all the conclusions of the preceding theorem. In both cases the moment order is fixed before the initial bounds. The exponent $3/(p\nu)$ in the time singularity can be approached from above. The proof does not reach that endpoint.
+
+To see the mechanism let $F=f_t(v)$ be the value at a maximum, $k=\alpha/\nu$, and $\theta=1+\gamma/3$. The propagated excess estimate gives a [loss bound](../FengWangKac/BoltzmannThermalCoolingLoss.lean) of order $F^{1-p\theta}$. At the angular scale $r=F^{-k}/(U\langle v\rangle^j)$ with $j\nu\ge3$, the required smallness for [angular return](../FengWangKac/BoltzmannThermalCoolingBand.lean) is
+
+$$
+ 64R\int_{B(v,4(1+R)\langle v\rangle r)} f_t(w)\,dw\le F r^3
+$$
+
+with a fixed geometric factor in the ball radius. In fact the ball radius used in the proof is at most $F^{-k}$. For $3-1/k<m<3-3/p$, [interpolation with the velocity moment](../FengWangKac/BoltzmannThermalCoolingMass.lean) gives $\langle v\rangle^{3j}\int_{B(v,s)} f_t\le C s^m$ for $0<s\le1$. Since $-km<1-3k$, this suffices uniformly in $v$. The resulting [peak drift](../FengWangKac/BoltzmannThermalCoolingDrift.lean) is at most $-F^{1+\alpha}$ for large $F$. A [linear barrier for $f^{-\alpha}$](../FengWangKac/BoltzmannThermalCoolingInverse.lean) yields the estimate.
+
 ## Global weak evolution
 
 The [approximation scheme](../FengWangKac/BoltzmannHSLmScheme.lean) adds a vanishing angular component of higher order. Moving $\gamma$ slightly toward zero keeps the spherical inequality available even at equality. Compactness gives a subsequence converging in $L^1$ at each time. The construction makes no uniqueness assertion for arbitrary weak solutions.
