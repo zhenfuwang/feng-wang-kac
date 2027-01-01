@@ -4057,7 +4057,9 @@ import FengWangKac.BoltzmannSpatialError
 import FengWangKac.BoltzmannSpatialEvent
 import FengWangKac.BoltzmannSpatialFloorComparison
 import FengWangKac.BoltzmannSpatialFloorCore
+import FengWangKac.BoltzmannSpatialFloorCreation
 import FengWangKac.BoltzmannSpatialFloorDrift
+import FengWangKac.BoltzmannSpatialFloorExpansion
 import FengWangKac.BoltzmannSpatialFloorGain
 import FengWangKac.BoltzmannSpatialFloorGaussian
 import FengWangKac.BoltzmannSpatialFloorRadial
