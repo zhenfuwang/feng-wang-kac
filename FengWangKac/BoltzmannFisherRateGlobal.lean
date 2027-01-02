@@ -1,0 +1,63 @@
+import FengWangKac.BoltzmannFisherRateCriterion
+
+/-! # Global classical solutions and uniform entropic chaos from finite weak time bounds -/
+noncomputable section
+open MeasureTheory Real Set Filter Metric
+open scoped ENNReal InnerProductSpace Topology ContDiff
+
+namespace FengWangKac.Boltzmann.Continuation.Viscosity
+open JointEntropyPair Sharp Sums InformationTheory LongTime Appendix
+open LocalMass
+namespace LocalMass.Kato.InteriorTrace
+open Frozen Fisher.LocalCap
+
+variable {c C a A L B K M R T r s d δ ε τ γ l D ν₀ Λ α η ρ γ₀ γ₁ U P I m t : ℝ}
+variable {f g : Velocity → ℝ} {v w x : Velocity} {b : Angular} {β : ℝ → ℝ}
+variable {u : ℝ → Velocity → ℝ} {n i : ℕ}
+variable {φ : ℕ → ℕ} {S : Scheme b γ f}
+
+variable {A₀ a₀ X Y Z J N F H G ρ₀ θ z₀ d₀ ξ π₀ k μ γ' W : ℝ}
+variable {z y h h₀ y' v' w' x' : Velocity} {ψ χ ψ' : Velocity → ℝ}
+variable {σ e σ₀ e₀ : Direction}
+variable {p : Pair} {ε₀ ι ϵ κ ν : ℝ}
+variable {Q N₀ R₀' H₀ θ₀' ξ₀ V E E₀ F₁ G₀ U₀ : ℝ}
+variable {j q θ₀ c₀ C₀ η₀ r₀ δ₀ : ℝ}
+variable {B₀ D₀ X₀ K₀ s₀ t₀ T₀ τ₀ ℓ α₀ : ℝ}
+variable {n₀ n₁ : ℕ}
+variable {L₀ A₁ J₀ Y₀ H₁ H₂ H₃ δ₁ : ℝ}
+namespace FisherRate
+open LocalMass.Interior CriticalBand Sharp.Rosenthal
+open LocalFisher LossWindow CapMass
+open Appendix.Regularized
+
+open Sharp.Sobolev Comparison.GradientChaos
+
+theorem global_iff (hl : S.Limit φ u) (hf : Datum f C A L)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Fisher.SphereGap (unfolded b) Λ)
+    (hd : γ^2 ≤ 4*Λ) (hc : γ+ν₀ < -2)
+    (hq : 1 < q) :
+    (∀ T > (0:ℝ), FiniteRate u T q (-γ-ν₀-2+ν₀/q)) ↔
+    ∃ g, GlobalClassical b γ g ∧ Conclusions b γ f C A L g (particles hf.slice hb.folded S.soft) ∧
+      ∀ t ≥ 0, u t =ᵐ[volume] g t := by
+  rw [← LeftPeak.global_iff hl hf hb hg hd hc]
+  constructor
+  · intro h t ht
+    exact LeftPeak.regular ((finite_iff hl hb hc ht hq).mp (h t ht)) _
+  intro h t ht
+  exact (finite_iff hl hb hc ht hq).mpr (not_not.mp ((LeftPeak.type_iff hl hb hc ht).not.mp (h t ht)))
+
+/-- The time integrability exponent can depend on the endpoint. The
+estimate is only needed on intervals where pointwise chaos already holds. -/
+theorem uniform_chaos (hl : S.Limit φ u) (hf : Datum f C A L)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Fisher.SphereGap (unfolded b) Λ)
+    (hd : γ^2 ≤ 4*Λ) (hc : γ+ν₀ < -2)
+    (h : ∀ T > (0:ℝ), (∀ t ∈ Icc 0 T, CompactChaos.Point (particles hf.slice hb.folded S.soft) u t) →
+      ∃ q > (1:ℝ), FiniteRate u T q (-γ-ν₀-2+ν₀/q)) :
+    UniformChaos (particles hf.slice hb.folded S.soft) u := by
+  refine LeftPeak.uniform_chaos hl hf hb hg hd hc (fun t ht he => ?_)
+  obtain ⟨q,hq,hq'⟩ := h t ht he
+  exact LeftPeak.regular (hq'.regular hl hb hc hq) _
+
+end FisherRate
+end LocalMass.Kato.InteriorTrace
+end FengWangKac.Boltzmann.Continuation.Viscosity
