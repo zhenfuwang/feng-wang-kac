@@ -4034,6 +4034,8 @@ import FengWangKac.BoltzmannSeedFloorRamp
 import FengWangKac.BoltzmannSeedFloorSpread
 import FengWangKac.BoltzmannSeedFloorTime
 import FengWangKac.BoltzmannSeedFloorWeights
+import FengWangKac.BoltzmannSeedWeightBudget
+import FengWangKac.BoltzmannSeedWeightPrice
 import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannSeparatedEnergy
 import FengWangKac.BoltzmannSeparationChaos
