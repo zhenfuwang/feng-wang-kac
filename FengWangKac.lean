@@ -1346,6 +1346,9 @@ import FengWangKac.BoltzmannFreeConeMotion
 import FengWangKac.BoltzmannFreeConePartner
 import FengWangKac.BoltzmannFreeConePulse
 import FengWangKac.BoltzmannFreeConeSum
+import FengWangKac.BoltzmannFreeDataChaos
+import FengWangKac.BoltzmannFreeDataGlobal
+import FengWangKac.BoltzmannFreeDataTransport
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannFrequentWindowCommon
