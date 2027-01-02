@@ -1970,6 +1970,95 @@ The available total Fisher bound gives only $O(r^\nu)$
 for the unnormalized weak time size. Test 3 requires $o(r^{\nu+\sigma})$.
 Deriving this additional decay for unrestricted data remains open.
 
+### Finite critical ball growth without symmetry
+
+For every viscosity limit and $\kappa=-\gamma-\nu>2$,
+[Landing.criterion](../FengWangKac/BoltzmannLandingRegular.lean)
+proves that $T>0$ is regular if and only if some $s\in[0,T)$ and some
+finite $K\ge1$ satisfy
+
+$$
+ m_t(y,r)=\int_{\overline B(y,r)}u_t(v)\,dv\le K r^\kappa
+ \qquad(s\le t\le T,\ y\in\mathbb R^3,\ r>0).
+$$
+
+The constant can depend on $T$. There is no smallness, symmetry or
+directional hypothesis. Under the datum and spherical assumptions,
+[Landing.global_iff](../FengWangKac/BoltzmannLandingGlobal.lean) gives
+the equivalence with classical continuation and the particle conclusions
+when this test holds for all $T>0$. For uniform entropic chaos it suffices to
+verify the test at the ends of intervals of pointwise entropic chaos.
+Propagation of such a bound from arbitrary admissible data remains open.
+The uniform Fisher estimate only gives exponent two.
+
+**Mass decay above a pressure threshold.** Suppress the time index and put
+
+$$
+ P_R(y)=\int\max(R,|w-y|)^{-\kappa}u(w)\,dw,\qquad
+ M_R(y)=\sup_{\rho\ge R}(R/\rho)^4 m(y,\rho).
+$$
+
+For any $s_0>s$ and $0<\alpha\le1/2$,
+[Landing.profiles](../FengWangKac/BoltzmannLandingProfiles.lean)
+gives $C>0$ and, for all sufficiently large $Z$, a finite $H_Z$ with
+
+$$
+ P_R(y)\ge H_Z\quad\Longrightarrow\quad
+ m(y,R/(2Z))\le C Z^{-2(1-\alpha)} M_R(y)
+ \qquad(t\in[s_0,T],\ R>0).
+$$
+
+The threshold may depend on $Z$, while $C$ is independent of $Z$.
+The proof uses both signs of the collision increment.
+
+1. At scale $r$ split the angular integral at a displacement comparable to $Jr$.
+   For the large displacements a
+   [comparison of arrival probabilities](../FengWangKac/BoltzmannLandingTransfer.lean)
+   bounds the contribution into a fine cap by a multiple of $J^{-2}$
+   times the contribution into a larger cap with a lower cutoff.
+   The [larger arrival term](../FengWangKac/BoltzmannLandingPartner.lean)
+   can be charged to a time derivative together with its own outgoing term.
+   This retains the loss due to distant partners.
+2. On a backward interval of length proportional to
+   $R^\nu/(1+P_R(y))$, [pressure comparison](../FengWangKac/BoltzmannLandingWindow.lean)
+   and a [backward mass bound](../FengWangKac/BoltzmannLandingBackward.lean)
+   control the pressure in both directions and the earlier envelope by
+   $64M_R(y)$ at the terminal time. Subtract a multiple of the coarse
+   cap from the localized fine maximum. Above a fixed multiple of
+   $M_R(y)/J^2$ the difference satisfies a
+   [damping inequality](../FengWangKac/BoltzmannLandingDamping.lean).
+   The [integrated estimate](../FengWangKac/BoltzmannLandingInstant.lean)
+   pays for the initial term by exponential decay.
+3. Set $J=Z^{1-\alpha}$ and $R=Zr$. The
+   [choice of localization exponent and width](../FengWangKac/BoltzmannLandingTuning.lean)
+   makes the contribution of centers beyond the comparison region at
+   most $J^{-2}M_R(y)$. Raising $H_Z$ makes $R$ small enough that the
+   backward interval stays after $s$.
+
+**Summation over radii.** Take $\theta=1/(16Z)$. On
+$R<|x-w|\le2R$ the bicone of aperture $\theta$ is covered by
+[at most $17Z$ balls](../FengWangKac/BoltzmannLandingGrid.lean)
+of radius $R/(2Z)$ with centers at distance at most $2R$ from $x$.
+At each center $y$, $P_R(x)\le3^\kappa P_R(y)$ and $M_R(y)\le81M_R(x)$.
+When $P_R(x)\ge3^\kappa H_Z$, the
+[annular mass](../FengWangKac/BoltzmannLandingAnnulus.lean)
+is thus at most $17\cdot81\, C Z^{-1+2\alpha}M_R(x)$.
+
+To sum these estimates, put $W_R=R^{-\kappa} M_R(x)$ and
+$D_R=P_R(x)+P_{2R}(x)-W_R/32$.
+The [doubling inequality](../FengWangKac/BoltzmannLandingWeight.lean)
+gives $W_R\le R^{-\kappa}m(x,2R)+W_{2R}/2$.
+The [drop in pressure](../FengWangKac/BoltzmannLandingDrop.lean)
+from $2R$ to $4R$ pays for $R^{-\kappa}m(x,2R)/16$. Hence
+[$0\le D_R\le 2P_R(x)$ and $W_R\le32(D_R-D_{2R})$](../FengWangKac/BoltzmannLandingReserve.lean).
+[Stop the sum](../FengWangKac/BoltzmannLandingSum.lean) at the first
+radius below the pressure threshold or at radius at least $1/2$.
+This incurs just one bounded remainder. Choosing $\alpha=(3-\kappa)/4$
+gives $Z^{-1+2\alpha}=o(\theta^{\kappa-2})$, proving
+[angular dispersion](../FengWangKac/BoltzmannLandingCones.lean)
+on the shorter interval. The angular pressure criterion below finishes
+the proof.
+
 ### Spherically symmetric initial data at critical ball growth
 
 Fix any center $o$ and assume $f(v)=\rho(|v-o|)$ almost everywhere. For any strictly supercritical exponent and every viscosity limit, [RadialPressure.radial_iff](../FengWangKac/BoltzmannRadialPressureRegular.lean) proves local boundedness at $T>0$ is equivalent to the existence of $0\le s<T$ and finite $K$ such that
@@ -2016,7 +2105,7 @@ $$
 
 Choose $\delta$ small and then $J$ large with $b=3/(4J)$. [Normalization](../FengWangKac/BoltzmannAngularPressureScale.lean) absorbs $B'(b)$, and the [averaging argument](../FengWangKac/BoltzmannAngularPressureAverage.lean) gives the required small coefficient. Conversely, local boundedness gives ball growth of exponent three and a bounded exterior pressure by direct integration.
 
-[AngularPressure.singular](../FengWangKac/BoltzmannAngularPressureFailure.lean) gives a necessary concentration if the first condition holds at a singular time. For some $\delta>0$ and arbitrarily small fixed $\theta$, arbitrarily high pressures must occur with more than a fraction $\delta\theta^{\kappa-2}$ in a bicone, on a set of times of positive measure. Each pressure threshold may have a different cutoff radius. Under the datum and sphere assumptions, testing at all positive times is equivalent to classical continuation with the stated conclusions. For uniform entropic chaos it suffices to test at endpoints of intervals of pointwise chaos. The two conditions remain to be verified for general supercritical limits.
+[AngularPressure.singular](../FengWangKac/BoltzmannAngularPressureFailure.lean) gives a necessary concentration if the first condition holds at a singular time. For some $\delta>0$ and arbitrarily small fixed $\theta$, arbitrarily high pressures must occur with more than a fraction $\delta\theta^{\kappa-2}$ in a bicone, on a set of times of positive measure. Each pressure threshold may have a different cutoff radius. Under the datum and sphere assumptions, testing at all positive times is equivalent to classical continuation with the stated conclusions. For uniform entropic chaos it suffices to test at endpoints of intervals of pointwise chaos. The dispersion proof above rules out this scenario once critical ball growth holds on a left neighborhood.
 
 ### A spatial criterion on bounded slabs
 
