@@ -1169,6 +1169,8 @@ import FengWangKac.BoltzmannEntropyTime
 import FengWangKac.BoltzmannEntropyTimeSeedChange
 import FengWangKac.BoltzmannEntropyTimeSeedFlow
 import FengWangKac.BoltzmannEntropyTimeSeedInverse
+import FengWangKac.BoltzmannEntropyTimeSeedSmooth
+import FengWangKac.BoltzmannEntropyTimeSeedTangent
 import FengWangKac.BoltzmannEntropyUniqueness
 import FengWangKac.BoltzmannEnvelope
 import FengWangKac.BoltzmannEnvelopeDifference
