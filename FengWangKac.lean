@@ -2978,9 +2978,12 @@ import FengWangKac.BoltzmannLandingBackStep
 import FengWangKac.BoltzmannLandingBackward
 import FengWangKac.BoltzmannLandingBudget
 import FengWangKac.BoltzmannLandingCompare
+import FengWangKac.BoltzmannLandingDamping
 import FengWangKac.BoltzmannLandingDeficit
 import FengWangKac.BoltzmannLandingDensity
+import FengWangKac.BoltzmannLandingExterior
 import FengWangKac.BoltzmannLandingFar
+import FengWangKac.BoltzmannLandingFit
 import FengWangKac.BoltzmannLandingFocus
 import FengWangKac.BoltzmannLandingGuard
 import FengWangKac.BoltzmannLandingHemisphere
