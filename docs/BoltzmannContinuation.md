@@ -1366,6 +1366,86 @@ $$
 
 The [global and particle consequences](../FengWangKac/BoltzmannAdaptiveMeanGlobal.lean) require the finite mean at every positive time for the classical solution with the quantitative conclusions. For uniform entropic chaos the condition need only be checked at times preceded by pointwise entropic chaos on $[0,T]$. A proof of finiteness for every admissible datum remains open.
 
+### Finite weak time bounds for local Fisher energy
+
+Fix $T>0$, $1<q<\infty$, $\kappa=-\gamma-\nu>2$ and $\sigma=\kappa-2$.
+For a viscosity limit $u$ put $G_t=2\nabla\sqrt{u_t}$. The
+[finite bound criterion](../FengWangKac/BoltzmannFisherRateCriterion.lean)
+says that regularity at $T$ is equivalent to the existence of $0\le s<T$ with
+$$
+ \sup_{r,\lambda>0}\lambda^q
+ \left|\left\{t\in(s,T):\ \exists x,\ \int_{B_{4r}(x)}|G_t|^2
+                 >\lambda r^{\sigma+\nu/q}\right\}\right|<\infty.
+$$
+The radius is fixed before taking the time distribution. Centers may
+depend on time. Any finite bound suffices. For $q=1$ the
+[vanishing test](../FengWangKac/BoltzmannLocalFisherMixedCriterion.lean)
+below remains available.
+
+There is also an equivalent criterion for the translation increments
+$D_t(x,R,z)=\int_{B_R(x)}|\sqrt{u_t(v-z)}-\sqrt{u_t(v)}|^2\,dv$.
+For $\sigma+\nu/q<\alpha\le 2$, require one $X<\infty$ such that for all
+$r,\lambda>0$ and $H\ge1$,
+$$
+ \lambda^q\left|\left\{t\in(s,T):\ \exists x,\ |z|\le r,\
+           D_t(x,Hr,z)>\lambda r^\kappa\right\}\right|
+ \le X H^{(\kappa-\alpha)q+\nu}r^\nu .
+$$
+Here the existential quantifier ranges over both $x$ and $z$.
+[Local translation control](../FengWangKac/BoltzmannFisherRateControl.lean)
+gives $\alpha=2$ from the Fisher bound. The reverse implication to
+regularity uses three steps.
+
+1. **Uniform mass growth.** Work after any positive delay from $s$.
+   Suppose that a cap of radius $r$ exceeds $K r^\kappa$ while caps at
+   all radii $R\ge 2r$ remain below $K R^\kappa$ on a slightly longer
+   time interval. The [cap differential inequality](../FengWangKac/BoltzmannFisherRatePropagation.lean)
+   keeps the maximum above $K r^\kappa/2$ for the preceding $d r^\nu/K$
+   units of time, with $d$ independent of $K$. At a fixed larger radius
+   $Jr$, $1024J^\kappa\le J^3$, the
+   [translation alternative](../FengWangKac/BoltzmannFisherRatePulse.lean)
+   then gives an increment exceeding $K r^\kappa/8$. Hence
+   $d K^{q-1}\le X J^\nu(8J^\kappa)^q$. This rules out arbitrarily large
+   $K$ because $q>1$. [Descent in radius](../FengWangKac/BoltzmannFisherRateMass.lean)
+   yields a uniform ball mass bound $K_0 r^\kappa$.
+2. **Times of small excess.** Fix $\delta,\eta>0$. Average over shifts of
+   size at most $Hr$, choosing $H$ large enough using $K_0$.
+   On the [bounded slabs](#a-spatial-criterion-on-bounded-slabs) of aspect
+   ratio $J=HL/2$, the excess above $\delta r^{\kappa-3}$ then has mass at most
+   $\eta J^2 r^\kappa$ simultaneously for all centers and directions outside
+   a [time set of measure](../FengWangKac/BoltzmannFisherRateOften.lean)
+   $O(L^{(\kappa-\alpha)q+\nu-2q}r^\nu)$. The exponent of $L$ is negative.
+   The [regularity theorem](../FengWangKac/BoltzmannFisherRateRegular.lean)
+   only needs a positive fraction of good times in every backward interval
+   of length $d r^\nu$ for small $r$. The fraction and the aspect ratio
+   can depend on $d,\delta,\eta$.
+3. **Pressure and intermittent dissipation.** At a terminal cap centered at
+   $y$ and time $t$, write $Z^\nu=1+P_r(t,y)$, with
+   $P_r(t,y)=\int\max(r,|v-y|)^{-\kappa}u_t(v)\,dv$. Follow a weighted
+   maximum of caps with localization radius $Z^3 r$. Whenever its value is
+   at least $\varepsilon r^\kappa$, its center is within $O(Z^3 r)$ of $y$.
+   The [spatial comparison](../FengWangKac/BoltzmannAdaptiveFocusScale.lean)
+   costs $O(Z^{\nu/2})$ in pressure. For a distant partner at distance
+   $\rho$, [truncate the aperture parameter](../FengWangKac/BoltzmannAdaptiveFocusDiscount.lean)
+   at $\min(Z,(\rho/r)^{1/6})$. After summation the pressure contribution
+   to the upper bound on the derivative in units of $r^{\kappa-\nu}$ is
+   $O(Z^{-\nu}P_r)$, hence uniformly bounded.
+   This fixes a backward duration **before** choosing the slab aspect ratio.
+   On the good fraction of this interval the
+   [negative derivative bound](../FengWangKac/BoltzmannAdaptiveFocusPoint.lean)
+   becomes arbitrarily strong as $Z$ increases. [Integration](../FengWangKac/BoltzmannAdaptiveFocusTerminal.lean)
+   gives a uniform [pressure bound at high caps](../FengWangKac/BoltzmannFisherRatePressure.lean).
+   The existing interior estimate then rules out such caps on bounded velocity sets
+   at sufficiently small radii.
+
+Under the data and angular hypotheses,
+[FisherRate.global_iff and FisherRate.uniform_chaos](../FengWangKac/BoltzmannFisherRateGlobal.lean)
+give the global classical conclusion with the quantitative estimates and the
+time-uniform entropy conclusion, respectively. For the latter, one needs
+a finite bound only at endpoints of intervals with pointwise entropic chaos,
+and $q>1$ may vary with the endpoint. Obtaining the spatial decay needed
+for this bound from unrestricted strictly supercritical data remains open.
+
 ### Local Fisher information at the critical scale
 
 Let $u$ be any viscosity limit in the strictly supercritical range.
