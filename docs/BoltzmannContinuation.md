@@ -364,6 +364,47 @@ strip nor the upper estimates require a common initial lower tail.
   before the newly obtained Gaussian constants. The restart uses the
   same conserved quantities and the same terminal estimates as above.
 
+### A common strip from distribution and moment bounds alone
+
+[ISV.entropy_distribution_crossing](../FengWangKac/BoltzmannFreeDataEntropyChaos.lean)
+fixes the power angular law, $0<\nu<1$, and the mass, momentum and energy
+of a Maxwellian of temperature $\tau>0$ and mean $w$. Choose
+$$
+3<p<\frac3{1-\nu},\qquad
+1-\frac{p(1-\nu)}3<\alpha<\frac{p\nu}3.
+$$
+There exists $n$ such that for every $W,N_0$ there exists $m$ such that
+for every $N_1$ there are $d,X,M>0$ common to the following class.
+The kinetic power is very soft, the sphere criterion holds, and
+$0<\sigma=-2-\gamma-\nu\le d$. The admissible initial data obey
+$$
+\sup_{V\ge1}V^p|\{f>V\}|\le W,\qquad
+\int\langle v\rangle^{2(n+6)} f\,dv\le N_0,\qquad
+\int\langle v\rangle^{2(m+6)} f\,dv\le N_1.
+$$
+The solution is global, unique in the stated classical class, relaxes
+to equilibrium and has the particle estimates and time-uniform entropic
+chaos. Moreover,
+$$
+\sup_{t\ge0,V>0} V^p|\{f_t>V\}|\le X,\qquad
+\|f_t\|_\infty\le\max\{M,(\alpha t/2)^{-1/\alpha}\}\quad(t>0).
+$$
+Each datum still has its own Gaussian bounds and logarithmic regularity.
+Their constants and the initial Fisher information do not enter the common
+strip or the two upper estimates. The theorem allows the lower bound and
+particle constants in the conclusions to depend on the datum.
+
+The [entry estimate](../FengWangKac/BoltzmannFreeDataEntry.lean)
+uses the distribution bound to control the cubic norm and to bound the
+peak on the last three quarters of a common short interval. On this
+window the entropy argument below supplies a common Gaussian floor.
+[Delayed Fisher creation](../FengWangKac/BoltzmannFreeDataCreate.lean)
+first gives ordinary Fisher control at the restart. This determines
+the weight required for the terminal estimate. A second application at
+that weight explains the order of the moment choices.
+[Continuation](../FengWangKac/BoltzmannFreeDataUnfloored.lean)
+restarts the classical estimates and retains the original particle law.
+
 ### A Gaussian lower bound from the peak and fourth moment
 
 [EntropySeed.gaussian](../FengWangKac/BoltzmannEntropyTimeSeedGaussian.lean)
@@ -379,7 +420,7 @@ $u_t(v)\ge c\exp(-A|v|^2)$ for every $\delta\le t\le T$ and every $v$.
 They are independent of the kinetic power, stopping time, initial
 Fisher information and individual lower and derivative bounds.
 There is no sphere gap condition for this estimate. Here $M$ and $J$
-are bounds **along the interval**. The global application below first
+are bounds **along the interval**. The global application above first
 obtains them on a positive-time window.
 
 **Compactness at bounded entropy production.** Let $D(f)$ be the
