@@ -70,7 +70,8 @@ theorem step (hl : S.Limit φ u)
     obtain ⟨x,hx⟩ := peak_exists hf hq' hr hn' y
     rw [evolution,hx.eq]
     exact (focused_le hf hq' _ _ _ _).trans (hw.small hf hr (hB _ (left_mem_Icc.mpr ht)) x)
-  have h₂ := evolution_bound_ae hl hb hg hν hk he hc hs h₀ hn hw hr hB₀ hα hy hs₀ hF hB hh
+  have h₂ := evolution_bound_ae hl hb hg hν hk he hc hs h₀ hn hw hr hB₀ hα hy hs₀
+    (fun t ht => reservoir_damping hb hg hν hc (hF t ht) K L r) hB hh
   have hsub : Icc s₀ T ⊆ Ici 0 := fun t h => hs₀.trans h.1
   refine (centered (hl.density _ (hs₀.trans ht)) hq' hr hn' y).trans
     (CapMass.wait_bound ht ((evolution_lip hl hq' hr hn' y).mono hsub)
