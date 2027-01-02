@@ -46,7 +46,8 @@ variable {a₄ V₂ U₄ s₂ R₁ Y₃ N₅ κ₄ : ℝ} {n₆ n₇ : ℕ}
 open Appendix.Regularized
 variable {Admissible : (Velocity → ℝ) → Prop}
 
-theorem Plan.local_from (h : Plan Admissible b γ₀ γ ν₀ κ U m R M a ε₀ V T₀ n₁)
+theorem GeneralPlan.local_from {Ready : (Velocity → ℝ) → Prop}
+    (h : GeneralPlan Admissible Ready b γ₀ γ ν₀ κ U M a ε₀ V T₀ n₁)
     (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
     (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hlarge : CapMass.Growth f 0 (U-1) κ)
@@ -93,6 +94,22 @@ theorem Plan.local_from (h : Plan Admissible b γ₀ γ ν₀ κ U m R M a ε₀
   obtain ⟨hh,hcool⟩ := h₂ T hlast h₄
   exact ⟨fun s hs => ⟨CapMass.MorreyData.growth_congr (hh _ hs) (hl.agreement hu he hs),
     h₁ T hlast h₄ _ hs⟩,hcool⟩
+
+theorem Plan.local_from (h : Plan Admissible b γ₀ γ ν₀ κ U m R M a ε₀ V T₀ n₁)
+    (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
+    (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hlarge : CapMass.Growth f 0 (U-1) κ)
+    (hsmall₀ : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ ε₀ n₁)
+    (hsource : ∀ t ∈ Icc (0:ℝ) T,
+      (∀ s ∈ Icc (0:ℝ) t, CapMass.Growth (u s) 0 (2*U) 2) →
+      ∀ s ∈ Icc (0:ℝ) t, Admissible (u s))
+    (ht' : T ≤ T₀)
+    (hm : MomentControl b γ (2*U) N M n₁)
+    (hN : Relaxation.moment (2*(n₁+6)) f ≤ N) :
+    (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (q₁ s) 0 U κ ∧
+      Relaxation.moment (2*(n₁+6)) (q₁ s) ≤ M) ∧
+    ∀ s ∈ Ioc (0:ℝ) T, ∀ v, q₁ s v ≤ SharpCooling.upper ν₀ κ V s :=
+  GeneralPlan.local_from h hl hu he hb hlarge hsmall₀ hsource ht' hm hN
 
 end MassCrossing
 end LocalMass.Kato.InteriorTrace

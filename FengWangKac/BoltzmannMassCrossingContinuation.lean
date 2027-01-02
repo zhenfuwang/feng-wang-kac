@@ -45,12 +45,12 @@ variable {κ₀ κ₁ κ₂ κ₃ γ₂ γ₃ U₃ N₄ d₆ M₂ J₂ η₁ : �
 variable {a₄ V₂ U₄ s₂ R₁ Y₃ N₅ κ₄ : ℝ} {n₆ n₇ : ℕ}
 open Appendix.Regularized
 
-theorem exists_path (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
+theorem exists_path_at (hp : κ₀ < 3) (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hf : Datum f C a₁ L) (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
     (he : κ = -(γ+ν₀)) (hk : 2 ≤ κ) (hT : 0 < T)
     (h : ∀ ⦃t c C a A L : ℝ⦄ ⦃q : ℝ → Velocity → ℝ⦄, t ∈ Ioc (0:ℝ) T →
       LogSolution b γ q t c C a A L → q 0 = f →
-      ∀ v, q t v ≤ SharpCooling.upper ν₀ κ V t) : Solvable b γ f T := by
+      ∀ v, q t v ≤ SharpCooling.upper ν₀ κ₀ V t) : Solvable b γ f T := by
   rcases Terminal.lifespan hf hb S.soft with h₀|⟨s,hs⟩
   · exact h₀ T hT
   by_cases ht : T < s
@@ -60,9 +60,9 @@ theorem exists_path (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   have hκ : κ < 3 := by linarith only [he,hb.exponent.1,S.soft.1]
   have h₀ := half_pos hs.1
   have h₁ := half_lt_self hs.1
-  let X := SharpCooling.upper ν₀ κ V (s/2)
+  let X := SharpCooling.upper ν₀ κ₀ V (s/2)
   have hx : 0 ≤ X := le_trans (Real.rpow_nonneg
-    (mul_nonneg (half_pos (SharpCooling.power_pos hb.exponent.1 hκ)).le h₀.le) _) (le_max_right _ _)
+    (mul_nonneg (half_pos (SharpCooling.power_pos hb.exponent.1 hp)).le h₀.le) _) (le_max_right _ _)
   refine CapMass.no_power hl hf hb hg hd he hk hs hκ _
     (growth_closed hl h₀.le h₁ (K := π*4/3*X) ?_)
   intro t ht
@@ -71,7 +71,15 @@ theorem exists_path (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   have hu := h ⟨ht',ht.2.le.trans hsT⟩ hq h₁
   refine CapMass.of_bounded (hl.density t ht'.le) ?_ hx le_rfl
   filter_upwards [hl.agreement hq h₁ (right_mem_Icc.mpr ht'.le)] with v heq
-  exact heq.trans_le ((hu v).trans (SharpCooling.upper_anti hb.exponent.1 hκ h₀ ht.1.le))
+  exact heq.trans_le ((hu v).trans (SharpCooling.upper_anti hb.exponent.1 hp h₀ ht.1.le))
+
+theorem exists_path (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hf : Datum f C a₁ L) (hg : Fisher.SphereGap (unfolded b) Λ) (hd : γ^2 ≤ 4*Λ)
+    (he : κ = -(γ+ν₀)) (hk : 2 ≤ κ) (hT : 0 < T)
+    (h : ∀ ⦃t c C a A L : ℝ⦄ ⦃q : ℝ → Velocity → ℝ⦄, t ∈ Ioc (0:ℝ) T →
+      LogSolution b γ q t c C a A L → q 0 = f →
+      ∀ v, q t v ≤ SharpCooling.upper ν₀ κ V t) : Solvable b γ f T :=
+  exists_path_at (by linarith only [he,hb.exponent.1,S.soft.1] : κ < 3) hl hb hf hg hd he hk hT h
 
 end MassCrossing
 end LocalMass.Kato.InteriorTrace

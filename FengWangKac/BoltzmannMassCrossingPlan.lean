@@ -58,21 +58,35 @@ def Propagates (Admissible : (Velocity → ℝ) → Prop) (b : Angular) (γ κ B
 def Supplies (Admissible : (Velocity → ℝ) → Prop) (m R : ℝ) : Prop :=
   ∀ ⦃f g : Velocity → ℝ⦄, Density g → f =ᵐ[volume] g → Admissible f → Reserve g m R
 
-structure Plan (Admissible : (Velocity → ℝ) → Prop) (b : Angular) (γ₀ γ ν₀ κ U m R M a ε₀ V T₀ : ℝ) (n₁ : ℕ) : Prop where
+def CoolingFor (Ready : (Velocity → ℝ) → Prop) (b : Angular) (γ ν₀ κ B a₀ ε V : ℝ) (n : ℕ) : Prop :=
+  ∀ ⦃T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄, LogSolution b γ u T c C a A L →
+    (∀ t ∈ Icc 0 T, Ready (u t) ∧ CriticalBand.Mass (u t) κ B ∧
+      ∀ s ∈ Ioc (0:ℝ) a₀, Light (u t) s κ ε n) →
+    ∀ t ∈ Ioc 0 T, ∀ v, u t v ≤ SharpCooling.upper ν₀ κ V t
+
+/-- The partner hypothesis can change between the scheme limit and the
+smooth slice, which agree almost everywhere. -/
+structure GeneralPlan (Admissible Ready : (Velocity → ℝ) → Prop) (b : Angular)
+    (γ₀ γ ν₀ κ U M a ε₀ V T₀ : ℝ) (n₁ : ℕ) : Prop where
   soft : VerySoft γ₀
   above : γ₀ ≤ γ
   angular : ν₀ < 1
   critical : κ ∈ Ico (2:ℝ) 3
   coefficient : 2 ≤ U
-  supplies : Supplies Admissible m R
+  supplies : ∀ ⦃f g : Velocity → ℝ⦄, Density g → f =ᵐ[volume] g → Admissible f → Ready g
   radius : a ∈ Ioc (0:ℝ) (1/5)
   mechanism : ∃ n : ℕ, ∃ ε ε₁ Y : ℝ, ε ≤ 1 ∧ 0 < ε₁ ∧ ε₀ ≤ ε₁/2 ∧ 1 ≤ Y ∧
     2^(n₁+1)*(2^(n₁+1)*M) ≤ Y*(ε₁*a^3) ∧
     SpatialStart.cost b (2*U) γ₀ a*T₀ ≤ min (a^3) (ε₁/2*a^3/Y^n₁) ∧
     Propagates Admissible b γ κ U ε ε₀ ε₁ n n₁ ∧
-    Decays b γ ν₀ κ m R (128*U) a ε V n
+    CoolingFor Ready b γ ν₀ κ (128*U) a ε V n
 
-theorem Plan.control_from (h : Plan Admissible b γ₀ γ ν₀ κ U m R M a ε₀ V T₀ n₁)
+abbrev Plan (Admissible : (Velocity → ℝ) → Prop) (b : Angular)
+    (γ₀ γ ν₀ κ U m R M a ε₀ V T₀ : ℝ) (n₁ : ℕ) :=
+  GeneralPlan Admissible (fun g => Reserve g m R) b γ₀ γ ν₀ κ U M a ε₀ V T₀ n₁
+
+theorem GeneralPlan.control_from {Ready : (Velocity → ℝ) → Prop}
+    (h : GeneralPlan Admissible Ready b γ₀ γ ν₀ κ U M a ε₀ V T₀ n₁)
     (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
     (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hlarge : CapMass.Growth f 0 (U-1) κ)
@@ -111,6 +125,18 @@ theorem Plan.control_from (h : Plan Admissible b γ₀ γ ν₀ κ U m R M a ε�
   exact ⟨h.supplies hq heq (hres s hs),
     ⟨hq,by linarith,fun r hr x => hball.ball hq hU (by linarith only [hκ.1]) x r hr hr.le⟩,
     fun r hr => transfer_light heq (hsmall s hs r hr)⟩
+
+theorem Plan.control_from (h : Plan Admissible b γ₀ γ ν₀ κ U m R M a ε₀ V T₀ n₁)
+    (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
+    (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hlarge : CapMass.Growth f 0 (U-1) κ)
+    (hsmall₀ : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ ε₀ n₁)
+    (hres : ∀ s ∈ Icc (0:ℝ) T, Admissible (u s)) (ht' : T ≤ T₀)
+    (hg : ∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 (2*U) 2)
+    (hm : ∀ s ∈ Icc (0:ℝ) T, Expected volume (Relaxation.weight (n₁+1) (u s)) M) :
+    (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 U κ) ∧
+    ∀ s ∈ Ioc (0:ℝ) T, ∀ v, q₁ s v ≤ SharpCooling.upper ν₀ κ V s :=
+  GeneralPlan.control_from h hl hu he hb hlarge hsmall₀ hres ht' hg hm
 
 end MassCrossing
 end LocalMass.Kato.InteriorTrace
