@@ -1359,6 +1359,7 @@ import FengWangKac.BoltzmannFisherUniform
 import FengWangKac.BoltzmannFisherVariation
 import FengWangKac.BoltzmannFisherVelocity
 import FengWangKac.BoltzmannFisherWeights
+import FengWangKac.BoltzmannFixedBallAlternative
 import FengWangKac.BoltzmannFixedBallClock
 import FengWangKac.BoltzmannFixedBallConsequences
 import FengWangKac.BoltzmannFixedBallCriterion
