@@ -3261,6 +3261,10 @@ import FengWangKac.BoltzmannMismatchLimit
 import FengWangKac.BoltzmannMismatchResidual
 import FengWangKac.BoltzmannMismatchTangent
 import FengWangKac.BoltzmannMixedArc
+import FengWangKac.BoltzmannMixedDensityDistribution
+import FengWangKac.BoltzmannMixedDensityLayers
+import FengWangKac.BoltzmannMixedDensityScale
+import FengWangKac.BoltzmannMixedDensityTail
 import FengWangKac.BoltzmannMixedIntegral
 import FengWangKac.BoltzmannMixedProjection
 import FengWangKac.BoltzmannMixedTrilinear
