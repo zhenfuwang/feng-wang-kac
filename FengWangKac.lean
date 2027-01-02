@@ -1008,6 +1008,10 @@ import FengWangKac.BoltzmannDiagonalProduction
 import FengWangKac.BoltzmannDiagonalZone
 import FengWangKac.BoltzmannDifference
 import FengWangKac.BoltzmannDifferenceTest
+import FengWangKac.BoltzmannDiffuseAggregate
+import FengWangKac.BoltzmannDiffuseAway
+import FengWangKac.BoltzmannDiffuseBand
+import FengWangKac.BoltzmannDiffusePatch
 import FengWangKac.BoltzmannDimerAction
 import FengWangKac.BoltzmannDimerCell
 import FengWangKac.BoltzmannDimerCellMass
