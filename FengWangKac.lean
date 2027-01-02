@@ -1370,7 +1370,9 @@ import FengWangKac.BoltzmannFixedBallLocate
 import FengWangKac.BoltzmannFixedBallLog
 import FengWangKac.BoltzmannFixedBallMotion
 import FengWangKac.BoltzmannFixedBallMoving
+import FengWangKac.BoltzmannFixedBallMovingGlobal
 import FengWangKac.BoltzmannFixedBallMovingPulse
+import FengWangKac.BoltzmannFixedBallMovingRegular
 import FengWangKac.BoltzmannFixedBallObserve
 import FengWangKac.BoltzmannFixedBallPulse
 import FengWangKac.BoltzmannFixedBallRegular
