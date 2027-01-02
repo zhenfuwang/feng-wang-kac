@@ -364,6 +364,84 @@ strip nor the upper estimates require a common initial lower tail.
   before the newly obtained Gaussian constants. The restart uses the
   same conserved quantities and the same terminal estimates as above.
 
+### A common Morrey strip without entropy control
+
+Fix an angular law satisfying the power bounds with $0<\nu<1$, a
+Maxwellian of temperature $\tau>0$ and mean $w$, and $W\ge1$. All data
+are individually admissible and have the collision invariants of that
+Maxwellian. Write $m_t(x,r)=\int_{\overline B_r(x)} f_t(v)\,dv$ and
+$\kappa=-\gamma-\nu$. Choose **one fixed exponent**
+$2<\eta<3-\nu$ before varying $\gamma$.
+
+* [ISV.uniform_morrey_crossing](../FengWangKac/BoltzmannTransverseCrossingMorrey.lean)
+  takes $j>\eta$ and assumes $m_0(x,r)\le Wr^j$ for all $x$ and
+  $0<r\le1$. There exists $k$ such that for each bound $N_0$ on the
+  moment of order $2(k+6)$ one can choose $m$. For each bound $N_1$
+  on the moment of order $2(m+6)$ the theorem gives $0<d\le\eta-2$
+  and $B,V\ge1$.
+* [ISV.uniform_light_crossing](../FengWangKac/BoltzmannTransverseCrossingLight.lean)
+  allows $m_0(x,r)\le Wr^\eta$. Choose $n,k$ and $\varepsilon>0$
+  before $N_0$ and the radius $R>0$. Assume also
+  $(1+|x|)^n m_0(x,r)\le\varepsilon r^\eta$ for every $x$ and
+  $0<r\le R$. Then choose $m$ and, for every $N_1$, obtain $d,B,V$
+  as above.
+
+For $2<\kappa\le2+d$ under the spherical criterion, both theorems give
+global classical regularity, uniqueness in the stated class, quantitative
+particle estimates, relaxation to equilibrium, a time-independent Gaussian
+lower bound and time-uniform entropic chaos. The following two estimates
+are common to the family, with $\alpha=\nu/(3-\eta)$.
+$$
+ m_t(x,r)\le B r^\eta\quad(t\ge0,\ r>0),\qquad
+ \|f_t\|_\infty\le\max\{V,(\alpha t/2)^{-1/\alpha}\}\quad(t>0).
+$$
+The entropy, Fisher information, initial maximum and Gaussian constants
+may vary without common bounds. The proof gives no uniform positive lower
+bound on $d$ as the mass or moment bounds deteriorate.
+
+**A geometric estimate.** By conservation of energy, one fixed ball
+contains three quarters of the mass. At any $x$ put $X=1+|x|$.
+[Partner selection](../FengWangKac/BoltzmannTransverseMassSupply.lean)
+gives $0\le g\le f$ of mass at least $1/2$ supported on
+$X/M\le|x-w|\le MX$ using a ball estimate down to a coarse radius $\rho$.
+For $e_w=(x-w)/|x-w|$, set
+$$
+ A(z)={\bf1}_{|z|\le R}\int g(w){\bf1}_{|e_w\cdot z|\le a}\,dw .
+$$
+When $a/R\ge\rho$, the [second moment bound](../FengWangKac/BoltzmannTransverseMassSquare.lean)
+is $\int A^2\le C X^2 R a^2$. Indeed a tube of radius $h$ about a
+line has mass at most $C MX h^{\eta-1}$ above the cutoff. The
+[dyadic sum](../FengWangKac/BoltzmannTransverseMassSum.lean) for the
+truncated reciprocal distance converges since $\eta>2$. Applied to
+the [intersection of two strips](../FengWangKac/BoltzmannTransverseMassAngle.lean)
+this controls the integral over both partners. For $0\le F\le H$ supported
+in the ball and any $s>0$ it follows that
+$2s\int FA\le\int F+C s^2 H X^2 R a^2$.
+
+**Propagation and smoothing.** At a local cap maximum, apply this
+estimate to a spatial average of the density. After integration in the
+partner, the [signed estimate](../FengWangKac/BoltzmannTransverseMassCharge.lean)
+retains a fixed fraction of the loss. The remainder has the inverse cube
+of the angular separation parameter. This gives
+[small-scale propagation](../FengWangKac/BoltzmannTransverseDecayPropagation.lean)
+at the fixed exponent $\eta$ whenever $\kappa\le\eta$.
+
+At a density maximum the return lies on the plane perpendicular to $e_w$.
+Take $n$ separated subintervals in $(r,2r]$ and $n$ tangent directions.
+The resulting $n^2$ [disjoint recoil balls](../FengWangKac/BoltzmannTransversePeakPacking.lean)
+lie in a strip of width parameter $a=r/(8Mn)$ and radius $8MXr$.
+Frame invariance identifies the integrals over the different directions.
+Continuity determines how large $n$ must be for each slice. The
+[averaged bound](../FengWangKac/BoltzmannTransversePeakAverage.lean)
+is independent of $n$ because $n^2a^3$ is proportional to $r^2 a$.
+[Angular integration](../FengWangKac/BoltzmannTransversePeakQuadrature.lean)
+now gives dissipation of order $r^{-\nu} f(x)/X^3$ when
+$X^3m_t(x,8MXr)\le c f(x)r^3$. Combining this with weighted lightness
+yields [positive-time smoothing](../FengWangKac/BoltzmannTransversePeakSmooth.lean).
+On the [common existence interval](../FengWangKac/BoltzmannTransverseCrossingLifespan.lean)
+these bounds supply the hypotheses for weighted Fisher creation away
+from zero and a [global restart](../FengWangKac/BoltzmannTransverseCrossingStrip.lean).
+
 ### Morrey strips with an entropy bound and no common floor
 
 Fix the angular law with $0<\nu<1$, the collision invariants of a Maxwellian
