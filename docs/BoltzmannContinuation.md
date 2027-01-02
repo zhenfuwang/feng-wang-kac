@@ -1554,6 +1554,110 @@ At a possible [failure of descent](../FengWangKac/BoltzmannCriticalTailStep.lean
 
 For the [volume version](../FengWangKac/BoltzmannCriticalTailLight.lean), take $(P-1)/2<d<e/a$. At a time $T-M^{-ad}<t<T$, all the volume bounds for levels between $M$ and $M^d$ apply. Sum the dyadic inequalities $E_L\le L V_L+E_{2L}$ up to $M^d$. Uniform weighted cubic estimates bound the remainder by $C U^{-3P}M^{-2d}$. They also control $V_M$ by $C_n U^{-n}M^{-3}$ for any integer $n$, which [removes the region](../FengWangKac/BoltzmannCriticalTailExterior.lean) $U\ge M^\varepsilon$.
 
+### Critical occupation on geometric radii
+
+Write $\kappa=-\gamma-\nu>2$ and
+$m_t(x,r)=\int_{\overline B(x,r)}u_t(v)\,dv$. Take a set $E$ of radii
+such that every $0<r\le a$ admits some $R\in E$ with $r\le R\le Br$,
+for some $0<a\le1$ and $1\le B<\infty$. For instance one can use
+[the dyadic sequence](../FengWangKac/BoltzmannMassWindowsGrid.lean)
+$a2^{-n}$. At $T>0$, [MassWindows.rare_iff](../FengWangKac/BoltzmannMassWindowsWeak.lean)
+characterizes regularity by the existence of such a family and some
+$s\in[0,T)$ with
+
+$$
+ \liminf_{A\to\infty}\ \sup_{R\in E,\,R>0}
+ A R^{-\nu}
+ \left|\left\{z\in(s,T):\exists x,\ m_z(x,R)>A R^\kappa\right\}\right|=0.
+$$
+
+Both the radius and the level are fixed before the time distribution is
+taken. The center may vary with time. The test only needs a sequence of
+levels tending to infinity. It is enough to check endpoints of intervals
+of pointwise chaos to obtain [time-uniform entropic chaos](../FengWangKac/BoltzmannMassWindowsGlobal.lean).
+
+The key [persistence theorem](../FengWangKac/BoltzmannMassWindowsDuration.lean)
+gives a common $d>0$ for all singular times of a given solution.
+For every singular $T$, every $s<T$ with $s\ge0$, every $a>0$, and
+**every sufficiently large $K$**, there are $0<r\le a$ and
+$I=(t-dr^\nu/K,t)\subset(s,T)$ with the following two properties.
+
+* The maximal cap mass at scale $r$ exceeds $K r^\kappa/2$ throughout $I$.
+* On the closure of $I$, cap masses at every $R\ge2r$ are at most $KR^\kappa$.
+
+Choose $s<\tau<T$ and consider violations of the cap bound at times in
+$[\tau-r^\nu,T]\cap[0,T]$. If none exist, the
+[critical ball criterion](#finite-critical-ball-growth-without-symmetry)
+gives regularity. Choose a [violating radius](../FengWangKac/BoltzmannMassWindowsFirst.lean)
+greater than half the supremum. Unit mass bounds this supremum by
+$K^{-1/\kappa}$. Thus all coarser bounds hold on the required longer
+interval when $1+d\le 2^\nu$. The upper derivative estimate for the
+maximum preserves half its mass for the indicated duration. Enlarging
+$r$ to a sampled radius changes the normalized threshold and duration
+by only fixed factors.
+
+### Holding the center fixed in time
+
+Let $\ell(R)=1+|\log R|/\log 2$. For each of the following observables,
+regularity at $T>0$ is equivalent to the existence of $0\le s<T$ and
+$a>0$ with
+
+$$
+ \liminf_{A\to\infty}\ \sup_{0<R\le a,\,x\in\mathbb R^3}
+ \frac{A\ell(R)}{R^\nu}
+ \left|\{z\in(s,T):F_z(x,R)>A\}\right|=0.
+$$
+
+* [Ball mass](../FengWangKac/BoltzmannFixedBallCriterion.lean) uses
+  $F_z=R^{-\kappa}m_z(x,R)$.
+* [Local translations](../FengWangKac/BoltzmannFixedBallFisher.lean) use
+  $F_z=R^{-\kappa}\sup_{|h|\le R}\int_{B(x,R)}
+  |\sqrt{u_z(v-h)}-\sqrt{u_z(v)}|^2\,dv$.
+* [Local Fisher energy](../FengWangKac/BoltzmannFixedBallFisher.lean)
+  uses $F_z=R^{2-\kappa}\int_{B(x,4R)}|2\nabla\sqrt{u_z}|^2$.
+
+Here the same center is used throughout each time measurement.
+The logarithm is a loss in the sufficient test. The proof does not
+establish its necessity. The [global equivalence and uniform chaos theorem](../FengWangKac/BoltzmannFixedBallConsequences.lean)
+allow the choice of test to depend on $T$.
+
+**Why the center can be fixed.** Put
+$P_r(z,y)=\int \max(r,|v-y|)^{-\kappa}u_z(v)\,dv$.
+At the midpoint of the interval $I$ above, select a maximizing center $y$.
+Let $V(z)$ be the maximum over $x$ of the radius-$r$ quadratic cap integral
+times $(1+|x-y|^2/(512r)^2)^{-3}$. Under the coarser bounds the
+[one-sided derivative estimate](../FengWangKac/BoltzmannFixedBallSpeed.lean)
+and [time integration](../FengWangKac/BoltzmannFixedBallMotion.lean) give
+
+$$
+ r^\nu (V(t_1)-V(t_0)) \le C K r^\kappa
+       \int_{t_0}^{t_1} [K+P_r(z,y)]\,dz .
+$$
+
+Choose $t_1$ to be the midpoint and move $t_0$ backward until the
+integral is $\delta r^\nu$, where $\delta\le d/2$ and $C\delta\le1/4$.
+On this entire interval $V(z)>Kr^\kappa/4$. The decay of the spatial
+factor and the coarser growth bound [locate the maximum](../FengWangKac/BoltzmannFixedBallLocate.lean)
+within $2^{21}r$ of $y$. Consequently $m_z(y,(2^{21}+1)r)>Kr^\kappa/4$
+throughout the interval. This also gives an
+[intrinsic test](../FengWangKac/BoltzmannFixedBallTest.lean)
+using the pressure integral directly. The
+[dyadic upper bound](../FengWangKac/BoltzmannFixedBallLog.lean)
+$P_r(z,y)\le 131072K\ell(r)$ then shows that
+$K\ell(r)(t_1-t_0)\ge\delta r^\nu/131073$.
+
+For the other observables, enlarge the observation radius by a fixed
+factor $J$ chosen with $J^{3-\kappa}$ sufficiently large. The alternative
+of still larger mass at the enlarged radius is incompatible with the
+coarser growth bound. The [translation alternative](../FengWangKac/BoltzmannFixedBallDetector.lean)
+therefore provides a large increment at the original center throughout
+the same interval. The local translation inequality bounds that
+increment by the Fisher energy times the squared displacement.
+The [common argument](../FengWangKac/BoltzmannFixedBallRegular.lean)
+absorbs a fixed change of radius and threshold in the liminf.
+Deriving any of these tests for arbitrary strictly supercritical data
+remains open.
+
 ### Unweighted ball occupation on angular time windows
 
 Fix $\kappa=-\gamma-\nu>2$, $T>0$ and $H>0$. Write
@@ -1716,9 +1820,9 @@ The [global and particle consequences](../FengWangKac/BoltzmannAdaptiveMeanGloba
 Let $1<p<\infty$, $1<Q<\infty$, $q=Q/p$, and
 $$
  \kappa=-\gamma-\nu>2,\qquad
- \lambda=3-(3-\kappa)p+\nu/q\in[0,2).
+ \lambda=3-(3-\kappa)p+\nu/q\in[0,3].
 $$
-For the viscosity limit $u$, [MixedDensity.criterion](../FengWangKac/BoltzmannMixedDensityCriterion.lean)
+For the viscosity limit $u$, [MassWindows.criterion](../FengWangKac/BoltzmannMassWindowsRange.lean)
 characterizes regularity at $T>0$ by a finite bound on some interval
 $(s,T)$, $0\le s<T$, of the form
 $$
@@ -1739,24 +1843,28 @@ gives a violation at some height $2^i M$ with threshold $A\,2^{i(p-p')}$.
 The costs sum because $\sum_{i\ge0}2^{-i(p-p')q}<\infty$.
 This gives [the same weak time estimate for the excess](../FengWangKac/BoltzmannMixedDensityTail.lean).
 The scaling identity
-$\lambda+(\kappa-3)(1-p)=\kappa+\nu/q$ now has two uses.
+$\lambda+(\kappa-3)(1-p)=\kappa+\nu/q$ now yields the following estimates.
 
 * With $M$ a fixed multiple of $K r^{\kappa-3}$, the time when the mass
   of some radius-$r$ ball exceeds $K r^\kappa/2$ is $O(K^{-Q}r^\nu)$.
   For $K$ large this [excludes persistence](../FengWangKac/BoltzmannMixedDensityExclusion.lean)
   over a full interval of length $d r^\nu/K$. It gives critical mass
   growth after any positive delay.
-* Take $M=\delta r^{\kappa-3}$ and $R=2Jr$. The times when the excess
+* The [critical mass theorem](../FengWangKac/BoltzmannLandingRegular.lean)
+  now gives regularity on the entire stated range of $\lambda$.
+  Conversely, a bounded density gives the required estimate by
+  [ball volume at small radii and unit mass at large radii](../FengWangKac/BoltzmannMassWindowsDensity.lean).
+* An earlier argument for $\lambda<2$ uses an additional estimate.
+  Take $M=\delta r^{\kappa-3}$ and $R=2Jr$. The times when the excess
   over some such ball exceeds $\eta J^2r^\kappa$ have
   [measure](../FengWangKac/BoltzmannMixedDensityOften.lean)
   $O_{\delta,\eta}(J^{-(2-\lambda)q}r^\nu)$.
   This supplies the positive fraction of good times in the pressure argument.
 
-The [global equivalence and time-uniform chaos theorem](../FengWangKac/BoltzmannMixedDensityGlobal.lean)
+The [global equivalence and time-uniform chaos theorem](../FengWangKac/BoltzmannMassWindowsRange.lean)
 use the same data and spherical hypotheses as the other continuation theorems.
 For chaos, the exponents may depend on the endpoint of the interval with
-pointwise entropic chaos. The proof needs $Q>1$ in the mass step and
-$\lambda<2$ in the slab step.
+pointwise entropic chaos. The mass step still requires $Q>1$.
 
 ### Finite weak time bounds for local Fisher energy
 
