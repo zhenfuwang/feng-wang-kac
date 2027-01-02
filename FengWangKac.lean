@@ -58,6 +58,10 @@ import FengWangKac.BoltzmannAdaptiveDescend
 import FengWangKac.BoltzmannAdaptiveDilation
 import FengWangKac.BoltzmannAdaptiveExcess
 import FengWangKac.BoltzmannAdaptiveExclude
+import FengWangKac.BoltzmannAdaptiveFocusDiscount
+import FengWangKac.BoltzmannAdaptiveFocusFar
+import FengWangKac.BoltzmannAdaptiveFocusMotion
+import FengWangKac.BoltzmannAdaptiveFocusPartner
 import FengWangKac.BoltzmannAdaptiveFrozen
 import FengWangKac.BoltzmannAdaptiveGlobal
 import FengWangKac.BoltzmannAdaptiveGood
