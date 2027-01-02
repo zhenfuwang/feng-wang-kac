@@ -1366,6 +1366,53 @@ $$
 
 The [global and particle consequences](../FengWangKac/BoltzmannAdaptiveMeanGlobal.lean) require the finite mean at every positive time for the classical solution with the quantitative conclusions. For uniform entropic chaos the condition need only be checked at times preceded by pointwise entropic chaos on $[0,T]$. A proof of finiteness for every admissible datum remains open.
 
+### Testing one density height and one ball radius at a time
+
+Let $1<p<\infty$, $1<Q<\infty$, $q=Q/p$, and
+$$
+ \kappa=-\gamma-\nu>2,\qquad
+ \lambda=3-(3-\kappa)p+\nu/q\in[0,2).
+$$
+For the viscosity limit $u$, [MixedDensity.criterion](../FengWangKac/BoltzmannMixedDensityCriterion.lean)
+characterizes regularity at $T>0$ by a finite bound on some interval
+$(s,T)$, $0\le s<T$, of the form
+$$
+ \sup_{R,M,A>0} A^q
+ \left|\left\{t\in(s,T):\ \exists x,\quad
+ M^p|\{u_t>M\}\cap B_R(x)|> A R^\lambda\right\}\right|<\infty .
+$$
+Both the radius and the density height are fixed before the outer time
+measure is taken. Centers can vary. A weak $L^Q$ time bound on the
+spatial weak Morrey quasi-norm suffices, since that condition also
+allows $R$ and $M$ to vary with time. The displayed criterion still
+applies when $Q\le p$, including $q<1$.
+
+To prove sufficiency choose $1<p'<p$. If the integral of $(u_t-M)_+$
+over a ball exceeds $C_{p'} A R^\lambda M^{1-p}$, the
+[dyadic layer estimate](../FengWangKac/BoltzmannMixedDensityLayers.lean)
+gives a violation at some height $2^i M$ with threshold $A\,2^{i(p-p')}$.
+The costs sum because $\sum_{i\ge0}2^{-i(p-p')q}<\infty$.
+This gives [the same weak time estimate for the excess](../FengWangKac/BoltzmannMixedDensityTail.lean).
+The scaling identity
+$\lambda+(\kappa-3)(1-p)=\kappa+\nu/q$ now has two uses.
+
+* With $M$ a fixed multiple of $K r^{\kappa-3}$, the time when the mass
+  of some radius-$r$ ball exceeds $K r^\kappa/2$ is $O(K^{-Q}r^\nu)$.
+  For $K$ large this [excludes persistence](../FengWangKac/BoltzmannMixedDensityExclusion.lean)
+  over a full interval of length $d r^\nu/K$. It gives critical mass
+  growth after any positive delay.
+* Take $M=\delta r^{\kappa-3}$ and $R=2Jr$. The times when the excess
+  over some such ball exceeds $\eta J^2r^\kappa$ have
+  [measure](../FengWangKac/BoltzmannMixedDensityOften.lean)
+  $O_{\delta,\eta}(J^{-(2-\lambda)q}r^\nu)$.
+  This supplies the positive fraction of good times in the pressure argument.
+
+The [global equivalence and time-uniform chaos theorem](../FengWangKac/BoltzmannMixedDensityGlobal.lean)
+use the same data and spherical hypotheses as the other continuation theorems.
+For chaos, the exponents may depend on the endpoint of the interval with
+pointwise entropic chaos. The proof needs $Q>1$ in the mass step and
+$\lambda<2$ in the slab step.
+
 ### Finite weak time bounds for local Fisher energy
 
 Fix $T>0$, $1<q<\infty$, $\kappa=-\gamma-\nu>2$ and $\sigma=\kappa-2$.
