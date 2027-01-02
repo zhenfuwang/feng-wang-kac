@@ -364,6 +364,77 @@ strip nor the upper estimates require a common initial lower tail.
   before the newly obtained Gaussian constants. The restart uses the
   same conserved quantities and the same terminal estimates as above.
 
+### A Gaussian lower bound from the peak and fourth moment
+
+[EntropySeed.gaussian](../FengWangKac/BoltzmannEntropyTimeSeedGaussian.lean)
+applies to every classical logarithmic solution on a stopped interval
+$[0,T]$ for $-3<\gamma\le-2$ and a fixed power angular kernel of order
+$0<\nu<1$. Suppose
+$$
+\sup_{0\le t\le T}\|u_t\|_\infty\le M,\qquad
+\sup_{0\le t\le T}\int \langle v\rangle^4 u_t(v)\,dv\le J.
+$$
+For every $\delta>0$ there are $c,A>0$ common to the class such that
+$u_t(v)\ge c\exp(-A|v|^2)$ for every $\delta\le t\le T$ and every $v$.
+They are independent of the kinetic power, stopping time, initial
+Fisher information and individual lower and derivative bounds.
+There is no sphere gap condition for this estimate. Here $M$ and $J$
+are bounds **along the interval**. The global application below first
+obtains them on a positive-time window.
+
+**Compactness at bounded entropy production.** Let $D(f)$ be the
+entropy dissipation rate. At a slice with $D(f)\le K$, choose one
+[cutoff angular law](../FengWangKac/BoltzmannEntropyCompactCutoff.lean)
+below the original law, with total mass $m$ as large as needed.
+The associated Maxwell gain probability $G(f)$ satisfies
+$$
+\left|\int \psi\,dG(f)-\int\psi f\right|
+ \le 36a\int \langle v\rangle^3 f(v)\,dv+\frac{4D(f)}{a\,m}
+ \qquad (a>0,\ |\psi|\le1).
+$$
+The [soft speed estimate](../FengWangKac/BoltzmannEntropyCompactCharge.lean)
+uses $(1+|v-w|^3)|v-w|^\gamma\ge1$ off the diagonal. Choose $a$ small,
+then $m$ large. This gives [uniform approximation](../FengWangKac/BoltzmannEntropyCompactApproximation.lean)
+for all bounded measurable tests on the class.
+
+Write $F=\widehat f$ and $\xi^\pm=(\xi\pm|\xi|\sigma)/2$.
+[Gaussian pairing](../FengWangKac/BoltzmannEntropyCompactEnergy.lean)
+bounds $\int |F|^2$ by $(2\pi)^3 M$. For the normalized angular average,
+the moment bound gives a common modulus of $F$. Averaging around $\xi^-$
+on a small fixed ball and then [reversing the order of integration](../FengWangKac/BoltzmannEntropyCompactIncidence.lean)
+localizes the angular variable to a cap of vanishing area as
+$|\xi|\to\infty$. This proves [uniform decay of the angular average
+of $|F(\xi^-)|^2$](../FengWangKac/BoltzmannEntropyCompactSmall.lean).
+For $\xi^+$, the half-angle dilation gives an
+[integrated bound](../FengWangKac/BoltzmannEntropyCompactLarge.lean)
+by $8\int |F|^2$. Bobylev's formula now controls the
+[translated pairing against the gain law](../FengWangKac/BoltzmannEntropyCompactGain.lean).
+Testing the approximation by $f$ and its translates gives uniform
+[$L^2$ translation continuity](../FengWangKac/BoltzmannEntropyCompactSquare.lean).
+The fourth moment bounds $\int\sqrt f$ and gives the
+[$L^1$ version](../FengWangKac/BoltzmannEntropyCompactL1.lean).
+
+**From one good slice to all later times.** The entropy balance supplies
+[a slice of bounded production](../FengWangKac/BoltzmannEntropyTimeSeedSelect.lean)
+on every prescribed window. At this slice, denoted by time zero after
+translation, the spatial modulus gives a ball with small integrated
+density deficit. For $x=u_0(v)$, $y=u_t(v)$ and $d>0$ use
+$$
+(\sqrt y-\sqrt x)^2\le
+ y\log y-x\log x-(1+\log\max(x,d))(y-x)+2\sqrt{dy}.
+$$
+In the [slope test](../FengWangKac/BoltzmannEntropyTimeSeedPair.lean),
+replace $x$ inside the logarithm by a Gaussian convolution at a common
+scale. Entropy decay and the [weak time estimate](../FengWangKac/BoltzmannEntropyTimeSeedChange.lean)
+give [uniform right continuity in $L^1$](../FengWangKac/BoltzmannEntropyTimeSeedContinuity.lean)
+at this slice. Thus the ball lasts long enough to generate a
+[positive disk](../FengWangKac/BoltzmannEntropyTimeSeedDisk.lean).
+Sliding the window gives a [common core](../FengWangKac/BoltzmannEntropyTimeSeedCore.lean)
+and angular spreading gives the Gaussian bound. With the sphere gap,
+a cubic bound and a sufficiently high initial moment, one can then
+[create polynomial Fisher information](../FengWangKac/BoltzmannFreeDataCreate.lean)
+using a peak bound only on $[T/4,T]$ for $0<T\le1$.
+
 ### Common lower bounds from ordinary Fisher information
 
 Fix a power angular law with $0<\nu<1$, an interval $[\gamma_0,-2]$
