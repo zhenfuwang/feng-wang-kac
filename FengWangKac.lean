@@ -2982,9 +2982,13 @@ import FengWangKac.BoltzmannLandingHemisphere
 import FengWangKac.BoltzmannLandingImpact
 import FengWangKac.BoltzmannLandingLoss
 import FengWangKac.BoltzmannLandingLower
+import FengWangKac.BoltzmannLandingMajor
 import FengWangKac.BoltzmannLandingPairs
 import FengWangKac.BoltzmannLandingRatio
+import FengWangKac.BoltzmannLandingRibbon
+import FengWangKac.BoltzmannLandingScale
 import FengWangKac.BoltzmannLandingTotal
+import FengWangKac.BoltzmannLandingTransfer
 import FengWangKac.BoltzmannLandingUpper
 import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
