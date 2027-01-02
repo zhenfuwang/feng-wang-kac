@@ -2563,6 +2563,76 @@ $$
 $$
 Choose $L=(P/H)^{1/p}$, $\rho=L^{-1}\theta^{2/p}$ and $\lambda=L^\sigma\theta^{1-2\sigma/p}$. The angular power is now $2-2\sigma/p>\nu$. The [integrated comparison](../FengWangKac/BoltzmannWeightedRowControl.lean) applies whenever $H^{1-\sigma/p}P^{\sigma/p}$ is integrable on the interval. On a [bounded strip](../FengWangKac/BoltzmannWeightedRowBounded.lean), $P$ can be taken constant.
 
+### The critical time integral on a right cone
+
+Let $\kappa=-\gamma-\nu\ge2$, $b=\kappa+\nu=-\gamma<3$, $r_i=2^{-i}$,
+and $Y_t(r)$ be the supremum of the integrals of the quadratic cap of
+radius $r$ against $u_t$, over all centers. For $s>0$ fix a length $\tau>0$.
+An envelope $Z_n$ is a nonnegative integrable function on $(s,s+\tau]$
+such that for almost every $t$,
+
+$$
+Y_t(r_i)\le Z_n(t)r_i^b
+\quad (0\le i<n,\quad t-s\le\tau r_i^\nu).
+$$
+
+At **every singular time** $s$, there is a
+[logarithmic lower bound](../FengWangKac/BoltzmannRightEndDivergence.lean)
+$\int_s^{s+\tau} Z_n > c\log n$ for all sufficiently large $n$ and
+all envelopes. Here $c>0$ can be chosen independently of $s$.
+At a regular time some $\tau$ permits one constant for every $n$.
+Thus regularity is [equivalent](../FengWangKac/BoltzmannRightEndCriterion.lean)
+to the existence of one integrable envelope for all scales. It is
+also equivalent to arbitrarily small logarithmic coefficients along a
+subsequence, with the envelope allowed to vary with $n$. One can replace
+the cap by the mass of a closed ball, since the cap integral is bounded
+by that mass and every ball mass is at most $128Y_t(r)$.
+
+**Why a logarithm appears.** If the pressure truncated at $r_i$ is at
+most $K_i$, the [cap drift](../FengWangKac/BoltzmannRightEndDrift.lean)
+is bounded below by $-C K_i r_i^{-\nu}Y_t(r_i)$. Start at $K_0=1$
+and set $a_i=d r_i^\nu/K_i$ with $0<d\le\tau$ and $2Cd\le1$.
+Put $\theta=2^{-\nu}$. Every cap maximum on $[s,s+\theta a_i]$
+is at most [twice any later maximum](../FengWangKac/BoltzmannRightEndHold.lean)
+on $(s+\theta a_i,s+a_i]$. Charge the increase in pressure when the
+radius is halved to this latter interval. With $C'$ independent of $i,n$,
+the [recursion](../FengWangKac/BoltzmannRightEndIterate.lean) is
+$$
+K_{i+1}=K_i\left(1+C'\int_{s+\theta a_i}^{s+a_i}Z_n(t)\,dt\right).
+$$
+Since $a_{i+1}\le\theta a_i$, these intervals are disjoint.
+Thus $\log K_n\le C'\int Z_n$. The
+[pressure obstruction](../FengWangKac/BoltzmannTraceLocalLogGlobal.lean)
+at $s$ forces $K_n>(n\log 2)^\eta$ for a fixed $\eta>0$.
+
+**Other observations.** In the following versions, use positive
+measurable envelopes $Z$ and test the integral of $\min(Z,2^{nb})$.
+Arbitrarily small coefficients of $\log n$ along a subsequence suffice.
+
+* [Local high levels](../FengWangKac/BoltzmannRightEndLevelCriterion.lean).
+  For $p>1$, on the stated radii and times it suffices to have
+  $M^p|\overline B(x,r_i)\cap\{u_t>M\}|
+  \le Z(t)^p r_i^{3+(b-3)p}$ for every $x$ and $M\ge Z(t)r_i^{b-3}$.
+* [The exact weak velocity endpoint](../FengWangKac/BoltzmannRightEndLorentzCriterion.lean).
+  For $p=3/(3+\gamma)$ one may use the single high-level estimate
+  $M^p|\{u_t>M\}|\le Z(t)^p$ for $M\ge Z(t)$ on the right interval.
+  In particular an integrable weak norm suffices. An arbitrary finite
+  weak $L^1$ time norm is outside this result.
+* [Fisher energy and translations](../FengWangKac/BoltzmannRightEndFisher.lean).
+  For $Z\ge1$ on the tested cone require either
+  $\int_{B_{4r_i}(x)} |G_t|^2\le Z(t)r_i^{b-2}$ or
+  $\int_{B_{r_i}(x)}|\sqrt{u_t(v-z)}-\sqrt{u_t(v)}|^2\,dv\le Z(t)r_i^b$
+  for all $x$ and $|z|\le r_i$. The proof uses only coarser dyadic
+  radii in the [translation argument](../FengWangKac/BoltzmannRightEndShifts.lean).
+
+The [mass](../FengWangKac/BoltzmannRightEndGlobal.lean),
+[weak velocity](../FengWangKac/BoltzmannRightEndLorentzGlobal.lean)
+and [Fisher](../FengWangKac/BoltzmannRightEndFisherGlobal.lean) criteria
+give global classical continuation when tested at all positive times.
+For time-uniform entropic chaos in the strictly supercritical range,
+it suffices to test at times $s$ up to which pointwise chaos holds.
+The hypotheses do not yet follow from the original data alone.
+
 ### A one-sided criterion for singular times
 
 Let $A=-2-\gamma$, $\sigma=A-\nu>0$ and $\kappa=2+\sigma$. For the chosen viscosity limit $u$, the following conditions are equivalent.
