@@ -124,8 +124,10 @@ import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAngularPowers
 import FengWangKac.BoltzmannAngularPressureCharge
+import FengWangKac.BoltzmannAngularPressureEvolution
 import FengWangKac.BoltzmannAngularPressureFar
 import FengWangKac.BoltzmannAngularPressureMotion
+import FengWangKac.BoltzmannAngularPressureRegular
 import FengWangKac.BoltzmannAngularPressureReturn
 import FengWangKac.BoltzmannAngularTensor
 import FengWangKac.BoltzmannAngularTilt
