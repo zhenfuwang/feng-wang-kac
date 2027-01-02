@@ -123,6 +123,10 @@ import FengWangKac.BoltzmannAngularLaw
 import FengWangKac.BoltzmannAngularLimit
 import FengWangKac.BoltzmannAngularMajorant
 import FengWangKac.BoltzmannAngularPowers
+import FengWangKac.BoltzmannAngularPressureCharge
+import FengWangKac.BoltzmannAngularPressureFar
+import FengWangKac.BoltzmannAngularPressureMotion
+import FengWangKac.BoltzmannAngularPressureReturn
 import FengWangKac.BoltzmannAngularTensor
 import FengWangKac.BoltzmannAngularTilt
 import FengWangKac.BoltzmannAngularTriangle
