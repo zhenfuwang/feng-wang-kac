@@ -2974,6 +2974,9 @@ import FengWangKac.BoltzmannKineticBandRegimes
 import FengWangKac.BoltzmannKineticBandStability
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLandingDensity
+import FengWangKac.BoltzmannLandingHemisphere
+import FengWangKac.BoltzmannLandingImpact
 import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
 import FengWangKac.BoltzmannLaplaceInterchange
