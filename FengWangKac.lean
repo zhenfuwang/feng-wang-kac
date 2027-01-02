@@ -3887,6 +3887,9 @@ import FengWangKac.BoltzmannRightEndCriterion
 import FengWangKac.BoltzmannRightEndDensity
 import FengWangKac.BoltzmannRightEndDivergence
 import FengWangKac.BoltzmannRightEndDrift
+import FengWangKac.BoltzmannRightEndEnergy
+import FengWangKac.BoltzmannRightEndFisher
+import FengWangKac.BoltzmannRightEndFisherGlobal
 import FengWangKac.BoltzmannRightEndGlobal
 import FengWangKac.BoltzmannRightEndHold
 import FengWangKac.BoltzmannRightEndIntegral
@@ -3896,6 +3899,8 @@ import FengWangKac.BoltzmannRightEndLorentz
 import FengWangKac.BoltzmannRightEndLorentzCriterion
 import FengWangKac.BoltzmannRightEndLorentzGlobal
 import FengWangKac.BoltzmannRightEndLower
+import FengWangKac.BoltzmannRightEndObservations
+import FengWangKac.BoltzmannRightEndShifts
 import FengWangKac.BoltzmannRightEndTruncated
 import FengWangKac.BoltzmannRightPeakAction
 import FengWangKac.BoltzmannRightPeakAngular
