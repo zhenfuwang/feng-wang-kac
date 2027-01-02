@@ -4015,7 +4015,10 @@ import FengWangKac.BoltzmannSectorRatio
 import FengWangKac.BoltzmannSeedFloorCenter
 import FengWangKac.BoltzmannSeedFloorChoice
 import FengWangKac.BoltzmannSeedFloorDeficit
+import FengWangKac.BoltzmannSeedFloorGain
 import FengWangKac.BoltzmannSeedFloorOscillation
+import FengWangKac.BoltzmannSeedFloorSpread
+import FengWangKac.BoltzmannSeedFloorTime
 import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannSeparatedEnergy
 import FengWangKac.BoltzmannSeparationChaos
