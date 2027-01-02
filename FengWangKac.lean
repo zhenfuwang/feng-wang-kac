@@ -3338,8 +3338,11 @@ import FengWangKac.BoltzmannMassWindowsDensity
 import FengWangKac.BoltzmannMassWindowsDuration
 import FengWangKac.BoltzmannMassWindowsExclude
 import FengWangKac.BoltzmannMassWindowsFirst
+import FengWangKac.BoltzmannMassWindowsGlobal
+import FengWangKac.BoltzmannMassWindowsGrid
 import FengWangKac.BoltzmannMassWindowsOccupation
 import FengWangKac.BoltzmannMassWindowsRange
+import FengWangKac.BoltzmannMassWindowsWeak
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMatching
