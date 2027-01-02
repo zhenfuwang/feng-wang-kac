@@ -3335,7 +3335,10 @@ import FengWangKac.BoltzmannMassTimeStep
 import FengWangKac.BoltzmannMassTimeTransfer
 import FengWangKac.BoltzmannMassTimeWeak
 import FengWangKac.BoltzmannMassWindowsDensity
+import FengWangKac.BoltzmannMassWindowsDuration
 import FengWangKac.BoltzmannMassWindowsExclude
+import FengWangKac.BoltzmannMassWindowsFirst
+import FengWangKac.BoltzmannMassWindowsOccupation
 import FengWangKac.BoltzmannMassWindowsRange
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
