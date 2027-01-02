@@ -1100,6 +1100,7 @@ import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyBalance
 import FengWangKac.BoltzmannEntropyChain
 import FengWangKac.BoltzmannEntropyCompactAngular
+import FengWangKac.BoltzmannEntropyCompactApproximation
 import FengWangKac.BoltzmannEntropyCompactAverage
 import FengWangKac.BoltzmannEntropyCompactCap
 import FengWangKac.BoltzmannEntropyCompactCharge
@@ -1119,6 +1120,7 @@ import FengWangKac.BoltzmannEntropyCompactProduct
 import FengWangKac.BoltzmannEntropyCompactRemove
 import FengWangKac.BoltzmannEntropyCompactSmall
 import FengWangKac.BoltzmannEntropyCompactSpin
+import FengWangKac.BoltzmannEntropyCompactSquare
 import FengWangKac.BoltzmannEntropyCompactTest
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
