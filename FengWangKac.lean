@@ -1099,6 +1099,9 @@ import FengWangKac.BoltzmannEnergyWindow
 import FengWangKac.BoltzmannEntropyAE
 import FengWangKac.BoltzmannEntropyBalance
 import FengWangKac.BoltzmannEntropyChain
+import FengWangKac.BoltzmannEntropyCompactEnergy
+import FengWangKac.BoltzmannEntropyCompactFilter
+import FengWangKac.BoltzmannEntropyCompactPairing
 import FengWangKac.BoltzmannEntropyCost
 import FengWangKac.BoltzmannEntropyIdentity
 import FengWangKac.BoltzmannEntropyLinear
