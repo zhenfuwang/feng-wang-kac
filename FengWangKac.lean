@@ -2991,6 +2991,7 @@ import FengWangKac.BoltzmannLandingFar
 import FengWangKac.BoltzmannLandingFit
 import FengWangKac.BoltzmannLandingFlow
 import FengWangKac.BoltzmannLandingFocus
+import FengWangKac.BoltzmannLandingGlobal
 import FengWangKac.BoltzmannLandingGrid
 import FengWangKac.BoltzmannLandingGuard
 import FengWangKac.BoltzmannLandingHemisphere
@@ -3013,6 +3014,7 @@ import FengWangKac.BoltzmannLandingProbe
 import FengWangKac.BoltzmannLandingProfile
 import FengWangKac.BoltzmannLandingProfiles
 import FengWangKac.BoltzmannLandingRatio
+import FengWangKac.BoltzmannLandingRegular
 import FengWangKac.BoltzmannLandingRemote
 import FengWangKac.BoltzmannLandingReserve
 import FengWangKac.BoltzmannLandingRibbon
