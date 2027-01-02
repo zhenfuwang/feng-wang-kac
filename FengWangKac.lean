@@ -3736,6 +3736,7 @@ import FengWangKac.BoltzmannRadialCycle
 import FengWangKac.BoltzmannRadialIntegrated
 import FengWangKac.BoltzmannRadialLaw
 import FengWangKac.BoltzmannRadialLimit
+import FengWangKac.BoltzmannRadialPressureCones
 import FengWangKac.BoltzmannRadialPressureGain
 import FengWangKac.BoltzmannRadialPressureLayer
 import FengWangKac.BoltzmannRadialPressureLower
@@ -3745,6 +3746,8 @@ import FengWangKac.BoltzmannRadialPressurePacking
 import FengWangKac.BoltzmannRadialPressureSeparation
 import FengWangKac.BoltzmannRadialPressureShell
 import FengWangKac.BoltzmannRadialPressureShift
+import FengWangKac.BoltzmannRadialPressureStep
+import FengWangKac.BoltzmannRadialPressureSum
 import FengWangKac.BoltzmannRadialPressureToll
 import FengWangKac.BoltzmannRadialPressureTurn
 import FengWangKac.BoltzmannRadialProduction
