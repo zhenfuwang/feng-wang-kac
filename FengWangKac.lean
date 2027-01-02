@@ -1111,6 +1111,7 @@ import FengWangKac.BoltzmannEntropyCompactEnergy
 import FengWangKac.BoltzmannEntropyCompactFilter
 import FengWangKac.BoltzmannEntropyCompactGain
 import FengWangKac.BoltzmannEntropyCompactIncidence
+import FengWangKac.BoltzmannEntropyCompactL1
 import FengWangKac.BoltzmannEntropyCompactLarge
 import FengWangKac.BoltzmannEntropyCompactLipschitz
 import FengWangKac.BoltzmannEntropyCompactMultiplier
@@ -1118,6 +1119,7 @@ import FengWangKac.BoltzmannEntropyCompactOscillation
 import FengWangKac.BoltzmannEntropyCompactPairing
 import FengWangKac.BoltzmannEntropyCompactProduct
 import FengWangKac.BoltzmannEntropyCompactRemove
+import FengWangKac.BoltzmannEntropyCompactRoot
 import FengWangKac.BoltzmannEntropyCompactSmall
 import FengWangKac.BoltzmannEntropyCompactSpin
 import FengWangKac.BoltzmannEntropyCompactSquare
