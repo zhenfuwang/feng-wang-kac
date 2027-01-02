@@ -3948,7 +3948,9 @@ import FengWangKac.BoltzmannRightPeakTravel
 import FengWangKac.BoltzmannRightPeakVelocity
 import FengWangKac.BoltzmannRightPeakWeak
 import FengWangKac.BoltzmannRightPeakWindow
+import FengWangKac.BoltzmannRightPowerCriterion
 import FengWangKac.BoltzmannRightPowerDini
+import FengWangKac.BoltzmannRightPowerGlobal
 import FengWangKac.BoltzmannRightPowerIntegral
 import FengWangKac.BoltzmannRightPowerIterate
 import FengWangKac.BoltzmannRightPowerKernel
