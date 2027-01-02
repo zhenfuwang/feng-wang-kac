@@ -399,6 +399,50 @@ For each $j$, [Seed.weights](../FengWangKac/BoltzmannSeedFloorWeights.lean)
 also gives a common bound for weighted Fisher information of order $j$
 after delay $\delta$, given one sufficiently high initial moment.
 
+#### Uniformity for viscosity limits
+
+[Seed.physical](../FengWangKac/BoltzmannSeedFloorLimit.lean) proves
+the same lower Maxwellian for **every** $t\ge\delta$ of any viscosity
+limit, almost everywhere in velocity. This includes possible singular
+times. The parameters are common to all the above initial bounds and
+all schemes for the same physical angular law. To see the uniformity,
+[the angular estimates](../FengWangKac/BoltzmannSeedFloorAngles.lean)
+use only upper bounds on the first and second angular moments and a
+lower bound near right angles. Every scheme satisfies these bounds
+eventually, even when its added angular law has a different singularity.
+
+[WeightedSeed.physical](../FengWangKac/BoltzmannSeedWeightPhysical.lean)
+controls $\int \langle v\rangle^{2(j+1)}|G_t(v)|^2\,dv$ for every
+$t\ge\delta$, where $G_t=2\nabla\sqrt{u_t}$. It uses one high initial
+moment in addition to the Fisher and energy bounds. The
+[selection step](../FengWangKac/BoltzmannSeedWeightSelection.lean)
+uses monotonicity of the center dissipation under addition of a
+nonnegative angular component. The
+[estimate on a translated interval](../FengWangKac/BoltzmannSeedWeightControl.lean)
+then only needs control after a positive delay.
+
+For each integer $j\ge0$ and energy and Fisher bound $I$, choose a
+sufficiently high even moment order. Fix its initial bound and $\delta>0$.
+[WeightedSeed.joint](../FengWangKac/BoltzmannSeedWeightJoint.lean)
+gives a common $B$ and, for each limit, a measurable positive $H$ with
+
+$$
+\int_s^t H(r)\,dr\le B(1+t-s)\quad(\delta\le s\le t).
+$$
+
+For almost every $t>\delta$ and all $x$, **each** of
+
+$$
+\int \frac{\langle v\rangle^j|G_t(v)|^2}{|v-x|^\nu}\,dv,\qquad
+\int \frac{\langle v\rangle^j u_t(v)}{|v-x|^{2+\nu}}\,dv
+$$
+
+is at most $H(t)$. The time integral bound is uniform over the class,
+while $H$ can depend on the limit and the scheme. This gives neither
+uniform smallness on shrinking time windows nor a larger spatial
+singularity exponent. Those distinctions matter in the strictly
+supercritical range.
+
 #### A strip without common pointwise bounds
 
 [ISV.fisher_distribution_crossing](../FengWangKac/BoltzmannFreeDataFisherChaos.lean)
