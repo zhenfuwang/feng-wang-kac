@@ -3881,6 +3881,8 @@ import FengWangKac.BoltzmannRightCostGrowth
 import FengWangKac.BoltzmannRightCostPotential
 import FengWangKac.BoltzmannRightCostProbe
 import FengWangKac.BoltzmannRightCostSchedule
+import FengWangKac.BoltzmannRightEndDrift
+import FengWangKac.BoltzmannRightEndHold
 import FengWangKac.BoltzmannRightPeakAction
 import FengWangKac.BoltzmannRightPeakAngular
 import FengWangKac.BoltzmannRightPeakBudget
