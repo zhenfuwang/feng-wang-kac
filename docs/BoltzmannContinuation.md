@@ -1970,6 +1970,32 @@ The available total Fisher bound gives only $O(r^\nu)$
 for the unnormalized weak time size. Test 3 requires $o(r^{\nu+\sigma})$.
 Deriving this additional decay for unrestricted data remains open.
 
+### Angular concentration of the exterior pressure
+
+Put $\kappa=-\gamma-\nu\in(2,3)$. At each time define the measure and its total mass by
+
+$$
+dG_{x,R}(w)={\bf1}_{|x-w|>R}|x-w|^{-\kappa}u_t(w)\,dw,\qquad
+P_{x,R}=G_{x,R}(\mathbb R^3).
+$$
+
+For a unit vector $e$ put $C_\theta(x,e)=\{w:\sin\angle(e,x-w)\le\theta\}$, including both orientations of the line. [AngularPressure.criterion](../FengWangKac/BoltzmannAngularPressureCriterion.lean) proves that the viscosity limit is locally bounded at $T>0$ if and only if some $0\le s<T$ satisfies both conditions below.
+
+* For all $t\in[s,T]$, all centers and all radii, $\int_{B(x,r)}u_t\le K r^\kappa$ with a common finite $K\ge1$.
+* For every $\delta>0$ there is $a>0$ such that each $0<\theta\le a$ admits a finite $B_\theta\ge0$ with
+  $G_{x,R}(C_\theta(x,e))\le \delta\theta^{\kappa-2}P_{x,R}+B_\theta$
+  for every $R>0$, almost every $t\in(s,T]$ and every $x,e$. The exceptional time set may depend on $\theta,R$. The additive constant absorbs bounded pressures.
+
+The proof retains the weight of each partner in the grazing gain. [The section estimate](../FengWangKac/BoltzmannAngularPressureRegular.lean) compares the gain with the loss if the mean mass in sections of thickness of order $r$ and transverse radius of order $Jr$ is small relative to $J^2r^\kappa$, up to a bounded pressure error. For the square of this mean, the volume of intersection of two sections involves a [truncated inverse sine](../FengWangKac/BoltzmannTransverseMassDirectional.lean). [Summation over angular scales](../FengWangKac/BoltzmannAngularPressureSeries.lean) bounds its integral at cutoff $b$ by
+
+$$
+\left(\frac{2}{a}+\frac{2^{\kappa-2}\delta}{1-2^{\kappa-3}} b^{\kappa-3}\right)P_{x,R}+B'(b).
+$$
+
+Choose $\delta$ small and then $J$ large with $b=3/(4J)$. [Normalization](../FengWangKac/BoltzmannAngularPressureScale.lean) absorbs $B'(b)$, and the [averaging argument](../FengWangKac/BoltzmannAngularPressureAverage.lean) gives the required small coefficient. Conversely, local boundedness gives ball growth of exponent three and a bounded exterior pressure by direct integration.
+
+[AngularPressure.singular](../FengWangKac/BoltzmannAngularPressureFailure.lean) gives a necessary concentration if the first condition holds at a singular time. For some $\delta>0$ and arbitrarily small fixed $\theta$, arbitrarily high pressures must occur with more than a fraction $\delta\theta^{\kappa-2}$ in a bicone, on a set of times of positive measure. Each pressure threshold may have a different cutoff radius. Under the datum and sphere assumptions, testing at all positive times is equivalent to classical continuation with the stated conclusions. For uniform entropic chaos it suffices to test at endpoints of intervals of pointwise chaos. The two conditions remain to be verified for general supercritical limits.
+
 ### A spatial criterion on bounded slabs
 
 Let $\kappa=-\gamma-\nu>2$ and $P=3/(3-\kappa)$. Given a unit vector
