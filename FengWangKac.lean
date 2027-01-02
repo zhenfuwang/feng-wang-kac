@@ -1232,6 +1232,11 @@ import FengWangKac.BoltzmannFisherPair
 import FengWangKac.BoltzmannFisherParts
 import FengWangKac.BoltzmannFisherPotential
 import FengWangKac.BoltzmannFisherProduction
+import FengWangKac.BoltzmannFisherRateControl
+import FengWangKac.BoltzmannFisherRateExclusion
+import FengWangKac.BoltzmannFisherRateMass
+import FengWangKac.BoltzmannFisherRatePropagation
+import FengWangKac.BoltzmannFisherRatePulse
 import FengWangKac.BoltzmannFisherReaction
 import FengWangKac.BoltzmannFisherRegular
 import FengWangKac.BoltzmannFisherRegularRates
