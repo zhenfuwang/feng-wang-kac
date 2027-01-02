@@ -1389,11 +1389,14 @@ import FengWangKac.BoltzmannFreeConeSum
 import FengWangKac.BoltzmannFreeDataChaos
 import FengWangKac.BoltzmannFreeDataCreate
 import FengWangKac.BoltzmannFreeDataDelayed
+import FengWangKac.BoltzmannFreeDataEntropyChaos
+import FengWangKac.BoltzmannFreeDataEntry
 import FengWangKac.BoltzmannFreeDataFisherChaos
 import FengWangKac.BoltzmannFreeDataFisherGlobal
 import FengWangKac.BoltzmannFreeDataFloor
 import FengWangKac.BoltzmannFreeDataGlobal
 import FengWangKac.BoltzmannFreeDataTransport
+import FengWangKac.BoltzmannFreeDataUnfloored
 import FengWangKac.BoltzmannFrequency
 import FengWangKac.BoltzmannFrequencyMoments
 import FengWangKac.BoltzmannFrequentWindowCommon
