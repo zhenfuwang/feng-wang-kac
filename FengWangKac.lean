@@ -1360,6 +1360,9 @@ import FengWangKac.BoltzmannFisherVariation
 import FengWangKac.BoltzmannFisherVelocity
 import FengWangKac.BoltzmannFisherWeights
 import FengWangKac.BoltzmannFixedBallClock
+import FengWangKac.BoltzmannFixedBallCriterion
+import FengWangKac.BoltzmannFixedBallDistribution
+import FengWangKac.BoltzmannFixedBallGlobal
 import FengWangKac.BoltzmannFixedBallLocate
 import FengWangKac.BoltzmannFixedBallLog
 import FengWangKac.BoltzmannFixedBallMotion
@@ -1368,6 +1371,7 @@ import FengWangKac.BoltzmannFixedBallScale
 import FengWangKac.BoltzmannFixedBallSingular
 import FengWangKac.BoltzmannFixedBallSpeed
 import FengWangKac.BoltzmannFixedBallStay
+import FengWangKac.BoltzmannFixedBallTest
 import FengWangKac.BoltzmannFixedIncrement
 import FengWangKac.BoltzmannFlow
 import FengWangKac.BoltzmannFlowApproximation
