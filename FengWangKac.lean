@@ -4785,6 +4785,7 @@ import FengWangKac.BoltzmannTransverseMassSum
 import FengWangKac.BoltzmannTransverseMassSupply
 import FengWangKac.BoltzmannTransverseMassSweep
 import FengWangKac.BoltzmannTransverseMassTube
+import FengWangKac.BoltzmannTransversePeakAngular
 import FengWangKac.BoltzmannTransversePeakAverage
 import FengWangKac.BoltzmannTransversePeakBudget
 import FengWangKac.BoltzmannTransversePeakCompass
@@ -4793,6 +4794,7 @@ import FengWangKac.BoltzmannTransversePeakDisks
 import FengWangKac.BoltzmannTransversePeakFrame
 import FengWangKac.BoltzmannTransversePeakGrid
 import FengWangKac.BoltzmannTransversePeakPacking
+import FengWangKac.BoltzmannTransversePeakQuadrature
 import FengWangKac.BoltzmannTransversePeakSlots
 import FengWangKac.BoltzmannTransversePeakSum
 import FengWangKac.BoltzmannTransversePeakWindow
