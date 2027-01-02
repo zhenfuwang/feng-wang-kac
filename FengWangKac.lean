@@ -3736,6 +3736,11 @@ import FengWangKac.BoltzmannRadialCycle
 import FengWangKac.BoltzmannRadialIntegrated
 import FengWangKac.BoltzmannRadialLaw
 import FengWangKac.BoltzmannRadialLimit
+import FengWangKac.BoltzmannRadialPressureNormal
+import FengWangKac.BoltzmannRadialPressureSeparation
+import FengWangKac.BoltzmannRadialPressureShell
+import FengWangKac.BoltzmannRadialPressureShift
+import FengWangKac.BoltzmannRadialPressureTurn
 import FengWangKac.BoltzmannRadialProduction
 import FengWangKac.BoltzmannRadialTangent
 import FengWangKac.BoltzmannRadialTax
