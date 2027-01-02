@@ -46,7 +46,7 @@ theorem contracts (hf : Density f) (hγ : VerySoft γ)
     (hw : Gear n κ ν₀ α (CapMass.nearCost γ G) H C G c₀ B Y
       (rate c₀ (l/2) ν₀ Y) ε R K J L Q Z₁ r)
     (hr : 0 < r) (hB₀ : 1 ≤ B) (hα : 6*α = ν₀) (hy : 2+‖y‖ ≤ Y)
-    (hi : Integrable (CapMass.test f x r) (full b γ).law) (hF : Reservoir f c₀)
+    (hi : Integrable (CapMass.test f x r) (full b γ).law) (hF : Damping b γ ν₀ G l c₀ f K L r)
     (hB : CapMass.Growth f (R*r) B κ)
     (hh : ∀ z, ‖z-y‖ ≤ 5*(Q*(R*r)) → sample (CapMass.cap (R*r)) f z ≤ 2*ε*(R*r)^κ)
     (hx : Peak n (Q*r) r y f x) (hz : ε*r^κ ≤ focused n (Q*r) r y f x) :

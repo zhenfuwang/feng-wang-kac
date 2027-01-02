@@ -1212,6 +1212,7 @@ import FengWangKac.BoltzmannFarDecayChaos
 import FengWangKac.BoltzmannFarDecayChoice
 import FengWangKac.BoltzmannFarDecayContraction
 import FengWangKac.BoltzmannFarDecayCutoff
+import FengWangKac.BoltzmannFarDecayDamping
 import FengWangKac.BoltzmannFarDecayDescent
 import FengWangKac.BoltzmannFarDecayDiscount
 import FengWangKac.BoltzmannFarDecayErrors

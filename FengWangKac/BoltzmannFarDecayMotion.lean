@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannFarDecayAway
+import FengWangKac.BoltzmannFarDecayDamping
 
 /-! # A local maximum inequality using critical mass at coarser scales -/
 noncomputable section
@@ -39,9 +39,9 @@ variable {d₄ d₅ h₄ h₅ χ₀ p₄ K₂ L₁ L₂' G₂ G₁ Q₁ Q₂ A�
 
 theorem outer (hw : Watch f x r R Q E U)
     (hi : Integrable (test f x r) (full b γ).law) (hf : Density f)
-    (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
-    (hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
-    (hc : 0 < c₀) (hF : Reservoir f c₀) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
+    (hb : PowerAngles b β ν₀ (π/2) l D) (_hg : Charges b ν₀ G)
+    (_hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
+    (hc : 0 < c₀) (hF : Damping b γ ν₀ G l c₀ f K L r) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
     (hα : 6*α = ν₀) (hL : L = J^6) (hQ : Q = Z₁^3) (hz : J ≤ Z₁)
     (hz' : Z₁^6*r = 1) (hU : U ≤ E*Z₁^ν₀)
     (h : Geometry Y R K J L Q) (hr : 0 < r) (hu : 16*L*r ≤ 1)
@@ -69,7 +69,7 @@ theorem outer (hw : Watch f x r R Q E U)
       (mul_le_mul_of_nonneg_left (hw.local_cap x (by rw [sub_self,norm_zero]; positivity))
         (by norm_num))
   have hz₀ := CapMass.cap_nonneg hf r x
-  have hf' := away hb hg hν hc hγ hf (probe_cap hr) rfl hz₀ rfl hF he hk hα h₁
+  have hf' := hF hγ hf (probe_cap hr) rfl hz₀ rfl he hk hα h₁
     (zero_le_one.trans hs.size) hU h.band (by linarith [h.enlarge,h.window]) hz hz' hu h₂
     hB hP hL hi
   have hn := negative_pos (half_pos hb.lower_pos) ν₀
@@ -87,7 +87,7 @@ theorem both (hw : Watch f x r R Q (E*r^κ) (U*r^κ))
     (hi : Integrable (test f x r) (full b γ).law) (hf : Density f)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
-    (hc : 0 < c₀) (hF : Reservoir f c₀) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
+    (hc : 0 < c₀) (hF : Damping b γ ν₀ G l c₀ f K L r) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
     (hα : 6*α = ν₀) (hL : L = J^6) (hQ : Q = Z₁^3) (hz : J ≤ Z₁)
     (hz' : Z₁^6*r = 1) (hU : U ≤ E*Z₁^ν₀)
     (h : Geometry Y R K J L Q) (hr : 0 < r) (hu : 16*L*r ≤ 1)

@@ -44,7 +44,7 @@ theorem Tuning.entry_lt (w₀ : Tuning κ ν₀) (hk : 0 < κ) : w₀.s < entryO
   have h := zero_lt_one.trans (w₀.radius_pos.trans (w₀.far.trans w₀.split))
   exact lt_add_of_pos_right _ (by positivity)
 
-theorem descent (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
+theorem descent_of_damping (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
     (hν : ν₀ < 1) (hk : 2 ≤ κ) (he : κ = -(γ+ν₀)) (hα : 6*α = ν₀)
     (hc : 0 < c₀) (hs : Slope w₀.n C) (h₀ : Tilt w₀.n H) (hB : 1 ≤ B)
     (hU : 2 ≤ U) (hslow : ∀ ⦃y z : Velocity⦄, ‖z-y‖ ≤ 1 →
@@ -52,8 +52,9 @@ theorem descent (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D) (hg
     (hchoice : ∀ Y ≥ U, ∀ ⦃r a : ℝ⦄, 0 < r → a ≤ 1 → Y^(6*w₀.p)*r ≤ a →
       ∃ R K J L Q Z₁ : ℝ, R*r ≤ a ∧
         Gear w₀.n κ ν₀ α (CapMass.nearCost γ G) H C G c₀ B Y
-          (rate c₀ (l/2) ν₀ Y) (Y^(-w₀.s)) R K J L Q Z₁ r)
-    (ha : a ∈ Ioc (0:ℝ) (1/5)) (hF : ∀ t ∈ Icc (0:ℝ) T, Reservoir (u t) c₀)
+          (rate c₀ (l/2) ν₀ Y) (Y^(-w₀.s)) R K J L Q Z₁ r ∧
+        ∀ t ∈ Icc (0:ℝ) T, Damping b γ ν₀ G l c₀ (u t) K L r)
+    (ha : a ∈ Ioc (0:ℝ) (1/5))
     (hG : ∀ t ∈ Icc (0:ℝ) T, CapMass.Growth (u t) a B κ)
     (hn : entryOrder w₀ ≤ n₁)
     (hi : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ (U^(-w₀.s)/2) n₁)
@@ -80,7 +81,7 @@ theorem descent (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D) (hg
       (LogMorrey.entry hu (hs'.trans hp) hn (hh t ht) hd y) (by simpa only [one_mul] using h)
     rw [one_mul,← Real.rpow_mul hY'.le,← Real.rpow_add hY']
     exact le_of_eq (congrArg (fun p : ℝ => Y^p) (by unfold entryOrder; ring))
-  obtain ⟨R,K,J,L,Q,Z₁,hrr,hw⟩ :=
+  obtain ⟨R,K,J,L,Q,Z₁,hrr,hw,hF⟩ :=
     hchoice _ (size_ge U y) hr.1 (ha.2.trans (by norm_num)) h
   have hcoarse : R*r ∈ Icc (2*r) a :=
     ⟨mul_le_mul_of_nonneg_right hw.strict hr.1.le,hrr⟩
@@ -102,6 +103,27 @@ theorem descent (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D) (hg
     exact Real.rpow_nonneg (mul_nonneg (zero_le_one.trans hw.geometry.radius) hr.1.le) _
   intro z hz
   exact initial hf hu hs' (hp.le.trans hn) (hi r hr) (hslow (hz.trans (hw.control hr.1).2)) hr.1
+
+theorem descent (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
+    (hν : ν₀ < 1) (hk : 2 ≤ κ) (he : κ = -(γ+ν₀)) (hα : 6*α = ν₀)
+    (hc : 0 < c₀) (hs : Slope w₀.n C) (h₀ : Tilt w₀.n H) (hB : 1 ≤ B)
+    (hU : 2 ≤ U) (hslow : ∀ ⦃y z : Velocity⦄, ‖z-y‖ ≤ 1 →
+      (LogMorrey.size U z)^(-w₀.s) ≤ 2*(LogMorrey.size U y)^(-w₀.s))
+    (hchoice : ∀ Y ≥ U, ∀ ⦃r a : ℝ⦄, 0 < r → a ≤ 1 → Y^(6*w₀.p)*r ≤ a →
+      ∃ R K J L Q Z₁ : ℝ, R*r ≤ a ∧
+        Gear w₀.n κ ν₀ α (CapMass.nearCost γ G) H C G c₀ B Y
+          (rate c₀ (l/2) ν₀ Y) (Y^(-w₀.s)) R K J L Q Z₁ r)
+    (ha : a ∈ Ioc (0:ℝ) (1/5)) (hF : ∀ t ∈ Icc (0:ℝ) T, Reservoir (u t) c₀)
+    (hG : ∀ t ∈ Icc (0:ℝ) T, CapMass.Growth (u t) a B κ)
+    (hn : entryOrder w₀ ≤ n₁)
+    (hi : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ (U^(-w₀.s)/2) n₁)
+    (hh : ∀ t ∈ Icc (0:ℝ) T, Light (u t) a κ (U^(-entryOrder w₀)) n₁) :
+    ∀ r ∈ Ioc (0:ℝ) a, ∀ t ∈ Icc (0:ℝ) T, ∀ y,
+      sample (CapMass.cap r) (u t) y ≤ (LogMorrey.size U y)^(-w₀.s)*r^κ := by
+  refine descent_of_damping hl hb hg hν hk he hα hc hs h₀ hB hU hslow ?_ ha hG hn hi hh
+  intro Y hY r a hr ha hscale
+  obtain ⟨R,K,J,L,Q,Z₁,hrr,hw⟩ := hchoice Y hY hr ha hscale
+  exact ⟨R,K,J,L,Q,Z₁,hrr,hw,fun t ht => reservoir_damping hb hg hν hc (hF t ht) K L r⟩
 
 end FarDecay
 end LocalMass.Kato.InteriorTrace
