@@ -4800,6 +4800,7 @@ import FengWangKac.BoltzmannTransversePeakPacking
 import FengWangKac.BoltzmannTransversePeakQuadrature
 import FengWangKac.BoltzmannTransversePeakReturn
 import FengWangKac.BoltzmannTransversePeakSlots
+import FengWangKac.BoltzmannTransversePeakSmooth
 import FengWangKac.BoltzmannTransversePeakSum
 import FengWangKac.BoltzmannTransversePeakWindow
 import FengWangKac.BoltzmannTransverseVariance
