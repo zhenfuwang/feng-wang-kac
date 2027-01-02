@@ -33,21 +33,21 @@ variable {X₁ ν₁ Y₁ D₁ : ℝ}
 namespace Seed
 open Relaxation
 
-theorem iterate (hb : PowerAngles b β ν₀ (π/2) l D) (hK : 1 ≤ K)
+theorem iterate (hl : 0 < l) (ν₀ : ℝ) (hB : 0 < B) (hK : 1 ≤ K)
     (hr : r ∈ Ioc (0:ℝ) 1) (hm : 0 < m) (hδ : 0 < δ) (n : ℕ) :
-    ∃ m' > (0:ℝ), ∀ ⦃γ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄ ⦃y : Velocity⦄,
-      LogSolution b γ u T c C a A L → VerySoft γ →
+    ∃ m' > (0:ℝ), ∀ ⦃b : Angular⦄ ⦃γ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄ ⦃y : Velocity⦄,
+      Bounds b B l ν₀ → LogSolution b γ u T c C a A L → VerySoft γ →
       (∀ t ∈ Icc (0:ℝ) T, CapMass.Growth (u t) 0 K 2) →
       (∀ t ∈ Icc (0:ℝ) T, (∫ v, deficit (u t) y r m v) ≤ π*m/48*r^3) →
       Disk u y ((n+1:ℝ)*δ) T ((5/4)^n*r) m' := by
   have hr' := hr.1
   induction n with
   | zero =>
-    obtain ⟨a,ha,h⟩ := raise hb hK hr' hδ (show (1:ℝ)/4 ∈ Ioc 0 (1/4) by constructor <;> norm_num)
+    obtain ⟨a,ha,h⟩ := raise hl ν₀ hB hK hr' hδ (show (1:ℝ)/4 ∈ Ioc 0 (1/4) by constructor <;> norm_num)
       (by positivity : 0 < π*m^2/3*r^3) hm
     refine ⟨a,ha,?_⟩
-    intro γ T c C a A L u y hu hγ hG he
-    have hj := h (y := y) hu hγ hG (le_refl (0:ℝ)) (fun t ht v hv d hd =>
+    intro b γ T c C a A L u y hb hu hγ hG he
+    have hj := h (y := y) hb hu hγ hG (le_refl (0:ℝ)) (fun t ht v hv d hd =>
       gain (y := y) (hu.slice _ ht) hγ hm hr (by linarith) hd.1 hd.2 (he t ht))
     simp only [Nat.cast_zero,zero_add,one_mul,pow_zero] at hj ⊢
     exact fun t ht v hv => hj t ht v (by linarith)
@@ -59,15 +59,15 @@ theorem iterate (hb : PowerAngles b β ν₀ (π/2) l D) (hK : 1 ≤ K)
       apply mul_le_mul_of_nonneg_right _ hR.le
       have h₁ : 7/5 ≤ √2 := by norm_num [Real.le_sqrt]
       linarith
-    obtain ⟨a',ha',h⟩ := raise hb hK hR hδ
+    obtain ⟨a',ha',h⟩ := raise hl ν₀ hB hK hR hδ
       (show (1:ℝ)/32/20 ∈ Ioc 0 (1/4) by constructor <;> norm_num)
       (return_pos hR ha (by norm_num : 0 < (1:ℝ)/32)) ha
     refine ⟨a',ha',?_⟩
-    intro γ T c C a A L u y hu hγ hG hdef
-    have h₀ := hi hu hγ hG hdef
+    intro b γ T c C a A L u y hb hu hγ hG hdef
+    have h₀ := hi hb hu hγ hG hdef
     have hs : 0 ≤ (n+1:ℝ)*δ := by positivity
     rw [Nat.cast_succ,add_mul _ 1,one_mul,pow_succ',mul_assoc]
-    refine h hu hγ hG hs ?_
+    refine h hb hu hγ hG hs ?_
     intro t ht v hv d hd
     exact return_gain (Spread.background (hu.slice _ ⟨hs.trans ht.1,ht.2⟩)) hγ ha.le (h₀ t ht)
       hR (by norm_num) le_rfl (hv.le.trans he) hd.1 hd.2

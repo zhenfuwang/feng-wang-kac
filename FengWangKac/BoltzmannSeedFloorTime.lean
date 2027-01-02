@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannSeedFloorChoice
+import FengWangKac.BoltzmannSeedFloorAngles
 
 /-! # A uniform lifetime for the selected region across kinetic powers -/
 noncomputable section
@@ -33,15 +33,16 @@ namespace Seed
 open Relaxation
 
 open Fisher.Temporal
-theorem time_bound (h₀ : VerySoft γ₀) (hb : PowerAngles b β ν₀ (π/2) l D)
-    (hν : ν₀ < 1) (I : ℝ) :
-    ∃ K > (0:ℝ), ∀ ⦃γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
+theorem time_bound (h₀ : VerySoft γ₀) (B : ℝ) (I : ℝ) :
+    ∃ K > (0:ℝ), ∀ ⦃b : Angular⦄ ⦃l ν₀ γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
+      Bounds b B l ν₀ →
       γ ∈ Icc γ₀ (-2) → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
       LogSolution b γ u T c C a A L → Fisher.information (u 0) ≤ I →
       ∀ t ∈ Icc 0 T, velocityL1 (u t) (u 0) ≤ K*t := by
-  let K := 2*cost γ₀ (UniformCrossing.cube I) I * ClassicalUpgrade.moment b
+  let K := 2*cost γ₀ (UniformCrossing.cube I) I * B
   refine ⟨max 1 K,one_pos.trans_le (le_max_left _ _),?_⟩
-  intro γ Λ T c C a A L u hγ hg hd hu hi t ht
+  intro b l ν₀ γ Λ T c C a A L u hb' hγ hg hd hu hi t ht
+  obtain ⟨_,_,_,_,hb,hν⟩ := hb'.power
   have hsoft : VerySoft γ := ⟨h₀.1.trans_le hγ.1,hγ.2⟩
   have h := Fisher.Temporal.lipschitz hu hb hν hsoft hg hd ht (left_mem_Icc.mpr hu.time)
   rw [sub_zero,abs_of_nonneg ht.1] at h
@@ -59,26 +60,28 @@ theorem time_bound (h₀ : VerySoft γ₀) (hb : PowerAngles b β ν₀ (π/2) l
     unfold Fisher.Temporal.kernel Relaxation.radialCost at *
     exact h₃.trans (add_le_add le_rfl (Uniform.cubic_cap hi))
   have h₅ := (ClassicalUpgrade.firstMoment hb hν).nonneg
+  have h₆ := (Fisher.Temporal.cost_nonneg hu.initial h₀ h₂ le_rfl).trans h₄
   unfold Fisher.Temporal.bound Fisher.Temporal.price K
-  linarith only [mul_le_mul_of_nonneg_right (h₁.trans h₄) h₅]
+  linarith only [mul_le_mul_of_nonneg_right (h₁.trans h₄) h₅,
+    mul_le_mul_of_nonneg_left hb'.first h₆]
 
-theorem persistent (h₀ : VerySoft γ₀) (hb : PowerAngles b β ν₀ (π/2) l D)
-    (hν : ν₀ < 1) (hI : 0 < I) :
+theorem persistent (h₀ : VerySoft γ₀) (B : ℝ) (hI : 0 < I) :
     ∃ R ≥ (1:ℝ), ∃ r ∈ Ioc (0:ℝ) 1, ∃ m ∈ Ioc (0:ℝ) 1, ∃ τ > (0:ℝ),
-    ∀ ⦃γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
+    ∀ ⦃b : Angular⦄ ⦃l ν₀ γ Λ T c C a A L : ℝ⦄ ⦃u : ℝ → Velocity → ℝ⦄,
+      Bounds b B l ν₀ →
       γ ∈ Icc γ₀ (-2) → Fisher.SphereGap (unfolded b) Λ → γ^2 ≤ 4*Λ →
       LogSolution b γ u T c C a A L → Fisher.information (u 0) ≤ I → moment 2 (u 0) ≤ I →
       ∃ y : Velocity, ‖y‖ ≤ R ∧ ∀ t ∈ Icc 0 T, t ≤ τ →
         (∫ v, deficit (u t) y r m v) ≤ π*m/48*r^3 := by
   obtain ⟨R,hR,r,hr,m,hm,h⟩ := choose hI
-  obtain ⟨K,hK,h'⟩ := time_bound h₀ hb hν I
+  obtain ⟨K,hK,h'⟩ := time_bound h₀ B I
   have hr' := hr.1
   have hm' := hm.1
   refine ⟨R,hR,r,hr,m,hm,π*m/96*r^3/K,by positivity,?_⟩
-  intro γ Λ T c C a A L u hγ hg hd hu hi he
+  intro b l ν₀ γ Λ T c C a A L u hb' hγ hg hd hu hi he
   obtain ⟨y,hy,hy'⟩ := h hu.initial hi he
   refine ⟨y,hy,fun t ht ht' => ?_⟩
-  have ht₀ := (h' hγ hg hd hu hi t ht).trans ((le_div_iff₀' hK).mp ht')
+  have ht₀ := (h' hb' hγ hg hd hu hi t ht).trans ((le_div_iff₀' hK).mp ht')
   refine (transfer (SharpCooling.density (hu.slice _ ht)) (SharpCooling.density hu.initial)
     y r m).trans ?_
   linarith only [hy',ht₀]

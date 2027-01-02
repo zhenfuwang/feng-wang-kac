@@ -1,3 +1,4 @@
+import FengWangKac.BoltzmannSeedFloorAngles
 import FengWangKac.BoltzmannSeedFloorComparison
 
 /-! # From a uniform gain on a translated ball to a positive lower profile -/
@@ -33,13 +34,14 @@ namespace Seed
 open Relaxation
 
 theorem ramp (hu : LogSolution b γ u T c C a A L)
-    (hb : PowerAngles b β ν₀ (π/2) l D) (hγ : VerySoft γ)
+    (hb : Bounds b B l ν₀) (hγ : VerySoft γ)
     (hG : ∀ t ∈ Icc (0:ℝ) T, CapMass.Growth (u t) 0 K 2) (hK : 1 ≤ K)
     (hs : 0 ≤ s) (hR : 0 < R)
     (hm : 0 ≤ m) (hδ : 0 < δ) (hη : 0 < η) (he : η ≤ 1/4) (hr : 0 ≤ r)
-    (hcost : m/δ + fee b K*(m*curvature R) < angularDensity l ν₀ * η * r / 4)
+    (hcost : m/δ + charge B K*(m*curvature R) < angularDensity l ν₀ * η * r / 4)
     (hg : ∀ x ∈ Icc s T, ∀ w, ‖w-y‖ < R → ∀ d ∈ Icc 0 (m*curvature R), Gain γ (u x) w d η r)
     (ht : t ∈ Icc (s+δ) T) (v : Velocity) : m * Spread.cap R (v-y) ≤ u t v := by
+  obtain ⟨_,_,_,_,hp,_⟩ := hb.power
   have hs' : s ≤ t-δ := by linarith [ht.1]
   have ht' : t ∈ Icc (0:ℝ) T := ⟨by linarith,ht.2⟩
   let H := fun x : ℝ => m/δ * (x-(t-δ))
@@ -51,7 +53,7 @@ theorem ramp (hu : LogSolution b γ u T c C a A L)
       (mul_le_mul_of_nonneg_left (sub_le_sub hx.2 (le_refl _)) (div_nonneg hm hδ.le)).trans_eq hh⟩
   rw [← hh]
   suffices h : H t * Spread.cap R (v-y) ≤ u t v + 0*t by simpa using h
-  refine centered (y := y) (H := H) (restrict_solution hu ht') hb.folded hγ
+  refine centered (y := y) (H := H) (restrict_solution hu ht') hp.folded hγ
     (hs.trans hs') (by linarith) hR (div_nonneg hm hδ.le) le_rfl
     (fun x => ?_) (fun _ hx => (hi _ hx).1) (fun z => ?_) ?_ v
   · simpa using (((hasDerivAt_id' x).sub_const (t-δ)).const_mul (m/δ))
@@ -64,9 +66,10 @@ theorem ramp (hu : LogSolution b γ u T c C a A L)
     hf.density.integrable,hf.density.mass⟩
   have hcur := zero_le_one.trans (curvature_one R)
   have he' := mul_le_mul_of_nonneg_right (hi _ hx).2 hcur
-  have ho := collision_gain hc hf hb hγ hd (hG x hx'') hK hη he hr
+  have ho := zone_gain hc hf hp.folded hγ hd (hG x hx'') hK (hb.lower hη he) hr
     (hg x hx' w hw _ ⟨mul_nonneg (hi _ hx).1 hcur,he'⟩)
-  linarith only [hcost,ho,mul_le_mul_of_nonneg_left he' (fee_pos b hK).le]
+  linarith only [hcost,ho,mul_le_mul_of_nonneg_left he' (fee_pos b hK).le,
+    mul_le_mul_of_nonneg_right (hb.fee_le hK) (mul_nonneg hm hcur)]
 
 end Seed
 end SpatialFloor
