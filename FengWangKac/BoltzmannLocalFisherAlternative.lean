@@ -35,9 +35,9 @@ variable {η₁ η₂ D₁ D₂ N₁ N₂ P₂ X₂ W₂ U₂ μ₂ q₁ q₂ s�
 
 theorem excess_local (hf : Density f) (hr : 0 < r)
     (hi : ∀ z : Velocity, ‖z‖ ≤ r →
-      Expected (volume.restrict (closedBall x r)) (squareGap f z) A)
+      Expected (volume.restrict (closedBall x R)) (squareGap f z) A)
     (hm : ∀ v, (∫ w in closedBall v r, f w) ≤ π*4/3*r^3*(M/2)) :
-    (∫ v in closedBall x r, Superlevel.excess M f v) ≤ 2*A := by
+    (∫ v in closedBall x R, Superlevel.excess M f v) ≤ 2*A := by
   let V := volume.real (closedBall (0:Velocity) r)
   have hv : V = π*4/3*r^3 := volume_velocity_ball 0 hr.le
   have hp : 0 < V := by rw [hv]; positivity
@@ -45,7 +45,7 @@ theorem excess_local (hf : Density f) (hr : 0 < r)
   have h₁ : Expected (volume.restrict (closedBall (0:Velocity) r)) (fun _ => B) (V*B) :=
     ⟨integrableOn_const measure_closedBall_lt_top.ne,by rw [setIntegral_const,smul_eq_mul]⟩
   have h₂ : Expected ((volume.restrict (closedBall (0:Velocity) r)).prod
-      (volume.restrict (closedBall x r))) (fun p => 2*squareGap f p.1 p.2) (V*B) := by
+      (volume.restrict (closedBall x R))) (fun p => 2*squareGap f p.1 p.2) (V*B) := by
     refine Fisher.Temporal.joint (measurable_const.mul (square_meas hf.measurable))
       (fun _ => mul_nonneg zero_le_two (sq_nonneg _)) h₁ ?_
     filter_upwards [ae_restrict_mem measurableSet_closedBall] with z hz
@@ -84,7 +84,7 @@ theorem alternative (hf : Density f) (hr : 0 < r) (hJ : 2 ≤ J) (hA : 0 < A)
     unfold squareGap amplitude
     nlinarith only [sq_sqrt (hf.nonneg (v-z)),sq_sqrt (hf.nonneg v),
       mul_nonneg (sqrt_nonneg (f (v-z))) (sqrt_nonneg (f v))]
-  have he := excess_local (x := x) (M := M) (A := A/4) hf (mul_pos hp hr)
+  have he := excess_local (R := J*r) (x := x) (M := M) (A := A/4) hf (mul_pos hp hr)
     (fun z hz => ⟨(hi z).integrableOn,hh.1 z hz⟩)
     (fun y => (hh.2 y).trans_eq (by unfold M; have := Real.pi_pos; field_simp; norm_num))
   have hsub : closedBall x r ⊆ closedBall x (J*r) :=
