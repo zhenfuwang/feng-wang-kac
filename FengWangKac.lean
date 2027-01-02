@@ -3948,6 +3948,8 @@ import FengWangKac.BoltzmannRightPeakTravel
 import FengWangKac.BoltzmannRightPeakVelocity
 import FengWangKac.BoltzmannRightPeakWeak
 import FengWangKac.BoltzmannRightPeakWindow
+import FengWangKac.BoltzmannRightPowerIterate
+import FengWangKac.BoltzmannRightPowerSchedule
 import FengWangKac.BoltzmannRootGap
 import FengWangKac.BoltzmannRootProduction
 import FengWangKac.BoltzmannRowCount

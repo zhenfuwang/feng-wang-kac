@@ -46,14 +46,17 @@ theorem scale_charge (hν : 0 < ν) (hd : 0 < d) (hK : 0 < K) (i : ℕ)
   field_simp
   linarith only [h₀]
 
-theorem charge (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
+theorem charge_at (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
     (hν : ν₀ < 1) (he : κ = -(γ+ν₀)) (hk : 0 < κ) (hG : Charges b ν₀ G)
     (hs : 0 ≤ s) (hd : 0 < d) (hc : 2*cost γ ν₀ G*d ≤ 1) (hK : 1 ≤ K)
-    (hw : Payments u s κ ν₀ d n Z₁) (hi : i < n)
+    (hw : ∀ L ≥ (0:ℝ),
+      (∀ z ∈ Ioc (s+ratio ν₀*waitAt ν₀ d K i) (s+waitAt ν₀ d K i),
+        L ≤ CapMass.peak (u z) (MassTime.radius i)) →
+      L*((1-ratio ν₀)*waitAt ν₀ d K i) ≤ B*MassTime.radius i^(κ+ν₀))
     (hp : ∀ t ∈ Icc s (s+waitAt ν₀ d K i), Kato.Budget (u t) (MassTime.radius i) κ K)
     (ht : t ∈ Icc s (s+ratio ν₀*waitAt ν₀ d K i)) :
     Kato.Budget (u t) (MassTime.radius (i+1)) κ
-      (K+K*(price κ ν₀ d*(Z₁ (waitAt ν₀ d K i)-Z₁ (ratio ν₀*waitAt ν₀ d K i)))) := by
+      (K+K*(price κ ν₀ d*B)) := by
   let a := waitAt ν₀ d K i
   have hK' := one_pos.trans_le hK
   have ha := wait_pos hd hK' ν₀ i
@@ -64,7 +67,7 @@ theorem charge (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   have hM : 0 ≤ CapMass.peak (u t) (MassTime.radius i) := by
     obtain ⟨x,hx⟩ := exists_peak hl ht' hr (radius_one i)
     exact (CapMass.cap_nonneg hd' _ _).trans_eq hx.eq.symm
-  have hh := hw.pay i hi a ⟨ha,wait_le hd hK ν₀ i⟩ _ (div_nonneg hM (by norm_num : (0:ℝ) ≤ 2)) (fun z hz => by
+  have hh := hw _ (div_nonneg hM (by norm_num : (0:ℝ) ≤ 2)) (fun z hz => by
     have htz := ht.2.trans hz.1.le
     have hu : z-t ≤ a := by linarith only [ht.1,hz.2]
     have hcost := cost_nn (ν₀ := ν₀) S.soft (zero_le_one.trans hG.size)
@@ -82,6 +85,17 @@ theorem charge (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
   exact h₁.trans (add_le_add (hp t ⟨ht.1,ht.2.trans (add_le_add_left ha' s)⟩ x)
     ((mul_le_mul_of_nonneg_left (peak_ball hd' hr x) (by have := radius_pos (i+1); positivity)).trans
       (scale_charge hb.exponent.1 hd hK' i hh)))
+
+theorem charge (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
+    (hν : ν₀ < 1) (he : κ = -(γ+ν₀)) (hk : 0 < κ) (hG : Charges b ν₀ G)
+    (hs : 0 ≤ s) (hd : 0 < d) (hc : 2*cost γ ν₀ G*d ≤ 1) (hK : 1 ≤ K)
+    (hw : Payments u s κ ν₀ d n Z₁) (hi : i < n)
+    (hp : ∀ t ∈ Icc s (s+waitAt ν₀ d K i), Kato.Budget (u t) (MassTime.radius i) κ K)
+    (ht : t ∈ Icc s (s+ratio ν₀*waitAt ν₀ d K i)) :
+    Kato.Budget (u t) (MassTime.radius (i+1)) κ
+      (K+K*(price κ ν₀ d*(Z₁ (waitAt ν₀ d K i)-Z₁ (ratio ν₀*waitAt ν₀ d K i)))) :=
+  charge_at hl hb hν he hk hG hs hd hc hK (hw.pay i hi _ ⟨wait_pos hd
+    (one_pos.trans_le hK) ν₀ i,wait_le hd hK ν₀ i⟩) hp ht
 
 end RightEnd
 end LocalMass.Kato.InteriorTrace
