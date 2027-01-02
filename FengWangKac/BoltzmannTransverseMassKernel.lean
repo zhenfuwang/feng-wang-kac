@@ -63,7 +63,17 @@ theorem average_meas (hg : Measurable g) (x : Velocity) (R a : ℝ) :
     (hg.comp measurable_snd).mul h
   exact hm.stronglyMeasurable.integral_prod_right'.measurable
 
-theorem Distribution.mem (h : Distribution g x D B j ρ) (R a : ℝ) (z : Velocity) :
+/-- A nonnegative subdensity of collision partners viewed from a center.
+No ball estimates or support restrictions enter the incidence identities. -/
+structure Source (g : Velocity → ℝ) (x : Velocity) : Prop where
+  measurable : Measurable g
+  nonneg : ∀ w, 0 ≤ g w
+  mass : Expected volume g 1
+
+theorem Distribution.source (h : Distribution g x D B j ρ) : Source g x :=
+  ⟨h.measurable,h.nonneg,h.mass⟩
+
+theorem Source.mem (h : Source g x) (R a : ℝ) (z : Velocity) :
     average g x R a z ∈ Icc (0:ℝ) 1 := by
   have hz := (inc_meas x R a).comp
     (show Measurable (fun w : Velocity => (w,z)) from measurable_id.prodMk measurable_const)
@@ -73,7 +83,7 @@ theorem Distribution.mem (h : Distribution g x D B j ρ) (R a : ℝ) (z : Veloci
       (fun _ => mul_nonneg (h.nonneg _) (inc_mem _ _ _ _ _).1)
       (fun _ => mul_le_of_le_one_right (h.nonneg _) (inc_mem _ _ _ _ _).2)).le⟩
 
-theorem Distribution.integrable (h : Distribution g x D B j ρ) (R a : ℝ) :
+theorem Source.integrable (h : Source g x) (R a : ℝ) :
     Integrable (average g x R a) := by
   have hi : Integrable ((closedBall (0:Velocity) R).indicator (fun _ => (1:ℝ))) :=
     (integrableOn_const measure_closedBall_lt_top.ne).integrable_indicator measurableSet_closedBall
@@ -83,6 +93,14 @@ theorem Distribution.integrable (h : Distribution g x D B j ρ) (R a : ℝ) :
   · rw [indicator_of_mem hz]
     exact (h.mem R a z).2
   simp [average,incidence,strip,hz]
+
+theorem Distribution.mem (h : Distribution g x D B j ρ) (R a : ℝ) (z : Velocity) :
+    average g x R a z ∈ Icc (0:ℝ) 1 :=
+  h.source.mem R a z
+
+theorem Distribution.integrable (h : Distribution g x D B j ρ) (R a : ℝ) :
+    Integrable (average g x R a) :=
+  h.source.integrable R a
 
 end LocalMass.Transverse
 end FengWangKac.Boltzmann.Continuation.Viscosity

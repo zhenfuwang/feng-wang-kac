@@ -29,9 +29,10 @@ variable {d₂ d₃ j₁ k₁ μ₁ μ₂ e₁ e₂ e₃ p₁ p₂ p₃ z₁ z�
 variable {Ω Ω' : Set Velocity} {u₁ u₂ e₁' e₂' : Velocity} {a₂ b₂ c₂ h₃ : ℝ}
 variable {G₁ G₂ G₃ : ℝ} {μ : Measure Velocity}
 
-theorem Distribution.square (h : Distribution g x D B j ρ)
-    (ha : 0 < a) (hR : 0 < R) (hρ : ρ ≤ a/R) :
-    Expected volume (fun z => (average g x R a z)^2) (incidenceCost D B j * R * a^2) := by
+theorem Source.square (h : Source g x)
+    (hp : 0 < P)
+    (htop : ∀ e : Direction, (∫ z in strip (e:Velocity) R a, average g x R a z) ≤ P) :
+    Expected volume (fun z => (average g x R a z)^2) (P) := by
   let F := average g x R a
   have h₀ := h.integrable R a
   have h₁ := average_meas h.measurable x R a
@@ -41,26 +42,28 @@ theorem Distribution.square (h : Distribution g x D B j ρ)
     exact mul_le_of_le_one_right (h.mem R a z).1 (h.mem R a z).2
   obtain ⟨hint,he⟩ := h.pair h₀ h₁ R a
   refine ⟨hi,?_⟩
-  have hp := h.cost_pos
   simp_rw [pow_two]
   rw [he]
-  have ht := h.mass.scale (by positivity : 0 ≤ incidenceCost D B j * R * a^2)
+  have ht := h.mass.scale (by positivity : 0 ≤ P)
   rw [mul_one] at ht
-  rw [← pow_two a]
   refine (integral_mono hint ht.integrable ?_).trans ht.le
   intro w
-  exact (mul_le_mul_of_nonneg_left (h.section_bound ha hR hρ (incoming (x,w)))
+  exact (mul_le_mul_of_nonneg_left (htop (incoming (x,w)))
     (h.nonneg _)).trans_eq (mul_comm _ _)
+
+theorem Distribution.square (h : Distribution g x D B j ρ)
+    (ha : 0 < a) (hR : 0 < R) (hρ : ρ ≤ a/R) :
+    Expected volume (fun z => (average g x R a z)^2) (incidenceCost D B j * R * a^2) :=
+  h.source.square (mul_pos (mul_pos h.cost_pos hR) (pow_pos ha _)) (h.section_bound ha hR hρ)
 
 /-- The free parameter allows a prescribed fraction of the peak to be
 absorbed, leaving a term proportional to the mass in a larger ball. -/
-theorem Distribution.young (h : Distribution g x D B j ρ)
-    (ha : 0 < a) (hR : 0 < R) (hρ : ρ ≤ a/R)
+theorem Source.young (h : Source g x)
+    (hp : Expected volume (fun z => (average g x R a z)^2) P)
     (hf : Expected volume f M) (hf' : Measurable f) (h₀ : ∀ z, 0 ≤ f z)
     (hF : ∀ z, f z ≤ F) (hs : 0 < s) :
     2*s * (∫ w, g w * (∫ z in strip (incoming (x,w):Velocity) R a, f z)) ≤
-      M + s^2 * F * (incidenceCost D B j * R * a^2) := by
-  have hp := h.square ha hR hρ
+      M + s^2 * F * P := by
   have ht := (h₀ 0).trans (hF 0)
   have hq := hf.add (hp.scale (by positivity : 0 ≤ s^2 * F))
   have hi : Integrable (fun z => f z * average g x R a z) := by
@@ -75,6 +78,14 @@ theorem Distribution.young (h : Distribution g x D B j ρ)
   dsimp only
   linarith only [mul_nonneg (h₀ z) (sq_nonneg (1-s*average g x R a z)),
     mul_nonneg (sub_nonneg.mpr (hF z)) (sq_nonneg (s*average g x R a z))]
+
+theorem Distribution.young (h : Distribution g x D B j ρ)
+    (ha : 0 < a) (hR : 0 < R) (hρ : ρ ≤ a/R)
+    (hf : Expected volume f M) (hf' : Measurable f) (h₀ : ∀ z, 0 ≤ f z)
+    (hF : ∀ z, f z ≤ F) (hs : 0 < s) :
+    2*s * (∫ w, g w * (∫ z in strip (incoming (x,w):Velocity) R a, f z)) ≤
+      M + s^2 * F * (incidenceCost D B j * R * a^2) :=
+  h.source.young (h.square ha hR hρ) hf hf' h₀ hF hs
 
 end LocalMass.Transverse
 end FengWangKac.Boltzmann.Continuation.Viscosity

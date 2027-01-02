@@ -29,7 +29,7 @@ variable {d₂ d₃ j₁ k₁ μ₁ μ₂ e₁ e₂ e₃ p₁ p₂ p₃ z₁ z�
 variable {Ω Ω' : Set Velocity} {u₁ u₂ e₁' e₂' : Velocity} {a₂ b₂ c₂ h₃ : ℝ}
 variable {G₁ G₂ G₃ : ℝ} {μ : Measure Velocity}
 
-theorem Distribution.pair (h : Distribution g x D B j ρ)
+theorem Source.pair (h : Source g x)
     (hf : Integrable f) (hfm : Measurable f) (R a : ℝ) :
     Integrable (fun w => g w * (∫ z in strip (incoming (x,w):Velocity) R a, f z)) ∧
     (∫ z, f z * average g x R a z) =
@@ -55,6 +55,13 @@ theorem Distribution.pair (h : Distribution g x D B j ρ)
   refine ⟨hi.integral_prod_left.congr (ae_of_all _ h₁),?_⟩
   have h₃ := integral_integral_swap (f := F) hi
   simpa only [h₁,h₂] using h₃.symm
+
+theorem Distribution.pair (h : Distribution g x D B j ρ)
+    (hf : Integrable f) (hfm : Measurable f) (R a : ℝ) :
+    Integrable (fun w => g w * (∫ z in strip (incoming (x,w):Velocity) R a, f z)) ∧
+    (∫ z, f z * average g x R a z) =
+      ∫ w, g w * (∫ z in strip (incoming (x,w):Velocity) R a, f z) :=
+  h.source.pair hf hfm R a
 
 end LocalMass.Transverse
 end FengWangKac.Boltzmann.Continuation.Viscosity

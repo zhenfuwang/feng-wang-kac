@@ -4784,6 +4784,7 @@ import FengWangKac.BoltzmannTransverseMassAngle
 import FengWangKac.BoltzmannTransverseMassBlur
 import FengWangKac.BoltzmannTransverseMassCharge
 import FengWangKac.BoltzmannTransverseMassCost
+import FengWangKac.BoltzmannTransverseMassDirectional
 import FengWangKac.BoltzmannTransverseMassEstimate
 import FengWangKac.BoltzmannTransverseMassKernel
 import FengWangKac.BoltzmannTransverseMassLine
@@ -4792,6 +4793,7 @@ import FengWangKac.BoltzmannTransverseMassPair
 import FengWangKac.BoltzmannTransverseMassPlate
 import FengWangKac.BoltzmannTransverseMassPotential
 import FengWangKac.BoltzmannTransverseMassSection
+import FengWangKac.BoltzmannTransverseMassSine
 import FengWangKac.BoltzmannTransverseMassSquare
 import FengWangKac.BoltzmannTransverseMassStrip
 import FengWangKac.BoltzmannTransverseMassSum
