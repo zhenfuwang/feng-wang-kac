@@ -2974,6 +2974,7 @@ import FengWangKac.BoltzmannKineticBandRegimes
 import FengWangKac.BoltzmannKineticBandStability
 import FengWangKac.BoltzmannL2
 import FengWangKac.BoltzmannLabels
+import FengWangKac.BoltzmannLandingBudget
 import FengWangKac.BoltzmannLandingCompare
 import FengWangKac.BoltzmannLandingDeficit
 import FengWangKac.BoltzmannLandingDensity
@@ -2983,6 +2984,7 @@ import FengWangKac.BoltzmannLandingLoss
 import FengWangKac.BoltzmannLandingLower
 import FengWangKac.BoltzmannLandingPairs
 import FengWangKac.BoltzmannLandingRatio
+import FengWangKac.BoltzmannLandingTotal
 import FengWangKac.BoltzmannLandingUpper
 import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
