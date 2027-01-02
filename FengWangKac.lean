@@ -2990,6 +2990,7 @@ import FengWangKac.BoltzmannLandingFocus
 import FengWangKac.BoltzmannLandingGuard
 import FengWangKac.BoltzmannLandingHemisphere
 import FengWangKac.BoltzmannLandingImpact
+import FengWangKac.BoltzmannLandingInstant
 import FengWangKac.BoltzmannLandingLoss
 import FengWangKac.BoltzmannLandingLossRate
 import FengWangKac.BoltzmannLandingLower
@@ -3009,6 +3010,7 @@ import FengWangKac.BoltzmannLandingTotal
 import FengWangKac.BoltzmannLandingTransfer
 import FengWangKac.BoltzmannLandingUpper
 import FengWangKac.BoltzmannLandingWait
+import FengWangKac.BoltzmannLandingWindow
 import FengWangKac.BoltzmannLaplaceEvolution
 import FengWangKac.BoltzmannLaplaceFlux
 import FengWangKac.BoltzmannLaplaceInterchange
