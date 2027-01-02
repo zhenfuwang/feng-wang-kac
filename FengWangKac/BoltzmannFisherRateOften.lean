@@ -57,9 +57,11 @@ theorem Control.often (hl : S.Limit φ u) (hs : 0 ≤ s) (hk : κ < 3)
   have hL' := one_pos.trans_le hL
   refine ⟨H*L/2,by nlinarith,fun r hr => ?_⟩
   let F := jumps u s T (H*r) L (B*L^2*(H*r)^κ)
-  refine ⟨toMeasurable volume F,measurableSet_toMeasurable _ _,?_,fun t ht he =>
+  refine ⟨toMeasurable volume F,measurableSet_toMeasurable _ _,?_,?_,fun t ht he =>
     level hl hs (hm t (Ioo_subset_Icc_self ht)) ht hH' hr hd hδ
       (fun hf => he (subset_toMeasurable volume F hf))⟩
+  · rw [measure_toMeasurable]
+    exact measure_ne_top_of_subset (s := Ioo s T) (fun _ ht => ht.1) measure_Ioo_lt_top.ne
   rw [measureReal_def,measure_toMeasurable,← measureReal_def]
   apply le_of_mul_le_mul_left _ (show 0 < (B*L^2)^q by positivity)
   refine (h _ (mul_pos hH' hr) _ hL _ (by positivity)).trans ?_

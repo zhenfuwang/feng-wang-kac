@@ -36,7 +36,7 @@ open RibbonPatch Superlevel
 small multiple of the natural time scale. -/
 def Often (u : ℝ → Velocity → ℝ) (s T κ ν : ℝ) :=
   ∀ δ > (0:ℝ), ∀ η > (0:ℝ), ∀ ε > (0:ℝ), ∃ J ≥ (1:ℝ), ∀ r > (0:ℝ),
-    ∃ E : Set ℝ, MeasurableSet E ∧ volume.real E ≤ ε*r^ν ∧
+    ∃ E : Set ℝ, MeasurableSet E ∧ volume E ≠ ⊤ ∧ volume.real E ≤ ε*r^ν ∧
       ∀ t ∈ Ioo s T, t ∉ E → Level (u t) κ δ η J r
 
 theorem level (hl : S.Limit φ u) (hs : 0 ≤ s)
