@@ -364,6 +364,57 @@ strip nor the upper estimates require a common initial lower tail.
   before the newly obtained Gaussian constants. The restart uses the
   same conserved quantities and the same terminal estimates as above.
 
+### Common lower bounds from ordinary Fisher information
+
+Fix a power angular law with $0<\nu<1$, an interval $[\gamma_0,-2]$
+with $\gamma_0>-3$, and a bound $I>0$ for ordinary Fisher information
+and $\int (1+|v|^2) f(v)\,dv$. Assume the sphere inequality for the
+chosen kinetic exponent. For any $\delta>0$,
+[Seed.gaussian](../FengWangKac/BoltzmannSeedFloorGaussian.lean) gives
+$c,A>0$ such that every classical solution in the stated class on
+$[0,T]$ satisfies
+$$
+u_t(v)\ge c\exp(-A|v|^2)\qquad(\delta\le t\le T).
+$$
+The constants are independent of $T$, of the individual initial lower
+bound and of the upper and derivative constants. The estimate applies
+up to the given stopping time even far inside the supercritical range.
+
+* [Choosing a ball](../FengWangKac/BoltzmannSeedFloorChoice.lean) uses
+  the velocity translation estimate from ordinary Fisher information
+  and tightness from energy. The integral of $(2m-f)_+$ over a ball
+  of radius $3r$ is small for some center in a bounded set.
+* [Time continuity](../FengWangKac/BoltzmannSeedFloorTime.lean) keeps
+  the deficit small on a common short interval. This gives a positive
+  [gain from the collision integral](../FengWangKac/BoltzmannSeedFloorGain.lean).
+  The [comparison](../FengWangKac/BoltzmannSeedFloorRamp.lean) uses a
+  translated parabolic cap with curvature cost $1+R^{-2}$.
+* [Iteration](../FengWangKac/BoltzmannSeedFloorIteration.lean) enlarges
+  a ball by a factor $5/4$ at a time. [Restarting](../FengWangKac/BoltzmannSeedFloorCore.lean)
+  just before any desired time gives a common lower bound on each
+  compact ball. Expansion to all velocities uses radii approaching
+  $\sqrt{2}$ times the previous radius.
+
+For each $j$, [Seed.weights](../FengWangKac/BoltzmannSeedFloorWeights.lean)
+also gives a common bound for weighted Fisher information of order $j$
+after delay $\delta$, given one sufficiently high initial moment.
+
+#### A strip without common pointwise bounds
+
+[ISV.fisher_distribution_crossing](../FengWangKac/BoltzmannFreeDataFisherChaos.lean)
+uses the same $p,\alpha$, fixed equilibrium and weak distribution
+bound as in the next result. Given $I$, first choose a single moment
+order $2(n+6)$. For any bounds on this moment and the weak distribution
+there are $d,X,M>0$ giving the global conclusions, relaxation, uniform
+floor, time-uniform entropic chaos and both displayed upper estimates
+below for $0<-\gamma-\nu-2\le d$. Neither a common lower bound nor a
+common peak bound nor an initial weighted Fisher bound enters this
+choice. Each initial datum still satisfies the individual Datum
+hypotheses. The particle constants can depend on the datum.
+[The weighted version](../FengWangKac/BoltzmannFreeDataChaos.lean)
+uses an initial weighted Fisher bound instead of generating it after
+positive time.
+
 ### A common strip without initial peak or Fisher bounds
 
 Fix the angular law, $0<\nu<1$, a Maxwellian with temperature $\tau>0$
