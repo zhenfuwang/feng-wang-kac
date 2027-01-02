@@ -35,22 +35,28 @@ open Relaxation
 def osc (f : Velocity → ℝ) (r : ℝ) (v : Velocity) :=
   ∫ z in closedBall (0:Velocity) (3*r), |f (v-z)-f v|
 
-theorem average (hf : Density f) (ht : TranslationBound f B) (hB : 0 ≤ B)
-    (hr : 0 < r) : Expected volume (osc f r) ((π*4/3)*(3*r)^3*(3*r*B)) := by
+theorem average_local (hf : Density f) (ht : ∀ z : Velocity, ‖z‖ ≤ 3*r →
+    Expected volume (fun v => |f (v-z)-f v|) B)
+    (hr : 0 < r) : Expected volume (osc f r) ((π*4/3)*(3*r)^3*B) := by
   let D := closedBall (0:Velocity) (3*r)
-  have h₁ : Expected (volume.restrict D) (fun _ => 3*r*B) ((π*4/3)*(3*r)^3*(3*r*B)) := by
+  have h₁ : Expected (volume.restrict D) (fun _ => B) ((π*4/3)*(3*r)^3*B) := by
     refine ⟨integrableOn_const measure_closedBall_lt_top.ne,?_⟩
     rw [setIntegral_const,smul_eq_mul,volume_velocity_ball _ (by positivity)]
   have h₂ : Expected ((volume.restrict D).prod volume)
-      (fun p : Velocity × Velocity => |f (p.2-p.1)-f p.2|) ((π*4/3)*(3*r)^3*(3*r*B)) := by
+      (fun p : Velocity × Velocity => |f (p.2-p.1)-f p.2|) ((π*4/3)*(3*r)^3*B) := by
     refine Fisher.Temporal.joint
       (((hf.measurable.comp (measurable_snd.sub measurable_fst)).sub
         (hf.measurable.comp measurable_snd)).abs) (fun _ => abs_nonneg _) h₁ ?_
     filter_upwards [ae_restrict_mem measurableSet_closedBall] with z hz
     have h : ‖z‖ ≤ 3*r := by simpa [D,mem_closedBall] using hz
-    exact ⟨((hf.integrable.comp_sub_right z).sub' hf.integrable).abs,
-      (ht z).trans (mul_le_mul_of_nonneg_right h hB)⟩
+    exact ht z h
   exact ⟨h₂.integrable.integral_prod_right,(integral_prod_symm _ h₂.integrable).symm.trans_le h₂.le⟩
+
+theorem average (hf : Density f) (ht : TranslationBound f B) (hB : 0 ≤ B)
+    (hr : 0 < r) : Expected volume (osc f r) ((π*4/3)*(3*r)^3*(3*r*B)) := by
+  refine average_local hf (fun z hz => ?_) hr
+  exact ⟨((hf.integrable.comp_sub_right z).sub' hf.integrable).abs,
+    (ht z).trans (mul_le_mul_of_nonneg_right hz hB)⟩
 
 theorem central (hf : LogSlice f c C a A L) (hR : 0 < R) (he : 2*moment 2 f ≤ R) :
     1/2 ≤ ∫ v in closedBall (0:Velocity) R, f v := by

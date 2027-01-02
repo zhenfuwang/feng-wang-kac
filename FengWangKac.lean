@@ -1120,6 +1120,7 @@ import FengWangKac.BoltzmannEntropyCompactPairing
 import FengWangKac.BoltzmannEntropyCompactProduct
 import FengWangKac.BoltzmannEntropyCompactRemove
 import FengWangKac.BoltzmannEntropyCompactRoot
+import FengWangKac.BoltzmannEntropyCompactSeed
 import FengWangKac.BoltzmannEntropyCompactSmall
 import FengWangKac.BoltzmannEntropyCompactSpin
 import FengWangKac.BoltzmannEntropyCompactSquare

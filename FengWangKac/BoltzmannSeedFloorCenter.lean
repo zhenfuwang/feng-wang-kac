@@ -32,13 +32,13 @@ variable {X₁ ν₁ Y₁ D₁ : ℝ}
 namespace Seed
 open Relaxation
 
-theorem center (hf : Density f) (hR : 0 < R) (hm : 0 < m) (hr : 0 < r)
+theorem center_local (hf : Density f) (hR : 0 < R) (hm : 0 < m) (hr : 0 < r)
     (hc : 1/2 ≤ ∫ v in closedBall (0:Velocity) R, f v)
-    (hm' : π*4/3*R^3*(2*m) ≤ 1/8) (hB : 0 ≤ B)
-    (ht : TranslationBound f B) (hA : 0 < A)
-    (ha : 8*(π*4/3*3^3)*(3*r*B) ≤ A) :
+    (hm' : π*4/3*R^3*(2*m) ≤ 1/8)
+    (ht : ∀ z : Velocity, ‖z‖ ≤ 3*r → Expected volume (fun v => |f (v-z)-f v|) B) (hA : 0 < A)
+    (ha : 8*(π*4/3*3^3)*B ≤ A) :
     ∃ y : Velocity, ‖y‖ ≤ R ∧ 2*m ≤ f y ∧ osc f r y ≤ A*r^3*f y := by
-  have h₁ := average hf ht hB hr
+  have h₁ := average_local hf ht hr
   let E := closedBall (0:Velocity) R
   have h₂ : IntegrableOn (fun _ => A*r^3*(2*m)) E :=
     integrableOn_const measure_closedBall_lt_top.ne
@@ -61,6 +61,16 @@ theorem center (hf : Density f) (hR : 0 < R) (hm : 0 < m) (hr : 0 < r)
   have hp : 0 < A*r^3 := by positivity
   linarith only [h₅,h₃,hp,mul_le_mul_of_nonneg_left hc hp.le,mul_le_mul_of_nonneg_left hm' hp.le,
     mul_le_mul_of_nonneg_right ha (by positivity : 0 ≤ r^3)]
+
+theorem center (hf : Density f) (hR : 0 < R) (hm : 0 < m) (hr : 0 < r)
+    (hc : 1/2 ≤ ∫ v in closedBall (0:Velocity) R, f v)
+    (hm' : π*4/3*R^3*(2*m) ≤ 1/8) (hB : 0 ≤ B)
+    (ht : TranslationBound f B) (hA : 0 < A)
+    (ha : 8*(π*4/3*3^3)*(3*r*B) ≤ A) :
+    ∃ y : Velocity, ‖y‖ ≤ R ∧ 2*m ≤ f y ∧ osc f r y ≤ A*r^3*f y := by
+  refine center_local hf hR hm hr hc hm' (fun z hz => ?_) hA ha
+  exact ⟨((hf.integrable.comp_sub_right z).sub' hf.integrable).abs,
+    (ht z).trans (mul_le_mul_of_nonneg_right hz hB)⟩
 
 end Seed
 end SpatialFloor
