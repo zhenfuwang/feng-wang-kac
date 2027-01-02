@@ -2563,6 +2563,48 @@ $$
 $$
 Choose $L=(P/H)^{1/p}$, $\rho=L^{-1}\theta^{2/p}$ and $\lambda=L^\sigma\theta^{1-2\sigma/p}$. The angular power is now $2-2\sigma/p>\nu$. The [integrated comparison](../FengWangKac/BoltzmannWeightedRowControl.lean) applies whenever $H^{1-\sigma/p}P^{\sigma/p}$ is integrable on the interval. On a [bounded strip](../FengWangKac/BoltzmannWeightedRowBounded.lean), $P$ can be taken constant.
 
+### A punctured integral on the critical potential line
+
+Fix $0<q<1$ and $\alpha=-\gamma-\nu q$ with $-\gamma-\nu\ge2$.
+For $s>0$ consider a nonnegative integrable envelope $Z$ on $(s,s+\tau]$
+for some $\tau>0$. Require that for almost every $t$ and all $x$,
+the following integral exists and satisfies
+$$
+\int u_t(v)|v-x|^{-\alpha}\,dv\le Z(t).
+$$
+Define $I_n=\int_{s+2^{-n}}^{s+\tau} Z(t)(t-s)^{-q}\,dt$
+for large $n$. If $s$ is singular, then
+[$I_n>c n^p$](../FengWangKac/BoltzmannRightPowerDini.lean) for some
+$p,c>0$ and all sufficiently large $n$. The constants are independent of
+$s$ and $Z$ for a fixed solution and window length. The same lower bound
+holds at $q=1$ and even for envelopes of just the normalized cap masses
+$Y_t(r_i) r_i^{-\alpha}$ for all dyadic radii.
+
+For $0<q<1$, [regularity at $s$](../FengWangKac/BoltzmannRightPowerCriterion.lean)
+is equivalent to finding one such window and potential envelope for which,
+for every $c,p>0$, arbitrarily large $n$ satisfy $I_n\le c n^p$.
+[Integrability up to $s$](../FengWangKac/BoltzmannRightPowerTest.lean)
+suffices. At a regular time one can take $Z$ constant on a short window.
+Under the sphere gap and datum hypotheses this yields
+[global continuation and uniform chaos](../FengWangKac/BoltzmannRightPowerGlobal.lean).
+For chaos in the strict range, it suffices to check the test at positive
+times up to which pointwise entropic chaos holds, allowing $q$ to vary.
+When $0<\sigma=-2-\gamma-\nu<\nu$, taking $q=\sigma/\nu$ gives the
+[physical endpoint order $2+\nu$](../FengWangKac/BoltzmannRightPowerPotential.lean).
+The available integral estimate for that order controls $Z$ without the
+additional weight $(t-s)^{-q}$. The weighted test remains conditional.
+
+**Proof of the growth bound.** Use the pressure levels $K_i$ and intervals
+$(s+\theta a_i,s+a_i]$ below with $d\le1$. On these intervals,
+$r_i^{-\nu q}\le K_i^{-q}(t-s)^{-q}$. Thus the
+[pressure iteration](../FengWangKac/BoltzmannRightPowerIterate.lean)
+charges $K_{i+1}^q-K_i^q$ at most a constant times the weighted integral
+on the corresponding interval. Until the levels reach
+$M_n=(n\log 2)^\eta$, the first $n$ intervals begin at lags at least
+$\theta d r_n^\nu/M_n$, which [exceed $2^{-n}$](../FengWangKac/BoltzmannRightPowerPuncture.lean)
+for large $n$ since $\nu<1$. The pressure obstruction at $s$ forces
+$1+C I_n>M_n^q$. This gives the claimed bound with $p=\eta q$.
+
 ### The critical time integral on a right cone
 
 Let $\kappa=-\gamma-\nu\ge2$, $b=\kappa+\nu=-\gamma<3$, $r_i=2^{-i}$,
