@@ -4,6 +4,33 @@ This guide supplements the [Boltzmann proof index](Boltzmann.md). The declaratio
 
 [Terminal.alternative](../FengWangKac/BoltzmannTerminalAlternative.lean) gives the main statement for $\sigma\ge0$. From the data alone it constructs a global conservative dissipative solution with Fisher control, proves relaxation to equilibrium and constructs a single family of particle laws. Either the classical conclusions hold globally, or the initial classical branch has a finite lifespan $T_*$ and entropic chaos holds uniformly on **the closed interval $[0,T_*]$**. The proof does not establish that the second case occurs.
 
+## What a first loss of regularity would require
+
+For $\gamma+\nu<-2$, [FixedBall.from_datum](../FengWangKac/BoltzmannFixedBallAlternative.lean)
+starts with the datum, power law and sphere assumptions above. It constructs a
+single global Fisher solution $u$ relaxing to equilibrium and the physical
+particle family $Z$. The theorem has the following alternatives.
+
+1. There is a global classical solution $q$ with the
+   [continuation conclusions](../FengWangKac/BoltzmannContinuationRates.lean),
+   including time-uniform entropic chaos. For each $t\ge0$, the densities
+   $u_t$ and $q_t$ agree almost everywhere.
+2. The first classical lifespan $T$ is finite. The family $Z$ is
+   entropically chaotic uniformly through $T$, including the endpoint.
+   Every left neighborhood of $T$ has unbounded critical ball quotients.
+   At every sufficiently large normalized level there is both a
+   [moving-center interval](#critical-occupation-on-geometric-radii) and a
+   [fixed-center interval](#holding-the-center-fixed-in-time) of excess.
+   All tests in [FixedBall.Endpoint](../FengWangKac/BoltzmannFixedBallMovingGlobal.lean)
+   fail at this same $T$.
+
+The proof uses the viscosity scheme and its subsequential limit, both
+constructed from the initial assumptions. The second branch is a necessary
+description of a hypothetical singularity. Its impossibility for arbitrary
+data is open. In particular, the critical ball estimate on a left
+neighborhood concerns the evolving solution. An initial estimate with
+the same exponent alone does not supply that hypothesis in these proofs.
+
 ## Where classical existence holds globally
 
 * [ISV.through_critical](../FengWangKac/BoltzmannCriticalCorollary.lean) covers $\sigma\le0$. At equality the [critical argument](Boltzmann.md#global-construction-on-the-critical-line) uses integrated dissipation of the sum of the two scores.
@@ -1595,6 +1622,38 @@ interval when $1+d\le 2^\nu$. The upper derivative estimate for the
 maximum preserves half its mass for the indicated duration. Enlarging
 $r$ to a sampled radius changes the normalized threshold and duration
 by only fixed factors.
+
+### Moving centers at the weak time endpoint
+
+The same geometric sampling test works for both observables
+$$
+ D_z(x,R)=R^{-\kappa}\sup_{|h|\le R}\int_{B(x,R)}
+       |\sqrt{u_z(v-h)}-\sqrt{u_z(v)}|^2\,dv,\qquad
+ G_z(x,R)=R^{2-\kappa}\int_{B(x,4R)}|2\nabla\sqrt{u_z}|^2 .
+$$
+For either $F=D$ or $F=G$, the
+[weak time endpoint theorem](../FengWangKac/BoltzmannFixedBallMovingGlobal.lean)
+characterizes regularity at $T>0$ by the existence of $s$ and a geometric
+family $E$ as above such that
+$$
+ \liminf_{A\to\infty}\ \sup_{R\in E,\,R>0}
+ A R^{-\nu}\left|\{z\in(s,T):\exists x,\ F_z(x,R)>A\}\right|=0 .
+$$
+In this formula the center can change at each time and there is no
+logarithmic loss. Choose $J\ge2$ so that $1024U^\kappa\le U^3$ for
+every $U\ge J$. For each persistent cap interval at radius $r$, sample
+one radius $R$ between $Jr$ and $BJr$. Applying the translation alternative
+at $U=R/r$ gives a [large increment throughout the interval](../FengWangKac/BoltzmannFixedBallMovingPulse.lean)
+with normalized level $K/[8(BJ)^\kappa]$. The coarser cap bound excludes
+the competing alternative. Combining the duration and this level gives
+a positive lower bound on the expression in the liminf at every
+sufficiently large $A$. On a regular interval, the uniform local Fisher
+bound makes both exceptional time sets null at all high levels.
+
+[FixedBall.endpoint_global_iff and endpoint_chaos](../FengWangKac/BoltzmannFixedBallMovingGlobal.lean)
+allow a separate choice of any moving or fixed center test at each $T$.
+For uniform entropic chaos, only the endpoints of intervals of pointwise
+entropic chaos need to be tested.
 
 ### Holding the center fixed in time
 
