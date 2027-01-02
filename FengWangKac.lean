@@ -1011,6 +1011,9 @@ import FengWangKac.BoltzmannDifferenceTest
 import FengWangKac.BoltzmannDiffuseAggregate
 import FengWangKac.BoltzmannDiffuseAway
 import FengWangKac.BoltzmannDiffuseBand
+import FengWangKac.BoltzmannDiffuseCrossingFisher
+import FengWangKac.BoltzmannDiffuseCrossingLifespan
+import FengWangKac.BoltzmannDiffuseCrossingLocal
 import FengWangKac.BoltzmannDiffuseDamping
 import FengWangKac.BoltzmannDiffuseEntropy
 import FengWangKac.BoltzmannDiffuseFine
@@ -1018,6 +1021,7 @@ import FengWangKac.BoltzmannDiffuseOccupancy
 import FengWangKac.BoltzmannDiffusePatch
 import FengWangKac.BoltzmannDiffusePropagation
 import FengWangKac.BoltzmannDiffuseScales
+import FengWangKac.BoltzmannDiffuseSupply
 import FengWangKac.BoltzmannDiffuseVolume
 import FengWangKac.BoltzmannDimerAction
 import FengWangKac.BoltzmannDimerCell
