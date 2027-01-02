@@ -4035,7 +4035,10 @@ import FengWangKac.BoltzmannSeedFloorSpread
 import FengWangKac.BoltzmannSeedFloorTime
 import FengWangKac.BoltzmannSeedFloorWeights
 import FengWangKac.BoltzmannSeedWeightBudget
+import FengWangKac.BoltzmannSeedWeightControl
 import FengWangKac.BoltzmannSeedWeightCreation
+import FengWangKac.BoltzmannSeedWeightIntervals
+import FengWangKac.BoltzmannSeedWeightMajor
 import FengWangKac.BoltzmannSeedWeightPhysical
 import FengWangKac.BoltzmannSeedWeightPrice
 import FengWangKac.BoltzmannSeedWeightSelection
