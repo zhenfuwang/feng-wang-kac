@@ -1012,10 +1012,13 @@ import FengWangKac.BoltzmannDiffuseAggregate
 import FengWangKac.BoltzmannDiffuseAway
 import FengWangKac.BoltzmannDiffuseBand
 import FengWangKac.BoltzmannDiffuseDamping
+import FengWangKac.BoltzmannDiffuseEntropy
 import FengWangKac.BoltzmannDiffuseFine
+import FengWangKac.BoltzmannDiffuseOccupancy
 import FengWangKac.BoltzmannDiffusePatch
 import FengWangKac.BoltzmannDiffusePropagation
 import FengWangKac.BoltzmannDiffuseScales
+import FengWangKac.BoltzmannDiffuseVolume
 import FengWangKac.BoltzmannDimerAction
 import FengWangKac.BoltzmannDimerCell
 import FengWangKac.BoltzmannDimerCellMass
