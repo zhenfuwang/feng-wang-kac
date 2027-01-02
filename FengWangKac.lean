@@ -3892,6 +3892,9 @@ import FengWangKac.BoltzmannRightEndHold
 import FengWangKac.BoltzmannRightEndIntegral
 import FengWangKac.BoltzmannRightEndIterate
 import FengWangKac.BoltzmannRightEndLevelCriterion
+import FengWangKac.BoltzmannRightEndLorentz
+import FengWangKac.BoltzmannRightEndLorentzCriterion
+import FengWangKac.BoltzmannRightEndLorentzGlobal
 import FengWangKac.BoltzmannRightEndLower
 import FengWangKac.BoltzmannRightEndTruncated
 import FengWangKac.BoltzmannRightPeakAction
