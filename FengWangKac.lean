@@ -3334,6 +3334,9 @@ import FengWangKac.BoltzmannMassTimeSparse
 import FengWangKac.BoltzmannMassTimeStep
 import FengWangKac.BoltzmannMassTimeTransfer
 import FengWangKac.BoltzmannMassTimeWeak
+import FengWangKac.BoltzmannMassWindowsDensity
+import FengWangKac.BoltzmannMassWindowsExclude
+import FengWangKac.BoltzmannMassWindowsRange
 import FengWangKac.BoltzmannMaster
 import FengWangKac.BoltzmannMasterTest
 import FengWangKac.BoltzmannMatching
