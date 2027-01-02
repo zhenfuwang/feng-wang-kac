@@ -4756,6 +4756,9 @@ import FengWangKac.BoltzmannTransportPowerPair
 import FengWangKac.BoltzmannTransportPrice
 import FengWangKac.BoltzmannTransportQuadratic
 import FengWangKac.BoltzmannTransportTerminal
+import FengWangKac.BoltzmannTransverseMassAngle
+import FengWangKac.BoltzmannTransverseMassStrip
+import FengWangKac.BoltzmannTransverseMassSweep
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrialConditioning
 import FengWangKac.BoltzmannTrilinear
