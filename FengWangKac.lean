@@ -3951,6 +3951,8 @@ import FengWangKac.BoltzmannRightPeakWindow
 import FengWangKac.BoltzmannRightPowerIntegral
 import FengWangKac.BoltzmannRightPowerIterate
 import FengWangKac.BoltzmannRightPowerKernel
+import FengWangKac.BoltzmannRightPowerLogPower
+import FengWangKac.BoltzmannRightPowerNecessary
 import FengWangKac.BoltzmannRightPowerPuncture
 import FengWangKac.BoltzmannRightPowerSchedule
 import FengWangKac.BoltzmannRootGap
