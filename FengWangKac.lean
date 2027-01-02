@@ -1229,6 +1229,7 @@ import FengWangKac.BoltzmannFarDecayAway
 import FengWangKac.BoltzmannFarDecayCarry
 import FengWangKac.BoltzmannFarDecayChaos
 import FengWangKac.BoltzmannFarDecayChoice
+import FengWangKac.BoltzmannFarDecayCoercive
 import FengWangKac.BoltzmannFarDecayContraction
 import FengWangKac.BoltzmannFarDecayCutoff
 import FengWangKac.BoltzmannFarDecayDamping

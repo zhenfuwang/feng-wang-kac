@@ -1,4 +1,4 @@
-import FengWangKac.BoltzmannFarDecayDamping
+import FengWangKac.BoltzmannFarDecayCoercive
 
 /-! # A local maximum inequality using critical mass at coarser scales -/
 noncomputable section
@@ -40,8 +40,8 @@ variable {d₄ d₅ h₄ h₅ χ₀ p₄ K₂ L₁ L₂' G₂ G₁ Q₁ Q₂ A�
 theorem outer (hw : Watch f x r R Q E U)
     (hi : Integrable (test f x r) (full b γ).law) (hf : Density f)
     (hb : PowerAngles b β ν₀ (π/2) l D) (_hg : Charges b ν₀ G)
-    (_hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
-    (hc : 0 < c₀) (hF : Damping b γ ν₀ G l c₀ f K L r) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
+    (_hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ)
+    (hc : 0 < c₀) (hF : Coercive b γ ν₀ G l c₀ f K L r κ B n) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
     (hα : 6*α = ν₀) (hL : L = J^6) (hQ : Q = Z₁^3) (hz : J ≤ Z₁)
     (hz' : Z₁^6*r = 1) (hU : U ≤ E*Z₁^ν₀)
     (h : Geometry Y R K J L Q) (hr : 0 < r) (hu : 16*L*r ≤ 1)
@@ -69,8 +69,9 @@ theorem outer (hw : Watch f x r R Q E U)
       (mul_le_mul_of_nonneg_left (hw.local_cap x (by rw [sub_self,norm_zero]; positivity))
         (by norm_num))
   have hz₀ := CapMass.cap_nonneg hf r x
-  have hf' := hF hγ hf (probe_cap hr) rfl hz₀ rfl he hk hα h₁
-    (zero_le_one.trans hs.size) hU h.band (by linarith [h.enlarge,h.window]) hz hz' hu h₂
+  have hf' := hF hγ hf (probe_cap hr) rfl hz₀ rfl hk hα h₁
+    (zero_le_one.trans hs.size) hU h.band (by linarith [h.enlarge,h.window]) hz hz' hu
+    (by rw [← hQ]; exact h.shift) rfl (peak_control hf hr h hY hx) h₂
     hB hP hL hi
   have hn := negative_pos (half_pos hb.lower_pos) ν₀
   have hh := div_le_div_of_nonneg_left (show 0 ≤ c₀/8^3*negative (l/2) ν₀ by positivity)
@@ -86,8 +87,8 @@ def chargesTotal (N H C G c₀ B κ ν₀ α L K E : ℝ) :=
 theorem both (hw : Watch f x r R Q (E*r^κ) (U*r^κ))
     (hi : Integrable (test f x r) (full b γ).law) (hf : Density f)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
-    (hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ) (he : κ = -(γ+ν₀))
-    (hc : 0 < c₀) (hF : Damping b γ ν₀ G l c₀ f K L r) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
+    (hν : ν₀ < 1) (hγ : VerySoft γ) (hk : 0 < κ) (he : -(γ+ν₀) ≤ κ)
+    (hc : 0 < c₀) (hF : Coercive b γ ν₀ G l c₀ f K L r κ B n) (hB : 1 ≤ B) (hP : CapMass.Growth f (L*r) B κ)
     (hα : 6*α = ν₀) (hL : L = J^6) (hQ : Q = Z₁^3) (hz : J ≤ Z₁)
     (hz' : Z₁^6*r = 1) (hU : U ≤ E*Z₁^ν₀)
     (h : Geometry Y R K J L Q) (hr : 0 < r) (hu : 16*L*r ≤ 1)
@@ -96,19 +97,23 @@ theorem both (hw : Watch f x r R Q (E*r^κ) (U*r^κ))
       rate c₀ (l/2) ν₀ Y * K^(-ν₀) * sample (CapMass.cap r) f x ≤
       chargesTotal (CapMass.nearCost γ G) H C G c₀ B κ ν₀ α L K E * r^κ := by
   have hn := hw.near hi hf hg hγ h₀ hr h.cover h.radius h.shift hx
-  have hp := outer hw hi hf hb hg hν hγ hk he hc hF hB hP hα hL hQ hz hz'
+  have hp := outer hw hi hf hb hg hν hγ hk hc hF hB hP hα hL hQ hz hz'
     (by rw [mul_right_comm E]; exact mul_le_mul_of_nonneg_right hU (by positivity)) h hr hu hY hx hs
-  have hm : r^ν₀*r^γ*r^κ = 1 := by
-    rw [← Real.rpow_add hr,← Real.rpow_add hr,show ν₀+γ+κ = 0 by linarith,Real.rpow_zero]
+  have hr' : r ≤ 1 := by
+    have h₁ : 1 ≤ 16*L := by linarith [h.cover]
+    exact (le_mul_of_one_le_left hr.le h₁).trans hu
+  have hm : r^ν₀*r^γ*r^κ ≤ 1 := by
+    rw [← Real.rpow_add hr,← Real.rpow_add hr]
+    exact Real.rpow_le_one hr.le hr' (by linarith only [he])
   rw [split_motion hi L,mul_add,add_assoc]
   refine (add_le_add (mul_le_mul_of_nonneg_left ((le_abs_self _).trans hn)
-    (Real.rpow_nonneg hr.le _)) hp).trans_eq ?_
+    (Real.rpow_nonneg hr.le _)) hp).trans ?_
   rw [chargesTotal,add_mul]
-  congr 1
-  · calc
-      _ = CapMass.nearCost γ G * L^6 * (2*H*E)^2 * r^κ * (r^ν₀*r^γ*r^κ) := by ring
-      _ = _ := by rw [hm,mul_one]
-  · ring
+  refine add_le_add ?_ (le_of_eq (by ring))
+  calc
+    _ = CapMass.nearCost γ G * L^6 * (2*H*E)^2 * r^κ * (r^ν₀*r^γ*r^κ) := by ring
+    _ ≤ _ := mul_le_of_le_one_right (by
+      have := CapMass.nearCost_nonneg hγ (zero_le_one.trans hg.size); positivity) hm
 
 end FarDecay
 end LocalMass.Kato.InteriorTrace

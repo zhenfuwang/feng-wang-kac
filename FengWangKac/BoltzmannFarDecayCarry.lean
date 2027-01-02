@@ -40,13 +40,13 @@ variable {w₀ : Tuning κ ν₀}
 
 theorem evolution_bound_ae (hl : S.Limit φ u)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
-    (hν : ν₀ < 1) (hk : 2 ≤ κ) (he : κ = -(γ+ν₀))
+    (hν : ν₀ < 1) (hk : 2 ≤ κ) (he : -(γ+ν₀) ≤ κ)
     (hc : 0 < c₀) (hs : Slope n C) (h₀ : Tilt n H) (hn : 3 ≤ n)
     (hw : Gear n κ ν₀ α (CapMass.nearCost γ G) H C G c₀ B Y
       (rate c₀ (l/2) ν₀ Y) ε R K J L Q Z₁ r)
     (hr : 0 < r) (hB₀ : 1 ≤ B) (hα : 6*α = ν₀) (hy : 2+‖y‖ ≤ Y)
     (hs₀ : 0 ≤ s₀)
-    (hF : ∀ t ∈ Icc s₀ T, Damping b γ ν₀ G l c₀ (u t) K L r)
+    (hF : ∀ t ∈ Icc s₀ T, Coercive b γ ν₀ G l c₀ (u t) K L r κ B n)
     (hB : ∀ t ∈ Icc s₀ T, CapMass.Growth (u t) (R*r) B κ)
     (hh : ∀ t ∈ Icc s₀ T, ∀ z, ‖z-y‖ ≤ 5*(Q*(R*r)) →
       sample (CapMass.cap (R*r)) (u t) z ≤ 2*ε*(R*r)^κ) :
@@ -72,12 +72,12 @@ theorem evolution_bound_ae (hl : S.Limit φ u)
 
 theorem carry (hl : S.Limit φ u)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Charges b ν₀ G)
-    (hν : ν₀ < 1) (hk : 2 ≤ κ) (he : κ = -(γ+ν₀))
+    (hν : ν₀ < 1) (hk : 2 ≤ κ) (he : -(γ+ν₀) ≤ κ)
     (hc : 0 < c₀) (hs : Slope n C) (h₀ : Tilt n H) (hn : 3 ≤ n)
     (hw : Gear n κ ν₀ α (CapMass.nearCost γ G) H C G c₀ B Y
       (rate c₀ (l/2) ν₀ Y) ε R K J L Q Z₁ r)
     (hr : 0 < r) (hB₀ : 1 ≤ B) (hα : 6*α = ν₀) (hy : 2+‖y‖ ≤ Y)
-    (hF : ∀ t ∈ Icc (0:ℝ) T, Damping b γ ν₀ G l c₀ (u t) K L r)
+    (hF : ∀ t ∈ Icc (0:ℝ) T, Coercive b γ ν₀ G l c₀ (u t) K L r κ B n)
     (hB : ∀ t ∈ Icc (0:ℝ) T, CapMass.Growth (u t) (2*r) B κ)
     (hh : ∀ t ∈ Icc (0:ℝ) T, ∀ z, ‖z-y‖ ≤ 5*(Q*(R*r)) →
       sample (CapMass.cap (R*r)) (u t) z ≤ 2*ε*(R*r)^κ)
