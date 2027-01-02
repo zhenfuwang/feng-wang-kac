@@ -1,4 +1,5 @@
 import FengWangKac.BoltzmannMassCrossingBackground
+import FengWangKac.BoltzmannMassCrossingPlan
 
 /-! # Critical mass propagation while a quadratic bound holds -/
 noncomputable section
@@ -65,6 +66,19 @@ structure Input (f : Velocity → ℝ) (U c₀ A₀ a ε₀ κ : ℝ) (n₁ : �
   large : CapMass.Growth f 0 (U-1) κ
   small : ∀ r ∈ Ioc (0:ℝ) a, Light f r κ ε₀ n₁
 
+def fixedBalls (b : Angular) (U c₀ A₀ : ℝ) (f : Velocity → ℝ) :=
+  Reservoir f (stock b U c₀ A₀)
+
+theorem fixed_supply (hc : 0 < c₀) (b : Angular) (U A₀ : ℝ) :
+    Supplies (fixedBalls b U c₀ A₀) (amount (stock b U c₀ A₀)) 12 := by
+  intro f g hg heq h
+  exact SharpCooling.reserve hg (stock_pos hc _ _ _) (transfer_reserve heq h)
+
+theorem Setup.asPlan (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁) :
+    Plan (fixedBalls b U c₀ A₀) b γ₀ γ ν₀ κ U (amount (stock b U c₀ A₀)) 12 M a ε₀ V T₀ n₁ :=
+  ⟨h.soft,h.above,h.angular,h.critical,h.coefficient,fixed_supply h.amplitude _ _ _,h.radius,
+    h.mechanism⟩
+
 theorem Setup.control_from (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
     (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)
     (he : q₁ 0 = f) (hb : PowerAngles b β ν₀ (π/2) l D)
@@ -75,35 +89,7 @@ theorem Setup.control_from (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ 
     (hm : ∀ s ∈ Icc (0:ℝ) T, Expected volume (Relaxation.weight (n₁+1) (u s)) M) :
     (∀ s ∈ Icc (0:ℝ) T, CapMass.Growth (u s) 0 U κ) ∧
     ∀ s ∈ Ioc (0:ℝ) T, ∀ v, q₁ s v ≤ SharpCooling.upper ν₀ κ V s := by
-  obtain ⟨n,ε,ε₁,Y,hε,hε₁,he₁,hY,hy,hcost,hstep,hcool⟩ := h.mechanism
-  have hU : 1 ≤ U := by linarith only [h.coefficient]
-  have hK : 1 ≤ 2*U := by linarith
-  have hκ := h.critical
-  have ha := h.radius.1
-  have hd : Density f := by rw [← hl.initial]; exact hl.density _ le_rfl
-  have hmove (s) (hs : s ∈ Icc (0:ℝ) T) (r) (hr : a ≤ r) (x) :=
-    (SpatialStart.variation hl hb h.angular hs.1 h.soft h.above hK
-      (fun _ hz => hg _ (Icc_subset_Icc_right hs.2 hz)) ha hr x).trans
-      (add_le_add (le_refl _) ((mul_le_mul_of_nonneg_left (hs.2.trans ht')
-        (SpatialStart.cost_pos h.soft (Appendix.ClassicalUpgrade.firstMoment hb h.angular)
-          hK ha).le).trans hcost))
-  have hcoarse (s) (hs : s ∈ Icc (0:ℝ) T) : CapMass.Growth (u s) a U κ :=
-    coarse_after hd ha hκ.2.le hlarge (fun r hr x =>
-      (hmove s hs r hr x).trans (add_le_add le_rfl (min_le_left _ _)))
-  have hent (s) (hs : s ∈ Icc (0:ℝ) T) : Light (u s) a κ ε₁ n₁ :=
-    light_after (hl.density _ hs.1) ⟨ha,h.radius.2.trans (by norm_num)⟩ hκ.2.le hε₁ (hm s hs)
-      hY hy (lighter ha hd le_rfl he₁ (hsmall₀ a (right_mem_Ioc.mpr ha)))
-      (fun x => (hmove s hs a le_rfl x).trans (add_le_add le_rfl (min_le_right _ _)))
-  have hsmall := hstep hl h.radius hcoarse hres hsmall₀ hent
-  have hG := fun s hs => FarDecay.critical (hcoarse s hs) hU hε (hsmall s hs)
-  refine ⟨hG,hcool hu ?_⟩
-  intro s hs
-  have hq := SharpCooling.density (hu.slice s hs)
-  have heq := hl.agreement hu he hs
-  have hball := CapMass.MorreyData.growth_congr (hG s hs) heq
-  exact ⟨SharpCooling.reserve hq (stock_pos h.amplitude _ _ _) (transfer_reserve heq (hres s hs)),
-    ⟨hq,by linarith,fun r hr x => hball.ball hq hU (by linarith only [hκ.1]) x r hr hr.le⟩,
-    fun r hr => transfer_light heq (hsmall s hs r hr)⟩
+  exact h.asPlan.control_from hl hu he hb hlarge hsmall₀ hres ht' hg hm
 
 theorem Setup.control (h : Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁)
     (hl : S.Limit φ u) (hu : LogSolution b γ q₁ T c C a₁ A L)

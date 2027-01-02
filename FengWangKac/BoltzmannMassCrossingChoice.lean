@@ -1,4 +1,5 @@
 import FengWangKac.BoltzmannMassCrossingControl
+import FengWangKac.BoltzmannMassCrossingTuning
 
 /-! # Choose a common weighted threshold before the radius and moment size -/
 noncomputable section
@@ -51,39 +52,20 @@ theorem choose (h₀ : VerySoft γ₀) (hb : PowerAngles b β ν₀ (π/2) l D)
       ∃ V ≥ (1:ℝ), ∀ M : ℝ, ∃ T₀ ∈ Ioc (0:ℝ) 1, ∀ ⦃γ κ : ℝ⦄,
         VerySoft γ → γ₀ ≤ γ → κ = -(γ+ν₀) → 2 ≤ κ →
         Setup b γ₀ γ ν₀ κ U c₀ A₀ M a ε₀ V T₀ n₁ := by
-  have hν := hb.exponent.1
-  have hu : ν₀ < 1 := by linarith only [h₀.1,hκ₀]
-  have hκ : -(γ₀+ν₀) < 3 := by linarith only [h₀.1,hν]
   have hst := stock_pos hc b U A₀
-  obtain ⟨n,ε,hε,hcool⟩ := uniform_cooling h₀ hb hκ (amount_pos hst)
-    (by norm_num : (0:ℝ) < 12) (by linarith : 1 ≤ 128*U)
-  obtain ⟨n₁,ε₂,hε₂,ε₁,hε₁,hcarry⟩ :=
-    cascade h₀ hb rfl hκ₀ (by linarith : 1 ≤ U) hst (lt_min hε zero_lt_one) n
-  refine ⟨n₁,min ε₂ (ε₁/2),lt_min hε₂ (half_pos hε₁),?_⟩
+  have hp := fun {ε : ℝ} (hε : 0 < ε) (n : ℕ) =>
+    cascade h₀ hb rfl hκ₀ (by linarith : 1 ≤ U) hst hε n
+  obtain ⟨n,ε,hε,h⟩ := tune h₀ hb hκ₀ hU (amount_pos hst) (by norm_num : (0:ℝ) < 12)
+    (fixed_supply hc b U A₀) (@hp)
+  refine ⟨n,ε,hε,?_⟩
   intro a ha
-  have ha' := ha.1
-  obtain ⟨V,hV,hv⟩ := hcool ha'
-  refine ⟨V,hV,?_⟩
-  intro M
-  let X := 2^(n₁+1)*(2^(n₁+1)*M)
-  let Y := max 1 (X/(ε₁*a^3))
-  have hY : 1 ≤ Y := le_max_left _ _
-  have hY' : X ≤ Y*(ε₁*a^3) := (div_le_iff₀ (by positivity)).mp (le_max_right _ _)
-  let Z := min (a^3) (ε₁/2*a^3/Y^n₁)
-  have hZ : 0 < Z := lt_min (by positivity) (by positivity)
-  let P := SpatialStart.cost b (2*U) γ₀ a
-  have hP : 0 < P := SpatialStart.cost_pos h₀
-    (Appendix.ClassicalUpgrade.firstMoment hb hu) (by linarith) ha'
-  refine ⟨min 1 (Z/P),⟨lt_min one_pos (by positivity),min_le_left _ _⟩,?_⟩
+  obtain ⟨V,hV,hs⟩ := h ha
+  refine ⟨V,hV,fun M => ?_⟩
+  obtain ⟨T,hT,ht⟩ := hs M
+  refine ⟨T,hT,?_⟩
   intro γ κ hγ hg he hk
-  have hkk : κ ≤ -(γ₀+ν₀) := by linarith only [he,hg]
-  refine ⟨h₀,hg,hu,⟨hk,hkk.trans_lt hκ⟩,hU,hc,hA,ha,n,min ε 1,ε₁,Y,min_le_right _ _,hε₁,
-    min_le_right _ _,hY,hY',(le_div_iff₀' hP).mp (min_le_right _ _),?_,
-    hv hγ hg hk hkk (by linarith) le_rfl (min_le_left _ _)⟩
-  intro f S φ u T a' hl ha'' hcuts hF hi hh
-  have hf : Density f := by rw [← hl.initial]; exact hl.density _ le_rfl
-  exact hcarry hγ hg he hk hl ha'' hcuts hF (fun _ hr =>
-    lighter hr.1 hf le_rfl (min_le_left _ _) (hi _ hr)) hh
+  have hi := ht hγ hg he hk
+  exact ⟨hi.soft,hi.above,hi.angular,hi.critical,hi.coefficient,hc,hA,hi.radius,hi.mechanism⟩
 
 end MassCrossing
 end LocalMass.Kato.InteriorTrace

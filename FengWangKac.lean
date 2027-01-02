@@ -3200,6 +3200,7 @@ import FengWangKac.BoltzmannMasks
 import FengWangKac.BoltzmannMassCrossingAnchor
 import FengWangKac.BoltzmannMassCrossingBackground
 import FengWangKac.BoltzmannMassCrossingChoice
+import FengWangKac.BoltzmannMassCrossingClosure
 import FengWangKac.BoltzmannMassCrossingConclusion
 import FengWangKac.BoltzmannMassCrossingContinuation
 import FengWangKac.BoltzmannMassCrossingControl
@@ -3209,9 +3210,11 @@ import FengWangKac.BoltzmannMassCrossingFisher
 import FengWangKac.BoltzmannMassCrossingLifespan
 import FengWangKac.BoltzmannMassCrossingLocal
 import FengWangKac.BoltzmannMassCrossingMorrey
+import FengWangKac.BoltzmannMassCrossingPlan
 import FengWangKac.BoltzmannMassCrossingRestart
 import FengWangKac.BoltzmannMassCrossingStep
 import FengWangKac.BoltzmannMassCrossingStrip
+import FengWangKac.BoltzmannMassCrossingTuning
 import FengWangKac.BoltzmannMassLeftClosed
 import FengWangKac.BoltzmannMassLeftCriterion
 import FengWangKac.BoltzmannMassLeftDiverge
