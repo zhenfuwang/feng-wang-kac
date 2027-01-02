@@ -3883,8 +3883,10 @@ import FengWangKac.BoltzmannRightCostProbe
 import FengWangKac.BoltzmannRightCostSchedule
 import FengWangKac.BoltzmannRightEndCharge
 import FengWangKac.BoltzmannRightEndClock
+import FengWangKac.BoltzmannRightEndCriterion
 import FengWangKac.BoltzmannRightEndDivergence
 import FengWangKac.BoltzmannRightEndDrift
+import FengWangKac.BoltzmannRightEndGlobal
 import FengWangKac.BoltzmannRightEndHold
 import FengWangKac.BoltzmannRightEndIntegral
 import FengWangKac.BoltzmannRightEndIterate
