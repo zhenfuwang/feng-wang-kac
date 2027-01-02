@@ -52,7 +52,7 @@ theorem criterion (hl : S.Limit φ u) (hb : PowerAngles b β ν₀ (π/2) l D)
 
 open Sharp.Sobolev Comparison.GradientChaos
 
-theorem global_iff (hl : S.Limit φ u) (hf : Datum f C A L)
+theorem distribution_global_iff (hl : S.Limit φ u) (hf : Datum f C A L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Fisher.SphereGap (unfolded b) Λ)
     (hd : γ^2 ≤ 4*Λ) (hc : γ+ν₀ < -2)
     (hp : 1 < P) (hq : 0 < q) (htq : 1 < P*q)
@@ -69,7 +69,7 @@ theorem global_iff (hl : S.Limit φ u) (hf : Datum f C A L)
 
 /-- The two exponents can depend on the endpoint. The
 estimate is only needed on intervals where pointwise chaos already holds. -/
-theorem uniform_chaos (hl : S.Limit φ u) (hf : Datum f C A L)
+theorem distribution_uniform_chaos (hl : S.Limit φ u) (hf : Datum f C A L)
     (hb : PowerAngles b β ν₀ (π/2) l D) (hg : Fisher.SphereGap (unfolded b) Λ)
     (hd : γ^2 ≤ 4*Λ) (hc : γ+ν₀ < -2)
     (h : ∀ T > (0:ℝ), (∀ t ∈ Icc 0 T, CompactChaos.Point (particles hf.slice hb.folded S.soft) u t) →
