@@ -1970,6 +1970,28 @@ The available total Fisher bound gives only $O(r^\nu)$
 for the unnormalized weak time size. Test 3 requires $o(r^{\nu+\sigma})$.
 Deriving this additional decay for unrestricted data remains open.
 
+### Spherically symmetric initial data at critical ball growth
+
+Fix any center $o$ and assume $f(v)=\rho(|v-o|)$ almost everywhere. For any strictly supercritical exponent and every viscosity limit, [RadialPressure.radial_iff](../FengWangKac/BoltzmannRadialPressureRegular.lean) proves local boundedness at $T>0$ is equivalent to the existence of $0\le s<T$ and finite $K$ such that
+
+$$
+\int_{B(x,r)} u_t(v)\,dv \le K r^\kappa
+\qquad (s\le t\le T,\ x\in\mathbb R^3,\ r>0).
+$$
+
+Here $K$ may depend on $T$. There is no smallness or vanishing condition. [RadialPressure.global_iff and uniform_chaos](../FengWangKac/BoltzmannRadialPressureGlobal.lean) give classical continuation and time-uniform entropic chaos under the datum and sphere hypotheses. The latter implication only needs this estimate at endpoints of intervals of pointwise chaos. Propagation of an arbitrary finite critical mass constant from the initial datum remains open.
+
+The [equivariance proof](../FengWangKac/BoltzmannRadialPressureOperator.lean) transports the incoming direction, the reflected pair and the full collision rate. [Path uniqueness](../FengWangKac/BoltzmannRadialPressureEvolution.lean) transfers each orthogonal symmetry of the datum through all regularized evolutions to the limit. The exceptional null set in velocity can depend on the transformation.
+
+More generally, on a terminal interval, the [geometric estimate](../FengWangKac/BoltzmannRadialPressureSum.lean) applies whenever at almost every time there is a center $o$ such that $u_t(o+O(v-o))\le D u_t(v)$ almost everywhere for every orthogonal $O$, with one finite constant $D>0$. On $r<|x-v|\le2r$, if $|x-o|\le r/4$ or $|x-o|\ge4r$, [disjoint rotated copies](../FengWangKac/BoltzmannRadialPressurePacking.lean) of a narrow bicone fit inside $r/2<|x-v|\le4r$. This gives a factor proportional to $\theta$ in the mass bound. A [bounded correction](../FengWangKac/BoltzmannRadialPressureToll.lean) accounts for the remaining annuli. For $c=65536 D 4^\kappa$ and $0<\theta\le 1/65536$ the pressure satisfies
+
+$$
+G_{x,R}(C_\theta(x,e))\le 3c\theta P_{x,R}
+     +2^\kappa[1+(c\theta+32)K].
+$$
+
+Since $\kappa<3$, this implies the angular pressure test below.
+
 ### Angular concentration of the exterior pressure
 
 Put $\kappa=-\gamma-\nu\in(2,3)$. At each time define the measure and its total mass by
