@@ -2978,12 +2978,16 @@ import FengWangKac.BoltzmannLandingBudget
 import FengWangKac.BoltzmannLandingCompare
 import FengWangKac.BoltzmannLandingDeficit
 import FengWangKac.BoltzmannLandingDensity
+import FengWangKac.BoltzmannLandingFar
 import FengWangKac.BoltzmannLandingHemisphere
 import FengWangKac.BoltzmannLandingImpact
 import FengWangKac.BoltzmannLandingLoss
 import FengWangKac.BoltzmannLandingLower
 import FengWangKac.BoltzmannLandingMajor
+import FengWangKac.BoltzmannLandingMinor
+import FengWangKac.BoltzmannLandingNear
 import FengWangKac.BoltzmannLandingPairs
+import FengWangKac.BoltzmannLandingPartner
 import FengWangKac.BoltzmannLandingRatio
 import FengWangKac.BoltzmannLandingRibbon
 import FengWangKac.BoltzmannLandingScale
