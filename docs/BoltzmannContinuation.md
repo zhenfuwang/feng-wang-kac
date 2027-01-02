@@ -364,6 +364,66 @@ strip nor the upper estimates require a common initial lower tail.
   before the newly obtained Gaussian constants. The restart uses the
   same conserved quantities and the same terminal estimates as above.
 
+### Morrey strips with an entropy bound and no common floor
+
+Fix the angular law with $0<\nu<1$, the collision invariants of a Maxwellian
+of positive temperature, $W\ge1$ and **any** finite upper bound
+$\int f\log f\le H$. The data are individually admissible and the
+spherical criterion holds. Put $\kappa=-\gamma-\nu$.
+
+* [ISV.entropy_morrey_crossing](../FengWangKac/BoltzmannDiffuseCrossingMorrey.lean)
+  assumes $\int_{B_r(x)} f\le Wr^j$ for a fixed $j>2$, all centers and
+  $0<r\le1$. Choose a first order $2(k+6)$, then for each moment bound
+  $N_0$ at that order choose a second order $2(m+6)$. For each bound
+  $N_1$ at the latter order there exist $d>0$ and $B,V\ge1$.
+* [ISV.entropy_critical_crossing](../FengWangKac/BoltzmannDiffuseCrossingCritical.lean)
+  uses $Wr^\kappa$ instead. Choose $n,k$ and $\varepsilon>0$ before the
+  first moment bound $N_0$ and the radius $R>0$. For those choices select
+  $m$, and then for every $N_1$ choose $d,B,V$ as above. Require also
+  $(1+|x|)^n\int_{B_r(x)} f\le\varepsilon r^\kappa$ for all centers
+  and $0<r\le R$.
+
+On $2<\kappa\le2+d$ both give the global classical and quantitative
+particle conclusions, relaxation, a Gaussian floor for all times and
+time-uniform entropic chaos. The common bounds are
+$$
+ \int_{B_r(x)}f_t\le Br^\kappa\quad(t\ge0,\ r>0),\qquad
+ \|f_t\|_\infty\le\max\{V,(\alpha t/2)^{-1/\alpha}\}
+ \quad(t>0),\qquad \alpha=\frac{\nu}{3-\kappa}.
+$$
+There is no common initial peak, Fisher bound, weak density norm or
+pointwise lower bound. The width may shrink with the entropy budget.
+The Gaussian and particle constants may depend on the individual datum.
+
+**Proof.** On each stopped classical interval, entropy dissipation and
+conservation of energy give a common upper bound on the integral of
+$$
+ f_t\log f_t+2|v|^2f_t+\exp(-|v|^2).
+$$
+This [nonnegative function](../FengWangKac/BoltzmannDiffuseEntropy.lean)
+dominates both $|v|^2f_t$ and $f_t\log f_t$. Remove high velocities and
+high densities, then discard a low density level in the remaining ball.
+[Uniformly in the center](../FengWangKac/BoltzmannDiffuseOccupancy.lean)
+one can still remove a ball of radius $\rho>0$ and find volume
+$\delta>0$ inside $|w|\le M$ where $f_t(w)\ge cM^3$. Here $M\ge1$
+and $c>0$ are common to the class. This set can vary with time and
+the center. Its occupation passes to the almost everywhere representative.
+
+At a local cap maximum write $X=1+|x|$. In the collision integral
+[replace](../FengWangKac/BoltzmannDiffuseDamping.lean) $X,K$ by
+$MX,K/M$. The return samples the same ball of radius $32XKr$.
+The angular cost grows by $M^{3+\nu}$ and the occupied volume supplies
+a fixed positive loss. The [choice of scales](../FengWangKac/BoltzmannDiffuseFine.lean)
+ensures $K\ge M$ and $Lr\le\rho$. The
+[critical mass induction](../FengWangKac/BoltzmannDiffusePropagation.lean)
+and peak estimate now give a
+[common lifespan](../FengWangKac/BoltzmannDiffuseCrossingLifespan.lean).
+The peak on the last three quarters and the propagated fourth moment
+give a delayed Gaussian lower bound. The
+[weighted Fisher estimate](../FengWangKac/BoltzmannDiffuseCrossingFisher.lean)
+on the last half allows a
+[restart](../FengWangKac/BoltzmannDiffuseCrossingStrip.lean) on the common strip.
+
 ### A common strip from distribution and moment bounds alone
 
 [ISV.entropy_distribution_crossing](../FengWangKac/BoltzmannFreeDataEntropyChaos.lean)
