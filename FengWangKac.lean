@@ -1347,6 +1347,9 @@ import FengWangKac.BoltzmannFreeConePartner
 import FengWangKac.BoltzmannFreeConePulse
 import FengWangKac.BoltzmannFreeConeSum
 import FengWangKac.BoltzmannFreeDataChaos
+import FengWangKac.BoltzmannFreeDataDelayed
+import FengWangKac.BoltzmannFreeDataFisherChaos
+import FengWangKac.BoltzmannFreeDataFisherGlobal
 import FengWangKac.BoltzmannFreeDataGlobal
 import FengWangKac.BoltzmannFreeDataTransport
 import FengWangKac.BoltzmannFrequency
@@ -4027,6 +4030,7 @@ import FengWangKac.BoltzmannSeedFloorQuadratic
 import FengWangKac.BoltzmannSeedFloorRamp
 import FengWangKac.BoltzmannSeedFloorSpread
 import FengWangKac.BoltzmannSeedFloorTime
+import FengWangKac.BoltzmannSeedFloorWeights
 import FengWangKac.BoltzmannSelectedLinear
 import FengWangKac.BoltzmannSeparatedEnergy
 import FengWangKac.BoltzmannSeparationChaos
