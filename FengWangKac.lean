@@ -4757,8 +4757,10 @@ import FengWangKac.BoltzmannTransportPowerPair
 import FengWangKac.BoltzmannTransportPrice
 import FengWangKac.BoltzmannTransportQuadratic
 import FengWangKac.BoltzmannTransportTerminal
+import FengWangKac.BoltzmannTransverseMassAbsorb
 import FengWangKac.BoltzmannTransverseMassAngle
 import FengWangKac.BoltzmannTransverseMassBlur
+import FengWangKac.BoltzmannTransverseMassCharge
 import FengWangKac.BoltzmannTransverseMassCost
 import FengWangKac.BoltzmannTransverseMassEstimate
 import FengWangKac.BoltzmannTransverseMassKernel
@@ -4771,6 +4773,7 @@ import FengWangKac.BoltzmannTransverseMassSection
 import FengWangKac.BoltzmannTransverseMassSquare
 import FengWangKac.BoltzmannTransverseMassStrip
 import FengWangKac.BoltzmannTransverseMassSum
+import FengWangKac.BoltzmannTransverseMassSupply
 import FengWangKac.BoltzmannTransverseMassSweep
 import FengWangKac.BoltzmannTransverseMassTube
 import FengWangKac.BoltzmannTransverseVariance
