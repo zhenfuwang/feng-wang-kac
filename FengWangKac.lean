@@ -4785,6 +4785,9 @@ import FengWangKac.BoltzmannTransverseMassSum
 import FengWangKac.BoltzmannTransverseMassSupply
 import FengWangKac.BoltzmannTransverseMassSweep
 import FengWangKac.BoltzmannTransverseMassTube
+import FengWangKac.BoltzmannTransversePeakCompass
+import FengWangKac.BoltzmannTransversePeakGrid
+import FengWangKac.BoltzmannTransversePeakSlots
 import FengWangKac.BoltzmannTransverseVariance
 import FengWangKac.BoltzmannTrialConditioning
 import FengWangKac.BoltzmannTrilinear
